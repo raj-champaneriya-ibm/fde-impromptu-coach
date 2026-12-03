@@ -1,7 +1,7 @@
 #!/bin/bash
 # Links this repo's Claude Code skills into ~/.claude/skills, where Claude Code looks for them
 # (~/.claude/skills/<name>/SKILL.md, one level down). Then /impromptu, /pronunciation, /legato,
-# /fde-learn and /fde-impromptu-coach work in every Claude Code session on this Mac.
+# /stage, /case, /fde-learn and /fde-impromptu-coach work in every Claude Code session on this Mac.
 #
 # Usage: bash link_skills.sh            link every skill (safe to re-run; never touches a real folder)
 #        bash link_skills.sh --check    report each skill; exit 1 if any is not linked to this clone
@@ -24,7 +24,8 @@ fde-learn:fde-learn
 impromptu:skills/impromptu
 pronunciation:skills/pronunciation
 legato:skills/legato
-stage:skills/stage"
+stage:skills/stage
+case:skills/case"
 
 real() { (cd "$1" 2>/dev/null && pwd -P); }
 
@@ -85,7 +86,7 @@ $SKILLS
 EOF
 
 if [ "$MODE" = "link" ] && [ "$status" -eq 0 ]; then
-  echo "Skills ready. In Claude Code type /impromptu, /pronunciation, /legato or /fde-learn, or just say what you want"
+  echo "Skills ready. In Claude Code type /impromptu, /pronunciation, /legato, /stage, /case or /fde-learn, or just say what you want"
   echo "(\"start legato\"). If a session was already open and the command is missing, start a new session."
 fi
 exit "$status"

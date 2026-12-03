@@ -1,0 +1,91 @@
+---
+name: case
+description: Case Drill practice from FDE Impromptu Coach - every weekday one analytics or applied-AI case story told on camera with the seven-beat story spine (hook, headline, CARE, open loop), defended against three hidden follow-up questions, then scored blind on a six-part rubric beside the coach's scores, with a Saturday redo of the weakest case and a Sunday review. Use when the user types /case or asks for case practice, a case interview, a system design or AI use-case story, a mock case for an FDE, solution architect or AI engineer interview, today's case, scoring their case, the scorecard or model answer, the redo, the weekly review, their phase, or their case streak, status, history or export. Runs the fde-coach CLI on macOS. Impromptu, pronunciation, legato and Weekend Stage have their own skills.
+argument-hint: "[start | prep | score | scorecard | redo | review | phase | brief <topic> | status | history | export]"
+compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI) and a camera; a local transcriber (mlx-whisper or whisper.cpp) for the coach's scores.
+---
+
+# Case Drill (one case a weekday, on camera)
+
+One practice of FDE Impromptu Coach, Monday to Friday at 06:30. A weekend never breaks the
+streak. About 30 minutes: 10 to prepare, 10 on camera, 10 on the scorecard.
+
+1. **Prepare, off camera (about 10 minutes).** The case card opens with a fictional company,
+   1 primary metric + 2-3 case-fit guardrails, the situation, the data reality, one hard
+   constraint, the listener, the story spine (Hook, Headline, Clarity, Alignment, Reality,
+   Execution, Open loop; the middle four are CARE, scaled to the session's story clock with a
+   single `0:30` headline contract) and a companion `.drawio` problem-space diagram mapping the
+   as-is state plus an empty *Your Call* keyword canvas. Prep focus: lock the business decision
+   and one primary metric first, name the 2-3 unknowns that could change the call, and scope the
+   first decision-ready milestone to the deadline before diving into architecture. Friday is the
+   learner's own story, anonymized.
+2. **On camera (about 10 minutes).** QuickTime records while the slides run: the story (six
+   minutes in phase 1), an interruption from phase 2, three follow-ups they see only on their
+   slides (75 seconds each) and one question back to the listener. Stops and saves by itself;
+   the video uploads privately.
+3. **The scorecard (about 10 minutes).** A local transcript (never leaves the Mac), delivery
+   metrics, then the learner's six blind scores, and only then the coach's with evidence, the
+   one fix for tomorrow and a top-1% model answer. The rubric is
+   `fde-impromptu-coach/references/case_rubric.md`.
+4. **The weekend.** Saturday at 10:00 offers a redo of the week's weakest case with three new
+   follow-ups (a bonus, never required). Sunday at 10:00 opens the review page, no camera:
+   8-week trends, the recurring weak spot, the gap between their scores and the coach's, the
+   week's best story and next week's single focus, which then shows on every intro slide.
+   Phases (Structure, Pressure, Boardroom) move up only when their gate is met.
+
+The design note is `fde-impromptu-coach/references/case_design.md`; the offline bank is
+`fde-impromptu-coach/assets/case_bank.json`.
+
+Run the CLI as `~/FDE-Impromptu/bin/fde-coach` (written `fde-coach` below). If that file does not exist, the
+coach is not installed: point the user to *Install* in the `fde-impromptu-coach` skill and stop.
+
+## What to run
+
+Slash arguments: `$ARGUMENTS`. When they are empty, or Claude picked this skill from the conversation, use the
+user's own words. Take the first row that fits.
+
+| Arguments or words | Run | Tell the user |
+|---|---|---|
+| empty, `start`, "record my case", "case practice" | `fde-coach case session --detach` | The story, three follow-ups and a question back on camera, about 10 minutes, saves by itself. If they haven't read today's case card, offer `fde-coach case prep` first. Check `fde-coach case status` afterwards. |
+| `prep`, "today's case", "what's my case?", "problem diagram" | `fde-coach case prep` (add `--diagram` to also open the `.drawio` problem map; add `--refresh` to rebuild it) | The domain, the company, the card that opened and the `.drawio` problem-space map beside it. Never the follow-ups. |
+| `score`, "score my case", "how did I do?" | Ask for six scores from 1 to 5 in rubric order (Storytelling, Strategy, Domain, System design, Product and business, Leadership under pushback) and one fix, then `fde-coach case score --self <s1,s2,s3,s4,s5,s6> --fix "<one line>"` | Their scores beside the coach's and the gap, then offer the scorecard. If they won't score: `fde-coach case score --skip-self`. |
+| `scorecard`, "show my scorecard", "the model answer" | `fde-coach case scorecard --open` | Only after recording and the blind self-score. |
+| "the transcript missed my headline, it was at 0:18" | `fde-coach case score --headline-at 0:18` | |
+| "the scorecard is empty", "transcribe it again" | `fde-coach case analyze --force` | Without a transcriber it scores itself only; `fde-coach doctor` shows how to install one. |
+| `redo`, "redo my weakest case" (Saturday) | `fde-coach case redo`, then `fde-coach case session --detach` | Which day's case comes back; the three follow-ups are new and stay hidden. |
+| `review`, "how was my week?", "next week's focus" | `fde-coach case review --open` | The weak spot and next week's focus. To choose the focus: `fde-coach case review --focus "<one line>"`. |
+| `phase`, "can I move up?", "what's missing?" | `fde-coach case phase` | What is met and what is missing. Only on request: `fde-coach case phase --set <1-3>`. |
+| "keep this story", "promote 2026-11-11" | `fde-coach case promote <YYYY-MM-DD>` | It's in the local story library (never the repo). |
+| `export`, "export to my tracker", "my Questions tab" | `fde-coach case export --since <YYYY-MM-DD> --out ~/FDE-Impromptu/case/questions.csv` (Stories tab: `fde-coach case export --since <YYYY-MM-DD> --stories --out ~/FDE-Impromptu/case/stories.csv`) | The file's path, in the tracker's columns. Don't print or read the CSV here: Friday story briefs stay out of the chat. |
+| "my mentor scored my video", "log a mock interview" | `fde-coach case human-score <YYYY-MM-DD> --scores <s1,s2,s3,s4,s5,s6> --by "<name>"` (mock: add `--hire yes` or `--hire no`) | How the three scorers agree; the Sunday review tracks it. |
+| "never say my client's name", "flag my employer's name" | `fde-coach config --set 'case.private_names=["…"]'` | Local config only. Flagged on the scorecard, redacted before the coach sees a transcript. |
+| `brief <topic>`, "make today's case about Databricks" | `fde-coach case generate --replace --brief "<topic>"` before recording | The new domain and company; the follow-ups stay hidden. |
+| "a case from the bank", "offline case" | `fde-coach case generate --replace --source bank` | |
+| `status`, `streak`, "is my case done?" | `fde-coach case status` | |
+| `history` | `fde-coach case history` | |
+| "move it to 7:00", "case on Mon/Wed/Fri only" | `fde-coach config --set case.time=07:00` or `fde-coach config --set 'case.days=["Mon","Wed","Fri"]'` | The schedule is reinstalled. |
+| "my Friday stories" | `fde-coach config --set 'case.stories=["…","…"]'` | Local config only, never the repo. Anonymized: no client names. |
+| `upload`, "the upload didn't happen" | `fde-coach case upload` | |
+| anything else | the table in the `fde-impromptu-coach` skill | |
+
+## Rules
+
+1. **Keep the follow-ups hidden.** The three follow-ups and the interruption stay off the case
+   card, off the `.drawio` problem map and out of the chat until the day is recorded. Don't
+   read the deck or the state file to find them. In phase 3 the whole brief is cold: it appears
+   on its slide, and no problem map is written before recording.
+2. **Score blind first.** Ask for the learner's six scores before you show, read or describe
+   the coach's. Don't open the coach JSON or the scorecard before they have scored
+   (`fde-coach case score --self 3,4,2,3,3,4`, or `--skip-self`), and never write model answers into the chat for an unrecorded day.
+3. **Prepare before the camera.** When they start cold, ask once whether they've read the card.
+4. **Run it detached.** Always `--detach`, then check `fde-coach case status`.
+5. **One recording a day.** If today is recorded, say so; record again only if they ask
+   (`fde-coach case session --force --detach`).
+6. **Fictional companies only.** Never write a case about a real client or the learner's
+   employer, and never put client names in the repo. Friday stories and `case.private_names`
+   live in local config. When the scorecard flags a name, remind them to anonymize.
+7. **Videos stay private.** Never change `youtube.privacy_status` unless asked.
+8. **Clean, inspected `.drawio` diagrams.** Every `.drawio` diagram uses a light theme
+   (`background="#FFFFFF"`), minimal black ink (`#111111` / `#555555` on `#FFFFFF` / `#FAFAFA`),
+   high readability and no visible grid (`grid="0"`, `page="0"`). Visually inspect and refine
+   spacing, text fit and connector routing before presenting a diagram to the learner.

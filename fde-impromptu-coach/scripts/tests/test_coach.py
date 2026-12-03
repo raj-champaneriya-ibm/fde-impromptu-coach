@@ -42,6 +42,7 @@ class Home:
             "FDE_COACH_RECORDINGS": str(self.dir / "movies"),
             "FDE_COACH_SKIP_NETWORK_WAIT": "1",
             "FDE_COACH_NO_CLAUDE_DISCOVERY": "1",
+            "FDE_COACH_NO_TOOL_DISCOVERY": "1",   # never a real transcriber either
             "PATH": "/usr/bin:/bin",  # make sure a real `claude` is never picked up
         })
         self.env.pop("FDE_COACH_TODAY", None)

@@ -1,5 +1,102 @@
 # Changelog
 
+## Unreleased — Case Drill, one case story a weekday
+
+Interviews for Forward Deployed Engineer, architect and AI engineer roles judge the back-and-forth, not the
+monologue. Case Drill is a new practice on the shared engine: every weekday one analytics or applied-AI case
+told on camera with the story spine, defended against three hidden follow-ups. Design note:
+`references/case_design.md`; scenarios in `scripts/tests/features/case.feature`.
+
+**Added**
+
+- `fde-coach case prep | session | daily | generate | status | history | upload`, the `/case` skill
+  (`skills/case/SKILL.md`), the launchd agent `com.fdecoach.case` (weekdays at `case.time` 06:30, the redo and
+  review days at `case.weekend_time` 10:00), state in `~/FDE-Impromptu/state/case.json`, pages in
+  `~/FDE-Impromptu/case/`, videos in `~/Movies/FDE-Impromptu/case/`, calendar ids `fdecaseYYYYMMDD`,
+  `youtube.case_playlist_id`.
+- The case card and `.drawio` problem-space map (off camera): `YYYY-MM-DD_Case_card.html` and a companion
+  `YYYY-MM-DD_Case_problem.drawio` (linked from the card, opened directly via `fde-coach case prep --diagram`,
+  rebuilt via `--refresh` or opened automatically via `case.open_diagram_when_ready=true`). Styled in a clean
+  light theme (`background="#FFFFFF"`, `grid="0"`, `page="0"`, minimal black `#111111`/`#555555` ink for high
+  readability). Claude writes the diagram from the diagram rubric in `references/case_design.md`
+  (`case.diagram_source`, with a verified monochrome fallback in `case_card.py` for offline runs and Friday
+  stories), and `inspect_diagram_xml()` checks palette, hidden grid, bounding-box overlaps, text fit, edge
+  routing and spoiler rules (with a refinement retry before presentation). The follow-ups and the interruption
+  never appear on either file; phase 3 keeps the whole brief cold until recorded, and `references/case_rubric.md`
+  caps reciting brief/diagram facts at 2-3 unless reframed into decisions, guardrails and trade-offs.
+- The deck: intro, the story (six minutes with the seven beats in phase 1; five with the cue words and an
+  interruption 90-150 s in from phase 2; three or ten minutes, cold, in phase 3), reset, three 75-second
+  follow-ups (the listener's seat, a technical skeptic, people or the domain), a 30-second question back.
+  YouTube chapters: Intro, Story, Follow-up 1-3, Question back.
+- The cases: Claude writes each weekday case from the rubric in `case_design.md`, checked for novelty and for real
+  company names; `assets/case_bank.json` (46 fictional cases in ten domains, two follow-up sets each) is the
+  offline fallback. Domains follow the month (financial services, telecom, healthcare, retail; then insurance,
+  manufacturing, energy, public sector; then `case.target_roles`). Friday is your story, from `case.stories` in
+  local config, never sent to Claude and kept off YouTube. `--brief` targets an interview before recording.
+- Weekdays only: `case.days` uses the engine's days filter, so a weekend never breaks the streak and calendar
+  alerts wait on practice days only.
+- `--replace` never brings the same case straight back (the engine's `content_id`, generalising the passage rule).
+- The scorecard. `transcribe.py` turns the recording into words with timestamps on the Mac (mlx-whisper first,
+  whisper.cpp as the fallback, `transcription.engine`; a filler-laden initial prompt keeps "um" and "uh"); Weekend
+  Stage can reuse it. Metrics computed in code inside the deck's speaking windows: words per minute, fillers per
+  minute, time to headline (`--headline-at M:SS` corrects a miss), longest pause, seconds per follow-up (and one
+  still running when its slide ends). `fde-coach case score --self 3,4,2,3,3,4 --fix "..."` saves the blind
+  self-score once; the coach's scores stay hidden until then (or `--skip-self`). The coach scores through headless
+  Claude against `references/case_rubric.md` as strict JSON: per dimension a score, a quote that must be in the
+  transcript, its timestamp and one sentence of feedback; the one fix; a seven-beat model answer; answers to the
+  follow-ups and the interruption. `fde-coach case scorecard --open` shows it all with the metrics beside the
+  last four sessions and Say it back. No transcriber: self-scores and the model answer still work, and
+  `fde-coach doctor` says how to install one. The 15-minute tick retries what failed (`fde-coach case analyze`).
+- The week (`case_review.py`). Saturday (`case.redo_day`): `fde-coach case redo` brings back the week's
+  lowest-scoring case with its unused follow-up set, and its scorecard shows the change per dimension; the
+  scheduled run offers it as a bonus. Sunday (`case.review_day`): `fde-coach case review --open` writes the review
+  page (8-week trends per dimension and for the metrics in inline SVG, the recurring weak spot, your scores minus
+  the coach's, the week's best story) and sets next week's single focus, shown on every intro slide (`--focus`
+  sets it by hand). `fde-coach case promote DATE` keeps a story in the local library
+  (`~/FDE-Impromptu/case/library.json`). Phases: `fde-coach case phase` shows the gate and what is missing
+  (`--set N` overrides); the Sunday review moves a phase up when its gate is met and `case.min_weeks_per_phase`
+  (4) weeks have passed.
+- Calibration, safety and export. `fde-coach case human-score DATE --scores ... --by NAME [--hire yes|no]` logs a
+  human's scores; the review shows agreement between you, the coach and humans (exact and within 1), and when the
+  coach averages more than 0.75 above humans over 4 human-scored videos it says so and feeds them to the scoring
+  prompt as calibration anchors. `case.private_names` (local config, empty by default): the scorecard flags them
+  and any company-like name the brief did not contain, and they are redacted before a transcript reaches Claude.
+  `fde-coach case export --since DATE` prints CSV in the Questions tab's columns (a redone case counts as asked
+  twice; the next drill date follows the rating), `--stories` the Friday stories for the Stories tab; `--out FILE`
+  writes it to a file instead.
+- Hardening from review: the coach's scores and fix stay hidden everywhere (status, review, trends, export, the
+  redo pick, the gate) until the blind self-score is saved or skipped; Friday briefs never reach Claude, a
+  Saturday redo of a story included; private names are redacted from the case writer's prompt too (learner
+  context, `--brief`, target role); a reply that breaks the JSON schema is a rejected attempt, never a crash or a
+  stuck analysis; a failed transcription is retried; `case session --force` is scored afresh, blind again; a phase
+  3 cold case keeps its company out of the `generate` output; reviewing a past week leaves today's focus and phase
+  alone; Friday stories are never cold; the listener's line reads "goal: ...".
+- Case card & spine refinements: unified the timing contract (`HEADLINE_BY_SECONDS = 30`, top-1% pace `0:20`)
+  and scaled the seven story-spine beat budgets in `case.story_beats()` so every card and phase-1 slide sums
+  exactly to `story_seconds` (6:00, 5:00, 3:00 or 10:00); scoped Execution's first decision-ready milestone to
+  any timeline deadline (`case.deadline_horizon()`) instead of a hardcoded 6-week slice; replaced broad domain
+  metric dumps with 3-4 case-fit metrics (1 primary outcome + 2-3 guardrails) across `assets/case_bank.json`,
+  `case.py`, `case_card.py` and `case_design.md`; clarified unit denominators in bank situations and encouraged
+  flagging missing data over inventing numbers; and surfaced an explicit prep-focus order (decision + 1 metric ->
+  2-3 unknowns -> deadline milestone -> defer detailed architecture).
+
+## Unreleased — practices that fit the week
+
+A weekday case drill on top of five practices can break every streak at once. Two levers keep the
+week honest. Scenarios in `scripts/tests/features/capacity.feature`.
+
+**Added**
+
+- `daily_enabled` (default `true`): set it to `false` and the impromptu practice runs on demand only.
+  The 05:30 run builds nothing, the reminder tick never asks, and no missed-practice alert is created;
+  `fde-coach session --detach` still records a day whenever you want one. The other practices keep
+  their own schedules.
+- A `days` setting for any daily practice in the shared engine (`practice.py`), for example
+  `fde-coach config --set 'legato.days=["Mon","Wed","Fri"]'` (a range such as `"Mon-Fri"` works too).
+  On other days its scheduled run builds nothing and asks nothing, the chain never offers it, and its
+  calendar alerts skip them. Its streak counts practice days only (`state.practice_day_streaks`), so
+  an off day never breaks it and a missed practice day still does. Without `days` nothing changes.
+
 ## Unreleased — installer deploys evals
 
 **Fixed**

@@ -153,7 +153,14 @@ def ensure_today(ctx: Ctx, source: Optional[str] = None, replace: bool = False,
 
 # --------------------------------------------------------------------------- daily run (05:30)
 
+def scheduled(cfg: Dict[str, Any]) -> bool:
+    """False when the impromptu practice runs on demand only (daily_enabled=false)."""
+    return bool(cfg.get("daily_enabled", True))
+
+
 def daily(ctx: Ctx, from_reminder: bool = False) -> Dict[str, Any]:
+    if not scheduled(ctx.cfg):
+        return {"ok": True, "disabled": True}
     try:
         session, created = ensure_today(ctx)
     except Exception as exc:  # noqa: BLE001 - must never die silently
@@ -488,7 +495,7 @@ def calendar_sync(ctx: Ctx, clear: bool = False) -> List[str]:
     unrecorded day from today to today + days_ahead; recorded days have theirs deleted.
     Local bookkeeping means the API is only called when something changes."""
     gc = ctx.cfg.get("google_calendar", {})
-    enabled = bool(gc.get("enabled", True)) and not clear
+    enabled = bool(gc.get("enabled", True)) and scheduled(ctx.cfg) and not clear
     if not gcal.is_configured(ctx.paths) and not macos.dry_run():
         return ["Google Calendar not connected (run: fde-coach calendar-auth)."]
     try:
@@ -600,6 +607,10 @@ def remind(ctx: Ctx) -> str:
         answers.tick(ctx)  # fill in answer keys Claude could not write at the time
     except Exception:  # noqa: BLE001 - never break the FDE reminder
         log.exception("answer key tick failed")
+    if not scheduled(ctx.cfg):
+        upload_pending(ctx)
+        cleanup_recordings(ctx)
+        return "on-demand"
     if session and session.get("recorded"):
         upload_pending(ctx)
         cleanup_recordings(ctx)
@@ -691,12 +702,19 @@ def status(ctx: Ctx) -> Dict[str, Any]:
     except Exception as exc:  # noqa: BLE001 - Weekend Stage must never break the FDE status
         log.debug("stage status unavailable: %s", exc)
         stg = None
+    try:
+        from . import case_session
+        cse = case_session.status(ctx)
+    except Exception as exc:  # noqa: BLE001 - Case Drill must never break the FDE status
+        log.debug("case status unavailable: %s", exc)
+        cse = None
     return {
         "date": date.isoformat(),
         "streak": stats,
         "pronunciation": pron,
         "legato": leg,
         "stage": stg,
+        "case": cse,
         "level": s.get("level") if s else plan_slots(history, rt, ctx.cfg, date)["level"],
         "level_adjust": rt.data.get("level_adjust", 0),
         "today": None if not s else {
@@ -707,7 +725,9 @@ def status(ctx: Ctx) -> Dict[str, Any]:
             "answer_key": {k: v for k, v in (s.get("answer_key") or {}).items()
                            if k in ("status", "path", "missing", "last_error")} or None,
         },
-        "next_reminder": None if (s and s.get("recorded")) else (upcoming[0] if upcoming else None),
+        "next_reminder": None if (s and s.get("recorded")) or not scheduled(ctx.cfg)
+        else (upcoming[0] if upcoming else None),
+        "scheduled": scheduled(ctx.cfg),
         "snooze_until": rt.data.get("snooze_until"),
         "pending_uploads": [x["date"] for x in history.pending_uploads()],
         "youtube_configured": youtube.is_configured(ctx.paths),

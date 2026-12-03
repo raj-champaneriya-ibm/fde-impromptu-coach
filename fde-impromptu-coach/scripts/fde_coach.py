@@ -195,6 +195,14 @@ def cmd_status(args) -> int:
         state = "off" if not stg.get("enabled", True) else (
             "recorded this weekend" if (stg.get("today") or {}).get("recorded") else f"due by Sunday {stg['due']}")
         print(f"Weekend Stage: {ss['current']} week(s)  |  best {ss['best']}  |  total {ss['total']}  |  {state}")
+    cse = st.get("case")
+    if cse:
+        cs = cse["streak"]
+        state = "off" if not cse.get("enabled", True) else (
+            "recorded today" if (cse.get("today") or {}).get("recorded") else
+            "not recorded today" if cse.get("practice_day") else "off day")
+        print(f"Case Drill: {cs['current']} weekday(s)  |  best {cs['best']}  |  total {cs['total']}  |  "
+              f"phase {cse['phase']['current']}  |  {state}")
     try:
         from fdecoach import learn
         ls = learn.status(_ctx(args))
@@ -205,6 +213,8 @@ def cmd_status(args) -> int:
     except Exception:  # noqa: BLE001 - the learning track must never break status
         pass
     t = st["today"]
+    if not st.get("scheduled", True):
+        print("Impromptu: on demand (daily run off; turn on: fde-coach config --set daily_enabled=true)")
     if not t:
         print(f"Today ({st['date']}): no deck yet")
     else:
@@ -357,7 +367,7 @@ def cmd_doctor(args) -> int:
     missing = missing_claude_skills(skills_dir)
     linker = (skills_dir / "fde-impromptu-coach").resolve() / "link_skills.sh"
     fix = f"bash {linker}" if linker.is_file() else "run install.sh (or link_skills.sh) from your clone of the repo"
-    line(not missing, "Claude Code skills (/impromptu /pronunciation /legato /stage /fde-learn)",
+    line(not missing, "Claude Code skills (/impromptu /pronunciation /legato /stage /case /fde-learn)",
          f"all linked in {skills_dir}" if not missing
          else f"not found in {skills_dir}: {', '.join(missing)} - {fix}, then start a new Claude Code session")
     line(macos.is_macos() or macos.dry_run(), "macOS", os.uname().sysname)
@@ -393,6 +403,10 @@ def cmd_doctor(args) -> int:
         line(built > 0, "Passage library (public-domain books)", f"{built} built-in + {mine} imported")
     except Exception as exc:  # noqa: BLE001
         line(False, "Passage library (public-domain books)", f"unreadable: {exc}")
+    from fdecoach import transcribe
+    stt_ok, stt_detail = transcribe.doctor_line(cfg)
+    # optional: without it Case Drill scores itself only, so it never counts as a problem
+    print(f"[{'ok' if stt_ok else '--'}] Local transcriber (Case Drill metrics and coach scores): {stt_detail}")
     rec = paths.recordings_dir(cfg, create=False)
     if rec.exists():
         free = shutil.disk_usage(str(rec)).free / 1e9
@@ -478,7 +492,8 @@ def cmd_config(args) -> int:
                 print(f"bad --set {item!r}; use key=value (dotted keys for nested values, JSON for lists/bools)")
                 return 2
             value = _coerce(raw)
-            if key == "daily_time" or key.endswith(".daily_time") or key in ("learn.drop_time", "stage.time"):
+            if key == "daily_time" or key.endswith(".daily_time") or key in ("learn.drop_time", "stage.time",
+                                                                           "case.time", "case.weekend_time"):
                 parse_hhmm(str(value))
                 reinstall = True
             if key == "stage.days":
@@ -488,6 +503,14 @@ def cmd_config(args) -> int:
                     print(f"bad stage.days {raw!r}: {exc}; for example: --set 'stage.days=[\"Sat\",\"Sun\"]'")
                     return 2
                 reinstall = True
+            elif key.endswith(".days") or key in ("case.redo_day", "case.review_day"):
+                from fdecoach.state import parse_days
+                try:
+                    parse_days(value if key.endswith(".days") else [value])
+                except (ValueError, AttributeError, TypeError) as exc:
+                    print(f"bad {key} {raw!r}: {exc}; for example: --set '{key}=[\"Mon\",\"Wed\",\"Fri\"]'")
+                    return 2
+                reinstall = reinstall or key.startswith("case.")
             node = user
             parts = key.split(".")
             for part in parts[:-1]:
@@ -795,6 +818,246 @@ def cmd_stage(args) -> int:
             print(line)
         return 0
     return 2
+
+
+def cmd_case(args) -> int:
+    from fdecoach import app, case_session
+    ctx = _ctx(args)
+    c = args.case_command
+    if c == "session":
+        if args.detach:
+            app.spawn_detached(["case", "session"] + (["--force"] if args.force else []))
+            print("Case Drill started in the background: camera recording + slide show, the story, three follow-ups "
+                  "and one question back (about 10 minutes). Check progress with: fde-coach case status")
+            return 0
+        res = case_session.run_session(ctx, force=args.force)
+        _print(res)
+        return 0 if res.get("ok") else 1
+    if c == "daily":
+        _print(case_session.daily(ctx))
+        return 0
+    if c == "prep":
+        out = case_session.prep(ctx, open_page=not args.no_open, open_diagram=args.diagram and not args.no_open,
+                                refresh_diagram=args.refresh)
+        if args.json:
+            _print(out)
+            return 0
+        print(f"Day {out['day']} ({out['date']}): {out['domain']} · {out['company']} · phase {out['phase']}")
+        print(f"  case card  : {out['page']}")
+        if out.get("diagram"):
+            print(f"  problem map: {out['diagram']}")
+        print("Prepare off camera (about 10 minutes), then: fde-coach case session")
+        return 0
+    if c == "generate":
+        try:
+            session, created = case_session.ensure_today(ctx, replace=args.replace, brief=args.brief or "",
+                                                         source=args.source)
+        except RuntimeError as exc:
+            print(str(exc))
+            return 2
+        cc = session.get("case") or {}
+        out = {"date": session["date"], "day": session["day_number"], "created": created, "source": session["source"],
+               "kind": session.get("kind"), "phase": session.get("phase"), "domain": session.get("domain_label"),
+               "company": "cold case (on its slide)" if session.get("cold") else cc.get("company"),
+               "listener": (cc.get("listener") or {}).get("role"), "deck": session["deck_path"],
+               "follow_ups": "hidden until their slides", "notes": session.get("notes", [])}
+        if args.open:
+            from fdecoach import macos
+            macos.powerpoint_open(Path(session["deck_path"]), ctx.cfg.get("presentation_app"))
+        _print(out)
+        return 0
+    if c == "status":
+        st = case_session.status(ctx)
+        if args.json:
+            _print(st)
+            return 0
+        s = st["streak"]
+        print(f"Case Drill streak: {s['current']} weekday(s)  |  best {s['best']}  |  total {s['total']}  |  "
+              f"phase {st['phase']['current']} {st['phase']['name']}  |  week {st['program_week']}")
+        if not st.get("enabled", True):
+            print("Case Drill is off (turn on: fde-coach config --set case.enabled=true)")
+        if st.get("carry_fix"):
+            print(f"Carry: {st['carry_fix']}")
+        if st.get("focus"):
+            print(f"This week's focus: {st['focus']}")
+        t = st["today"]
+        if not t:
+            what = "a practice day" if st.get("practice_day") else "an off day (the streak is safe)"
+            print(f"Today ({st['date']}, {what}): no case yet (fde-coach case prep)")
+        else:
+            state = "RECORDED" if t["recorded"] else "NOT RECORDED YET"
+            print(f"Today ({st['date']}): Day {t['day_number']}  |  {state}  |  {t.get('domain') or '-'} · "
+                  f"{t.get('company') or '-'}  |  {t.get('kind')}")
+            if t.get("video"):
+                print(f"  video: {t['video']}")
+            if t["recorded"]:
+                yt = t.get("youtube") or {}
+                print(f"  youtube: {yt.get('url') or yt.get('status')}")
+        if st["pending_uploads"]:
+            print(f"Pending uploads: {', '.join(st['pending_uploads'])}")
+        return 0
+    if c == "history":
+        rows = case_session.history_rows(ctx, limit=args.limit)
+        if args.json:
+            _print(rows)
+            return 0
+        if not rows:
+            print("No Case Drill sessions yet.")
+        for r in rows:
+            mark = "✓" if r["recorded"] else "✗"
+            print(f"{mark} {r['date']}  Day {r['day']}  P{r.get('phase')}  {r.get('domain') or ''} · "
+                  f"{r.get('company') or ''}  youtube: {r['youtube']}")
+        return 0
+    if c == "upload":
+        for line in case_session.upload_pending(ctx, interactive=True):
+            print(line)
+        return 0
+    if c in ("score", "scorecard", "analyze"):
+        return _case_scoring(ctx, args)
+    if c in ("redo", "review", "phase", "promote"):
+        return _case_week(ctx, args)
+    if c == "export":
+        import datetime as dt
+        from fdecoach import case_export
+        from fdecoach.state import today
+        since = dt.date.fromisoformat(args.since) if args.since else today() - dt.timedelta(days=30)
+        text = case_export.export(ctx, since, stories=args.stories)
+        if args.out:
+            out = Path(args.out).expanduser()
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8")
+            print(f"Wrote {len(text.splitlines()) - 1} row(s) to {out}")
+        else:
+            sys.stdout.write(text)
+        return 0
+    if c == "human-score":
+        import datetime as dt
+        from fdecoach import case_review, case_score
+        try:
+            res = case_review.add_human_score(ctx, dt.date.fromisoformat(args.date), case_score.parse_scores(args.scores),
+                                              args.by, hire=args.hire or "", note=args.note or "")
+        except (case_score.ScoreError, ValueError) as exc:
+            print(str(exc))
+            return 2
+        _print(res)
+        return 0
+    return 2
+
+
+def _case_week(ctx, args) -> int:
+    import datetime as dt
+    from fdecoach import case, case_review, case_session, macos
+    from fdecoach.state import today
+    c = args.case_command
+    if c == "redo":
+        date = today()
+        if date.weekday() != case.weekday_of(ctx.cfg, "redo_day", "Sat"):
+            print("The redo is the Saturday bonus (case.redo_day; move it with: fde-coach config --set case.redo_day=Sun).")
+            return 2
+        hist = case_session.case_history(ctx)
+        existing = hist.get(date)
+        if existing and existing.get("recorded"):
+            print(f"Today's case is already recorded ({existing.get('kind')}).")
+            return 0
+        if case_review.weakest_this_week(hist, date) is None:
+            print("Nothing scored this week yet: score a case first (fde-coach case score --self ...).")
+            return 2
+        replace = bool(existing) and existing.get("kind") != "redo"
+        session, created = case_session.ensure_today(ctx, replace=replace)
+        if args.open:
+            macos.powerpoint_open(Path(session["deck_path"]), ctx.cfg.get("presentation_app"))
+        cc = session.get("case") or {}
+        _print({"date": session["date"], "redo_of": session.get("redo_of"), "created": created,
+                "domain": session.get("domain_label"), "company": cc.get("company"), "deck": session["deck_path"],
+                "follow_ups": "three new ones, hidden until their slides", "next": "fde-coach case session --detach"})
+        return 0
+    if c == "review":
+        date = dt.date.fromisoformat(args.week) if args.week else today()
+        out = case_review.review(ctx, date, focus=args.focus or "")
+        if args.open:
+            macos.open_path(Path(out["page"]))
+        _print(out)
+        return 0
+    if c == "phase":
+        if args.set:
+            case_review.set_phase(ctx, args.set)
+        g = case_review.gate(ctx)
+        if args.json:
+            _print(g)
+            return 0
+        print(f"Phase {g['phase']} {g['name']} · week {g['weeks_in_phase'] + 1} in this phase (since {g['since'] or '-'})")
+        for item in g["criteria"]:
+            print(f"  [{'ok' if item['met'] else '  '}] {item['name']}: {item['detail']}")
+        if g["graduated"]:
+            print("Exit gate met: the 12-week programme is done. Keep the boardroom phase as long as you like.")
+        elif g["can_move"]:
+            print(f"Gate met: phase {g['phase'] + 1} starts after Sunday's review (or now: fde-coach case phase --set "
+                  f"{g['phase'] + 1}).")
+        else:
+            print("Still missing: " + "; ".join(g["missing"]))
+        return 0
+    try:
+        _print(case_review.promote(ctx, dt.date.fromisoformat(args.date)))
+    except (RuntimeError, ValueError) as exc:
+        print(str(exc))
+        return 2
+    return 0
+
+
+def _case_scoring(ctx, args) -> int:
+    import datetime as dt
+    from fdecoach import case_score, macos
+    from fdecoach.state import today
+    c = args.case_command
+    date = dt.date.fromisoformat(args.date) if args.date else today()
+    try:
+        if c == "analyze":
+            case_score.recorded_session(ctx, date)
+            res = case_score.analyze(ctx, date, force=args.force)
+            _print({k: v for k, v in res.items() if k != "metrics"})
+            return 0 if res.get("status") not in ("busy",) else 1
+        if c == "scorecard":
+            s = case_score.recorded_session(ctx, date)
+            if not case_score.self_done(s):
+                print("Score yourself first, blind: fde-coach case score --self 3,4,2,3,3,4 --fix \"one line\" "
+                      "(six scores in rubric order), or --skip-self.")
+                return 2
+            page = case_score.write_scorecard(ctx, date)
+            if args.open:
+                macos.open_path(page)
+            print(page)
+            return 0
+        scores = case_score.parse_scores(args.self) if args.self else None
+        at = case_score.parse_mmss(args.headline_at) if args.headline_at else None
+        if scores or args.skip_self or args.fix is not None or at is not None:
+            case_score.save_self(ctx, date, scores=scores, skip=args.skip_self, fix=args.fix, headline_at=at)
+        out = case_score.summary(ctx, date)
+        if out.get("self") and case_score.self_done(case_score.recorded_session(ctx, date)):
+            case_score.write_scorecard(ctx, date)
+    except (case_score.ScoreError, ValueError) as exc:
+        print(str(exc))
+        return 2
+    if args.json:
+        _print(out)
+        return 0
+    if out["self"] is None:
+        print(f"Day {out['day']} ({out['date']}): score yourself first, blind. Six scores from 1 to 5 in this order:")
+        print("  " + ", ".join(out["order"]))
+        print("  fde-coach case score --self 3,4,2,3,3,4 --fix \"one line\"   (or --skip-self)")
+        print(f"Coach: {out['coach'].split(':')[0]}.  Analysis: {out['analysis']} (transcript {out['transcript']})")
+        return 0
+    labels = dict(case_score.DIMENSIONS)
+    mine = out["self"] if isinstance(out["self"], dict) else {}
+    coach = out["coach"] if isinstance(out["coach"], dict) else {}
+    print(f"Day {out['day']} ({out['date']})" + ("" if coach else f"  |  coach: {out['coach']}"))
+    for k, label in labels.items():
+        m, ch = mine.get(k, "-"), coach.get(k, "-")
+        gap = f"  ({mine[k] - coach[k]:+d})" if k in mine and k in coach else ""
+        print(f"  {label:<26} you {m}   coach {ch}{gap}")
+    if out.get("fix") or out.get("coach_fix"):
+        print(f"The one fix: {out.get('fix') or out.get('coach_fix')}")
+    print(f"Scorecard: fde-coach case scorecard --open  ({out['scorecard']})")
+    return 0
 
 
 def cmd_library(args) -> int:
@@ -1143,6 +1406,79 @@ def build_parser() -> argparse.ArgumentParser:
     sh.set_defaults(func=cmd_stage)
     ssub.add_parser("talks", help="the ten-talk curriculum").set_defaults(func=cmd_stage)
     ssub.add_parser("upload", help="upload pending stage recordings (private)").set_defaults(func=cmd_stage)
+
+    s = sub.add_parser("case", help="Case Drill: one analytics or applied-AI case a weekday, on camera, scored")
+    csub = s.add_subparsers(dest="case_command", required=True)
+    cp = csub.add_parser("prep", help="open today's case card and write its draw.io problem-space map")
+    cp.add_argument("--diagram", action="store_true", help="also open the draw.io problem-space map")
+    cp.add_argument("--refresh", action="store_true", help="rebuild and re-inspect today's draw.io problem-space map")
+    cp.add_argument("--no-open", action="store_true", help="write the page without opening it")
+    cp.add_argument("--json", action="store_true")
+    cp.set_defaults(func=cmd_case)
+    cs = csub.add_parser("session", help="record today's case (camera + slide show, about 10 minutes)")
+    cs.add_argument("--force", action="store_true", help="record again although today is recorded")
+    cs.add_argument("--detach", action="store_true")
+    cs.set_defaults(func=cmd_case)
+    csub.add_parser("daily", help="scheduled run: weekdays build the deck and the case card; Saturday the redo, "
+                                  "Sunday the review").set_defaults(func=cmd_case)
+    cg = csub.add_parser("generate", help="build today's case and deck (keeps an existing one unless --replace)")
+    cg.add_argument("--replace", action="store_true", help="a new case (only before recording)")
+    cg.add_argument("--brief", help="target an interview, e.g. 'Databricks FDE, lakehouse and agents'")
+    cg.add_argument("--source", choices=["auto", "claude", "bank"], help="auto: Claude, then the bank")
+    cg.add_argument("--open", action="store_true", help="open the deck afterwards")
+    cg.set_defaults(func=cmd_case)
+    cst = csub.add_parser("status", help="weekday streak, phase, today's case")
+    cst.add_argument("--json", action="store_true")
+    cst.set_defaults(func=cmd_case)
+    ch = csub.add_parser("history", help="past cases")
+    ch.add_argument("--limit", type=int, default=14)
+    ch.add_argument("--json", action="store_true")
+    ch.set_defaults(func=cmd_case)
+    csub.add_parser("upload", help="upload pending case recordings (private)").set_defaults(func=cmd_case)
+    csc = csub.add_parser("score", help="your blind self-score (six scores, one fix); then the coach's")
+    csc.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    csc.add_argument("--self", metavar="S1,...,S6", help="six scores 1-5 in rubric order: Storytelling, Strategy, "
+                                                         "Domain, System design, Product and business, Leadership")
+    csc.add_argument("--fix", help="the one habit to change tomorrow (shown on the next intro slide)")
+    csc.add_argument("--skip-self", action="store_true", help="see the coach's scores without scoring yourself")
+    csc.add_argument("--headline-at", metavar="M:SS", help="when your headline came, if the transcript missed it")
+    csc.add_argument("--json", action="store_true")
+    csc.set_defaults(func=cmd_case)
+    csd = csub.add_parser("scorecard", help="your scores beside the coach's, evidence, metrics, the model answer")
+    csd.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    csd.add_argument("--open", action="store_true", help="open the page in the browser")
+    csd.set_defaults(func=cmd_case)
+    can = csub.add_parser("analyze", help="transcribe and score a recorded case again (runs by itself after recording)")
+    can.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    can.add_argument("--force", action="store_true", help="a fresh transcript and a fresh coach")
+    can.set_defaults(func=cmd_case)
+    crd = csub.add_parser("redo", help="Saturday bonus: the week's weakest case again, with three new follow-ups")
+    crd.add_argument("--open", action="store_true", help="open the deck afterwards")
+    crd.set_defaults(func=cmd_case)
+    crv = csub.add_parser("review", help="Sunday review page: 8-week trends, weak spot, next week's focus, the gate")
+    crv.add_argument("--open", action="store_true", help="open the page in the browser")
+    crv.add_argument("--week", metavar="YYYY-MM-DD", help="any day of the week to review (default: this week)")
+    crv.add_argument("--focus", help="set next week's focus yourself instead of the weak spot's")
+    crv.set_defaults(func=cmd_case)
+    cph = csub.add_parser("phase", help="the current phase, its gate and what is still missing")
+    cph.add_argument("--set", type=int, choices=[1, 2, 3], help="override the phase")
+    cph.add_argument("--json", action="store_true")
+    cph.set_defaults(func=cmd_case)
+    cpr = csub.add_parser("promote", help="keep a scored case in your local story library")
+    cpr.add_argument("date", metavar="YYYY-MM-DD")
+    cpr.set_defaults(func=cmd_case)
+    chs = csub.add_parser("human-score", help="log a mentor's or peer's six scores for a recorded video")
+    chs.add_argument("date", metavar="YYYY-MM-DD")
+    chs.add_argument("--scores", required=True, metavar="S1,...,S6", help="six scores 1-5 in rubric order")
+    chs.add_argument("--by", required=True, help="who scored it (kept in your local data only)")
+    chs.add_argument("--hire", choices=["yes", "no"], help="for a mock interview: would they hire?")
+    chs.add_argument("--note")
+    chs.set_defaults(func=cmd_case)
+    cex = csub.add_parser("export", help="CSV for your job-hunt tracker: the Questions tab (or --stories)")
+    cex.add_argument("--since", metavar="YYYY-MM-DD", help="first day to include (default: 30 days ago)")
+    cex.add_argument("--stories", action="store_true", help="the Friday stories for the Stories tab")
+    cex.add_argument("--out", metavar="FILE", help="write the CSV to this file instead of printing it")
+    cex.set_defaults(func=cmd_case)
 
     s = sub.add_parser("learn", help="daily first-principles learning track (topic drop, ship, streak)")
     lsub2 = s.add_subparsers(dest="learn_command", required=True)

@@ -1,6 +1,6 @@
 ---
 name: fde-impromptu-coach
-description: FDE Impromptu Coach for macOS, the umbrella skill for three daily speaking practices - impromptu (05:30, five surprise on-camera questions with exec slots and an exec answer key), pronunciation (05:45, pen method) and legato (06:00, connected speech), both reading verbatim passages from free public-domain books, never AI-written text, plus a weekly Weekend Stage (a famous TED talk, three takes on camera). Each keeps a streak protected by Mac reminders and Google Calendar alerts. Use for installing, configuring, scheduling or troubleshooting the routine; streaks, missed practice, reminders, calendar alerts and YouTube uploads; the passage library and adding a book; exec mode and answer key settings; making practice harder or easier; or any FDE communication, leadership or speaking-practice request, even if the user does not name the skill. The impromptu, pronunciation, legato and stage skills are shorter entry points to one practice each; fde-learn is the learning track.
+description: FDE Impromptu Coach for macOS, the umbrella skill for three daily speaking practices - impromptu (05:30, five surprise on-camera questions with exec slots and an exec answer key), pronunciation (05:45, pen method) and legato (06:00, connected speech), both reading verbatim public-domain passages, never AI-written text, plus a weekly Weekend Stage (a famous TED talk, three takes on camera) and a weekday Case Drill (a case story on camera, then follow-ups). Each keeps a streak guarded by reminders and calendar alerts. Use for installing, configuring, scheduling or troubleshooting the routine; streaks, missed practice, reminders, calendar alerts and YouTube uploads; the passage library and adding a book; exec mode and answer key settings; making practice harder or easier; or any FDE communication or speaking-practice request, even if the user does not name the skill. The impromptu, pronunciation, legato, stage and case skills are shorter entry points to one practice each; fde-learn is the learning track.
 compatibility: macOS 12+ with Microsoft PowerPoint, QuickTime Player, Python 3.9+ and Claude Code. YouTube upload needs a Google Cloud OAuth desktop client.
 ---
 
@@ -28,10 +28,10 @@ Everything is driven by one CLI. After installation it is at
 Below, `fde-coach` means that path. If it does not exist, the skill is not
 installed yet: see **Install** below.
 
-**One skill per practice.** The repo ships six skills, all linked into
+**One skill per practice.** The repo ships seven skills, all linked into
 `~/.claude/skills/` by the installer: this umbrella skill, `impromptu`,
-`pronunciation`, `legato`, `stage` (short entry points for one practice each; the
-user can type `/impromptu`, `/pronunciation`, `/legato`, `/stage`, optionally with
+`pronunciation`, `legato`, `stage`, `case` (short entry points for one practice each; the
+user can type `/impromptu`, `/pronunciation`, `/legato`, `/stage`, `/case`, optionally with
 `status`, `history` and so on) and `fde-learn` (`/fde-learn`). Starting or checking one
 practice belongs to its own skill; everything else (install, settings, Google,
 the library, troubleshooting) stays here. `AGENTS.md` at the repo root has the
@@ -68,6 +68,10 @@ full intent map.
    4.0): never download TED video or audio, never paste or summarise a
    transcript, never put TED's words into a deck or an upload. Take C's twist
    stays hidden until the weekend is recorded.
+10. **Case Drill: follow-ups hidden, scores blind, companies fictional.** The
+   follow-ups stay hidden until the day is recorded; the learner scores
+   themselves before seeing the coach's scores; cases name fictional companies
+   only, and Friday briefs and `case.private_names` stay in local config.
 
 ## What the user says → what to run
 
@@ -87,6 +91,7 @@ full intent map.
 | "Longer / shorter headline window" | `fde-coach config --set exec_mode.headline_seconds=30` |
 | "Turn exec mode off" / "no answer key" | `fde-coach config --set exec_mode.enabled=false` / `--set answer_key.enabled=false` |
 | "Remind me at another time", "run at 6:15" | `fde-coach config --set daily_time=06:15` (reinstalls the schedule) or `--set 'reminders.times=["07:00","12:00","20:00"]'` |
+| "Only impromptu when I need it", "stop the daily impromptu" | `fde-coach config --set daily_enabled=false` (no 05:30 run, reminders or calendar alerts for impromptu; `fde-coach session --detach` still records on demand; `daily_enabled=true` brings the routine back) |
 | "I recorded it myself / on my phone" | `fde-coach complete --video /path/to/file` (or `--no-video` if no usable file) |
 | "Pronunciation practice", "pen method", "start pronunciation" | `fde-coach pronounce session --detach` (audio only, ~5 min: warm-up words, 3 rounds with the pen in Round 2, words again; auto-stops and saves) |
 | "Add a hard word" (pronunciation) | `fde-coach pronounce words --add WORD` (repeat per word; `--remove WORD`, bare `words` lists the pool and what's due) |
@@ -103,8 +108,11 @@ full intent map.
 | "Upgrade my data" after an update | `fde-coach migrate` (install.sh runs it too; safe to repeat; backs up to `state.backup-*`) |
 | "TED talk practice", "this weekend's talk", "weekend practice" | Use the **stage** skill: `fde-coach stage prep` (study page with TED's player), then `fde-coach stage session --detach` (three takes on camera, ~10 min) |
 | "Weekend streak / which talks are coming" | `fde-coach stage status` / `fde-coach stage talks` |
+| "Case practice", "mock case", "system design story", "today's case" | Use the **case** skill: `fde-coach case prep` (the case card), then `fde-coach case session --detach` (story, three follow-ups, question back, ~10 min) |
+| "Move or stop Case Drill" | `fde-coach config --set case.time=07:00` or `--set 'case.days=["Mon","Wed","Fri"]'` (reinstalls the schedule), or `--set case.enabled=false` |
 | "Move or stop Weekend Stage" | `fde-coach config --set stage.time=09:00` or `--set 'stage.days=["Sun"]'` (reinstalls the schedule), or `--set stage.enabled=false` |
 | "Turn legato off / move it" | `fde-coach config --set legato.enabled=false` or `--set legato.daily_time=06:15` |
+| "Legato (or pronunciation) only some days", "alternate days" | `fde-coach config --set 'legato.days=["Mon","Wed","Fri"]'` (same key under `pronunciation`): the run skips the other days, which never break the streak or raise an alert |
 | "No camera on this Mac", "practise without video" | `fde-coach config --set recording.mode=none` — session runs the deck show only, still counts for the streak, no QuickTime/YouTube |
 | "Upload didn't happen" | `fde-coach upload` |
 | "Connect YouTube" | walk them through README.md → *Google setup*, then `fde-coach youtube-auth` |
@@ -254,7 +262,7 @@ YouTube setup and an optional `pmset` wake schedule.
 ## Files
 
 - `../AGENTS.md` — intent map for every skill and the repo's working rules (`../CLAUDE.md` imports it)
-- `../skills/{impromptu,pronunciation,legato}/SKILL.md` — one-practice entry points; `link_skills.sh` links
+- `../skills/{impromptu,pronunciation,legato,stage,case}/SKILL.md` — one-practice entry points; `link_skills.sh` links
   them, this skill and `fde-learn` into `~/.claude/skills` (`--check`, `--remove`)
 - `scripts/fde_coach.py` — CLI (`--help` lists all commands)
 - `scripts/fdecoach/` — modules: `app` (flows), `questions` (plan, listeners, exec mode), `deck`
@@ -277,5 +285,6 @@ YouTube setup and an optional `pmset` wake schedule.
 - `references/legato_design.md` — legato practice design: drills, marks, levels, research basis
 - `references/passage_sources.md` — passage library policy, sources, licences, verifying and importing
 - `references/pronunciation_plan.md` — pronunciation practice design plan
+- `references/case_design.md` — Case Drill design: spine, phases, deck, cases, scoring; holds the case-writing rubric
 - `references/troubleshooting.md` — symptoms → fixes
 - `references/plan.md` — design plan, risks found in validation, and fixes
