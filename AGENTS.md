@@ -22,7 +22,7 @@ camera) and a first-principles learning track (FDE Learn). Two layers:
 | `legato` | `/legato [start\|status\|history\|passage <id>\|themes <theme>]` | Smooth, connected speech, then a 45-second impromptu response | `fde-coach legato session --detach` |
 | `stage` | `/stage [start\|prep\|status\|history\|segment <M:SS> <M:SS>\|talks\|upload]` | Weekend Stage: one TED talk a weekend, studied, then three takes on camera | `fde-coach stage session --detach` |
 | `case` | `/case [start\|prep\|score\|scorecard\|redo\|review\|phase\|brief <topic>\|status\|history\|export]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
-| `fde-learn` | `/fde-learn [today\|hint\|check\|ship <link>\|next\|status]` | The 66-topic learning track, shipped in public | `fde-coach learn today --json` |
+| `fde-learn` | `/fde-learn [today\|hint\|check\|ship <link>\|next\|status]` | The 53-topic learning track, shipped in public | `fde-coach learn today --json` |
 | `fde-impromptu-coach` | `/fde-impromptu-coach` | Install, settings, Google, the passage library, troubleshooting, anything else | `fde-coach doctor` |
 
 A slash command with no arguments means *start* (for `fde-learn`: *today's topic*).
