@@ -88,3 +88,51 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Then each of them names case
     And /case with no arguments starts a detached session
 
+  Scenario: The transcript is made on the Mac with word timestamps
+    Given a local transcriber
+    When a case is recorded
+    Then a transcript with word timestamps is saved beside the scorecard
+    And whisper.cpp and mlx-whisper give the same words
+
+  Scenario: Delivery metrics are computed in code
+    Given a transcript with known timings
+    When the case is analyzed
+    Then words per minute, fillers per minute, time to headline and the longest pause are exact
+    And each follow-up answer is timed and one still running at the slide change is flagged
+    And a missed headline can be timed by hand
+
+  Scenario: Without a transcriber self-scoring still works
+    Given no transcriber is installed
+    When the case is recorded and scored
+    Then the blind scores save and the scorecard shows the model answer without coach scores
+    And the doctor says how to install a transcriber
+
+  Scenario: The coach's scores stay hidden until mine are saved
+    Given a recorded case the coach has scored
+    When the learner asks for the score before scoring themselves
+    Then the coach's scores are hidden
+    And once the six blind scores are saved the coach's appear with the gap
+    And blind scores can't change afterwards
+
+  Scenario: The coach scores with evidence from the transcript
+    Given the coach invents a quote on its first attempt
+    When the case is analyzed
+    Then the invented quote is refused and the retry quotes the transcript with timestamps
+    And the scorecard has the one fix, a seven-beat model answer and answers to the follow-ups
+
+  Scenario: The scorecard puts my scores beside the coach's
+    Given five scored cases
+    When the scorecard opens
+    Then it shows my scores beside the coach's with the evidence
+    And today's metrics beside the last four sessions
+    And the model answer's headline with Say it back
+
+  Scenario: Nothing is scored before the day is recorded
+    Given today's case is not recorded
+    When the learner asks to score it or open the scorecard
+    Then both refuse and the follow-ups stay hidden
+
+  Scenario: Tomorrow's intro carries the one fix
+    Given Monday's scorecard has a fix
+    When Tuesday's deck is built
+    Then its intro shows the learner's fix, or the coach's when they gave none

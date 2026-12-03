@@ -21,7 +21,7 @@ camera) and a first-principles learning track (FDE Learn). Two layers:
 | `pronunciation` | `/pronunciation [start\|status\|history\|words\|add <word>\|passage <id>]` | Pen method on hard words and a public-domain passage | `fde-coach pronounce session --detach` |
 | `legato` | `/legato [start\|status\|history\|passage <id>\|themes <theme>]` | Smooth, connected speech, then a 45-second impromptu response | `fde-coach legato session --detach` |
 | `stage` | `/stage [start\|prep\|status\|history\|segment <M:SS> <M:SS>\|talks\|upload]` | Weekend Stage: one TED talk a weekend, studied, then three takes on camera | `fde-coach stage session --detach` |
-| `case` | `/case [start\|prep\|brief <topic>\|status\|history\|upload]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
+| `case` | `/case [start\|prep\|score\|scorecard\|brief <topic>\|status\|history\|upload]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
 | `fde-learn` | `/fde-learn [today\|hint\|check\|ship <link>\|next\|status]` | The 66-topic learning track, shipped in public | `fde-coach learn today --json` |
 | `fde-impromptu-coach` | `/fde-impromptu-coach` | Install, settings, Google, the passage library, troubleshooting, anything else | `fde-coach doctor` |
 
@@ -45,6 +45,8 @@ Match on meaning, not spelling: the learner often types "lagato", "pronounciatio
 | "the segment starts at 2:05 and ends at 5:10" | `stage` | `fde-coach stage segment --start 2:05 --end 5:10` |
 | "case practice", "mock case", "system design story", "today's case" | `case` | `fde-coach case prep` (study the card first), then `fde-coach case session --detach` |
 | "make today's case about Databricks" | `case` | `fde-coach case generate --replace --brief "Databricks FDE, lakehouse and agents"` |
+| "score my case", "how did I do?" | `case` | ask for six blind scores and one fix, then `fde-coach case score --self 3,4,2,3,3,4 --fix "one line"` |
+| "my case scorecard", "the model answer for my case" | `case` | `fde-coach case scorecard --open` (only after recording and the self-score) |
 | "read Walden today" | `legato` or `pronunciation` | `fde-coach library list`, then `fde-coach legato generate --replace --passage <id>` |
 | "I've read this passage before", "this passage was too easy" | `legato` or `pronunciation` | `fde-coach legato passage --flag repeated` (`too-easy`, `too-hard`, `unhelpful`), then `fde-coach legato generate --replace` if not recorded |
 | "what's my streak?" (no practice named) | each practice | `fde-coach status`, `fde-coach pronounce status`, `fde-coach legato status`, `fde-coach stage status`, `fde-coach case status`, `fde-coach learn status` |
@@ -81,8 +83,9 @@ redo and a Sunday review at 10:00. Each skill's `SKILL.md` has its full table; f
    `assets/talks.json` holds links, segment times and delivery notes in our own words; Take C's twist stays
    hidden until the weekend is recorded.
 10. **Case Drill: follow-ups hidden, companies fictional.** The three follow-ups and the interruption stay hidden
-   until the day is recorded (phase 3 hides the whole brief). Cases name fictional companies only; Friday story
-   briefs and `case.private_names` live in local config, never in the repo.
+   until the day is recorded (phase 3 hides the whole brief). The learner scores blind before seeing the coach's
+   scores. Cases name fictional companies only; Friday story briefs and `case.private_names` live in local config,
+   never in the repo. Audio never leaves the Mac (local transcription).
 
 ## Repo layout
 

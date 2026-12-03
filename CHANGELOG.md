@@ -29,6 +29,17 @@ told on camera with the story spine, defended against three hidden follow-ups. D
 - Weekdays only: `case.days` uses the engine's days filter, so a weekend never breaks the streak and calendar
   alerts wait on practice days only.
 - `--replace` never brings the same case straight back (the engine's `content_id`, generalising the passage rule).
+- The scorecard. `transcribe.py` turns the recording into words with timestamps on the Mac (mlx-whisper first,
+  whisper.cpp as the fallback, `transcription.engine`; a filler-laden initial prompt keeps "um" and "uh"); Weekend
+  Stage can reuse it. Metrics computed in code inside the deck's speaking windows: words per minute, fillers per
+  minute, time to headline (`--headline-at M:SS` corrects a miss), longest pause, seconds per follow-up (and one
+  still running when its slide ends). `fde-coach case score --self 3,4,2,3,3,4 --fix "..."` saves the blind
+  self-score once; the coach's scores stay hidden until then (or `--skip-self`). The coach scores through headless
+  Claude against `references/case_rubric.md` as strict JSON: per dimension a score, a quote that must be in the
+  transcript, its timestamp and one sentence of feedback; the one fix; a seven-beat model answer; answers to the
+  follow-ups and the interruption. `fde-coach case scorecard --open` shows it all with the metrics beside the
+  last four sessions and Say it back. No transcriber: self-scores and the model answer still work, and
+  `fde-coach doctor` says how to install one. The 15-minute tick retries what failed (`fde-coach case analyze`).
 
 ## Unreleased — practices that fit the week
 

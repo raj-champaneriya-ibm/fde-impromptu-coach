@@ -412,6 +412,181 @@ class CaseFeature(unittest.TestCase):
         row = next(line for line in skill.read_text(encoding="utf-8").splitlines() if line.startswith("| empty"))
         self.assertIn("`fde-coach case session --detach`", row)
 
+    # ------------------------------------------------------------------ slice 2
+
+    def test_the_transcript_is_made_on_the_mac_with_word_timestamps(self):
+        # Given a local transcriber
+        self.h.use_whisper("whisper-cpp")
+        env = self.h.words(script())
+        # When a case is recorded
+        self.h.record(MON, extra=env)
+        # Then a transcript with word timestamps is saved beside the scorecard
+        path = self.h.dir / "home" / "case" / f"{MON}_transcript.json"
+        cpp = json.loads(path.read_text())
+        self.assertEqual(cpp["engine"], "whisper-cpp")
+        self.assertEqual(len(cpp["words"]), len(script()))
+        self.assertEqual(cpp["words"][0], {"w": "Their", "s": 16.0, "e": 16.3})
+        self.assertEqual(self.h.session(MON)["analysis"]["transcript"], "ready")
+        # And whisper.cpp and mlx-whisper give the same words
+        self.h.use_whisper("mlx-whisper")
+        self.h.run("case", "analyze", "--date", MON, "--force", now=f"{MON}T08:00:00", extra=env)
+        mlx = json.loads(path.read_text())
+        self.assertEqual(mlx["engine"], "mlx-whisper")
+        self.assertEqual(mlx["words"], cpp["words"])
+
+    def test_delivery_metrics_are_computed_in_code(self):
+        # Given a transcript with known timings
+        self.h.use_whisper()
+        # When the case is analyzed
+        self.h.record(MON, extra=self.h.words(script()))
+        s = self.h.session(MON)
+        m = s["analysis"]["metrics"]
+        offset = float(s.get("chapter_offset") or 0.0)
+        # Then words per minute, fillers per minute, time to headline and the longest pause are exact
+        self.assertEqual((m["words_per_minute"], m["fillers"], m["fillers_per_minute"]), (145, 5, 1.2))
+        self.assertAlmostEqual(m["time_to_headline"], round(20.0 - 15.0 - offset, 1), places=1)
+        self.assertEqual((m["longest_pause"], m["longest_pause_in"]), (4.0, "the story"))
+        # And each follow-up answer is timed and one still running at the slide change is flagged
+        self.assertEqual(m["follow_up_seconds"], [20, 30, 72])
+        self.assertEqual(m["follow_up_ran_over"], [False, False, True])
+        # And a missed headline can be timed by hand
+        self.h.score(MON, "--headline-at", "0:18")
+        m = self.h.session(MON)["analysis"]["metrics"]
+        self.assertEqual((m["time_to_headline"], m["headline_by_hand"]), (18.0, True))
+
+    def test_without_a_transcriber_self_scoring_still_works(self):
+        # Given no transcriber is installed
+        h = self.claude_home()
+        # When the case is recorded and scored
+        h.record(MON)
+        a = h.session(MON)["analysis"]
+        self.assertEqual((a["transcript"], a["coach"]), ("no-transcriber", "model-only"))
+        out = json.loads(h.score(MON, "--self", "3,4,2,3,3,4", "--fix", "Lead with the number.", "--json").stdout)
+        # Then the blind scores save and the scorecard shows the model answer without coach scores
+        self.assertEqual(out["self"]["storytelling"], 3)
+        self.assertIn("not scored yet", out["coach"])
+        page = Path(h.run("case", "scorecard", "--date", MON, now=f"{MON}T08:05:00").stdout.strip()).read_text()
+        self.assertIn("No transcript", page)
+        self.assertIn("The headline beat says one clear thing", page)
+        self.assertIn("Lead with the number.", page)
+        # And the doctor says how to install a transcriber
+        doc = h.run("doctor", now=f"{MON}T08:06:00", check=False).stdout
+        line = next(l for l in doc.splitlines() if "Local transcriber" in l)
+        self.assertIn("uv tool install mlx-whisper", line)
+        self.assertTrue(line.startswith("[--]"), line)
+
+    def test_the_coachs_scores_stay_hidden_until_mine_are_saved(self):
+        # Given a recorded case the coach has scored
+        h = self.claude_home()
+        h.use_whisper()
+        h.record(MON, extra=dict(h.words(script()), FAKE_CLAUDE_COACH_SCORES="4,3,3,2,3,4"))
+        self.assertEqual(h.session(MON)["analysis"]["coach"], "ready")
+        # When the learner asks for the score before scoring themselves
+        out = json.loads(h.score(MON, "--json").stdout)
+        status = h.run("case", "status", "--json", now=f"{MON}T08:01:00").stdout
+        refused = h.run("case", "scorecard", "--date", MON, now=f"{MON}T08:02:00", check=False)
+        # Then the coach's scores are hidden
+        self.assertIsNone(out["self"])
+        self.assertIn("hidden until you score yourself", out["coach"])
+        for text in (json.dumps(out), status):
+            self.assertNotIn("Name the metric", text)
+            self.assertNotIn('"system_design": 2', text)
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("score yourself first", refused.stdout.lower())
+        # And once the six blind scores are saved the coach's appear with the gap
+        out = json.loads(h.score(MON, "--self", "3,4,2,3,3,4", "--json").stdout)
+        self.assertEqual(out["coach"], {"storytelling": 4, "strategy": 3, "domain": 3, "system_design": 2,
+                                        "product": 3, "leadership": 4})
+        self.assertEqual(out["gap"]["storytelling"], -1)
+        self.assertEqual(out["gap"]["system_design"], 1)
+        # And blind scores can't change afterwards
+        again = h.score(MON, "--self", "5,5,5,5,5,5", check=False)
+        self.assertEqual(again.returncode, 2)
+        self.assertIn("already saved", again.stdout)
+        self.assertEqual(h.session(MON)["self"]["scores"]["storytelling"], 3)
+        h.record(TUE, extra=h.words(script()))
+        skipped = json.loads(h.score(TUE, "--skip-self", "--json").stdout)
+        self.assertEqual(skipped["self"], "skipped")
+        self.assertIsInstance(skipped["coach"], dict)
+
+    def test_the_coach_scores_with_evidence_from_the_transcript(self):
+        # Given the coach invents a quote on its first attempt
+        h = self.claude_home()
+        h.use_whisper()
+        log = h.dir / "prompts.log"
+        # When the case is analyzed
+        h.record(MON, extra=dict(h.words(script()), FAKE_CLAUDE_COACH="bad_quote", FAKE_CLAUDE_PROMPT_LOG=str(log)))
+        # Then the invented quote is refused and the retry quotes the transcript with timestamps
+        prompts = [p for p in log.read_text().split("\n=====\n") if "# Coach rubric" in p]
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("quote must be 3-40 words copied exactly from the transcript", prompts[1])
+        coach = json.loads((h.dir / "home" / "case" / f"{MON}_coach.json").read_text())
+        text = " ".join(w for _, _, w in script())
+        for k in case.DIM_KEYS:
+            item = coach["scores"][k]
+            self.assertIn(item["quote"], text)
+            self.assertRegex(item["at"], r"^\d+:\d\d$")
+            self.assertTrue(item["feedback"])
+        self.assertNotIn("quantum", json.dumps(coach))
+        # And the scorecard has the one fix, a seven-beat model answer and answers to the follow-ups
+        self.assertTrue(coach["fix"])
+        self.assertEqual(list(coach["model_answer"]), [k for k, _, _, _ in case.BEATS])
+        self.assertEqual(len(coach["follow_up_answers"]), 3)
+        self.assertTrue(all(len(a.split()) <= 45 for a in coach["follow_up_answers"]))
+
+    def test_the_scorecard_puts_my_scores_beside_the_coachs(self):
+        # Given five scored cases
+        h = self.claude_home()
+        h.use_whisper()
+        env = h.words(script())
+        for day in (MON, TUE, WED, THU, FRI):
+            h.record(day, extra=dict(env, FAKE_CLAUDE_COACH_SCORES="4,3,3,2,3,4"))
+            h.score(day, "--self", "3,4,2,3,3,4")
+        # When the scorecard opens
+        proc = h.run("case", "scorecard", "--date", FRI, "--open", now=f"{FRI}T08:10:00")
+        page = Path(proc.stdout.strip()).read_text()
+        self.assertIn("[dry-run] open", proc.stderr)
+        # Then it shows my scores beside the coach's with the evidence
+        self.assertIn('<td><b>System design</b></td><td class="num">3</td><td class="num">2</td><td class="num">+1</td>', page)
+        self.assertIn("Name the metric and the number", page)
+        # And today's metrics beside the last four sessions
+        for d in (MON, TUE, WED, THU):
+            self.assertIn(f"<th>{d[5:]}</th>", page)
+        self.assertIn("<td>Words per minute</td><td class=\"num\">145</td>", page)
+        # And the model answer's headline with Say it back
+        self.assertIn('<p class="breath">The headline beat says one clear thing', page)
+        self.assertIn("Say it back", page)
+
+    def test_nothing_is_scored_before_the_day_is_recorded(self):
+        # Given today's case is not recorded
+        self.h.gen(MON)
+        s = self.h.session(MON)
+        # When the learner asks to score it or open the scorecard
+        score = self.h.score(MON, "--self", "3,3,3,3,3,3", check=False)
+        card = self.h.run("case", "scorecard", "--open", now=f"{MON}T06:35:00", check=False)
+        # Then both refuse and the follow-ups stay hidden
+        for proc in (score, card):
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("until you record", proc.stdout)
+            for q in s["follow_ups"]:
+                self.assertNotIn(q["text"], proc.stdout + proc.stderr)
+        self.assertNotIn("self", self.h.session(MON))
+
+    def test_tomorrows_intro_carries_the_one_fix(self):
+        # Given Monday's scorecard has a fix
+        h = self.claude_home()
+        h.use_whisper()
+        h.record(MON, extra=h.words(script()))
+        h.score(MON, "--self", "3,3,3,3,3,3", "--fix", "Open with the number, not the history.")
+        # When Tuesday's deck is built
+        tue = h.gen(TUE)
+        # Then its intro shows the learner's fix, or the coach's when they gave none
+        self.assertIn("Open with the number, not the history.", slide_xml(tue["deck"])[0])
+        h.record(TUE, extra=h.words(script()))
+        h.score(TUE, "--skip-self")
+        wed = h.gen(WED)
+        self.assertIn("Say the recommendation before any background, inside 20 seconds.", slide_xml(wed["deck"])[0])
+
     def test_every_scenario_has_one_test_and_back(self):
         wanted = {scenario_test_name(s) for s in scenarios()} | {"test_every_scenario_has_one_test_and_back"}
         have = {n for n in dir(self) if n.startswith("test_")}

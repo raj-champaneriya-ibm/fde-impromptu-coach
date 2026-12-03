@@ -34,7 +34,7 @@ This skill removes the discipline tax. It builds the deck, runs the timer, recor
 | `/pronunciation` (`status`, `words`, `add <word>` …) | the pen method |
 | `/legato` (`status`, `history`, `passage <id>` …) | smooth, connected speech |
 | `/stage` (`prep`, `status`, `segment <M:SS> <M:SS>`, `talks` …) | Weekend Stage: a famous TED talk, three takes on camera |
-| `/case` (`prep`, `brief <topic>`, `status`, `history` …) | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored |
+| `/case` (`prep`, `score`, `scorecard`, `brief <topic>`, `status` …) | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored |
 | `/fde-learn` (`today`, `hint`, `ship <link>` …) | the daily learning track |
 | `/fde-impromptu-coach` | set-up, settings, Google, the passage library, troubleshooting |
 
@@ -63,6 +63,9 @@ situation, the messy data, one hard constraint and the listener. Ten minutes to 
 - Three follow-ups you see only on their slides, 75 seconds each: the listener's seat (money, risk), a technical
   skeptic (evals, failure modes, cost), and people or the domain (adoption, regulation). Then one question back.
 - Friday is your own story, anonymized, from your local config. Weekends never break the weekday streak.
+- Then the scorecard: a transcript made on your Mac (mlx-whisper or whisper.cpp; audio never leaves it), words per
+  minute, fillers, time to headline, longest pause and seconds per follow-up, your six blind scores, then the
+  coach's with a quote from your transcript as evidence, the one fix for tomorrow's intro and a top-1% model answer.
 
 Claude writes each case from the rubric in `references/case_design.md` and checks it against your history; offline,
 46 fictional cases in ten domains take over.
@@ -71,6 +74,8 @@ Claude writes each case from the rubric in `references/case_design.md` and check
 fde-coach case prep                                           # today's case card
 fde-coach case session --detach                               # on camera, about 10 minutes
 fde-coach case generate --replace --brief "Databricks FDE"    # target an interview before recording
+fde-coach case score --self 3,4,2,3,3,4 --fix "Headline first"  # blind, then the coach's scores
+fde-coach case scorecard --open                               # evidence, metrics, the model answer
 ```
 
 ## New: Weekend Stage, one famous TED talk a weekend

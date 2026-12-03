@@ -403,6 +403,10 @@ def cmd_doctor(args) -> int:
         line(built > 0, "Passage library (public-domain books)", f"{built} built-in + {mine} imported")
     except Exception as exc:  # noqa: BLE001
         line(False, "Passage library (public-domain books)", f"unreadable: {exc}")
+    from fdecoach import transcribe
+    stt_ok, stt_detail = transcribe.doctor_line(cfg)
+    # optional: without it Case Drill scores itself only, so it never counts as a problem
+    print(f"[{'ok' if stt_ok else '--'}] Local transcriber (Case Drill metrics and coach scores): {stt_detail}")
     rec = paths.recordings_dir(cfg, create=False)
     if rec.exists():
         free = shutil.disk_usage(str(rec)).free / 1e9
@@ -905,7 +909,65 @@ def cmd_case(args) -> int:
         for line in case_session.upload_pending(ctx, interactive=True):
             print(line)
         return 0
+    if c in ("score", "scorecard", "analyze"):
+        return _case_scoring(ctx, args)
     return 2
+
+
+def _case_scoring(ctx, args) -> int:
+    import datetime as dt
+    from fdecoach import case_score, macos
+    from fdecoach.state import today
+    c = args.case_command
+    date = dt.date.fromisoformat(args.date) if args.date else today()
+    try:
+        if c == "analyze":
+            case_score.recorded_session(ctx, date)
+            res = case_score.analyze(ctx, date, force=args.force)
+            _print({k: v for k, v in res.items() if k != "metrics"})
+            return 0 if res.get("status") not in ("busy",) else 1
+        if c == "scorecard":
+            s = case_score.recorded_session(ctx, date)
+            if not case_score.self_done(s):
+                print("Score yourself first, blind: fde-coach case score --self 3,4,2,3,3,4 --fix \"one line\" "
+                      "(six scores in rubric order), or --skip-self.")
+                return 2
+            page = case_score.write_scorecard(ctx, date)
+            if args.open:
+                macos.open_path(page)
+            print(page)
+            return 0
+        scores = case_score.parse_scores(args.self) if args.self else None
+        at = case_score.parse_mmss(args.headline_at) if args.headline_at else None
+        if scores or args.skip_self or args.fix is not None or at is not None:
+            case_score.save_self(ctx, date, scores=scores, skip=args.skip_self, fix=args.fix, headline_at=at)
+        out = case_score.summary(ctx, date)
+        if out.get("self") and case_score.self_done(case_score.recorded_session(ctx, date)):
+            case_score.write_scorecard(ctx, date)
+    except (case_score.ScoreError, ValueError) as exc:
+        print(str(exc))
+        return 2
+    if args.json:
+        _print(out)
+        return 0
+    if out["self"] is None:
+        print(f"Day {out['day']} ({out['date']}): score yourself first, blind. Six scores from 1 to 5 in this order:")
+        print("  " + ", ".join(out["order"]))
+        print("  fde-coach case score --self 3,4,2,3,3,4 --fix \"one line\"   (or --skip-self)")
+        print(f"Coach: {out['coach'].split(':')[0]}.  Analysis: {out['analysis']} (transcript {out['transcript']})")
+        return 0
+    labels = dict(case_score.DIMENSIONS)
+    mine = out["self"] if isinstance(out["self"], dict) else {}
+    coach = out["coach"] if isinstance(out["coach"], dict) else {}
+    print(f"Day {out['day']} ({out['date']})" + ("" if coach else f"  |  coach: {out['coach']}"))
+    for k, label in labels.items():
+        m, ch = mine.get(k, "-"), coach.get(k, "-")
+        gap = f"  ({mine[k] - coach[k]:+d})" if k in mine and k in coach else ""
+        print(f"  {label:<26} you {m}   coach {ch}{gap}")
+    if out.get("fix") or out.get("coach_fix"):
+        print(f"The one fix: {out.get('fix') or out.get('coach_fix')}")
+    print(f"Scorecard: fde-coach case scorecard --open  ({out['scorecard']})")
+    return 0
 
 
 def cmd_library(args) -> int:
@@ -1281,6 +1343,23 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("--json", action="store_true")
     ch.set_defaults(func=cmd_case)
     csub.add_parser("upload", help="upload pending case recordings (private)").set_defaults(func=cmd_case)
+    csc = csub.add_parser("score", help="your blind self-score (six scores, one fix); then the coach's")
+    csc.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    csc.add_argument("--self", metavar="S1,...,S6", help="six scores 1-5 in rubric order: Storytelling, Strategy, "
+                                                         "Domain, System design, Product and business, Leadership")
+    csc.add_argument("--fix", help="the one habit to change tomorrow (shown on the next intro slide)")
+    csc.add_argument("--skip-self", action="store_true", help="see the coach's scores without scoring yourself")
+    csc.add_argument("--headline-at", metavar="M:SS", help="when your headline came, if the transcript missed it")
+    csc.add_argument("--json", action="store_true")
+    csc.set_defaults(func=cmd_case)
+    csd = csub.add_parser("scorecard", help="your scores beside the coach's, evidence, metrics, the model answer")
+    csd.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    csd.add_argument("--open", action="store_true", help="open the page in the browser")
+    csd.set_defaults(func=cmd_case)
+    can = csub.add_parser("analyze", help="transcribe and score a recorded case again (runs by itself after recording)")
+    can.add_argument("--date", help="YYYY-MM-DD (default: today)")
+    can.add_argument("--force", action="store_true", help="a fresh transcript and a fresh coach")
+    can.set_defaults(func=cmd_case)
 
     s = sub.add_parser("learn", help="daily first-principles learning track (topic drop, ship, streak)")
     lsub2 = s.add_subparsers(dest="learn_command", required=True)

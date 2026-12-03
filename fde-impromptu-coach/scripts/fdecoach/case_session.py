@@ -12,7 +12,7 @@ import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import case, case_card, macos, practice, youtube
+from . import case, case_card, case_score, macos, practice, youtube
 from .case_deck import build_deck, chapters, default_durations, render_slide_pngs, slide_durations
 from .state import History, today
 
@@ -31,6 +31,10 @@ def _describe(s: Dict[str, Any]) -> Dict[str, Any]:
            "listener": (c.get("listener") or {}).get("role"), "story_seconds": s.get("story_seconds")}
     if s.get("recorded"):
         out["follow_ups"] = [q.get("text") for q in s.get("follow_ups") or []]
+        a = s.get("analysis") or {}
+        out["analysis"] = {"status": a.get("status", "pending"), "transcript": a.get("transcript", "pending"),
+                           "coach": a.get("coach", "pending")}
+        out["self_scored"] = case_score.self_done(s)
     return out
 
 
@@ -88,7 +92,7 @@ SPEC = practice.Practice(
     generate=case.generate_content, session_fields=case.session_fields, build_deck=build_deck,
     render_pngs=render_slide_pngs, durations=default_durations, chapters=chapters, metadata=build_metadata,
     describe=_describe, media="video", cadence="daily", timeline=slide_durations, on_ready=_on_ready,
-    off_day=_off_day, content_id="case_id",
+    off_day=_off_day, content_id="case_id", feedback=case_score.start, tick=case_score.tick,
 )
 
 
