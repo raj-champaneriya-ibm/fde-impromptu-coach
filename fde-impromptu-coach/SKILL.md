@@ -87,6 +87,7 @@ full intent map.
 | "Longer / shorter headline window" | `fde-coach config --set exec_mode.headline_seconds=30` |
 | "Turn exec mode off" / "no answer key" | `fde-coach config --set exec_mode.enabled=false` / `--set answer_key.enabled=false` |
 | "Remind me at another time", "run at 6:15" | `fde-coach config --set daily_time=06:15` (reinstalls the schedule) or `--set 'reminders.times=["07:00","12:00","20:00"]'` |
+| "Only impromptu when I need it", "stop the daily impromptu" | `fde-coach config --set daily_enabled=false` (no 05:30 run, reminders or calendar alerts for impromptu; `fde-coach session --detach` still records on demand; `daily_enabled=true` brings the routine back) |
 | "I recorded it myself / on my phone" | `fde-coach complete --video /path/to/file` (or `--no-video` if no usable file) |
 | "Pronunciation practice", "pen method", "start pronunciation" | `fde-coach pronounce session --detach` (audio only, ~5 min: warm-up words, 3 rounds with the pen in Round 2, words again; auto-stops and saves) |
 | "Add a hard word" (pronunciation) | `fde-coach pronounce words --add WORD` (repeat per word; `--remove WORD`, bare `words` lists the pool and what's due) |
@@ -105,6 +106,7 @@ full intent map.
 | "Weekend streak / which talks are coming" | `fde-coach stage status` / `fde-coach stage talks` |
 | "Move or stop Weekend Stage" | `fde-coach config --set stage.time=09:00` or `--set 'stage.days=["Sun"]'` (reinstalls the schedule), or `--set stage.enabled=false` |
 | "Turn legato off / move it" | `fde-coach config --set legato.enabled=false` or `--set legato.daily_time=06:15` |
+| "Legato (or pronunciation) only some days", "alternate days" | `fde-coach config --set 'legato.days=["Mon","Wed","Fri"]'` (same key under `pronunciation`): the run skips the other days, which never break the streak or raise an alert |
 | "No camera on this Mac", "practise without video" | `fde-coach config --set recording.mode=none` — session runs the deck show only, still counts for the streak, no QuickTime/YouTube |
 | "Upload didn't happen" | `fde-coach upload` |
 | "Connect YouTube" | walk them through README.md → *Google setup*, then `fde-coach youtube-auth` |

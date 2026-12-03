@@ -22,11 +22,12 @@ import subprocess
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 from . import audio, gcal, macos, youtube
 from .config import APP_NAME, Paths
-from .state import History, LockBusy, file_lock, lock_is_held, now, period_start, streaks, today
+from .state import (History, LockBusy, day_names, file_lock, lock_is_held, now, parse_days, period_start,
+                    streaks, today)
 
 log = logging.getLogger("fdecoach")
 
@@ -58,6 +59,8 @@ class Practice:
     cadence: str = "daily"                   # "weekly": one session per weekend, a streak in weeks
     timeline: Optional[Callable[[Dict[str, Any], Dict[str, Any]], List[int]]] = None  # per-session slide seconds
     on_ready: Optional[Callable[[Any, Dict[str, Any]], None]] = None  # scheduled run, before the start prompt
+    off_day: Optional[Callable[[Any, dt.date], Dict[str, Any]]] = None  # scheduled run on a day not in `days`
+    tick: Optional[Callable[[Any], None]] = None  # the 15-minute tick (after calendar and upload retries)
     extra: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -82,8 +85,23 @@ def enabled(cfg: Dict[str, Any], spec: Practice) -> bool:
     return bool(section(cfg, spec).get("enabled", True))
 
 
-def history(paths: Paths, spec: Practice) -> History:
-    return History(paths, file=getattr(paths, spec.state_attr), cadence=spec.cadence)
+def practice_days(cfg: Optional[Dict[str, Any]], spec: Practice) -> Optional[FrozenSet[int]]:
+    """The weekdays a daily practice runs on (its `days` setting); None means every day.
+    A weekly practice's `days` only schedule its runs, so they never filter its streak."""
+    if cfg is None or spec.cadence != "daily":
+        return None
+    return parse_days(section(cfg, spec).get("days"))
+
+
+def is_practice_day(cfg: Dict[str, Any], spec: Practice, date: dt.date) -> bool:
+    days = practice_days(cfg, spec)
+    return days is None or date.weekday() in days
+
+
+def history(paths: Paths, spec: Practice, cfg: Optional[Dict[str, Any]] = None) -> History:
+    """Pass cfg wherever a streak is read: it carries the practice's `days`."""
+    return History(paths, file=getattr(paths, spec.state_attr), cadence=spec.cadence,
+                   days=practice_days(cfg, spec))
 
 
 def period(spec: Practice, date: Optional[dt.date] = None) -> dt.date:
@@ -141,7 +159,7 @@ def flag_passage(ctx, spec: Practice, date: dt.date, labels: Sequence[str]) -> D
     """Add passage feedback labels to the session on `date` (kept on top of earlier ones)."""
     labels = [label for label in labels if label in PASSAGE_CHOICES.values()]
     with file_lock(ctx.paths, "history", blocking=True):
-        hist = history(ctx.paths, spec)
+        hist = history(ctx.paths, spec, ctx.cfg)
         session = hist.get(date)
         if session is None:
             raise RuntimeError(f"no {spec.title.lower()} session on {date.isoformat()}")
@@ -162,7 +180,7 @@ def ensure_today(ctx, spec: Practice, replace: bool = False, **options: Any) -> 
     paths, cfg = ctx.paths, ctx.cfg
     date = period(spec)
     with file_lock(paths, "generate", blocking=True):
-        hist = history(paths, spec)
+        hist = history(paths, spec, cfg)
         existing = hist.get(date)
         if existing and existing.get("recorded") and replace:
             when = "This week's" if spec.cadence == "weekly" else "Today's"
@@ -210,6 +228,10 @@ def _put(hist: History, session: Dict[str, Any], pptx: Path, ppsx: Path) -> None
 def daily(ctx, spec: Practice, from_prompt: bool = False) -> Dict[str, Any]:
     if not enabled(ctx.cfg, spec):
         return {"ok": True, "disabled": True}
+    if not is_practice_day(ctx.cfg, spec, today()):
+        if spec.off_day:
+            return spec.off_day(ctx, today())
+        return {"ok": True, "off_day": True}
     try:
         session, created = ensure_today(ctx, spec)
     except Exception as exc:  # noqa: BLE001 - must never die silently
@@ -217,7 +239,7 @@ def daily(ctx, spec: Practice, from_prompt: bool = False) -> Dict[str, Any]:
         macos.notify(APP_NAME, f"Couldn't build the {spec.title.lower()} deck: {exc}. Run: fde-coach doctor")
         return {"ok": False, "error": str(exc)}
     date = period(spec)
-    stats = streaks(history(ctx.paths, spec), today())
+    stats = streaks(history(ctx.paths, spec, ctx.cfg), today())
     if session.get("recorded"):
         return {"ok": True, "already_recorded": True}
     if ctx.cfg.get("open_deck_when_ready", True):
@@ -415,8 +437,10 @@ def offer(ctx, spec: Practice, after: str) -> None:
     flag = {"pronunciation": "prompt_after_fde", "legato": "prompt_after_pronunciation"}.get(spec.key, "")
     if not enabled(ctx.cfg, spec) or (flag and not section(ctx.cfg, spec).get(flag, True)):
         return
+    if not is_practice_day(ctx.cfg, spec, today()):
+        return
     try:
-        s = history(ctx.paths, spec).get(period(spec))
+        s = history(ctx.paths, spec, ctx.cfg).get(period(spec))
         if s and s.get("recorded"):
             return
     except Exception:  # noqa: BLE001 - never disturb the finished practice
@@ -434,7 +458,7 @@ def mark_recorded(ctx, spec: Practice, date: dt.date, result: Dict[str, Any]) ->
     media = result.get("video") if spec.media == "video" else result.get("audio")
     yt_enabled = bool(ctx.cfg.get("youtube", {}).get("enabled", True)) and bool(media)
     with file_lock(ctx.paths, "history", blocking=True):
-        hist = history(ctx.paths, spec)
+        hist = history(ctx.paths, spec, ctx.cfg)
         session = hist.get(date)
         if session is None:
             raise RuntimeError(f"No {spec.title.lower()} session for {date.isoformat()}")
@@ -452,7 +476,7 @@ def mark_recorded(ctx, spec: Practice, date: dt.date, result: Dict[str, Any]) ->
     if rem.get("use_reminders_app", True):
         macos.reminders_complete(rem.get("reminders_list", "FDE Practice"), reminder_title(spec, date))
     calendar_sync_safe(ctx, spec)
-    hist = history(ctx.paths, spec)
+    hist = history(ctx.paths, spec, ctx.cfg)
     stats = streaks(hist, date)
     day = (hist.get(date) or {}).get("day_number", "?")
     u = unit(spec)
@@ -525,7 +549,7 @@ def upload_pending(ctx, spec: Practice, interactive: bool = False) -> List[str]:
     max_attempts = int(yt_cfg.get("max_attempts", 12))
     try:
         with file_lock(ctx.paths, "upload"):
-            pending = pending_uploads(history(ctx.paths, spec))
+            pending = pending_uploads(history(ctx.paths, spec, ctx.cfg))
             if not pending:
                 return ["Nothing to upload."]
             if not youtube.is_configured(ctx.paths) and not macos.dry_run():
@@ -551,7 +575,7 @@ def upload_pending(ctx, spec: Practice, interactive: bool = False) -> List[str]:
                 marks = None
                 if s.get("chapter_offset") is not None and not s.get("ended_early"):
                     marks = spec.chapters(s, ctx.cfg, float(s["chapter_offset"]))
-                stats = streaks(history(ctx.paths, spec), date)
+                stats = streaks(history(ctx.paths, spec, ctx.cfg), date)
                 meta = spec.metadata(s, ctx.cfg, marks, stats["current"])
                 try:
                     vid = youtube.upload(ctx.paths, video, meta)
@@ -577,7 +601,7 @@ def upload_pending(ctx, spec: Practice, interactive: bool = False) -> List[str]:
 
 def _set_yt(ctx, spec: Practice, date: dt.date, **fields: Any) -> None:
     with file_lock(ctx.paths, "history", blocking=True):
-        hist = history(ctx.paths, spec)
+        hist = history(ctx.paths, spec, ctx.cfg)
         session = hist.get(date)
         if session is None:
             return
@@ -622,12 +646,16 @@ def calendar_sync(ctx, spec: Practice, clear: bool = False) -> List[str]:
     try:
         with file_lock(ctx.paths, "calendar"):
             state: Dict[str, str] = dict(ctx.runtime().data.get(spec.gcal_runtime_key) or {})
-            hist, date, t = history(ctx.paths, spec), today(), now()
+            hist, date, t = history(ctx.paths, spec, ctx.cfg), today(), now()
             want: Dict[str, str] = {}
             if on:
                 for i in range(int(gc.get("days_ahead", 2)) + 1):
                     d = period(spec, date + dt.timedelta(days=i))
                     if d.isoformat() in want:
+                        continue
+                    if not is_practice_day(ctx.cfg, spec, d):
+                        if state.get(d.isoformat()) == "created":   # the days setting changed
+                            want[d.isoformat()] = "deleted"
                         continue
                     s = hist.get(d)
                     if s and s.get("recorded"):
@@ -695,17 +723,22 @@ def tick(ctx) -> None:
     for spec in all_specs():
         calendar_sync_safe(ctx, spec)
         try:
-            if pending_uploads(history(ctx.paths, spec)):
+            if pending_uploads(history(ctx.paths, spec, ctx.cfg)):
                 upload_pending(ctx, spec)
         except Exception:  # noqa: BLE001 - never break the reminder tick
             log.exception("%s upload retry failed", spec.title)
+        if spec.tick and enabled(ctx.cfg, spec):
+            try:
+                spec.tick(ctx)
+            except Exception:  # noqa: BLE001 - never break the reminder tick
+                log.exception("%s tick failed", spec.title)
 
 
 # --------------------------------------------------------------------------- views
 
 def status(ctx, spec: Practice) -> Dict[str, Any]:
     """`today` is this period's session: today's, or this weekend's for a weekly practice."""
-    hist = history(ctx.paths, spec)
+    hist = history(ctx.paths, spec, ctx.cfg)
     date = today()
     s = hist.get(period(spec, date))
     today_info = None
@@ -722,6 +755,8 @@ def status(ctx, spec: Practice) -> Dict[str, Any]:
         "period": period(spec, date).isoformat(),
         "cadence": spec.cadence,
         "enabled": enabled(ctx.cfg, spec),
+        "practice_day": is_practice_day(ctx.cfg, spec, date),
+        "days": day_names(practice_days(ctx.cfg, spec)),
         "streak": streaks(hist, date),
         "today": today_info,
         "pending_uploads": [x["date"] for x in pending_uploads(hist)],
@@ -730,7 +765,7 @@ def status(ctx, spec: Practice) -> Dict[str, Any]:
 
 def history_rows(ctx, spec: Practice, limit: int = 14, reveal_today: bool = False) -> List[Dict[str, Any]]:
     """Recent sessions. This period's text stays hidden until recorded (cold read)."""
-    hist = history(ctx.paths, spec)
+    hist = history(ctx.paths, spec, ctx.cfg)
     rows = []
     for key in sorted(hist.sessions, reverse=True)[:limit]:
         s = hist.sessions[key]

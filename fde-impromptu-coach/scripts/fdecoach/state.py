@@ -7,9 +7,41 @@ import fcntl
 import json
 import os
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Dict, FrozenSet, Iterator, List, Optional, Sequence, Union
 
 from .config import Paths
+
+WEEKDAY_NAMES = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")   # date.weekday() order
+
+
+def parse_days(value: Union[None, str, Sequence[str]]) -> Optional[FrozenSet[int]]:
+    """A practice's `days` setting as weekday numbers (Mon = 0). Accepts a list of day names
+    (["Mon", "Wed"]) or a range ("Mon-Fri"). None, empty or all seven days mean every day."""
+    if value is None or value == "" or value == []:
+        return None
+    items = [value] if isinstance(value, str) else list(value)
+    out = set()
+    for item in items:
+        text = str(item).strip()
+        lo, sep, hi = text.partition("-")
+        ends = [lo, hi] if sep else [lo]
+        nums = []
+        for end in ends:
+            key = end.strip().lower()[:3]
+            names = [n.lower() for n in WEEKDAY_NAMES]
+            if key not in names:
+                raise ValueError(f"unknown day {end!r} (use Mon, Tue, Wed, Thu, Fri, Sat, Sun or a range like Mon-Fri)")
+            nums.append(names.index(key))
+        if sep:
+            a, b = nums
+            out.update(range(a, b + 1) if a <= b else list(range(a, 7)) + list(range(0, b + 1)))
+        else:
+            out.add(nums[0])
+    return None if len(out) == 7 else frozenset(out)
+
+
+def day_names(days: Optional[FrozenSet[int]]) -> List[str]:
+    return [WEEKDAY_NAMES[d] for d in sorted(days)] if days else list(WEEKDAY_NAMES)
 
 
 def today() -> dt.date:
@@ -100,12 +132,15 @@ def period_start(date: dt.date, cadence: str = "daily") -> dt.date:
 class History:
     """sessions keyed by ISO date. A session is 'recorded' once a video is saved.
     `file` points the same store at another state file (pronunciation practice);
-    `cadence` "weekly" keys sessions by their weekend and counts the streak in weeks."""
+    `cadence` "weekly" keys sessions by their weekend and counts the streak in weeks;
+    `days` (weekday numbers) limits a daily streak to those days: the others never break it."""
 
-    def __init__(self, paths: Paths, file: Optional[Path] = None, cadence: str = "daily"):
+    def __init__(self, paths: Paths, file: Optional[Path] = None, cadence: str = "daily",
+                 days: Optional[FrozenSet[int]] = None):
         self.paths = paths
         self.file = file or paths.history
         self.cadence = cadence
+        self.days = days
         self.data: Dict[str, Any] = _read_json(self.file, {"version": 1, "sessions": {}})
         self.data.setdefault("sessions", {})
 
@@ -170,6 +205,8 @@ def streaks(history: History, on: Optional[dt.date] = None) -> Dict[str, Any]:
     on = on or today()
     if getattr(history, "cadence", "daily") == "weekly":
         return weekly_streaks(history, on)
+    if getattr(history, "days", None):
+        return practice_day_streaks(history, on, history.days)
     days = set(history.recorded_dates())
     cursor = on if on in days else on - dt.timedelta(days=1)
     current = 0
@@ -190,6 +227,43 @@ def streaks(history: History, on: Optional[dt.date] = None) -> Dict[str, Any]:
         "total": len(days),
         "recorded_today": on in days,
         "broken": broken,
+    }
+
+
+def previous_practice_day(date: dt.date, days: FrozenSet[int]) -> dt.date:
+    """The last practice day strictly before `date`."""
+    d = date - dt.timedelta(days=1)
+    while d.weekday() not in days:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def practice_day_streaks(history: History, on: dt.date, days: FrozenSet[int]) -> Dict[str, Any]:
+    """current: consecutive recorded practice days ending today, or ending the last practice day
+    while today is still open or an off day. Off days neither break nor extend it; a session
+    recorded on an off day (a weekend bonus) counts in `total` only."""
+    recorded = set(history.recorded_dates())
+    practice = sorted(d for d in recorded if d.weekday() in days)
+    cursor = on if on in recorded and on.weekday() in days else previous_practice_day(on, days)
+    current = 0
+    while cursor in recorded:
+        current += 1
+        cursor = previous_practice_day(cursor, days)
+    best = run = 0
+    prev: Optional[dt.date] = None
+    for d in practice:
+        run = run + 1 if prev and previous_practice_day(d, days) == prev else 1
+        best = max(best, run)
+        prev = d
+    return {
+        "current": current,
+        "best": best,
+        "total": len(recorded),
+        "unit": "day",
+        "recorded_today": on in recorded,
+        "practice_day": on.weekday() in days,
+        "days": day_names(days),
+        "broken": bool(practice) and current == 0 and on not in recorded,
     }
 
 

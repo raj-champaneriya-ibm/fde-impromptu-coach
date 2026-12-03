@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — practices that fit the week
+
+A weekday case drill on top of five practices can break every streak at once. Two levers keep the
+week honest. Scenarios in `scripts/tests/features/capacity.feature`.
+
+**Added**
+
+- `daily_enabled` (default `true`): set it to `false` and the impromptu practice runs on demand only.
+  The 05:30 run builds nothing, the reminder tick never asks, and no missed-practice alert is created;
+  `fde-coach session --detach` still records a day whenever you want one. The other practices keep
+  their own schedules.
+- A `days` setting for any daily practice in the shared engine (`practice.py`), for example
+  `fde-coach config --set 'legato.days=["Mon","Wed","Fri"]'` (a range such as `"Mon-Fri"` works too).
+  On other days its scheduled run builds nothing and asks nothing, the chain never offers it, and its
+  calendar alerts skip them. Its streak counts practice days only (`state.practice_day_streaks`), so
+  an off day never breaks it and a missed practice day still does. Without `days` nothing changes.
+
 ## Unreleased — QuickTime audio recording for the audio practices
 
 Pronunciation and legato captured straight from the AVFoundation device: no macOS audio processing, so

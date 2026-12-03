@@ -74,6 +74,9 @@ DEFAULTS: Dict[str, Any] = {
         "max_attempts": 6,
     },
     "daily_time": "05:30",
+    # false: the impromptu practice runs on demand only (fde-coach session); the 05:30 run, its
+    # reminders and its missed-practice alerts stop. The other practices keep their own schedules.
+    "daily_enabled": True,
     "question_source": "auto",
     "claude_path": "",
     "claude_model": "",

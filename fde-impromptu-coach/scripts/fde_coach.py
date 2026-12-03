@@ -205,6 +205,8 @@ def cmd_status(args) -> int:
     except Exception:  # noqa: BLE001 - the learning track must never break status
         pass
     t = st["today"]
+    if not st.get("scheduled", True):
+        print("Impromptu: on demand (daily run off; turn on: fde-coach config --set daily_enabled=true)")
     if not t:
         print(f"Today ({st['date']}): no deck yet")
     else:
@@ -488,6 +490,14 @@ def cmd_config(args) -> int:
                     print(f"bad stage.days {raw!r}: {exc}; for example: --set 'stage.days=[\"Sat\",\"Sun\"]'")
                     return 2
                 reinstall = True
+            elif key.endswith(".days") or key in ("case.redo_day", "case.review_day"):
+                from fdecoach.state import parse_days
+                try:
+                    parse_days(value if key.endswith(".days") else [value])
+                except (ValueError, AttributeError, TypeError) as exc:
+                    print(f"bad {key} {raw!r}: {exc}; for example: --set '{key}=[\"Mon\",\"Wed\",\"Fri\"]'")
+                    return 2
+                reinstall = reinstall or key.startswith("case.")
             node = user
             parts = key.split(".")
             for part in parts[:-1]:

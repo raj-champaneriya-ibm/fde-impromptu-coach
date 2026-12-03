@@ -49,6 +49,7 @@ Match on meaning, not spelling: the learner often types "lagato", "pronounciatio
 | "ship it" | `fde-learn` | check, explain-back, then `fde-coach learn done --video <link>` |
 | "add a book" | `fde-impromptu-coach` | `fde-coach library import-gutenberg <ebook number>` |
 | "remind me at 6:15" | `fde-impromptu-coach` | `fde-coach config --set daily_time=06:15` |
+| "only impromptu when I need it" | `fde-impromptu-coach` | `fde-coach config --set daily_enabled=false` (`fde-coach session --detach` still works) |
 | "something's broken", "/legato does nothing" | `fde-impromptu-coach` | `fde-coach doctor` (the *Claude Code skills* line), then `bash <clone>/fde-impromptu-coach/link_skills.sh` |
 
 When the learner names no practice ("let's practise"), start impromptu: it is first in the morning chain
