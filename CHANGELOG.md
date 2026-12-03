@@ -14,9 +14,14 @@ told on camera with the story spine, defended against three hidden follow-ups. D
   review days at `case.weekend_time` 10:00), state in `~/FDE-Impromptu/state/case.json`, pages in
   `~/FDE-Impromptu/case/`, videos in `~/Movies/FDE-Impromptu/case/`, calendar ids `fdecaseYYYYMMDD`,
   `youtube.case_playlist_id`.
-- The case card (off camera): a fictional company, the domain and its metrics, the situation, the data reality,
-  one hard constraint, the listener, the time box, the fix carried from the last scorecard and the story spine.
-  The follow-ups and the interruption never appear on it; phase 3 keeps the whole brief cold.
+- The case card and `.drawio` problem-space map (off camera): `YYYY-MM-DD_Case_card.html` and a companion
+  `YYYY-MM-DD_Case_problem.drawio` (linked from the card, opened directly via `fde-coach case prep --diagram` or
+  `case.open_diagram_when_ready=true`). Maps the as-is problem space across three lanes (messy data inputs and
+  domain metrics; fictional company, broken workflow and hard constraint; listener seat, the ask and an empty
+  *Your Call* keyword canvas for the seven beats) so starting prep is fast without spoiling the solution. The
+  follow-ups and the interruption never appear on either file; phase 3 keeps the whole brief cold until recorded,
+  and `references/case_rubric.md` caps reciting brief/diagram facts at 2-3 unless reframed into decisions,
+  guardrails and trade-offs.
 - The deck: intro, the story (six minutes with the seven beats in phase 1; five with the cue words and an
   interruption 90-150 s in from phase 2; three or ten minutes, cold, in phase 3), reset, three 75-second
   follow-ups (the listener's seat, a technical skeptic, people or the domain), a 30-second question back.

@@ -12,8 +12,10 @@ streak. About 30 minutes: 10 to prepare, 10 on camera, 10 on the scorecard.
 
 1. **Prepare, off camera (about 10 minutes).** The case card opens with a fictional company,
    the domain and its metrics, the situation, the data reality, one hard constraint, the
-   listener and the story spine (Hook, Headline, Clarity, Alignment, Reality, Execution, Open
-   loop; the middle four are CARE). Friday is the learner's own story, anonymized.
+   listener, the story spine (Hook, Headline, Clarity, Alignment, Reality, Execution, Open
+   loop; the middle four are CARE) and a companion `.drawio` problem-space diagram mapping the
+   as-is state plus an empty *Your Call* keyword canvas. Friday is the learner's own story,
+   anonymized.
 2. **On camera (about 10 minutes).** QuickTime records while the slides run: the story (six
    minutes in phase 1), an interruption from phase 2, three follow-ups they see only on their
    slides (75 seconds each) and one question back to the listener. Stops and saves by itself;
@@ -42,7 +44,7 @@ user's own words. Take the first row that fits.
 | Arguments or words | Run | Tell the user |
 |---|---|---|
 | empty, `start`, "record my case", "case practice" | `fde-coach case session --detach` | The story, three follow-ups and a question back on camera, about 10 minutes, saves by itself. If they haven't read today's case card, offer `fde-coach case prep` first. Check `fde-coach case status` afterwards. |
-| `prep`, "today's case", "what's my case?" | `fde-coach case prep` | The domain, the company and the page that opened. Never the follow-ups. |
+| `prep`, "today's case", "what's my case?", "problem diagram" | `fde-coach case prep` (add `--diagram` to also open the `.drawio` problem map) | The domain, the company, the card that opened and the `.drawio` problem-space map beside it. Never the follow-ups. |
 | `score`, "score my case", "how did I do?" | Ask for six scores from 1 to 5 in rubric order (Storytelling, Strategy, Domain, System design, Product and business, Leadership under pushback) and one fix, then `fde-coach case score --self <s1,s2,s3,s4,s5,s6> --fix "<one line>"` | Their scores beside the coach's and the gap, then offer the scorecard. If they won't score: `fde-coach case score --skip-self`. |
 | `scorecard`, "show my scorecard", "the model answer" | `fde-coach case scorecard --open` | Only after recording and the blind self-score. |
 | "the transcript missed my headline, it was at 0:18" | `fde-coach case score --headline-at 0:18` | |
@@ -66,8 +68,9 @@ user's own words. Take the first row that fits.
 ## Rules
 
 1. **Keep the follow-ups hidden.** The three follow-ups and the interruption stay off the case
-   card and out of the chat until the day is recorded. Don't read the deck or the state file to
-   find them. In phase 3 the whole brief is cold: it appears on its slide.
+   card, off the `.drawio` problem map and out of the chat until the day is recorded. Don't
+   read the deck or the state file to find them. In phase 3 the whole brief is cold: it appears
+   on its slide, and no problem map is written before recording.
 2. **Score blind first.** Ask for the learner's six scores before you show, read or describe
    the coach's. Don't open the coach JSON or the scorecard before they have scored
    (`fde-coach case score --self 3,4,2,3,3,4`, or `--skip-self`), and never write model answers into the chat for an unrecorded day.

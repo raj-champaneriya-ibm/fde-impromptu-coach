@@ -1,10 +1,13 @@
 # Case Drill rubric: the coach's scorecard
 
-Use this whenever you score a recorded Case Drill session. The learner has just told one
-analytics or applied-AI case on camera with the story spine (Hook, Headline, then CARE:
-Clarity, Alignment, Reality, Execution, then an Open loop), answered three follow-ups they
-had not seen, and asked the listener one question back. They have already scored themselves
-blind. Your scores, evidence and model answer are what they read next.
+Use this whenever you score a recorded Case Drill session. On phases 1 and 2, the learner
+prepared off camera with the case card and an as-is problem-space diagram (`.drawio`) showing
+the messy data, broken workflow, hard constraint, listener goal, the ask and a blank *Your
+Call* keyword canvas (never the solution or the follow-ups); in phase 3 they saw the brief cold
+on camera. They have just told the case with the story spine (Hook, Headline, then CARE:
+Clarity, Alignment, Reality, Execution, then an Open loop), answered three follow-ups they had
+not seen, and asked the listener one question back. They have already scored themselves blind.
+Your scores, evidence and model answer are what they read next.
 
 ## The six dimensions (1 to 5)
 
@@ -13,12 +16,18 @@ what is in the transcript, not what the learner probably meant. A 4 needs most o
 
 | Dimension | Key | What it checks | A 3 sounds like | A 5 sounds like |
 |---|---|---|---|---|
-| Storytelling | `storytelling` | Hook, headline in the first 30 s, the spine, time, the open loop | Clear sections, the headline after a minute of context, ends with "any questions?" | Headline in 20 s, every beat earns its place, ends on a choice the listener wants to argue about |
-| Strategy | `strategy` | Framing, discovery, the success metric | Solves the problem as stated | Reframes it to the decision behind it and says what would change the recommendation |
-| Domain | `domain` | The industry's metrics, rules and data realities | Generic words: "improve efficiency", "better insights" | Speaks in the domain's own metrics and constraints, and knows where its data is messy |
-| System design | `system_design` | Architecture, data, evals, failure modes, cost | A sensible pipeline with a model in the middle | Shaped by the constraint, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
+| Storytelling | `storytelling` | Hook, headline in the first 30 s, the spine, time, the open loop | Clear sections, walks through a minute of setup from the brief before the headline, ends with "any questions?" | Headline in 20 s without reciting the setup, every beat earns its place, ends on a choice the listener wants to argue about |
+| Strategy | `strategy` | Framing, discovery, the success metric | Restates the problem map and solves the ask as written | Reframes the ask to the business decision behind it, names 2-3 sharpest unknowns and says what would change the recommendation |
+| Domain | `domain` | The industry's metrics, rules and data realities | Generic words ("improve efficiency", "better insights") or repeats the brief's numbers without connecting them | Speaks in the domain's own metrics and rules, and connects where the data is messy to how the operation actually runs |
+| System design | `system_design` | Architecture, data, evals, failure modes, cost | A generic pipeline with a model in the middle that ignores the messy feeds or constraint | Shaped by the hard constraint and messy data, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
 | Product and business | `product` | The first slice, adoption, value math | Lists features and promises ROI | One user, one workflow, one metric; value math out loud; says what not to build |
 | Leadership under pushback | `leadership` | The follow-ups, stakeholders, ownership | Defends the plan and answers at length | First sentence answers the question; concedes what is true, holds what matters, ends on a next step in under 60 s |
+
+The listener already lives in the problem space: narrating the company profile, situation,
+data sources or constraint back from the case card or problem-space diagram without reframing
+caps `strategy`, `domain` and `system_design` at 2 (or 3 when a workable solution still
+follows). A 4 or 5 uses those facts to sharpen the decision, design guardrails for the messy
+feeds and price the trade-off.
 
 For a Friday story (a real project, anonymized), Domain means the project's own domain and
 System design means the system they built; Leadership under pushback scores their answers

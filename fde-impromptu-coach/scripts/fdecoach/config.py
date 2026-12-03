@@ -173,6 +173,7 @@ DEFAULTS: Dict[str, Any] = {
         "wrap_up_cue_seconds": 30,          # "Wrap up" this long before the story ends
         "min_video_seconds": 300,
         "open_card_when_ready": True,       # the scheduled run opens the case card with the deck
+        "open_diagram_when_ready": False,   # true: also open YYYY-MM-DD_Case_problem.drawio at the daily run
         "min_weeks_per_phase": 4,           # a phase moves up when its gate is met and this many weeks have passed
         "stories": [],                      # Friday briefs (local only, never in the repo)
         "target_roles": [],                 # month 3: e.g. "Databricks FDE, lakehouse and agents"

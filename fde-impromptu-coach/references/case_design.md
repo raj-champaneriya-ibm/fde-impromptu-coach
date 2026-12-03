@@ -14,10 +14,17 @@ product design and business judgement, told as a story that starts a conversatio
 ending one. The loop closes on one fix: tomorrow's intro slide shows it, and on Saturday the
 week's weakest case comes back against new follow-ups.
 
-1. Case card, off camera, about 10 minutes (`fde-coach case prep`). A local page with a
-   fictional company, the domain and its metrics, the situation, the data reality, one hard
-   constraint, the listener and what they care about, the time box and the story spine.
-   The follow-ups and the interruption never appear on it.
+1. Case card and problem-space map, off camera, about 10 minutes (`fde-coach case prep`). A
+   local HTML card (`YYYY-MM-DD_Case_card.html`) and a companion draw.io diagram
+   (`YYYY-MM-DD_Case_problem.drawio`, linked from the card and opened directly with
+   `fde-coach case prep --diagram`) show a fictional company, the domain and its metrics, the
+   situation, the data reality, one hard constraint, the listener and what they care about,
+   the time box and the story spine. To make the first minute of prep effortless without
+   giving away the answer, the `.drawio` map lays out the *as-is* problem space across three
+   lanes (messy data inputs and domain metrics; broken workflow, pain metric and hard
+   constraint; the listener, the ask and an empty *Your Call* keyword canvas mapped to the
+   seven beats). The follow-ups, the interruption and any solution architecture never appear on
+   either file, and in phase 3 (cold cases) no problem map is written before recording.
 2. On camera, about 10 minutes (`fde-coach case session --detach`). The story, an
    interruption from phase 2, three hidden follow-ups and one question back.
 3. The scorecard, about 10 minutes. Local transcript, delivery metrics computed in code, a
@@ -156,8 +163,12 @@ given.
 ## Scoring
 
 Six dimensions, 1 to 5 (`references/case_rubric.md`): a 3 is a solid senior answer, a 5 wins
-the room. The learner scores blind first (`fde-coach case score --self 3,4,2,3,3,4 --fix "one
-line"`); the coach's scores stay hidden until then (or `--skip-self`).
+the room. Because the learner already has the as-is problem mapped visually during prep,
+reciting the card or diagram facts back to the listener without reframing caps Strategy,
+Domain and System design at 2 to 3; a 4 or 5 turns those facts into a sharper decision,
+messy-data guardrails and explicit value math. The learner scores blind first (`fde-coach case
+score --self 3,4,2,3,3,4 --fix "one line"`); the coach's scores stay hidden until then (or
+`--skip-self`).
 
 * Transcription runs on the Mac (`fdecoach/transcribe.py`): mlx-whisper first, whisper.cpp as
   the fallback (`transcription.engine`), word timestamps, a filler-laden initial prompt so
@@ -208,14 +219,14 @@ asked, Last drilled. `--stories` prints the Friday stories for the Stories tab.
 `review_day` (Sun), `weekend_time` (10:00; these five reinstall the schedule), `source`
 (auto, claude, bank), `intro_seconds`, `cold_brief_seconds`, `interruption_seconds`,
 `reset_seconds`, `follow_up_seconds`, `question_back_seconds`, `wrap_up_cue_seconds`,
-`min_video_seconds`, `open_card_when_ready`, `min_weeks_per_phase`, `stories`,
-`target_roles`, `private_names`; `transcription.*`; `youtube.case_playlist_id`.
+`min_video_seconds`, `open_card_when_ready`, `open_diagram_when_ready`, `min_weeks_per_phase`,
+`stories`, `target_roles`, `private_names`; `transcription.*`; `youtube.case_playlist_id`.
 
 ## Files
 
 `assets/case_bank.json` (the offline bank), `case.py` (bank, spine, phases, domains,
-generation), `case_deck.py` (deck, timeline, chapters, windows), `case_card.py` (case card),
-`case_session.py` (spec, YouTube description, public API), `transcribe.py`, state in
-`~/FDE-Impromptu/state/case.json`, pages in `~/FDE-Impromptu/case/`, videos in
-`~/Movies/FDE-Impromptu/case/`, launchd agent `com.fdecoach.case`, calendar event ids
-`fdecaseYYYYMMDD`.
+generation), `case_deck.py` (deck, timeline, chapters, windows), `case_card.py` (case card and
+`.drawio` problem-space map), `case_session.py` (spec, YouTube description, public API),
+`transcribe.py`, state in `~/FDE-Impromptu/state/case.json`, pages and `.drawio` maps in
+`~/FDE-Impromptu/case/`, videos in `~/Movies/FDE-Impromptu/case/`, launchd agent
+`com.fdecoach.case`, calendar event ids `fdecaseYYYYMMDD`.

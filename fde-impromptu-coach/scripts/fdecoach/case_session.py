@@ -39,9 +39,15 @@ def _describe(s: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _on_ready(ctx, session: Dict[str, Any]) -> None:
-    """The scheduled run opens the case card with the deck: ten minutes of prep, off camera."""
-    if ctx.cfg.get("case", {}).get("open_card_when_ready", True):
-        macos.open_path(case_card.write(ctx.paths, session))
+    """The scheduled run opens the case card with the deck (and the draw.io map when configured)."""
+    cc = ctx.cfg.get("case", {})
+    page = case_card.write(ctx.paths, session)
+    if cc.get("open_card_when_ready", True):
+        macos.open_path(page)
+    if cc.get("open_diagram_when_ready", False):
+        diag = case_card.write_diagram(ctx.paths, session)
+        if diag:
+            macos.open_path(diag)
 
 
 def _off_day(ctx, date: dt.date) -> Dict[str, Any]:
@@ -139,17 +145,25 @@ def history_rows(ctx, limit: int = 14) -> List[Dict[str, Any]]:
     return rows
 
 
-def prep(ctx, open_page: bool = True) -> Dict[str, Any]:
-    """Build (or reuse) today's case and write its card."""
+def prep(ctx, open_page: bool = True, open_diagram: bool = False) -> Dict[str, Any]:
+    """Build (or reuse) today's case and write its card and companion draw.io problem-space map."""
     session, created = ensure_today(ctx)
     page = case_card.write(ctx.paths, session)
+    diag = case_card.write_diagram(ctx.paths, session)
+    hidden = case_card._cold_hidden(session)
     if open_page:
         macos.open_path(page)
+    if open_diagram and diag:
+        macos.open_path(diag)
     return {"day": session["day_number"], "date": session["date"], "created": created, "kind": session.get("kind"),
             "phase": session.get("phase"), "domain": session.get("domain_label"),
-            "company": "cold case (on its slide)" if session.get("cold") else (session.get("case") or {}).get("company"),
-            "page": str(page), "recorded": bool(session.get("recorded"))}
+            "company": "cold case (on its slide)" if hidden else (session.get("case") or {}).get("company"),
+            "page": str(page), "diagram": str(diag) if diag else None, "recorded": bool(session.get("recorded"))}
 
 
 def card_page(ctx, session: Dict[str, Any]) -> Path:
     return case_card.card_path(ctx.paths, session)
+
+
+def diagram_page(ctx, session: Dict[str, Any]) -> Path:
+    return case_card.diagram_path(ctx.paths, session)

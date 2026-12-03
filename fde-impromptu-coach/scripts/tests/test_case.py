@@ -16,6 +16,7 @@ import json
 import plistlib
 import re
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -277,6 +278,68 @@ class CaseFeature(unittest.TestCase):
         for q in s["follow_ups"] + s["spare_follow_ups"]:
             self.assertNotIn(html.escape(q["text"], quote=True), page)
         self.assertNotIn("Why should I believe", page)
+
+    def test_a_draw_io_problem_map_opens_the_problem_space_without_giving_away_the_answer(self):
+        # Given today's case
+        self.h.gen(MON)
+        s = self.h.session(MON)
+        c = s["case"]
+        # When case prep runs
+        proc = self.h.run("case", "prep", "--diagram", "--json", now=f"{MON}T06:31:00")
+        out = json.loads(proc.stdout)
+        # Then a draw.io problem map is written beside the case card and linked from it
+        card_file = Path(out["page"])
+        diag_file = Path(out["diagram"])
+        self.assertEqual(diag_file, self.h.dir / "home" / "case" / f"{MON}_Case_problem.drawio")
+        self.assertTrue(card_file.is_file() and diag_file.is_file())
+        self.assertIn(card_file.name, proc.stderr)
+        self.assertIn(diag_file.name, proc.stderr)
+        self.assertIn(f'href="{diag_file.name}"', card_file.read_text(encoding="utf-8"))
+        # And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
+        raw_xml = diag_file.read_text(encoding="utf-8")
+        tree = ET.fromstring(raw_xml)
+        self.assertEqual(tree.tag, "mxfile")
+        cells = {el.attrib["id"]: el for el in tree.findall(".//mxCell") if "id" in el.attrib}
+        for cid in ("company", "situation", "constraint", "listener", "ask", "metrics", "your_call",
+                    "call_headline", "call_clarity", "call_reality", "call_execution", "call_open_loop"):
+            self.assertIn(cid, cells, cid)
+        self.assertIn(html.escape(c["company"], quote=True), cells["company"].attrib["value"])
+        self.assertIn(html.escape(c["situation"], quote=True), cells["situation"].attrib["value"])
+        self.assertIn(html.escape(c["constraint"], quote=True), cells["constraint"].attrib["value"])
+        self.assertIn(c["constraint_kind"].upper(), cells["constraint"].attrib["value"])
+        self.assertIn(html.escape(c["listener"]["role"], quote=True), cells["listener"].attrib["value"])
+        self.assertIn(html.escape(c["listener"]["cares"], quote=True), cells["listener"].attrib["value"])
+        self.assertIn(html.escape(c["ask"], quote=True), cells["ask"].attrib["value"])
+        self.assertIn("[ tension + recommendation + outcome ]", cells["call_headline"].attrib["value"])
+        data_cells = [v for k, v in sorted(cells.items()) if k.startswith("data_")]
+        self.assertTrue(1 <= len(data_cells) <= 3)
+        edges = {(el.attrib.get("source"), el.attrib.get("target")) for el in cells.values() if el.attrib.get("edge") == "1"}
+        self.assertIn(("data_1", "situation"), edges)
+        self.assertIn(("constraint", "situation"), edges)
+        self.assertIn(("constraint", "your_call"), edges)
+        self.assertIn(("situation", "ask"), edges)
+        # And it never shows a follow-up, the interruption or a model answer
+        bank_case = case.case_by_id(c["id"])
+        for q in s["follow_ups"] + s["spare_follow_ups"]:
+            self.assertNotIn(q["text"], raw_xml)
+            self.assertNotIn(html.escape(q["text"], quote=True), raw_xml)
+        self.assertNotIn(bank_case["interruption"], raw_xml)
+        rubric = (SKILL_DIR / "references" / "case_rubric.md").read_text(encoding="utf-8")
+        self.assertIn("caps `strategy`, `domain` and `system_design` at 2", rubric)
+        # And in phase 3 no problem map is written until the cold case is recorded
+        self.h.set_phase(3)
+        self.h.gen(TUE)
+        t = self.h.session(TUE)
+        cold_out = json.loads(self.h.run("case", "prep", "--diagram", "--json", now=f"{TUE}T06:31:00").stdout)
+        cold_diag = self.h.dir / "home" / "case" / f"{TUE}_Case_problem.drawio"
+        self.assertIsNone(cold_out["diagram"])
+        self.assertFalse(cold_diag.exists())
+        self.assertNotIn(cold_diag.name, Path(cold_out["page"]).read_text(encoding="utf-8"))
+        self.assertNotIn(t["case"]["company"], Path(cold_out["page"]).read_text(encoding="utf-8"))
+        self.h.record(TUE)
+        after_out = json.loads(self.h.run("case", "prep", "--no-open", "--json", now=f"{TUE}T07:00:00").stdout)
+        self.assertEqual(Path(after_out["diagram"]), cold_diag)
+        self.assertTrue(cold_diag.is_file())
 
     def test_a_weekend_never_breaks_the_weekday_streak(self):
         # Given the learner recorded Monday to Friday

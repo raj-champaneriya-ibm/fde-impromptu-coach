@@ -44,6 +44,14 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     And the card shows the company, the data, the constraint, the listener and the spine
     And it never shows a follow-up or the interruption
 
+  Scenario: A draw.io problem map opens the problem space without giving away the answer
+    Given today's case
+    When case prep runs
+    Then a draw.io problem map is written beside the case card and linked from it
+    And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
+    And it never shows a follow-up, the interruption or a model answer
+    And in phase 3 no problem map is written until the cold case is recorded
+
   Scenario: A weekend never breaks the weekday streak
     Given the learner recorded Monday to Friday
     When case status runs on the next Monday
