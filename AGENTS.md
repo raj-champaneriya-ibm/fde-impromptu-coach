@@ -88,6 +88,10 @@ redo and a Sunday review at 10:00. Each skill's `SKILL.md` has its full table; f
    until the day is recorded (phase 3 hides the whole brief). The learner scores blind before seeing the coach's
    scores. Cases name fictional companies only; Friday story briefs and `case.private_names` live in local config,
    never in the repo. Audio never leaves the Mac (local transcription).
+11. **Draw.io diagrams: light theme, minimal black, no grid, visually inspected.** Any `.drawio` diagram in this
+   repo or generated for practice uses `background="#FFFFFF"`, `grid="0"`, `page="0"` and high-contrast monochrome
+   ink (`#111111` / `#555555` on `#FFFFFF` / `#FAFAFA`), and is visually inspected and refined for spacing, text
+   fit and clean edge routing before it is shown to the learner.
 
 ## Repo layout
 

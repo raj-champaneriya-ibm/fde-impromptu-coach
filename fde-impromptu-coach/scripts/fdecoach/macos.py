@@ -91,7 +91,17 @@ def open_path(path: Path, app: Optional[str] = None) -> bool:
     if app and app_exists(app):
         cmd += ["-a", app]
     cmd.append(str(path))
-    return subprocess.run(cmd, capture_output=True).returncode == 0
+    if subprocess.run(cmd, capture_output=True).returncode == 0:
+        return True
+    if not app and path.suffix.lower() == ".drawio":
+        for candidate in ("draw.io", "Visual Studio Code"):
+            if app_exists(candidate) and subprocess.run(["/usr/bin/open", "-a", candidate, str(path)],
+                                                       capture_output=True).returncode == 0:
+                return True
+        code_cli = shutil.which("code")
+        if code_cli and subprocess.run([code_cli, str(path)], capture_output=True).returncode == 0:
+            return True
+    return False
 
 
 def quit_app(name: str) -> None:

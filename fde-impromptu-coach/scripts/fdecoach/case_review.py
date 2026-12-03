@@ -14,16 +14,16 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import case, macos
-from .case import DIM_KEYS, DIMENSIONS, PHASES
+from .case import DIM_KEYS, DIMENSIONS, HEADLINE_BY_SECONDS, HEADLINE_ELITE_SECONDS, PHASES
 from .case_score import scores_of, self_done
 from .state import History, _read_json, _write_json, now, today
 
 FOCUS = {
-    "storytelling": "Headline inside 20 seconds, before any background, and end on a choice the listener wants to argue about.",
-    "strategy": "Name the decision behind the problem, and what would change your recommendation.",
-    "domain": "Speak in the domain's own metrics and say where its data is messy.",
-    "system_design": "Name the top two failure modes, their guardrails and the cost per transaction.",
-    "product": "One user, one workflow, one metric, with the value math out loud.",
+    "storytelling": f"Start your headline by 0:{HEADLINE_BY_SECONDS:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for top-1%), before any background, and end on a real choice.",
+    "strategy": "Lock the business decision and one primary metric first, then name the 2-3 unknowns that could change your call.",
+    "domain": "Use metrics that fit this exact operation and connect where the data is messy to the workflow.",
+    "system_design": "Defer architecture until the decision is clear, then name the top two failure modes, their guardrails and cost per transaction.",
+    "product": "Scope the first decision-ready milestone to the deadline and state honest value math out loud (flagging missing data).",
     "leadership": "First sentence answers; concede what is true, hold what matters, end on a next step.",
 }
 DIM_LABELS = dict(DIMENSIONS)
@@ -123,8 +123,8 @@ def gate(ctx, date: Optional[dt.date] = None) -> Dict[str, Any]:
     if phase == 1:
         last5 = [s for s in in_phase if (s.get("analysis") or {}).get("metrics")][-5:]
         hits = sum(1 for s in last5 if (s["analysis"]["metrics"].get("time_to_headline") is not None
-                                        and s["analysis"]["metrics"]["time_to_headline"] <= 30))
-        add("Headline within 30 s in 4 of the last 5 sessions", len(last5) == 5 and hits >= 4,
+                                        and s["analysis"]["metrics"]["time_to_headline"] <= HEADLINE_BY_SECONDS))
+        add(f"Headline within {HEADLINE_BY_SECONDS} s in 4 of the last 5 sessions", len(last5) == 5 and hits >= 4,
             f"{hits} of the last {len(last5)}" + ("" if len(last5) == 5 else " (needs 5 transcribed sessions)"))
         last = scored[-5:]
         for k in ("storytelling", "strategy"):

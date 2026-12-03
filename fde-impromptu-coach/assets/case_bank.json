@@ -217,6 +217,12 @@
             "text": "How do you make sure the model does not quietly push vulnerable borrowers to the bottom of the list because they rarely pay?"
           }
         ]
+      ],
+      "metrics": [
+        "90-day roll rate",
+        "cure rate",
+        "right-party contact rate",
+        "conduct breach count"
       ]
     },
     {
@@ -268,6 +274,12 @@
             "text": "Would you tell the regulator up front that AI is reading the files, and how would you explain the human checks?"
           }
         ]
+      ],
+      "metrics": [
+        "remediation files cleared/week",
+        "extraction precision",
+        "audit sample error rate",
+        "cost per file"
       ]
     },
     {
@@ -318,6 +330,12 @@
             "text": "How do you make sure the rescue model does not quietly approve more for some customer groups than others?"
           }
         ]
+      ],
+      "metrics": [
+        "false decline rate",
+        "recovered card spend",
+        "fraud loss bps",
+        "p99 auth latency"
       ]
     },
     {
@@ -369,6 +387,12 @@
             "text": "If a flagged client hears the bank is watching them and moves their accounts elsewhere, who carries that loss?"
           }
         ]
+      ],
+      "metrics": [
+        "distressed loan recovery rate",
+        "early-warning lead time",
+        "false-alarm rate",
+        "RM adoption rate"
       ]
     },
     {
@@ -420,6 +444,12 @@
             "text": "Loyal customers who get a worse rate than new customers will complain. How do you make the pricing fair and defensible?"
           }
         ]
+      ],
+      "metrics": [
+        "maturity retention rate",
+        "net interest margin",
+        "offer cannibalization rate",
+        "broker NPS"
       ]
     },
     {
@@ -471,6 +501,12 @@
             "text": "Who in my team owns the knowledge base the agent reads from, and what happens when nobody updates it during an outage?"
           }
         ]
+      ],
+      "metrics": [
+        "outage ticket reply time",
+        "repeat-call rate",
+        "wrong-ETA incident count",
+        "agent handle time"
       ]
     },
     {
@@ -522,6 +558,12 @@
             "text": "Customers talk. What happens when a loyal ten-year customer learns her neighbour got a better deal by threatening to leave?"
           }
         ]
+      ],
+      "metrics": [
+        "monthly postpaid churn",
+        "save cost per retained user",
+        "discount waste %",
+        "30-day save survival"
       ]
     },
     {
@@ -573,6 +615,12 @@
             "text": "Experienced engineers will lose the easy jobs if the model sends them only hard faults. How do you handle that fairness question?"
           }
         ]
+      ],
+      "metrics": [
+        "repeat truck roll rate",
+        "first-time fix rate",
+        "mean days to repair",
+        "cost per fault visit"
       ]
     },
     {
@@ -623,6 +671,12 @@
             "text": "A rural town with few customers but no other coverage will lose out to a busy city site. Who decides that trade-off, and how?"
           }
         ]
+      ],
+      "metrics": [
+        "congested cell-site hours",
+        "wasted upgrade share",
+        "capex return per site",
+        "busy-hour throughput"
       ]
     },
     {
@@ -674,6 +728,12 @@
             "text": "If the drafted resolution is fairer than what handlers used to offer, refunds go up. Who in finance have you told?"
           }
         ]
+      ],
+      "metrics": [
+        "upheld ombudsman rate",
+        "time to first review",
+        "first-contact resolution",
+        "credit leakage"
       ]
     },
     {
@@ -725,6 +785,12 @@
             "text": "Where is the line between fixing paperwork and coding claims up to get paid more, and how does the system stay on the right side?"
           }
         ]
+      ],
+      "metrics": [
+        "initial claim denial rate",
+        "days in accounts receivable",
+        "clean-claim pass rate",
+        "appeal overturn rate"
       ]
     },
     {
@@ -775,6 +841,12 @@
             "text": "Turnover is 19%. How does this plan make a nurse's week more predictable, so she stays rather than joining an agency?"
           }
         ]
+      ],
+      "metrics": [
+        "agency nurse spend",
+        "understaffed shift count",
+        "nurse overtime hours",
+        "annual nurse turnover"
       ]
     },
     {
@@ -782,7 +854,7 @@
       "domain": "healthcare",
       "company": "Merrow Valley Clinics",
       "company_profile": "A network of 26 outpatient clinics running 1.4 million appointments a year with 380 specialists.",
-      "situation": "Eighteen percent of patients miss their appointment, leaving about 250,000 slots empty a year while the waiting list for a specialist stretches to 14 weeks. Each empty slot costs roughly $140 in paid clinician time.",
+      "situation": "Eighteen percent of booked appointments are no-shows, leaving about 250,000 slots empty a year while the waiting list for a specialist stretches to 14 weeks. Each empty slot costs roughly $140 in paid clinician time.",
       "data_reality": "Appointment history is clean in the patient system, but phone numbers are out of date for one patient in six, and reminder texts are sent by a vendor that keeps no delivery records.",
       "constraint": "There is no budget for a new scheduling system; everything must work inside the existing patient system for $200,000.",
       "constraint_kind": "budget",
@@ -826,6 +898,12 @@
             "text": "Specialists hate running late. How do you get them to accept overbooked clinics, and who decides how much overbooking each one tolerates?"
           }
         ]
+      ],
+      "metrics": [
+        "outpatient no-show rate",
+        "empty clinician slots",
+        "specialist wait weeks",
+        "overbooking wait time"
       ]
     },
     {
@@ -877,6 +955,12 @@
             "text": "Referring doctors will notice their urgent requests no longer jump the queue. How do you bring them along?"
           }
         ]
+      ],
+      "metrics": [
+        "urgent CT time-to-report",
+        "critical miss rate",
+        "reporting backlog",
+        "false-urgent alert rate"
       ]
     },
     {
@@ -884,7 +968,7 @@
       "domain": "healthcare",
       "company": "Westerleigh University Hospitals",
       "company_profile": "A university hospital group with 3 sites, 1,700 beds and 85,000 inpatient discharges a year.",
-      "situation": "Junior doctors spend up to two hours a shift writing discharge summaries, and 30% of patients ready to go home wait over four hours for one. Every delayed discharge blocks a bed the emergency department needs.",
+      "situation": "Junior doctors spend up to two hours a shift writing discharge summaries, and 30% of discharged inpatients ready to go home wait over four hours for one. Every delayed discharge blocks a bed the emergency department needs.",
       "data_reality": "The electronic record holds medications and results in structured fields, but progress notes are free text copied forward day after day, so the same error can repeat for weeks.",
       "constraint": "Winter bed pressure peaks in ten weeks, and the board wants discharges moving faster before then.",
       "constraint_kind": "timeline",
@@ -928,6 +1012,12 @@
             "text": "Senior consultants say writing the summary is how juniors learn to think about a patient. How do you answer them?"
           }
         ]
+      ],
+      "metrics": [
+        "ready-to-home wait hours",
+        "doctor drafting minutes",
+        "summary error rate",
+        "30-day readmission rate"
       ]
     },
     {
@@ -978,6 +1068,12 @@
             "text": "When a manager overrides the system and is right, how does the system learn from her instead of fighting her?"
           }
         ]
+      ],
+      "metrics": [
+        "fresh waste %",
+        "on-shelf availability",
+        "manager override rate",
+        "weighted forecast error"
       ]
     },
     {
@@ -985,7 +1081,7 @@
       "domain": "retail",
       "company": "Velmora Apparel",
       "company_profile": "A fashion retailer with 240 stores, an online shop and $1.3 billion in yearly sales.",
-      "situation": "End-of-season markdowns start late and go deep, so 32% of stock is sold at more than half off. Gross margin has fallen four points in two years while buyers still set markdowns by gut feel.",
+      "situation": "End-of-season markdowns start late and go deep, so 32% of seasonal units sell at more than half off. Gross margin has fallen four percentage points in two years while buyers still set markdowns by gut feel.",
       "data_reality": "Sales by size and colour are clean online, but store stock counts drift from the system by up to 15%, and past markdowns were never recorded with the reason.",
       "constraint": "The end-of-season sale starts in seven weeks, and the first markdown decisions must be made in four.",
       "constraint_kind": "timeline",
@@ -1028,6 +1124,12 @@
             "text": "Earlier, smaller markdowns can train shoppers to wait. How do you stop the tool teaching customers never to pay full price?"
           }
         ]
+      ],
+      "metrics": [
+        "realized gross margin %",
+        "sell-through at sale end",
+        "deep-markdown unit share",
+        "stock-drift override rate"
       ]
     },
     {
@@ -1078,6 +1180,12 @@
             "text": "A member who just bought a cot gets baby offers for a year. Where is the line between helpful and creepy?"
           }
         ]
+      ],
+      "metrics": [
+        "incremental sales per coupon $",
+        "coupon redemption rate",
+        "30-day app uninstall rate",
+        "supplier co-fund renewal"
       ]
     },
     {
@@ -1128,6 +1236,12 @@
             "text": "If the system intervenes more often in some neighbourhoods than others, how do you check that it is not biased against certain shoppers?"
           }
         ]
+      ],
+      "metrics": [
+        "self-checkout shrink %",
+        "false-intervention rate",
+        "missed-scan catch rate",
+        "lane throughput/hour"
       ]
     },
     {
@@ -1178,6 +1292,12 @@
             "text": "Pickers are paid partly on pick rate. If the new layout favours some aisles, how do you keep the bonus scheme fair?"
           }
         ]
+      ],
+      "metrics": [
+        "lines picked per labour hour",
+        "late store-order %",
+        "picker walk km/shift",
+        "re-slotting labour hours"
       ]
     },
     {
@@ -1229,6 +1349,12 @@
             "text": "When a customer is flagged for fraud review, what do they hear, and how do you avoid treating an honest customer like a suspect?"
           }
         ]
+      ],
+      "metrics": [
+        "bodywork claims cycle time",
+        "fraud referral hit rate",
+        "claims leakage %",
+        "customer complaint rate"
       ]
     },
     {
@@ -1280,6 +1406,12 @@
             "text": "Brokers decide where to send business. How do you make their experience better, not just ours, so they send us the good risks first?"
           }
         ]
+      ],
+      "metrics": [
+        "quote turnaround days",
+        "new-business win rate",
+        "submission intake hours",
+        "loss ratio"
       ]
     },
     {
@@ -1331,6 +1463,12 @@
             "text": "Pricing flood risk properly can make some towns uninsurable in practice. Who in government or industry should you talk to before launch?"
           }
         ]
+      ],
+      "metrics": [
+        "flood loss ratio",
+        "risk-price calibration error",
+        "policy retention rate",
+        "explainability audit pass"
       ]
     },
     {
@@ -1382,6 +1520,12 @@
             "text": "Many at-fault parties are other insurers we also work with. How do you avoid souring those relationships when recoveries suddenly triple?"
           }
         ]
+      ],
+      "metrics": [
+        "annual subrogation recovery $",
+        "recovery hit rate",
+        "recovered $ per handler",
+        "missed-flag rate"
       ]
     },
     {
@@ -1433,6 +1577,12 @@
             "text": "Some claims involve suspected fraud or family disputes over the payout. How does the assistant stay honest without revealing what it shouldn't?"
           }
         ]
+      ],
+      "metrics": [
+        "days to pay death claim",
+        "calls per bereavement claim",
+        "bereavement complaint rate",
+        "document rework rate"
       ]
     },
     {
@@ -1484,6 +1634,12 @@
             "text": "When the system is right and a technician ignored it, what happens next: blame, retraining or a design change?"
           }
         ]
+      ],
+      "metrics": [
+        "unplanned downtime hours",
+        "alert precision",
+        "technician action rate",
+        "mean time between failures"
       ]
     },
     {
@@ -1534,6 +1690,12 @@
             "text": "If the system stops the line too often, supervisors will switch it off. How do you set it so they leave it on?"
           }
         ]
+      ],
+      "metrics": [
+        "escaped weld defect rate",
+        "scrap & rework cost",
+        "false-reject rate",
+        "line cycle-time impact"
       ]
     },
     {
@@ -1584,6 +1746,12 @@
             "text": "Planners will be caught between the model and powerful sales directors. How do you protect a planner who backs the model and is right?"
           }
         ]
+      ],
+      "metrics": [
+        "finished-goods inventory $",
+        "spring stockout rate",
+        "regional forecast bias",
+        "plan adherence %"
       ]
     },
     {
@@ -1635,6 +1803,12 @@
             "text": "Your best operator has 30 years of feel for these furnaces. How do you capture what she knows rather than overrule it?"
           }
         ]
+      ],
+      "metrics": [
+        "gas consumption per tonne",
+        "first-pass yield",
+        "defect escape rate",
+        "operator override rate"
       ]
     },
     {
@@ -1686,6 +1860,12 @@
             "text": "If an engineer follows the assistant and something goes wrong, who is accountable, and how does that change how engineers use it?"
           }
         ]
+      ],
+      "metrics": [
+        "heavy-check turnaround days",
+        "manual search minutes/shift",
+        "citation compliance %",
+        "audit finding count"
       ]
     },
     {
@@ -1736,6 +1916,12 @@
             "text": "If the new forecast leads to less reserve and a near miss follows, who answers to the regulator, and how do you protect that decision?"
           }
         ]
+      ],
+      "metrics": [
+        "evening-peak forecast error %",
+        "emergency reserve spend",
+        "curtailment MWh",
+        "control-room trust rate"
       ]
     },
     {
@@ -1787,6 +1973,12 @@
             "text": "Contract trimming crews are paid per span on the fixed cycle. How do you change their work and pay without losing them to other utilities?"
           }
         ]
+      ],
+      "metrics": [
+        "vegetation contacts per 100 km",
+        "ignitions from line contact",
+        "trim cost per risk-reduced km",
+        "missed-span fines"
       ]
     },
     {
@@ -1837,6 +2029,12 @@
             "text": "How would you brief the minister's office on this programme before a journalist does, and what would you promise them?"
           }
         ]
+      ],
+      "metrics": [
+        "inspection hit rate",
+        "recovered non-technical loss $",
+        "vulnerable-home false flags",
+        "cost per inspection"
       ]
     },
     {
@@ -1887,6 +2085,12 @@
             "text": "Depot supervisors know their roads and their crews. How do you get them to trust a plan built in head office on the worst night of the year?"
           }
         ]
+      ],
+      "metrics": [
+        "customer minutes lost",
+        "idle contractor crew share",
+        "SAIDI per storm",
+        "ETA accuracy"
       ]
     },
     {
@@ -1894,7 +2098,7 @@
       "domain": "energy",
       "company": "Brookhallow Water",
       "company_profile": "A water utility supplying 1.2 million people through 9,000 km of pipes, with 1,100 staff.",
-      "situation": "Twenty-eight percent of treated water leaks away before it reaches a tap, and the regulator's leakage target is 20% within three years. Crews mostly find leaks when a road floods or a customer calls.",
+      "situation": "Twenty-eight percent of treated water volume leaks away before it reaches a tap, and the regulator's leakage target is 20% within three years. Crews mostly find leaks when a road floods or a customer calls.",
       "data_reality": "District meters log flow every 15 minutes, but a fifth are faulty, pipe records from the 1970s are missing materials, and pressure data sits in a separate control system.",
       "constraint": "There is only $1.5 million for sensors and analytics across the whole network, about $170 per kilometre of pipe.",
       "constraint_kind": "budget",
@@ -1938,6 +2142,12 @@
             "text": "Digging up streets annoys residents and councils. How do you plan repairs so a neighbourhood is disrupted once, not five times?"
           }
         ]
+      ],
+      "metrics": [
+        "non-revenue water %",
+        "litres saved per repair",
+        "leak detection lead time",
+        "sensor cost per km"
       ]
     },
     {
@@ -1989,6 +2199,12 @@
             "text": "If prioritization helps some claimants faster, others wait longer. How do you make that trade-off visible and fair?"
           }
         ]
+      ],
+      "metrics": [
+        "weeks to claim decision",
+        "active claims backlog",
+        "appeal overturn rate",
+        "urgent-case wait days"
       ]
     },
     {
@@ -2039,6 +2255,12 @@
             "text": "Experienced auditors pride themselves on spotting cases. How do you combine their judgement with the model's ranking without either side winning by default?"
           }
         ]
+      ],
+      "metrics": [
+        "audit yield $",
+        "positive-audit hit rate",
+        "cost per case",
+        "court challenge overturn rate"
       ]
     },
     {
@@ -2090,6 +2312,12 @@
             "text": "Planning officers are proud of their judgement and stretched thin. How do you make the agent feel like a junior colleague, not a monitor?"
           }
         ]
+      ],
+      "metrics": [
+        "weeks to planning decision",
+        "8-week statutory on-time %",
+        "invalid-return rate",
+        "fee refunds paid"
       ]
     },
     {
@@ -2141,6 +2369,12 @@
             "text": "Road inspectors fear the lorries will replace them. What is their job once the cameras find the defects?"
           }
         ]
+      ],
+      "metrics": [
+        "paid pothole claims $",
+        "high-risk defect repair days",
+        "duplicate-report merge %",
+        "cost per km inspected"
       ]
     },
     {
@@ -2191,6 +2425,12 @@
             "text": "Rural areas may get slower cover if ambulances shift to busy towns. Who decides that trade-off, and how is it made public?"
           }
         ]
+      ],
+      "metrics": [
+        "category-1 mean response min",
+        "90th percentile response time",
+        "hospital handover lost hours",
+        "crew overtime"
       ]
     },
     {
@@ -2242,6 +2482,12 @@
             "text": "Who in the business signs off that a rule is correct when its author has gone, and what if two managers disagree?"
           }
         ]
+      ],
+      "metrics": [
+        "rate-change lead time",
+        "parallel-run mismatch rate",
+        "billing error $",
+        "rules covered by tests"
       ]
     },
     {
@@ -2293,6 +2539,12 @@
             "text": "Finance teams in the 26 companies may see this as head office taking control. How do you win over the local finance directors?"
           }
         ]
+      ],
+      "metrics": [
+        "working days to close",
+        "board restatement count",
+        "manual reconciliation hours",
+        "cost to run"
       ]
     },
     {
@@ -2344,6 +2596,12 @@
             "text": "Members will notice if a single pension payment is wrong. How do you communicate the change to members and employers, and when?"
           }
         ]
+      ],
+      "metrics": [
+        "rule-change lead time",
+        "parallel-run calculation match %",
+        "annual mainframe run cost",
+        "defect escape rate"
       ]
     },
     {
@@ -2395,6 +2653,12 @@
             "text": "Reps who trusted their own folders will keep using them. How do you get them to use the agent and report its mistakes?"
           }
         ]
+      ],
+      "metrics": [
+        "compliant cited-answer %",
+        "rep search hours/week",
+        "medical-info repeat tickets",
+        "compliance veto count"
       ]
     },
     {
@@ -2446,6 +2710,12 @@
             "text": "Bid writers fear the assistant makes their craft look easy. How do you make them the editors who make the drafts good?"
           }
         ]
+      ],
+      "metrics": [
+        "bid win rate",
+        "proposal prep cost",
+        "time to first draft",
+        "cross-practice leak incidents"
       ]
     },
     {
@@ -2497,6 +2767,12 @@
             "text": "Hotel staff work shifts and many lack company email. How do they reach the agent, and will they trust it over a colleague?"
           }
         ]
+      ],
+      "metrics": [
+        "policy reply turnaround",
+        "wrong-answer tribunal claims",
+        "HR ticket deflection rate",
+        "annual run cost"
       ]
     }
   ]

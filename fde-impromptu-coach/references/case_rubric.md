@@ -16,11 +16,11 @@ what is in the transcript, not what the learner probably meant. A 4 needs most o
 
 | Dimension | Key | What it checks | A 3 sounds like | A 5 sounds like |
 |---|---|---|---|---|
-| Storytelling | `storytelling` | Hook, headline in the first 30 s, the spine, time, the open loop | Clear sections, walks through a minute of setup from the brief before the headline, ends with "any questions?" | Headline in 20 s without reciting the setup, every beat earns its place, ends on a choice the listener wants to argue about |
-| Strategy | `strategy` | Framing, discovery, the success metric | Restates the problem map and solves the ask as written | Reframes the ask to the business decision behind it, names 2-3 sharpest unknowns and says what would change the recommendation |
-| Domain | `domain` | The industry's metrics, rules and data realities | Generic words ("improve efficiency", "better insights") or repeats the brief's numbers without connecting them | Speaks in the domain's own metrics and rules, and connects where the data is messy to how the operation actually runs |
-| System design | `system_design` | Architecture, data, evals, failure modes, cost | A generic pipeline with a model in the middle that ignores the messy feeds or constraint | Shaped by the hard constraint and messy data, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
-| Product and business | `product` | The first slice, adoption, value math | Lists features and promises ROI | One user, one workflow, one metric; value math out loud; says what not to build |
+| Storytelling | `storytelling` | Hook, headline started by 0:30, the spine, time, the open loop | Clear sections, walks through a minute of setup from the brief before the headline, ends with "any questions?" | Hook and headline land inside 0:30 (started by 0:20) without reciting the setup, every beat earns its place, ends on a choice the listener wants to argue about |
+| Strategy | `strategy` | Framing, discovery, the success metric | Restates the problem map and solves the ask as written | Reframes the ask to the business decision behind it, picks one primary metric with 1-2 guardrails, and names 2-3 sharpest unknowns that could change the recommendation |
+| Domain | `domain` | The industry's metrics, rules and data realities | Generic words ("improve efficiency", "better insights"), off-subsector metrics, or repeats the brief's numbers without connecting them | Uses metrics that fit this exact operation, and connects where the data is messy to how the operation actually runs |
+| System design | `system_design` | Architecture, data, evals, failure modes, cost | A generic pipeline with a model in the middle that ignores the messy feeds or constraint | Shaped by the hard constraint and messy data after the decision is clear, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
+| Product and business | `product` | The first decision-ready milestone, adoption, honest value math | Lists features, ignores the deadline or invents ungrounded ROI numbers | Scopes the first milestone to the deadline/constraint (one user, one workflow, one metric); states value math out loud and calls out missing denominators rather than fabricating numbers |
 | Leadership under pushback | `leadership` | The follow-ups, stakeholders, ownership | Defends the plan and answers at length | First sentence answers the question; concedes what is true, holds what matters, ends on a next step in under 60 s |
 
 The listener already lives in the problem space: narrating the company profile, situation,
@@ -44,16 +44,17 @@ about decisions and what they would do differently.
 ## The one fix
 
 `fix` is the single habit to change tomorrow, 4 to 25 words, written as an instruction the
-learner can carry onto camera ("Say the recommendation before any background, inside 20
-seconds."). Pick the change that would raise the lowest-scoring dimension the most.
+learner can carry onto camera ("Start your recommendation by 0:30, before any background."). Pick
+the change that would raise the lowest-scoring dimension the most.
 
 ## The model answer
 
 `model_answer` is a top-1% telling of this case: the seven beats, one or two spoken
-sentences each (5 to 60 words per beat), first person, plain words, with the numbers it
-would use (a plausible baseline, target, value and cost to serve when the case gives none)
-and an open loop that hands the listener a real choice. For a Friday story, retell the
-learner's own story from the transcript; never invent a different project.
+sentences each (5 to 60 words per beat), first person, plain words, with execution scoped
+inside the case's deadline or constraint, honest value math (stating any explicit assumption
+when a baseline or denominator is missing from the brief) and an open loop that hands the
+listener a real choice. For a Friday story, retell the learner's own story from the
+transcript; never invent a different project.
 
 `follow_up_answers` holds three model answers, one per follow-up in order, and
 `interruption_answer` one for the interruption when there was one. Each is headline first,

@@ -17,14 +17,21 @@ week's weakest case comes back against new follow-ups.
 1. Case card and problem-space map, off camera, about 10 minutes (`fde-coach case prep`). A
    local HTML card (`YYYY-MM-DD_Case_card.html`) and a companion draw.io diagram
    (`YYYY-MM-DD_Case_problem.drawio`, linked from the card and opened directly with
-   `fde-coach case prep --diagram`) show a fictional company, the domain and its metrics, the
-   situation, the data reality, one hard constraint, the listener and what they care about,
-   the time box and the story spine. To make the first minute of prep effortless without
-   giving away the answer, the `.drawio` map lays out the *as-is* problem space across three
-   lanes (messy data inputs and domain metrics; broken workflow, pain metric and hard
-   constraint; the listener, the ask and an empty *Your Call* keyword canvas mapped to the
-   seven beats). The follow-ups, the interruption and any solution architecture never appear on
-   either file, and in phase 3 (cold cases) no problem map is written before recording.
+   `fde-coach case prep --diagram`, or rebuilt with `fde-coach case prep --diagram --refresh`)
+   show a fictional company, the domain and its metrics, the situation, the data reality, one
+   hard constraint, the listener and what they care about, the time box and the story spine. To
+   make the first minute of prep effortless without giving away the answer, the `.drawio` map
+   uses a distraction-free light theme (`background="#FFFFFF"`, minimal black ink, `grid="0"` so
+   no grid appears) and lays out the *as-is* problem space across three lanes (messy data inputs
+   and domain metrics; broken workflow, pain metric and hard constraint; the listener, the ask
+   and an empty *Your Call* keyword canvas mapped to the seven beats). Claude authors the
+   diagram from the rubric below (`case.diagram_source`, with a verified monochrome builder in
+   `case_card.py` for offline runs and Friday stories), and every diagram is inspected and
+   refined for layout, text fit and clean routing before it is presented. Existing diagrams on
+   disk are kept across repeated `case prep` runs so jotted *Your Call* keywords are preserved
+   until `--refresh` or `generate --replace`. The follow-ups, the interruption and any solution
+   architecture never appear on either file, and in phase 3 (cold cases) no problem map is
+   written before recording.
 2. On camera, about 10 minutes (`fde-coach case session --detach`). The story, an
    interruption from phase 2, three hidden follow-ups and one question back.
 3. The scorecard, about 10 minutes. Local transcript, delivery metrics computed in code, a
@@ -33,17 +40,30 @@ week's weakest case comes back against new follow-ups.
 
 ## The story spine
 
-Seven beats in about five minutes. Beats 3 to 6 are the learner's CARE framework.
+Seven beats scaled to the session's story clock (`story_seconds`: 5:00 canonical, 6:00 in
+phase 1, 3:00 C-suite or 10:00 deep dive in phase 3). Beats 3 to 6 are the learner's CARE
+framework.
 
-| Beat | Time | What you say |
-|---|---|---|
-| 1 Hook | 15 s | A point of view or a tension that makes the listener lean in |
-| 2 Headline | 20 s | The recommendation and the outcome it buys, before any background |
-| 3 Clarity | 45 s | The decision behind the problem, 2-3 discovery questions, assumptions, one success metric |
-| 4 Alignment | 40 s | Who wins and who loses: the sponsor, the skeptic, the trade-off to put to them |
-| 5 Reality | 60 s | Data and its quality, the architecture end to end, evals and failure modes, build vs buy, cost and latency |
-| 6 Execution | 60 s | The 6-week slice users touch, adoption, value math (baseline, target, value, cost to serve), the go/no-go gate |
-| 7 Open loop | 20 s | End on a real choice or question that invites the listener in |
+* **Prep order (before touching architecture):** name the business decision and one primary
+  success metric first, list the 2-3 sharpest unknowns that could change the recommendation,
+  then scope the first decision-ready milestone inside the case's deadline or constraint;
+  defer detailed architecture until those are clear.
+* **Single timing contract (`HEADLINE_BY_SECONDS = 30`, `HEADLINE_ELITE_SECONDS = 20`):** the
+  hook + headline window closes at **0:30** from the start of the story (the deck's
+  `headline by 0:30` bar mark and the phase-1 gate); starting your recommendation by **0:20**
+  is the top-1% (`5/5`) pace. Every rendered card and slide scales the seven beat budgets so
+  they sum to the exact `story_seconds` of that session (6:00 -> `20 + 25 + 65 + 55 + 85 +
+  85 + 25 = 360 s`; 5:00 -> `15 + 20 + 55 + 45 + 70 + 70 + 25 = 300 s`).
+
+| Beat | 5:00 base | 6:00 (Phase 1) | What you say |
+|---|---|---|---|
+| 1 Hook | 15 s | 20 s | A point of view or tension that makes the listener lean in (brief enough to clear 0:30) |
+| 2 Headline | 20 s | 25 s | The recommendation and the outcome it buys, started by 0:30 (0:20 for a 5), before any background |
+| 3 Clarity | 55 s | 65 s | The decision behind the problem, one primary success metric, 1-2 guardrails, and the 2-3 unknowns that could change your call |
+| 4 Alignment | 45 s | 55 s | Who wins and who loses: the sponsor, the skeptic, the trade-off to put to them |
+| 5 Reality | 70 s | 85 s | Data and its quality, the architecture shaped by messy feeds, evals and top two failure modes, build vs buy, cost and latency |
+| 6 Execution | 70 s | 85 s | The first decision-ready milestone scoped to the deadline/constraint, adoption, honest value math (baseline, target, value vs cost; state missing denominators rather than inventing them), the go/no-go gate |
+| 7 Open loop | 25 s | 25 s | End on a real choice or question that invites the listener in |
 
 ## Session (deck)
 
@@ -106,41 +126,54 @@ then answers three follow-ups they have not seen. Write the case they get today.
    brand or product, with its size in concrete numbers. Never a real client or employer.
 2. **A business problem, not a technology.** The situation is what the listener feels: lost
    revenue, rising risk, slow service, wasted stock. One or two sentences, 20-60 words, with at
-   least one concrete number.
+   least one concrete number **and its explicit unit or denominator** (for example "32% of
+   seasonal units", "$95 million in lost card spend a year", "14% of claims on first
+   submission") so the learner can do honest value math without guessing what a percentage
+   measures.
 3. **Analytics mixed with applied AI.** Forecasting, risk scoring, personalization, document AI,
    RAG and agents, anomaly detection, optimization, computer vision, modernization with AI.
 4. **The data reality.** What data exists, where it lives and where it is messy: late feeds,
    patchy sensors, free text, two systems that disagree. 10-45 words.
 5. **One hard constraint** of one kind: budget, timeline, regulation or politics. 8-30 words.
+   When `constraint_kind` is `"timeline"`, name a concrete horizon and what decision or workflow
+   must be ready by then so the learner can scope a realistic first milestone inside the
+   deadline.
 6. **One senior listener** with what they care about in this moment (3-12 words, lower case).
 7. **The ask** starts with a verb and names what to design (5-20 words).
-8. **An interruption**: one line the listener blurts mid-story, specific to the case
+8. **Case-fit metrics (`metrics`).** Three or four metrics tailored to **this** company and
+   operation (`2-6` words each): the first is the primary outcome metric for the listener's
+   decision, followed by 2-3 operational or risk guardrails. Never dump unrelated subsector
+   metrics from the broader domain (for example, never include grocery `"fresh waste %"` on a
+   fashion markdown case, or `"non-revenue water %"` on an electricity grid case).
+9. **An interruption**: one line the listener blurts mid-story, specific to the case
    ("Stop. Why should I believe an 18% drop in write-offs?"), 4-16 words.
-9. **Two sets of three follow-ups.** Set 1 for today, set 2 for a Saturday redo, so set 2 asks
-   different things. Each set in this order: `listener` (money, risk or the decision they own),
-   `skeptic` (evals, failure modes, data quality, scale, security, latency, cost per transaction,
-   build vs buy), `people` (adoption, regulation, ethics, change, frontline trust). Each 10-35
-   words, ending with "?", pointed and specific to this case's numbers, data and constraint.
-   Match the tone the day asks for: friendly in phase 1, skeptical in phase 2, a two-person
-   panel in phase 3.
-10. **Plain spoken English.** No buzzwords, no markdown, no angle brackets, no line breaks.
+10. **Two sets of three follow-ups.** Set 1 for today, set 2 for a Saturday redo, so set 2 asks
+    different things. Each set in this order: `listener` (money, risk or the decision they own),
+    `skeptic` (evals, failure modes, data quality, scale, security, latency, cost per transaction,
+    build vs buy), `people` (adoption, regulation, ethics, change, frontline trust). Each 10-35
+    words, ending with "?", pointed and specific to this case's numbers, data and constraint.
+    Match the tone the day asks for: friendly in phase 1, skeptical in phase 2, a two-person
+    panel in phase 3.
+11. **Plain spoken English.** No buzzwords, no markdown, no angle brackets, no line breaks.
 
 ## Case output schema
 
 Exactly this JSON, nothing else. `techniques` holds one to three values from the list you were
-given.
+given; `metrics` holds three or four metrics specific to this case (primary outcome first, then
+2-3 guardrails).
 
 ```json
 {
   "case": {
     "company": "Harbourline Bank",
     "company_profile": "A mid-size retail bank with 1.4 million customers and a 120-agent collections team",
-    "situation": "Collections calls every overdue borrower in the same order, oldest debt first, while 90-day arrears rose from 2.1% to 3.4% in a year.",
+    "situation": "Collections calls every overdue borrower in the same order, oldest debt first, while 90-day arrears rose from 2.1% to 3.4% of balances in a year.",
     "data_reality": "Payment history sits in the core banking system, call outcomes in a dialler log that drops a third of dispositions, and hardship notes are free text.",
     "constraint": "Fair-practice rules limit when and how often a borrower can be contacted, and there is no new headcount.",
     "constraint_kind": "regulation",
     "listener": {"role": "Chief Risk Officer", "cares": "bad-loan losses without a conduct finding"},
     "ask": "Design AI-driven prioritization and next-best action for collections.",
+    "metrics": ["90-day roll rate", "cure rate", "right-party contact rate", "conduct breach count"],
     "techniques": ["risk_scoring", "optimization"],
     "interruption": "Stop. Why should I believe an 18% drop in write-offs?",
     "follow_ups": [
@@ -159,6 +192,61 @@ given.
 }
 ```
 <!-- case-rubric:end -->
+
+<!-- case-diagram-rubric:start -->
+## Drawing the problem-space map (.drawio)
+
+Turn today's case into a clean `.drawio` (`<mxfile>`) problem-space diagram so the learner can
+grasp the messy data, broken workflow, hard constraint and listener decision in 30 seconds
+before framing their own recommendation.
+
+1. **Light theme, grid hidden.** Set `<mxGraphModel dx="1240" dy="760" grid="0" gridSize="10"
+   guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1"
+   pageWidth="1240" pageHeight="760" background="#FFFFFF" math="0" shadow="0">`. Fitting
+   `1240 x 760` keeps all three lanes readable at 100% zoom on a laptop or split-screen editor.
+   Never show a grid (`grid="0"`), page-break lines (`page="0"`) or drop shadows (`shadow="0"`).
+2. **Minimal black ink and high readability.** Pure monochrome palette only: `#FFFFFF` canvas
+   and primary cards, `#FAFAFA` subtle grouping or callout fills, `#111111` primary ink and
+   strokes, `#555555` secondary labels and dashed boundary strokes, `#D4D4D4` subtle inner
+   borders. Saturated hex colors (navy, blue, amber, red, green) are rejected. Use
+   `fontFamily=Helvetica`, `fontSize` at least `12` (`13`-`14` on problem cards, `20` bold on
+   the title), generous internal padding (`spacingLeft=12;spacingRight=12;spacingTop=8;
+   spacingBottom=8`) and short scannable lines.
+3. **Three lanes plus an unfilled *Your Call* canvas.** Keep at least `24 px` outer margin and
+   `16 px` between sibling cards, using these exact `mxCell` IDs:
+   * Lane 1 (Data reality and metrics): `data_1` to `data_N` (1-3 inputs; mark messy feeds or
+     missing labels with `dashed=1;dashPattern=6 4;fillColor=#FAFAFA;`) and `metrics` (1 primary
+     outcome + 2-3 case-fit guardrails, never off-subsector domain noise).
+   * Lane 2 (Current state and pain): `company` (fictional name and scale), `situation` (what
+     is broken today with its concrete number and denominator, `strokeWidth=2;strokeColor=#111111;`)
+     and `constraint` (the hard budget, timeline, regulation or politics bound, dashed).
+   * Lane 3 (Who decides and Your Call): `listener` (role and goal), `ask` (what to design) and
+     `your_call` containing five blank keyword boxes (`call_headline`, `call_clarity`,
+     `call_reality`, `call_execution`, `call_open_loop`) ordered so decision, one metric,
+     unknowns and deadline milestone are anchored without pre-scripting architecture.
+   * Footer: `guardrail` (the on-camera time box and reminder not to recite the diagram back).
+4. **Clean orthogonal edges.** Route connectors with `edgeStyle=orthogonalEdgeStyle;rounded=1;
+   strokeColor=#111111;` (or dashed `#555555` for constraint bounds), explicit `exitX`/`exitY`/
+   `entryX`/`entryY` anchors and `labelBackgroundColor=#FFFFFF` so arrows never cross through
+   unrelated boxes or collide with borders.
+5. **Spoiler safety.** Never include the follow-up questions, the interruption or a proposed
+   solution architecture.
+6. **Visual inspection and refinement before presenting.** Before returning the XML, trace
+   every vertex bounding box `(x, y, width, height)`, line-wrap height at its font size, lane
+   alignment and connector path. Fix any overlapping boxes, clipped text, crooked jogs or
+   cramped labels, and summarize what you verified and refined in `inspection`.
+
+## Diagram output schema
+
+Exactly this JSON, nothing else. `xml` is a complete `<mxfile>` document.
+
+```json
+{
+  "xml": "<mxfile host=\"fde-coach\"><diagram id=\"case-problem\" name=\"Problem Space\"><mxGraphModel dx=\"1240\" dy=\"760\" grid=\"0\" gridSize=\"10\" guides=\"1\" tooltips=\"1\" connect=\"1\" arrows=\"1\" fold=\"1\" page=\"0\" pageScale=\"1\" pageWidth=\"1240\" pageHeight=\"760\" background=\"#FFFFFF\" math=\"0\" shadow=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/></root></mxGraphModel></diagram></mxfile>",
+  "inspection": "Verified white background, grid=0, monochrome #111111/#555555 ink, 1240x760 laptop fit, >=14px card gaps, unclipped text heights and non-crossing orthogonal connectors."
+}
+```
+<!-- case-diagram-rubric:end -->
 
 ## Scoring
 
@@ -217,10 +305,11 @@ asked, Last drilled. `--stories` prints the Friday stories for the Stories tab.
 
 `enabled`, `days` (`["Mon","Tue","Wed","Thu","Fri"]`), `time` (06:30), `redo_day` (Sat),
 `review_day` (Sun), `weekend_time` (10:00; these five reinstall the schedule), `source`
-(auto, claude, bank), `intro_seconds`, `cold_brief_seconds`, `interruption_seconds`,
-`reset_seconds`, `follow_up_seconds`, `question_back_seconds`, `wrap_up_cue_seconds`,
-`min_video_seconds`, `open_card_when_ready`, `open_diagram_when_ready`, `min_weeks_per_phase`,
-`stories`, `target_roles`, `private_names`; `transcription.*`; `youtube.case_playlist_id`.
+(auto, claude, bank), `diagram_source` (auto, claude, template), `intro_seconds`,
+`cold_brief_seconds`, `interruption_seconds`, `reset_seconds`, `follow_up_seconds`,
+`question_back_seconds`, `wrap_up_cue_seconds`, `min_video_seconds`, `open_card_when_ready`,
+`open_diagram_when_ready`, `min_weeks_per_phase`, `stories`, `target_roles`, `private_names`;
+`transcription.*`; `youtube.case_playlist_id`.
 
 ## Files
 

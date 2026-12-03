@@ -39,6 +39,8 @@ def main() -> int:
         return 0
     if "# Case rubric" in prompt:
         return case_gen(prompt)
+    if "# Case diagram rubric" in prompt:
+        return case_diagram(prompt)
     if "# Coach rubric" in prompt:
         return case_coach(prompt)
     if "# Answer key slots" in prompt:
@@ -134,12 +136,31 @@ def case_gen(prompt: str) -> int:
         "constraint_kind": "timeline",
         "listener": {"role": "Chief Operating Officer", "cares": "a visible result this quarter"},
         "ask": "Design the system that fixes this, and the first slice users touch.",
+        "metrics": ["decision turnaround days", "applicant drop-off rate", "manual review share", "cost per decision"],
         "techniques": first,
         "interruption": "Stop. Why should I believe that number?",
         "follow_ups": sets,
     }
     print(json.dumps({"type": "result", "subtype": "success", "is_error": False,
                       "result": json.dumps({"case": case})}))
+    return 0
+
+
+def case_diagram(prompt: str) -> int:
+    """Bespoke `.drawio` problem map. FAKE_CLAUDE_DIAGRAM: ok (default) | unrefined_first (first
+    attempt leaves grid=1, a colored fill and no inspection summary; retry refines it)."""
+    mode = os.environ.get("FAKE_CLAUDE_DIAGRAM", "ok")
+    retry = "previous attempt failed visual/layout inspection" in prompt
+    m = re.search(r"```xml\s*(<mxfile[\s\S]+?</mxfile>)\s*```", prompt)
+    xml_text = m.group(1) if m else ""
+    xml_text = xml_text.replace('host="fde-coach"', 'host="fde-coach-claude"', 1)
+    inspection = ("Verified light #FFFFFF canvas, grid=0, monochrome #111111/#555555 ink, "
+                  ">=16px card spacing, unclipped text heights and clean orthogonal routing.")
+    if mode == "unrefined_first" and not retry:
+        xml_text = xml_text.replace('grid="0"', 'grid="1"', 1).replace("fillColor=#FAFAFA", "fillColor=#1F5FBF", 1)
+        inspection = ""
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False,
+                      "result": json.dumps({"xml": xml_text, "inspection": inspection})}))
     return 0
 
 

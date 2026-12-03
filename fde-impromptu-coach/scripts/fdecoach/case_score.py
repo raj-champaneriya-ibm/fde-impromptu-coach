@@ -252,9 +252,12 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
     if story:
         lines.append("- The brief stays on the learner's Mac: work from the transcript alone.")
     else:
+        c_mets = case.case_metrics(c, str(session.get("domain") or ""))
         lines += [f"- Company (fictional): {c.get('company')}: {c.get('company_profile')}",
                   f"- Situation: {c.get('situation')}", f"- Data reality: {c.get('data_reality')}",
                   f"- Constraint ({c.get('constraint_kind')}): {c.get('constraint')}", f"- Ask: {c.get('ask')}"]
+        if c_mets:
+            lines.append(f"- Case-fit metrics (primary first, then guardrails): {', '.join(c_mets)}")
     lines.append(f"- Listener: {lst.get('role')}. Their goal: {lst.get('cares')}")
     lines.append(f"- The story starts at {mm(w['story'][0][0])}")
     if w["interruption"]:

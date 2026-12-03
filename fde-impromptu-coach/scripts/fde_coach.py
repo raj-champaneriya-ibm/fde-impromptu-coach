@@ -837,7 +837,8 @@ def cmd_case(args) -> int:
         _print(case_session.daily(ctx))
         return 0
     if c == "prep":
-        out = case_session.prep(ctx, open_page=not args.no_open, open_diagram=args.diagram and not args.no_open)
+        out = case_session.prep(ctx, open_page=not args.no_open, open_diagram=args.diagram and not args.no_open,
+                                refresh_diagram=args.refresh)
         if args.json:
             _print(out)
             return 0
@@ -1410,6 +1411,7 @@ def build_parser() -> argparse.ArgumentParser:
     csub = s.add_subparsers(dest="case_command", required=True)
     cp = csub.add_parser("prep", help="open today's case card and write its draw.io problem-space map")
     cp.add_argument("--diagram", action="store_true", help="also open the draw.io problem-space map")
+    cp.add_argument("--refresh", action="store_true", help="rebuild and re-inspect today's draw.io problem-space map")
     cp.add_argument("--no-open", action="store_true", help="write the page without opening it")
     cp.add_argument("--json", action="store_true")
     cp.set_defaults(func=cmd_case)

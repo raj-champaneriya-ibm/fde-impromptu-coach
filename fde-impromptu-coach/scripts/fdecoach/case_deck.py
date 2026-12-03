@@ -21,14 +21,17 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Inches
 
-from .case import BEATS, CUE_WORDS, PHASES, SEATS, asked_by, is_story, listener_role
+from .case import (
+    BEATS, CUE_WORDS, DEFAULT_CARRY_FIX, HEADLINE_BY_SECONDS, HEADLINE_ELITE_SECONDS,
+    PHASES, SEATS, asked_by, is_story, listener_role, story_beats,
+)
 from .deck import (BAR_H, BAR_Y, BLUE, BLUE_SOFT, BLUE_TINT, CONTENT_W, GRAY, GRAY_LIGHT, MARGIN, NAVY, SLIDE_H,
                    SLIDE_W, _background, _ensure_use_timings, _notes, _rect, _register_notes_master, _spoiler_guard,
                    _text, _timer, fit_font_size, make_show_copy, set_auto_animations, set_transition)
 
 HEADER = "CASE DRILL"
 SEAT_LABELS = dict(SEATS)
-HEADLINE_BY = 30   # seconds into the story: the headline should be out by then
+HEADLINE_BY = HEADLINE_BY_SECONDS   # seconds into the story: the headline window closes at 0:30
 
 
 def _c(cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -131,7 +134,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], seconds: i
     if session.get("cold"):
         who = f"Cold case  ·  to the {role}"
     _text(s, MARGIN, 3.15, 8.3, 0.5, [(who, {"size": 22, "bold": True, "color": NAVY})], name="Listener")
-    fix = session.get("carry_fix") or "First case: no fix yet. Say your headline in the first 20 seconds."
+    fix = session.get("carry_fix") or DEFAULT_CARRY_FIX
     runs = [("Carry today:  ", {"size": 18, "bold": True, "color": BLUE}), (fix, {"size": 18, "color": NAVY})]
     if session.get("focus"):
         runs += [("This week's focus:  ", {"size": 16, "bold": True, "color": BLUE, "newline": True, "space_before": 8}),
@@ -170,15 +173,16 @@ def _cold_slide(prs, session: Dict[str, Any], seconds: int) -> None:
     _notes(s, "Phase 3 cold case: two minutes, then the story starts on its own.")
 
 
-def _spine_strip(s, y: float) -> None:
-    """The seven beats as a row of boxes; the four CARE beats sit on a tinted band."""
-    n = len(BEATS)
+def _spine_strip(s, y: float, story_seconds: int = 300, case_obj: Optional[Dict[str, Any]] = None) -> None:
+    """The seven beats as a row of boxes scaled to `story_seconds`; the four CARE beats sit on a tinted band."""
+    beats = story_beats(story_seconds, case_obj)
+    n = len(beats)
     gap = 0.12
     w = (CONTENT_W - gap * (n - 1)) / n
     _rect(s, MARGIN + 2 * (w + gap) - 0.06, y - 0.42, 4 * w + 3 * gap + 0.12, 1.62, BLUE_TINT)
     _text(s, MARGIN + 2 * (w + gap), y - 0.38, 4 * w + 3 * gap, 0.3,
           [("CARE", {"size": 12, "bold": True, "color": BLUE, "spacing": 200})], align=PP_ALIGN.CENTER)
-    for i, (_, name, secs, _) in enumerate(BEATS):
+    for i, (_, name, secs, _) in enumerate(beats):
         x = MARGIN + i * (w + gap)
         _rect(s, x, y, w, 1.05, BLUE_SOFT if 2 <= i <= 5 else BLUE_TINT, shape=MSO_SHAPE.ROUNDED_RECTANGLE,
               name=f"Beat {i + 1}")
@@ -215,7 +219,7 @@ def _story_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
         size = fit_font_size(ask, CONTENT_W, 0.9, sizes=(28, 26, 24, 22))
         _text(s, MARGIN, 1.85, CONTENT_W, 0.9, [(ask, {"size": size, "color": NAVY})], name="Ask")
     if ph["screen"] == "beats":
-        _spine_strip(s, 3.45)
+        _spine_strip(s, 3.45, story_seconds=total, case_obj=session.get("case"))
     elif ph["screen"] == "cues":
         _text(s, MARGIN, 3.0, CONTENT_W, 1.6, [("  /  ".join(CUE_WORDS), {"size": 44, "bold": True, "color": NAVY})],
               align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, name="Cue words")
@@ -224,7 +228,8 @@ def _story_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
     if part in (0, 1):
         _headline_mark(s, seconds)
     _timed(s, seconds, "The story" if part != 2 else "The story, continued", cue=cue)
-    _notes(s, "Hook, headline in 20 seconds, then Clarity, Alignment, Reality, Execution, and end on a real choice.")
+    _notes(s, f"Hook, headline by 0:{HEADLINE_BY:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for top-1%), then Clarity, "
+              "Alignment, Reality, Execution, and end on a real choice.")
 
 
 def _interruption_slide(prs, session: Dict[str, Any], seconds: int) -> None:

@@ -22,8 +22,15 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
   Scenario: Phase 1 tells a six-minute story with the seven beats on screen
     Given the learner is in phase 1
     When the deck is built
-    Then the story runs six minutes with the seven beats, a headline mark and a wrap-up cue
+    Then the story runs six minutes with the seven beats scaled to the story clock, a headline mark and a wrap-up cue
     And three 75-second follow-ups and a 30-second question back follow a reset
+
+  Scenario: The case card aligns timing, milestone scope and case-fit metrics
+    Given a timeline-constrained fashion retail case
+    When case prep runs
+    Then the spine beat budgets sum to the session story clock and align the headline target
+    And the card and problem map show only relevant primary and guardrail metrics without off-subsector noise
+    And execution scopes the first decision-ready milestone to the deadline and invites honest value math over invented numbers
 
   Scenario: From phase 2 an interruption cuts into the story
     Given the learner is in phase 2
@@ -48,7 +55,9 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Given today's case
     When case prep runs
     Then a draw.io problem map is written beside the case card and linked from it
+    And it uses a light white canvas with minimal black ink and no visible grid
     And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
+    And a diagram that fails visual or layout inspection is refined before it is saved
     And it never shows a follow-up, the interruption or a model answer
     And in phase 3 no problem map is written until the cold case is recorded
 

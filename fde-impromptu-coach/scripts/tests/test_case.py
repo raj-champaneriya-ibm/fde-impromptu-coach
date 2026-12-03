@@ -198,11 +198,14 @@ class CaseFeature(unittest.TestCase):
         out = self.h.gen(MON)
         s = self.h.session(MON)
         xml = slide_xml(out["deck"])
-        # Then the story runs six minutes with the seven beats, a headline mark and a wrap-up cue
+        # Then the story runs six minutes with the seven beats scaled to the story clock, a headline mark and a wrap-up cue
         self.assertEqual(advances(out["deck"]), [15000, 360000, 15000, 75000, 75000, 75000, 30000, None])
         story = xml[1]
-        for i, (_, name, _, _) in enumerate(case.BEATS, 1):
+        scaled = case.story_beats(s["story_seconds"], s["case"])
+        self.assertEqual(sum(secs for _, _, secs, _ in scaled), 360)
+        for i, (_, name, secs, _) in enumerate(scaled, 1):
             self.assertIn(f"{i} · {name}", story)
+            self.assertIn(f"{secs} s", story)
         for text in ("CARE", "headline by 0:30", "Wrap up", "THE STORY  ·  6:00"):
             self.assertIn(text, story)
         self.assertIn("Carry today", xml[0])
@@ -214,6 +217,40 @@ class CaseFeature(unittest.TestCase):
             self.assertIn(f"FOLLOW-UP {i + 1} OF 3", xml[3 + i])
             self.assertIn("Next step, then stop", xml[3 + i])
         self.assertIn("YOUR QUESTION BACK", xml[6])
+
+    def test_the_case_card_aligns_timing_milestone_scope_and_case_fit_metrics(self):
+        from fdecoach import case_card
+        # Given a timeline-constrained fashion retail case
+        self.h.gen(THU, "--source", "bank", "--brief", "fashion retailer markdown optimization")
+        s = self.h.session(THU)
+        self.assertEqual(s["case"]["id"], "ret-markdown-pricing")
+        # When case prep runs
+        out = json.loads(self.h.run("case", "prep", "--no-open", "--json", now=f"{THU}T06:31:00").stdout)
+        page = Path(out["page"]).read_text(encoding="utf-8")
+        diag = Path(out["diagram"]).read_text(encoding="utf-8")
+        # Then the spine beat budgets sum to the session story clock and align the headline target
+        beat_secs = [int(x) for x in re.findall(r"<td>(\d+) s</td>", page)]
+        self.assertEqual(len(beat_secs), 7)
+        self.assertEqual(sum(beat_secs), s["story_seconds"])
+        self.assertEqual(sum(secs for _, _, secs, _ in case.story_beats(180)), 180)
+        self.assertEqual(sum(secs for _, _, secs, _ in case.story_beats(300)), 300)
+        self.assertEqual(sum(secs for _, _, secs, _ in case.story_beats(600)), 600)
+        self.assertIn("Budget (6:00)", page)
+        self.assertIn("by <b>0:30</b> (<b>0:20</b> for top-1%)", page)
+        self.assertIn("(by 0:30)", diag)
+        # And the card and problem map show only relevant primary and guardrail metrics without off-subsector noise
+        self.assertIn("32% of seasonal units", page)
+        self.assertIn("primary outcome:</b> realized gross margin %", page)
+        self.assertNotIn("fresh waste", page.lower())
+        self.assertNotIn("fresh waste", diag.lower())
+        # And execution scopes the first decision-ready milestone to the deadline and invites honest value math over invented numbers
+        self.assertIn("4-week decision-ready milestone", page)
+        self.assertIn("4-week milestone", diag)
+        self.assertNotIn("6-week slice", page)
+        self.assertNotIn("6-week slice", diag)
+        self.assertIn("missing denominators", page)
+        self.assertIn("Prep focus (in order):", page)
+        self.assertIn("Defer detailed architecture", page)
 
     def test_from_phase_2_an_interruption_cuts_into_the_story(self):
         # Given the learner is in phase 2
@@ -280,6 +317,7 @@ class CaseFeature(unittest.TestCase):
         self.assertNotIn("Why should I believe", page)
 
     def test_a_draw_io_problem_map_opens_the_problem_space_without_giving_away_the_answer(self):
+        from fdecoach import case_card
         # Given today's case
         self.h.gen(MON)
         s = self.h.session(MON)
@@ -295,10 +333,20 @@ class CaseFeature(unittest.TestCase):
         self.assertIn(card_file.name, proc.stderr)
         self.assertIn(diag_file.name, proc.stderr)
         self.assertIn(f'href="{diag_file.name}"', card_file.read_text(encoding="utf-8"))
-        # And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
+        # And it uses a light white canvas with minimal black ink and no visible grid
         raw_xml = diag_file.read_text(encoding="utf-8")
+        self.assertEqual(case_card.inspect_diagram_xml(raw_xml, s), [])
         tree = ET.fromstring(raw_xml)
         self.assertEqual(tree.tag, "mxfile")
+        model = tree.find(".//mxGraphModel")
+        self.assertEqual((model.attrib.get("grid"), model.attrib.get("page"), model.attrib.get("background")),
+                         ("0", "0", "#FFFFFF"))
+        for bc in case.cases():
+            sample = {"date": MON, "day_number": 1, "phase": 1, "story_seconds": 360, "domain": bc["domain"],
+                      "domain_label": case.domain_label(bc["domain"]), "case": bc, "follow_ups": bc["follow_ups"][0],
+                      "spare_follow_ups": bc["follow_ups"][1], "interruption": bc["interruption"]}
+            self.assertEqual(case_card.inspect_diagram_xml(case_card.render_diagram(sample), sample), [], bc["id"])
+        # And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
         cells = {el.attrib["id"]: el for el in tree.findall(".//mxCell") if "id" in el.attrib}
         for cid in ("company", "situation", "constraint", "listener", "ask", "metrics", "your_call",
                     "call_headline", "call_clarity", "call_reality", "call_execution", "call_open_loop"):
@@ -340,6 +388,20 @@ class CaseFeature(unittest.TestCase):
         after_out = json.loads(self.h.run("case", "prep", "--no-open", "--json", now=f"{TUE}T07:00:00").stdout)
         self.assertEqual(Path(after_out["diagram"]), cold_diag)
         self.assertTrue(cold_diag.is_file())
+        # And a diagram that fails visual or layout inspection is refined before it is saved
+        h = self.claude_home()
+        log = h.dir / "diagram_prompts.log"
+        h.gen(WED)
+        refined_out = json.loads(h.run("case", "prep", "--no-open", "--refresh", "--json", now=f"{WED}T06:32:00",
+                                       extra={"FAKE_CLAUDE_DIAGRAM": "unrefined_first",
+                                              "FAKE_CLAUDE_PROMPT_LOG": str(log)}).stdout)
+        prompts = [p for p in log.read_text(encoding="utf-8").split("\n=====\n") if "# Case diagram rubric" in p]
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("grid must be '0'", prompts[1])
+        self.assertIn("not minimal monochrome/light theme", prompts[1])
+        refined_xml = Path(refined_out["diagram"]).read_text(encoding="utf-8")
+        self.assertIn('host="fde-coach-claude"', refined_xml)
+        self.assertEqual(case_card.inspect_diagram_xml(refined_xml, h.session(WED)), [])
 
     def test_a_weekend_never_breaks_the_weekday_streak(self):
         # Given the learner recorded Monday to Friday

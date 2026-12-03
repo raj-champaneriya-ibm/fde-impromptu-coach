@@ -164,6 +164,7 @@ DEFAULTS: Dict[str, Any] = {
         "review_day": "Sun",                # no camera: the trend page and next week's focus
         "weekend_time": "10:00",            # when the redo offer and the review page come (after Weekend Stage)
         "source": "auto",                   # auto (Claude, then the bank) | claude | bank
+        "diagram_source": "auto",           # auto (Claude prompt + inspection, then monochrome template) | claude | template
         "intro_seconds": 15,
         "cold_brief_seconds": 120,          # phase 3: the brief appears on camera with 2 minutes to prepare
         "interruption_seconds": 30,

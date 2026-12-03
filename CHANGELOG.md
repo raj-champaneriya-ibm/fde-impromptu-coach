@@ -15,13 +15,15 @@ told on camera with the story spine, defended against three hidden follow-ups. D
   `~/FDE-Impromptu/case/`, videos in `~/Movies/FDE-Impromptu/case/`, calendar ids `fdecaseYYYYMMDD`,
   `youtube.case_playlist_id`.
 - The case card and `.drawio` problem-space map (off camera): `YYYY-MM-DD_Case_card.html` and a companion
-  `YYYY-MM-DD_Case_problem.drawio` (linked from the card, opened directly via `fde-coach case prep --diagram` or
-  `case.open_diagram_when_ready=true`). Maps the as-is problem space across three lanes (messy data inputs and
-  domain metrics; fictional company, broken workflow and hard constraint; listener seat, the ask and an empty
-  *Your Call* keyword canvas for the seven beats) so starting prep is fast without spoiling the solution. The
-  follow-ups and the interruption never appear on either file; phase 3 keeps the whole brief cold until recorded,
-  and `references/case_rubric.md` caps reciting brief/diagram facts at 2-3 unless reframed into decisions,
-  guardrails and trade-offs.
+  `YYYY-MM-DD_Case_problem.drawio` (linked from the card, opened directly via `fde-coach case prep --diagram`,
+  rebuilt via `--refresh` or opened automatically via `case.open_diagram_when_ready=true`). Styled in a clean
+  light theme (`background="#FFFFFF"`, `grid="0"`, `page="0"`, minimal black `#111111`/`#555555` ink for high
+  readability). Claude writes the diagram from the diagram rubric in `references/case_design.md`
+  (`case.diagram_source`, with a verified monochrome fallback in `case_card.py` for offline runs and Friday
+  stories), and `inspect_diagram_xml()` checks palette, hidden grid, bounding-box overlaps, text fit, edge
+  routing and spoiler rules (with a refinement retry before presentation). The follow-ups and the interruption
+  never appear on either file; phase 3 keeps the whole brief cold until recorded, and `references/case_rubric.md`
+  caps reciting brief/diagram facts at 2-3 unless reframed into decisions, guardrails and trade-offs.
 - The deck: intro, the story (six minutes with the seven beats in phase 1; five with the cue words and an
   interruption 90-150 s in from phase 2; three or ten minutes, cold, in phase 3), reset, three 75-second
   follow-ups (the listener's seat, a technical skeptic, people or the domain), a 30-second question back.
@@ -69,6 +71,14 @@ told on camera with the story spine, defended against three hidden follow-ups. D
   stuck analysis; a failed transcription is retried; `case session --force` is scored afresh, blind again; a phase
   3 cold case keeps its company out of the `generate` output; reviewing a past week leaves today's focus and phase
   alone; Friday stories are never cold; the listener's line reads "goal: ...".
+- Case card & spine refinements: unified the timing contract (`HEADLINE_BY_SECONDS = 30`, top-1% pace `0:20`)
+  and scaled the seven story-spine beat budgets in `case.story_beats()` so every card and phase-1 slide sums
+  exactly to `story_seconds` (6:00, 5:00, 3:00 or 10:00); scoped Execution's first decision-ready milestone to
+  any timeline deadline (`case.deadline_horizon()`) instead of a hardcoded 6-week slice; replaced broad domain
+  metric dumps with 3-4 case-fit metrics (1 primary outcome + 2-3 guardrails) across `assets/case_bank.json`,
+  `case.py`, `case_card.py` and `case_design.md`; clarified unit denominators in bank situations and encouraged
+  flagging missing data over inventing numbers; and surfaced an explicit prep-focus order (decision + 1 metric ->
+  2-3 unknowns -> deadline milestone -> defer detailed architecture).
 
 ## Unreleased — practices that fit the week
 

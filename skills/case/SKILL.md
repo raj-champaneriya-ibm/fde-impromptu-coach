@@ -11,11 +11,14 @@ One practice of FDE Impromptu Coach, Monday to Friday at 06:30. A weekend never 
 streak. About 30 minutes: 10 to prepare, 10 on camera, 10 on the scorecard.
 
 1. **Prepare, off camera (about 10 minutes).** The case card opens with a fictional company,
-   the domain and its metrics, the situation, the data reality, one hard constraint, the
-   listener, the story spine (Hook, Headline, Clarity, Alignment, Reality, Execution, Open
-   loop; the middle four are CARE) and a companion `.drawio` problem-space diagram mapping the
-   as-is state plus an empty *Your Call* keyword canvas. Friday is the learner's own story,
-   anonymized.
+   1 primary metric + 2-3 case-fit guardrails, the situation, the data reality, one hard
+   constraint, the listener, the story spine (Hook, Headline, Clarity, Alignment, Reality,
+   Execution, Open loop; the middle four are CARE, scaled to the session's story clock with a
+   single `0:30` headline contract) and a companion `.drawio` problem-space diagram mapping the
+   as-is state plus an empty *Your Call* keyword canvas. Prep focus: lock the business decision
+   and one primary metric first, name the 2-3 unknowns that could change the call, and scope the
+   first decision-ready milestone to the deadline before diving into architecture. Friday is the
+   learner's own story, anonymized.
 2. **On camera (about 10 minutes).** QuickTime records while the slides run: the story (six
    minutes in phase 1), an interruption from phase 2, three follow-ups they see only on their
    slides (75 seconds each) and one question back to the listener. Stops and saves by itself;
@@ -44,7 +47,7 @@ user's own words. Take the first row that fits.
 | Arguments or words | Run | Tell the user |
 |---|---|---|
 | empty, `start`, "record my case", "case practice" | `fde-coach case session --detach` | The story, three follow-ups and a question back on camera, about 10 minutes, saves by itself. If they haven't read today's case card, offer `fde-coach case prep` first. Check `fde-coach case status` afterwards. |
-| `prep`, "today's case", "what's my case?", "problem diagram" | `fde-coach case prep` (add `--diagram` to also open the `.drawio` problem map) | The domain, the company, the card that opened and the `.drawio` problem-space map beside it. Never the follow-ups. |
+| `prep`, "today's case", "what's my case?", "problem diagram" | `fde-coach case prep` (add `--diagram` to also open the `.drawio` problem map; add `--refresh` to rebuild it) | The domain, the company, the card that opened and the `.drawio` problem-space map beside it. Never the follow-ups. |
 | `score`, "score my case", "how did I do?" | Ask for six scores from 1 to 5 in rubric order (Storytelling, Strategy, Domain, System design, Product and business, Leadership under pushback) and one fix, then `fde-coach case score --self <s1,s2,s3,s4,s5,s6> --fix "<one line>"` | Their scores beside the coach's and the gap, then offer the scorecard. If they won't score: `fde-coach case score --skip-self`. |
 | `scorecard`, "show my scorecard", "the model answer" | `fde-coach case scorecard --open` | Only after recording and the blind self-score. |
 | "the transcript missed my headline, it was at 0:18" | `fde-coach case score --headline-at 0:18` | |
@@ -82,3 +85,7 @@ user's own words. Take the first row that fits.
    employer, and never put client names in the repo. Friday stories and `case.private_names`
    live in local config. When the scorecard flags a name, remind them to anonymize.
 7. **Videos stay private.** Never change `youtube.privacy_status` unless asked.
+8. **Clean, inspected `.drawio` diagrams.** Every `.drawio` diagram uses a light theme
+   (`background="#FFFFFF"`), minimal black ink (`#111111` / `#555555` on `#FFFFFF` / `#FAFAFA`),
+   high readability and no visible grid (`grid="0"`, `page="0"`). Visually inspect and refine
+   spacing, text fit and connector routing before presenting a diagram to the learner.
