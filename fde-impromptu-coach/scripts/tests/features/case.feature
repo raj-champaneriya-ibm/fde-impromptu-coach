@@ -163,3 +163,23 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     When the learner promotes it
     Then the local story library keeps its scores and model answer, once
     And an unrecorded day can't be promoted
+
+  Scenario: Export feeds the job hunt tracker
+    Given a week of scored cases, a Friday story and a Saturday redo
+    When the learner exports since Monday
+    Then the CSV has exactly the Questions tab's columns
+    And the redone case counts as asked twice with its next drill date
+    And --stories prints the Friday story for the Stories tab
+
+  Scenario: Private names are flagged and never reach Claude
+    Given a private name in the local config
+    When a transcript names it and a company the brief did not contain
+    Then the scorecard flags both and reminds the learner to anonymize
+    And the coach's prompt has the private name redacted
+
+  Scenario: Human scores calibrate the coach
+    Given four videos a human scored lower than the coach
+    When the Sunday review runs
+    Then it shows how often the learner, the coach and humans agree
+    And it warns that the coach drifts generous
+    And the next coach prompt gets those videos as calibration anchors

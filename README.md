@@ -34,7 +34,7 @@ This skill removes the discipline tax. It builds the deck, runs the timer, recor
 | `/pronunciation` (`status`, `words`, `add <word>` …) | the pen method |
 | `/legato` (`status`, `history`, `passage <id>` …) | smooth, connected speech |
 | `/stage` (`prep`, `status`, `segment <M:SS> <M:SS>`, `talks` …) | Weekend Stage: a famous TED talk, three takes on camera |
-| `/case` (`prep`, `score`, `scorecard`, `redo`, `review`, `phase` …) | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored |
+| `/case` (`prep`, `score`, `scorecard`, `redo`, `review`, `export` …) | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored |
 | `/fde-learn` (`today`, `hint`, `ship <link>` …) | the daily learning track |
 | `/fde-impromptu-coach` | set-up, settings, Google, the passage library, troubleshooting |
 
@@ -65,6 +65,9 @@ situation, the messy data, one hard constraint and the listener. Ten minutes to 
 - Friday is your own story, anonymized, from your local config. Weekends never break the weekday streak.
 - Saturday: the week's weakest case again, against three new follow-ups. Sunday: a review page with 8-week trends,
   your weak spot and next week's one focus, no camera. Phases move up only when their gate is met.
+- Calibration and safety: log a mentor's scores (`fde-coach case human-score`) and the review shows how often you,
+  the coach and humans agree; names in `case.private_names` are flagged and never reach Claude.
+  `fde-coach case export --since <date>` prints CSV for your job-hunt tracker's Questions and Stories tabs.
 - Then the scorecard: a transcript made on your Mac (mlx-whisper or whisper.cpp; audio never leaves it), words per
   minute, fillers, time to headline, longest pause and seconds per follow-up, your six blind scores, then the
   coach's with a quote from your transcript as evidence, the one fix for tomorrow's intro and a top-1% model answer.

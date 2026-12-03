@@ -527,6 +527,7 @@ def summary(ctx, date: dt.date) -> Dict[str, Any]:
                            "transcript": a.get("transcript", "pending"), "fix": s.get("fix", "")}
     if a.get("transcript_note"):
         out["transcript_note"] = a["transcript_note"]
+    out["name_check"] = name_flags(ctx, s, transcribe.load(transcript_path(ctx.paths, date)))
     if not self_done(s):
         out["self"] = None
         out["coach"] = "hidden until you score yourself (blind): fde-coach case score --self 3,4,2,3,3,4 --fix \"...\""

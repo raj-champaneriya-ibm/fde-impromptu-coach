@@ -68,6 +68,10 @@ full intent map.
    4.0): never download TED video or audio, never paste or summarise a
    transcript, never put TED's words into a deck or an upload. Take C's twist
    stays hidden until the weekend is recorded.
+10. **Case Drill: follow-ups hidden, scores blind, companies fictional.** The
+   follow-ups stay hidden until the day is recorded; the learner scores
+   themselves before seeing the coach's scores; cases name fictional companies
+   only, and Friday briefs and `case.private_names` stay in local config.
 
 ## What the user says → what to run
 

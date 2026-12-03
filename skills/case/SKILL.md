@@ -1,7 +1,7 @@
 ---
 name: case
 description: Case Drill practice from FDE Impromptu Coach - every weekday one analytics or applied-AI case story told on camera with the seven-beat story spine (hook, headline, CARE, open loop), defended against three hidden follow-up questions, then scored blind on a six-part rubric beside the coach's scores, with a Saturday redo of the weakest case and a Sunday review. Use when the user types /case or asks for case practice, a case interview, a system design or AI use-case story, a mock case for an FDE, solution architect or AI engineer interview, today's case, scoring their case, the scorecard or model answer, the redo, the weekly review, their phase, or their case streak, status, history or export. Runs the fde-coach CLI on macOS. Impromptu, pronunciation, legato and Weekend Stage have their own skills.
-argument-hint: "[start | prep | score | scorecard | redo | review | phase | brief <topic> | status | history | upload]"
+argument-hint: "[start | prep | score | scorecard | redo | review | phase | brief <topic> | status | history | export]"
 compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI) and a camera; a local transcriber (mlx-whisper or whisper.cpp) for the coach's scores.
 ---
 
@@ -51,6 +51,9 @@ user's own words. Take the first row that fits.
 | `review`, "how was my week?", "next week's focus" | `fde-coach case review --open` | The weak spot and next week's focus. To choose the focus: `fde-coach case review --focus "<one line>"`. |
 | `phase`, "can I move up?", "what's missing?" | `fde-coach case phase` | What is met and what is missing. Only on request: `fde-coach case phase --set <1-3>`. |
 | "keep this story", "promote 2026-11-11" | `fde-coach case promote <YYYY-MM-DD>` | It's in the local story library (never the repo). |
+| `export`, "export to my tracker", "my Questions tab" | `fde-coach case export --since <YYYY-MM-DD>` (Stories tab: add `--stories`) | CSV on stdout in the tracker's columns; offer to save it to a file they name. |
+| "my mentor scored my video", "log a mock interview" | `fde-coach case human-score <YYYY-MM-DD> --scores <s1,s2,s3,s4,s5,s6> --by "<name>"` (mock: add `--hire yes` or `--hire no`) | How the three scorers agree; the Sunday review tracks it. |
+| "never say my client's name", "flag my employer's name" | `fde-coach config --set 'case.private_names=["…"]'` | Local config only. Flagged on the scorecard, redacted before the coach sees a transcript. |
 | `brief <topic>`, "make today's case about Databricks" | `fde-coach case generate --replace --brief "<topic>"` before recording | The new domain and company; the follow-ups stay hidden. |
 | "a case from the bank", "offline case" | `fde-coach case generate --replace --source bank` | |
 | `status`, `streak`, "is my case done?" | `fde-coach case status` | |
@@ -73,5 +76,6 @@ user's own words. Take the first row that fits.
 5. **One recording a day.** If today is recorded, say so; record again only if they ask
    (`fde-coach case session --force --detach`).
 6. **Fictional companies only.** Never write a case about a real client or the learner's
-   employer, and never put client names in the repo. Friday stories live in local config.
+   employer, and never put client names in the repo. Friday stories and `case.private_names`
+   live in local config. When the scorecard flags a name, remind them to anonymize.
 7. **Videos stay private.** Never change `youtube.privacy_status` unless asked.

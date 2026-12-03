@@ -9,7 +9,9 @@ network or transcriber. Run from the skill folder:
 """
 from __future__ import annotations
 
+import csv
 import html
+import io
 import json
 import plistlib
 import re
@@ -700,6 +702,93 @@ class CaseFeature(unittest.TestCase):
         self.assertIn("headline", story["model_answer"])
         # And an unrecorded day can't be promoted
         self.assertEqual(h.run("case", "promote", TUE, now=f"{TUE}T09:00:00", check=False).returncode, 2)
+
+    # ------------------------------------------------------------------ slice 4
+
+    def test_export_feeds_the_job_hunt_tracker(self):
+        # Given a week of scored cases, a Friday story and a Saturday redo
+        h = self.claude_home()
+        h.use_whisper()
+        h.scored_week({MON: "2,2,2,2,2,2", TUE: "4,4,4,4,4,4", FRI: "3,3,3,3,3,3"}, self_scores="2,3,2,2,3,2")
+        h.run("case", "daily", now=f"{SAT}T10:00:00", answers="Start now", extra=h.words(script()))
+        h.score(SAT, "--self", "3,3,3,3,3,3")
+        # When the learner exports since Monday
+        out = h.run("case", "export", "--since", MON, now=f"{SUN}T09:00:00").stdout
+        rows = list(csv.DictReader(io.StringIO(out)))
+        # Then the CSV has exactly the Questions tab's columns
+        self.assertEqual(out.splitlines()[0], "Question,Category,My rating (1-5),Next drill,Better answer (headline first),"
+                                              "Company,Asked on,Times asked,Last drilled")
+        from fdecoach.case_export import CATEGORIES
+        self.assertTrue(rows)
+        self.assertTrue(all(r["Category"] in CATEGORIES for r in rows))
+        self.assertTrue(all(r["Better answer (headline first)"] for r in rows))
+        # And the redone case counts as asked twice with its next drill date
+        mon = h.session(MON)["case"]
+        row = next(r for r in rows if r["Question"].startswith(mon["ask"]))
+        self.assertEqual((row["Asked on"], row["Last drilled"], row["Times asked"]), (MON, SAT, "2"))
+        self.assertEqual((row["My rating (1-5)"], row["Next drill"]), ("3", "2026-11-21"))
+        self.assertIn(mon["company"], row["Question"])
+        # And --stories prints the Friday story for the Stories tab
+        out = h.run("case", "export", "--since", MON, "--stories", now=f"{SUN}T09:01:00").stdout
+        stories = list(csv.DictReader(io.StringIO(out)))
+        self.assertEqual(out.splitlines()[0], "Story,Clarity: ambiguity you framed,Alignment: who backed which path,"
+                                              "Reality: what you tested,\"Execution: what shipped, with the number\",Best for")
+        self.assertEqual([s["Story"] for s in stories], [case.STORY_DEFAULT])
+        self.assertTrue(stories[0]["Clarity: ambiguity you framed"] and stories[0]["Best for"])
+
+    def test_private_names_are_flagged_and_never_reach_claude(self):
+        # Given a private name in the local config
+        h = self.claude_home()
+        h.use_whisper()
+        h.run("config", "--set", 'case.private_names=["Globex"]', now=f"{MON}T05:00:00")
+        log = h.dir / "prompts.log"
+        # When a transcript names it and a company the brief did not contain
+        words = script()
+        for i, w in enumerate(("At", "Globex", "and", "Initech", "Bank", "we", "learned", "this.")):
+            words[20 + i][2] = w
+        h.record(MON, extra=dict(h.words(words), FAKE_CLAUDE_PROMPT_LOG=str(log)))
+        h.score(MON, "--self", "3,3,3,3,3,3")
+        # Then the scorecard flags both and reminds the learner to anonymize
+        page = Path(h.run("case", "scorecard", "--date", MON, now=f"{MON}T08:05:00").stdout.strip()).read_text()
+        self.assertIn("Private name in the transcript: \u201cGlobex\u201d", page)
+        self.assertIn("\u201cInitech Bank\u201d is not in the brief", page)
+        out = json.loads(h.score(MON, "--json").stdout)
+        self.assertEqual(len(out["name_check"]), 2)
+        # And the coach's prompt has the private name redacted
+        coach = [p for p in log.read_text().split("\n=====\n") if "# Coach rubric" in p]
+        self.assertTrue(coach)
+        self.assertNotIn("Globex", "".join(coach))
+        self.assertIn("At [name] and Initech Bank", coach[0])
+
+    def test_human_scores_calibrate_the_coach(self):
+        # Given four videos a human scored lower than the coach
+        h = self.claude_home()
+        h.use_whisper()
+        h.scored_week({MON: "4,4,4,4,4,4", TUE: "4,4,4,4,4,4", WED: "4,4,4,4,4,4", THU: "4,4,4,4,4,4"},
+                      self_scores="4,3,4,3,4,3")
+        for day in (MON, TUE, WED, THU):
+            h.run("case", "human-score", day, "--scores", "3,3,3,3,3,2", "--by", "Mentor A", "--hire", "no",
+                  now=f"{day}T20:00:00")
+        bad = h.run("case", "human-score", FRI, "--scores", "3,3,3,3,3,3", "--by", "Mentor A", now=f"{FRI}T20:00:00",
+                    check=False)
+        self.assertEqual(bad.returncode, 2)
+        # When the Sunday review runs
+        out = json.loads(h.run("case", "review", now=f"{SUN}T10:00:00").stdout)
+        page = Path(out["page"]).read_text()
+        # Then it shows how often the learner, the coach and humans agree
+        self.assertIn("<td>the coach and humans</td><td class='num'>24</td><td class='num'>0%</td><td class='num'>83%</td>", page)
+        self.assertIn("<td>you and humans</td><td class='num'>24</td>", page)
+        # And it warns that the coach drifts generous
+        self.assertTrue(out["calibration_warning"])
+        self.assertAlmostEqual(out["coach_drift"], 1.17, places=2)
+        self.assertIn("The coach averages +1.17 above humans", page)
+        # And the next coach prompt gets those videos as calibration anchors
+        log = h.dir / "prompts.log"
+        h.record(NEXT_MON, extra=dict(h.words(script()), FAKE_CLAUDE_PROMPT_LOG=str(log)))
+        prompt = next(p for p in log.read_text().split("\n=====\n") if "# Coach rubric" in p)
+        self.assertIn("# Calibration anchors", prompt)
+        self.assertIn(f"{MON}, ", prompt)
+        self.assertIn("humans storytelling 3", prompt)
 
     def test_every_scenario_has_one_test_and_back(self):
         wanted = {scenario_test_name(s) for s in scenarios()} | {"test_every_scenario_has_one_test_and_back"}

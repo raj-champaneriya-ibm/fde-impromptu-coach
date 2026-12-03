@@ -318,6 +318,18 @@ def calibration_anchors(ctx) -> List[str]:
     return out
 
 
+def add_human_score(ctx, date: dt.date, scores: Dict[str, int], by: str, hire: str = "", note: str = "") -> Dict[str, Any]:
+    """A mentor's or peer's six scores for one recorded video (and, for a mock, would they hire)."""
+    from .case_score import recorded_session, update_session
+    recorded_session(ctx, date)
+    item = {"scores": scores, "by": re.sub(r"\s+", " ", by).strip()[:80], "hire": hire, "note": note.strip()[:300],
+            "at": today().isoformat()}
+    s = update_session(ctx, date, lambda x: x.setdefault("human_scores", []).append(item)) or {}
+    hist = _hist(ctx)
+    return {"date": date.isoformat(), "human": item, "coach": (s.get("coach") or {}).get("scores"),
+            "self": (s.get("self") or {}).get("scores"), "agreement": human_agreement(hist), "coach_drift": coach_drift(hist)}
+
+
 # --------------------------------------------------------------------------- the review page
 
 def review_path(paths, sunday: dt.date) -> Path:

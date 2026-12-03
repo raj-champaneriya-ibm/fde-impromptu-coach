@@ -49,6 +49,13 @@ told on camera with the story spine, defended against three hidden follow-ups. D
   (`~/FDE-Impromptu/case/library.json`). Phases: `fde-coach case phase` shows the gate and what is missing
   (`--set N` overrides); the Sunday review moves a phase up when its gate is met and `case.min_weeks_per_phase`
   (4) weeks have passed.
+- Calibration, safety and export. `fde-coach case human-score DATE --scores ... --by NAME [--hire yes|no]` logs a
+  human's scores; the review shows agreement between you, the coach and humans (exact and within 1), and when the
+  coach averages more than 0.75 above humans over 4 human-scored videos it says so and feeds them to the scoring
+  prompt as calibration anchors. `case.private_names` (local config, empty by default): the scorecard flags them
+  and any company-like name the brief did not contain, and they are redacted before a transcript reaches Claude.
+  `fde-coach case export --since DATE` prints CSV in the Questions tab's columns (a redone case counts as asked
+  twice; the next drill date follows the rating), `--stories` the Friday stories for the Stories tab.
 
 ## Unreleased — practices that fit the week
 

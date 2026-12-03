@@ -913,6 +913,24 @@ def cmd_case(args) -> int:
         return _case_scoring(ctx, args)
     if c in ("redo", "review", "phase", "promote"):
         return _case_week(ctx, args)
+    if c == "export":
+        import datetime as dt
+        from fdecoach import case_export
+        from fdecoach.state import today
+        since = dt.date.fromisoformat(args.since) if args.since else today() - dt.timedelta(days=30)
+        sys.stdout.write(case_export.export(ctx, since, stories=args.stories))
+        return 0
+    if c == "human-score":
+        import datetime as dt
+        from fdecoach import case_review, case_score
+        try:
+            res = case_review.add_human_score(ctx, dt.date.fromisoformat(args.date), case_score.parse_scores(args.scores),
+                                              args.by, hire=args.hire or "", note=args.note or "")
+        except (case_score.ScoreError, ValueError) as exc:
+            print(str(exc))
+            return 2
+        _print(res)
+        return 0
     return 2
 
 
@@ -1437,6 +1455,17 @@ def build_parser() -> argparse.ArgumentParser:
     cpr = csub.add_parser("promote", help="keep a scored case in your local story library")
     cpr.add_argument("date", metavar="YYYY-MM-DD")
     cpr.set_defaults(func=cmd_case)
+    chs = csub.add_parser("human-score", help="log a mentor's or peer's six scores for a recorded video")
+    chs.add_argument("date", metavar="YYYY-MM-DD")
+    chs.add_argument("--scores", required=True, metavar="S1,...,S6", help="six scores 1-5 in rubric order")
+    chs.add_argument("--by", required=True, help="who scored it (kept in your local data only)")
+    chs.add_argument("--hire", choices=["yes", "no"], help="for a mock interview: would they hire?")
+    chs.add_argument("--note")
+    chs.set_defaults(func=cmd_case)
+    cex = csub.add_parser("export", help="CSV for your job-hunt tracker: the Questions tab (or --stories)")
+    cex.add_argument("--since", metavar="YYYY-MM-DD", help="first day to include (default: 30 days ago)")
+    cex.add_argument("--stories", action="store_true", help="the Friday stories for the Stories tab")
+    cex.set_defaults(func=cmd_case)
 
     s = sub.add_parser("learn", help="daily first-principles learning track (topic drop, ship, streak)")
     lsub2 = s.add_subparsers(dest="learn_command", required=True)
