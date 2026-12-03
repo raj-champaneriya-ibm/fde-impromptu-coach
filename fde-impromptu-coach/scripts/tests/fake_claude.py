@@ -27,6 +27,9 @@ TWISTS = ["the pilot missed its accuracy target by 7%", "their board meets tomor
 
 def main() -> int:
     prompt = sys.argv[sys.argv.index("-p") + 1] if "-p" in sys.argv else sys.stdin.read()
+    if os.environ.get("FAKE_CLAUDE_PROMPT_LOG"):
+        with open(os.environ["FAKE_CLAUDE_PROMPT_LOG"], "a", encoding="utf-8") as fh:
+            fh.write(prompt + "\n=====\n")
     mode = os.environ.get("FAKE_CLAUDE_MODE", "ok")
     if mode == "error":
         print(json.dumps({"type": "result", "is_error": True, "result": "usage limit reached"}))
@@ -34,6 +37,10 @@ def main() -> int:
     if mode == "garbage":
         print("I cannot help with that")
         return 0
+    if "# Case rubric" in prompt:
+        return case_gen(prompt)
+    if "# Coach rubric" in prompt:
+        return case_coach(prompt)
     if "# Answer key slots" in prompt:
         return answer_key(prompt)
     if "pronunciation annotation" in prompt.lower():
@@ -70,6 +77,98 @@ def main() -> int:
     if mode == "fenced":
         body = "Here you go:\n```json\n" + body + "\n```"
     print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": body}))
+    return 0
+
+
+CASE_COMPANIES = ["Quillmarsh Mutual", "Brackenfold Energy", "Tidewater Grocers", "Larkspur Health", "Cinderpeak Telecom",
+                  "Oakhaven Freight", "Mirefield Water", "Saltmoor Insurance"]
+CASE_SITUATIONS = [
+    "Loan officers approve small-business credit by hand in nine days while two rival lenders answer in one, and 30% "
+    "of applicants walk away before a decision.",
+    "Night-shift dispatchers send repair crews to the wrong substation 1 time in 8 because fault alarms from three "
+    "control systems arrive out of order.",
+    "Fresh bakery lines are thrown away at closing in 40 stores while 25 others sell out by noon, and margins fell "
+    "two points this year.",
+    "Discharge summaries take 6 hours to reach community nurses, so a fifth of elderly patients return to the "
+    "emergency ward within a month.",
+    "Business customers wait 11 days for a new leased line because every order is re-keyed into four provisioning "
+    "tools by hand.",
+    "Customs brokers miss 14% of tariff code changes, and the fines from misdeclared containers doubled in eighteen "
+    "months.",
+    "Leak reports from residents reach the repair team after 3 days on average, while a third of treated water never "
+    "reaches a tap.",
+    "Pet insurance claims with vet invoices in five formats take 12 days to pay, and renewal rates dropped to 71%.",
+]
+
+
+def case_gen(prompt: str) -> int:
+    """A valid case for the rubric. FAKE_CLAUDE_CASE: ok | dupes (always the same situation and company) |
+    real_name (a real company's name) | bad (a follow-up set out of seat order)."""
+    mode = os.environ.get("FAKE_CLAUDE_CASE", "ok")
+    past = prompt.split("# Past cases", 1)[1] if "# Past cases" in prompt else ""
+    n = len(re.findall(r"^- (?!\(none yet\))", past, re.MULTILINE))
+    i = 0 if mode == "dupes" else (n + (3 if "# Today's brief" in prompt else 0)) % len(CASE_SITUATIONS)
+    company = "Walmart Grocers" if mode == "real_name" else CASE_COMPANIES[i]
+    techs = re.search(r"techniques: one to three of ([a-z_, ]+)", prompt)
+    first = techs.group(1).split(", ")[:2] if techs else ["forecasting"]
+
+    def fu(a: str, b: str, c: str) -> list:
+        return [{"seat": "listener", "text": a}, {"seat": "skeptic", "text": b}, {"seat": "people", "text": c}]
+
+    sets = [fu("If I fund this, what does it save us in the first year, and when will I see it in the numbers?",
+               "How do you know it works before it touches a real customer, and what is your fallback when the data is late?",
+               "Why would the frontline team trust a recommendation they did not ask for and cannot see inside?"),
+            fu("What decision do you need from me this quarter, and what happens if I say no?",
+               "What does one prediction cost to serve at our volume, and where does it break first?",
+               "Who loses work or status if this ships, and how do you keep them on side?")]
+    if mode == "bad":
+        sets[0] = list(reversed(sets[0]))
+    case = {
+        "company": company,
+        "company_profile": f"A regional business with {1000 + 137 * i} staff across {12 + i} sites and a growing backlog",
+        "situation": CASE_SITUATIONS[i],
+        "data_reality": "The records live in two systems that disagree on one row in ten, and the field notes are free text.",
+        "constraint": "The board wants a result inside one quarter with no new headcount.",
+        "constraint_kind": "timeline",
+        "listener": {"role": "Chief Operating Officer", "cares": "a visible result this quarter"},
+        "ask": "Design the system that fixes this, and the first slice users touch.",
+        "techniques": first,
+        "interruption": "Stop. Why should I believe that number?",
+        "follow_ups": sets,
+    }
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False,
+                      "result": json.dumps({"case": case})}))
+    return 0
+
+
+def case_coach(prompt: str) -> int:
+    """The coach's scorecard. FAKE_CLAUDE_COACH_SCORES sets the six scores (default 3,3,3,3,3,3);
+    FAKE_CLAUDE_COACH=bad_quote invents a quote on the first attempt (the retry quotes properly)."""
+    scores = [int(x) for x in os.environ.get("FAKE_CLAUDE_COACH_SCORES", "3,3,3,3,3,3").split(",")]
+    retry = "previous attempt was rejected" in prompt
+    beats = ("hook", "headline", "clarity", "alignment", "reality", "execution", "open_loop")
+    body = {
+        "model_answer": {b: f"The {b.replace('_', ' ')} beat says one clear thing with a number, like 15% fewer write-offs."
+                         for b in beats},
+        "follow_up_answers": ["About a million in year one, visible by month three. I need the data access by Friday."
+                              for _ in re.findall(r"^- Follow-up \d", prompt, re.MULTILINE)],
+    }
+    if "write `interruption_answer`" in prompt:
+        body["interruption_answer"] = "Because it comes from your own last eighteen months of data. I'd prove it on one region."
+    if "also write `best_for`" in prompt:
+        body["best_for"] = "A time your first plan failed and you changed course"
+    if "None: no transcriber" not in prompt:
+        lines = re.findall(r"^\[(\d+:\d\d)\] (.+)$", prompt.split("# Transcript", 1)[1], re.MULTILINE)
+        at, text = next(((a, t) for a, t in lines if len(t.split()) >= 4), ("0:16", "I recommend we start small"))
+        quote = " ".join(text.split()[:8])
+        if os.environ.get("FAKE_CLAUDE_COACH") == "bad_quote" and not retry:
+            quote = "we will triple revenue with quantum blockchain magic"
+        dims = ("storytelling", "strategy", "domain", "system_design", "product", "leadership")
+        body["scores"] = {d: {"score": s, "quote": quote, "at": at,
+                              "feedback": "Name the metric and the number before you explain the method."}
+                          for d, s in zip(dims, scores)}
+        body["fix"] = "Say the recommendation before any background, inside 20 seconds."
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": json.dumps(body)}))
     return 0
 
 

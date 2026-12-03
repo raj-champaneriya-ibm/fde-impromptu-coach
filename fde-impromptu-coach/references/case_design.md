@@ -1,0 +1,219 @@
+# Case Drill: design
+
+A weekday practice (Monday to Friday 06:30, its own streak in practice days), on camera,
+built on the shared practice engine (`fdecoach/practice.py`) with `media="video"` and the
+engine's days filter (`case.days`): QuickTime records the camera while a timed deck runs, and
+the recording uploads privately as it is. Saturday brings an optional redo and Sunday a review
+page with no camera; neither day can break the streak.
+
+## What it trains
+
+Interviews for Forward Deployed Engineer, Solution or Enterprise Architect and AI Engineer roles
+judge the back-and-forth, not the monologue. Each case makes the learner use system design,
+product design and business judgement, told as a story that starts a conversation instead of
+ending one. The loop closes on one fix: tomorrow's intro slide shows it, and on Saturday the
+week's weakest case comes back against new follow-ups.
+
+1. Case card, off camera, about 10 minutes (`fde-coach case prep`). A local page with a
+   fictional company, the domain and its metrics, the situation, the data reality, one hard
+   constraint, the listener and what they care about, the time box and the story spine.
+   The follow-ups and the interruption never appear on it.
+2. On camera, about 10 minutes (`fde-coach case session --detach`). The story, an
+   interruption from phase 2, three hidden follow-ups and one question back.
+3. The scorecard, about 10 minutes. Local transcript, delivery metrics computed in code, a
+   blind self-score, then the coach's scores with evidence, the one fix and a top-1% model
+   answer.
+
+## The story spine
+
+Seven beats in about five minutes. Beats 3 to 6 are the learner's CARE framework.
+
+| Beat | Time | What you say |
+|---|---|---|
+| 1 Hook | 15 s | A point of view or a tension that makes the listener lean in |
+| 2 Headline | 20 s | The recommendation and the outcome it buys, before any background |
+| 3 Clarity | 45 s | The decision behind the problem, 2-3 discovery questions, assumptions, one success metric |
+| 4 Alignment | 40 s | Who wins and who loses: the sponsor, the skeptic, the trade-off to put to them |
+| 5 Reality | 60 s | Data and its quality, the architecture end to end, evals and failure modes, build vs buy, cost and latency |
+| 6 Execution | 60 s | The 6-week slice users touch, adoption, value math (baseline, target, value, cost to serve), the go/no-go gate |
+| 7 Open loop | 20 s | End on a real choice or question that invites the listener in |
+
+## Session (deck)
+
+| # | Slide | Seconds | What the learner does |
+|---|---|---|---|
+| 1 | Intro | 15 | Day, phase, domain, listener, the fix carried from the last scorecard, this week's focus |
+| 2 | Cold brief (phase 3 only) | 120 | The case appears here; prepare in silence |
+| 3 | The story | 360 / 300 / 180 or 600 | Phase 1 shows the seven beats, phase 2 "Hook / Headline / CARE / Open loop", phase 3 nothing; a "headline by 0:30" mark on the bar; "Wrap up" 30 s before the end |
+| 3a | Interruption (from phase 2) | 30 | At a random point 90-150 s into the story ("Stop. Why should I believe that number?"); the story then resumes on its own slide |
+| 4 | Reset | 15 | Breathe; three follow-ups next |
+| 5-7 | Follow-up 1-3 | 75 each | The listener's seat (money, risk, the decision), the technical skeptic (evals, failure modes, data, scale, security, cost), people or the domain (adoption, regulation, ethics, change); "Next step, then stop" at 60 s |
+| 8 | Question back | 30 | One question to the listener that moves the decision forward |
+| 9 | Closing | - | The review cue and the three follow-ups |
+
+YouTube chapters: Intro, Story, Follow-up 1-3, Question back (the cold brief rides in the
+intro, the interruption in the story). `case_deck.slide_plan` is the single timeline: the
+recorder's length, the chapters and the speaking windows the metrics measure all come from
+it. `case.min_video_seconds` (300) is the shortest take kept without asking.
+
+## Phases
+
+The weeks are a guide, not a schedule. A phase moves up only when its gate is met and at least
+`case.min_weeks_per_phase` (4) weeks have passed in it; the Sunday review checks, and
+`fde-coach case phase` shows the gate and what is missing (`--set N` overrides).
+
+| Phase | Story | On screen | Follow-ups | Gate to leave it |
+|---|---|---|---|---|
+| 1 Structure (weeks 1-4) | 6:00 | the seven beats | friendly | headline within 30 s in 4 of the last 5 sessions; Storytelling and Strategy average at least 3 |
+| 2 Pressure (weeks 5-8) | 5:00, interrupted | four cue words | skeptical | every dimension averages at least 3.5 over two weeks; no follow-up answer still running when its slide ends |
+| 3 Boardroom (weeks 9-12) | 3:00 C-suite and 10:00 deep dive, alternating; cold brief with 2:00 to prepare | nothing | a two-person panel (the listener and a Chief Architect) | every dimension at least 4 over two weeks, and a human mock scored "would hire" |
+
+## Cases
+
+* Monday to Thursday: a new case. Months 1 and 2 (program weeks 1-4 and 5-8, counted from
+  the first recorded case) give Monday to Thursday the month's four domains in order:
+  financial services, telecom, healthcare, retail and supply chain; then insurance,
+  manufacturing, energy and utilities, public sector. Month 3 draws from `case.target_roles`
+  and rotates every domain, modernization and enterprise knowledge included.
+* Friday: your story. The brief comes from `case.stories` in the local config (rotating),
+  never from the repo; when it is empty: "a project where your first plan failed: what you
+  saw, what you changed, what shipped, and the number that proved it". Its follow-ups come
+  from the bank's story pool and probe decisions and what you would do differently. The
+  brief is never sent to Claude and stays off YouTube.
+* Claude writes each weekday case from the rubric below, checked for novelty against history
+  (`questions.is_duplicate` on the situation, and no company name twice). Two attempts, then
+  `assets/case_bank.json`: 46 fictional cases in ten domains, each with two sets of
+  follow-ups (the second for the Saturday redo), a case-specific interruption, and domain
+  metrics for the card. `case.validate_bank()` (run by `test_case.py`) refuses a real company
+  name, a missing field, a follow-up set out of seat order and a repeated situation.
+* `fde-coach case generate --replace --brief "Databricks FDE, lakehouse and agents"` targets an
+  interview before recording; offline, the bank case sharing the most words with the brief.
+
+<!-- case-rubric:start -->
+## Writing a case
+
+The learner explains one analytics or applied-AI use case on camera, like a top-1% consultant,
+then answers three follow-ups they have not seen. Write the case they get today.
+
+1. **A fictional company.** An invented name (two or three words) that is not a real company,
+   brand or product, with its size in concrete numbers. Never a real client or employer.
+2. **A business problem, not a technology.** The situation is what the listener feels: lost
+   revenue, rising risk, slow service, wasted stock. One or two sentences, 20-60 words, with at
+   least one concrete number.
+3. **Analytics mixed with applied AI.** Forecasting, risk scoring, personalization, document AI,
+   RAG and agents, anomaly detection, optimization, computer vision, modernization with AI.
+4. **The data reality.** What data exists, where it lives and where it is messy: late feeds,
+   patchy sensors, free text, two systems that disagree. 10-45 words.
+5. **One hard constraint** of one kind: budget, timeline, regulation or politics. 8-30 words.
+6. **One senior listener** with what they care about in this moment (3-12 words, lower case).
+7. **The ask** starts with a verb and names what to design (5-20 words).
+8. **An interruption**: one line the listener blurts mid-story, specific to the case
+   ("Stop. Why should I believe an 18% drop in write-offs?"), 4-16 words.
+9. **Two sets of three follow-ups.** Set 1 for today, set 2 for a Saturday redo, so set 2 asks
+   different things. Each set in this order: `listener` (money, risk or the decision they own),
+   `skeptic` (evals, failure modes, data quality, scale, security, latency, cost per transaction,
+   build vs buy), `people` (adoption, regulation, ethics, change, frontline trust). Each 10-35
+   words, ending with "?", pointed and specific to this case's numbers, data and constraint.
+   Match the tone the day asks for: friendly in phase 1, skeptical in phase 2, a two-person
+   panel in phase 3.
+10. **Plain spoken English.** No buzzwords, no markdown, no angle brackets, no line breaks.
+
+## Case output schema
+
+Exactly this JSON, nothing else. `techniques` holds one to three values from the list you were
+given.
+
+```json
+{
+  "case": {
+    "company": "Harbourline Bank",
+    "company_profile": "A mid-size retail bank with 1.4 million customers and a 120-agent collections team",
+    "situation": "Collections calls every overdue borrower in the same order, oldest debt first, while 90-day arrears rose from 2.1% to 3.4% in a year.",
+    "data_reality": "Payment history sits in the core banking system, call outcomes in a dialler log that drops a third of dispositions, and hardship notes are free text.",
+    "constraint": "Fair-practice rules limit when and how often a borrower can be contacted, and there is no new headcount.",
+    "constraint_kind": "regulation",
+    "listener": {"role": "Chief Risk Officer", "cares": "bad-loan losses without a conduct finding"},
+    "ask": "Design AI-driven prioritization and next-best action for collections.",
+    "techniques": ["risk_scoring", "optimization"],
+    "interruption": "Stop. Why should I believe an 18% drop in write-offs?",
+    "follow_ups": [
+      [
+        {"seat": "listener", "text": "If I fund this, what does it save us in write-offs in year one, and when do I see it?"},
+        {"seat": "skeptic", "text": "How do you know the model works before it touches a real borrower, and what is your fallback when the dialler log is wrong?"},
+        {"seat": "people", "text": "My agents have called in the same order for ten years. Why would they follow a score they do not understand?"}
+      ],
+      [
+        {"seat": "listener", "text": "What decision do you need from me this quarter, and what happens to arrears if I say no?"},
+        {"seat": "skeptic", "text": "Hardship notes are free text. How do you stop the model treating a vulnerable borrower as a likely payer?"},
+        {"seat": "people", "text": "How do you show the regulator that a prioritized queue is not unfair to any group of borrowers?"}
+      ]
+    ]
+  }
+}
+```
+<!-- case-rubric:end -->
+
+## Scoring
+
+Six dimensions, 1 to 5 (`references/case_rubric.md`): a 3 is a solid senior answer, a 5 wins
+the room. The learner scores blind first (`fde-coach case score --self 3,4,2,3,3,4 --fix "one
+line"`); the coach's scores stay hidden until then (or `--skip-self`).
+
+* Transcription runs on the Mac (`fdecoach/transcribe.py`): mlx-whisper first, whisper.cpp as
+  the fallback (`transcription.engine`), word timestamps, a filler-laden initial prompt so
+  "um" and "uh" survive. Audio never leaves the Mac. With no transcriber installed, everything
+  still works with self-scoring only, and `fde-coach doctor` says how to install one.
+* Delivery metrics are computed in code from the word timestamps and the deck's speaking
+  windows: words per minute, fillers per minute, time to headline (the first sentence with a
+  recommendation marker such as "I recommend" or "my recommendation", from the story's start;
+  `--headline-at M:SS` corrects a miss), longest pause and seconds per follow-up answer.
+* The coach scores through the same headless Claude path the questions use, as strict JSON
+  validated like the exec answer key: per dimension a score, one evidence quote that must be
+  in the transcript, its timestamp and one sentence of feedback; the single fix; the top-1%
+  model answer (seven beats); model answers to the follow-ups and the interruption, headline
+  first, at most 45 words. Names in `case.private_names` are redacted before the transcript
+  leaves the Mac.
+* The fix on tomorrow's intro is the learner's own `--fix` when given, else the coach's.
+
+## Weekend
+
+* Saturday (`case.redo_day`): `fde-coach case redo` rebuilds the week's lowest-scoring case with
+  its second set of follow-ups; the scorecard shows the change per dimension. A bonus.
+* Sunday (`case.review_day`): `fde-coach case review --open` writes the trend page: 8 weeks
+  per dimension (inline SVG), metric trends, the recurring weak spot, the gap between the
+  learner's scores and the coach's, the week's best story (`fde-coach case promote DATE` keeps
+  it in a local story library) and next week's single focus, which shows on every intro slide.
+
+## Calibration and safety
+
+* `fde-coach case human-score DATE --scores 3,3,4,2,3,3 --by NAME --hire yes|no` logs a human's
+  scores. The review shows agreement between learner, coach and humans (exact and within 1).
+  When the coach averages more than 0.75 above humans over 4 human-scored videos, the review
+  says so and the scoring prompt gets those videos as calibration anchors.
+* `case.private_names` (local config only, empty by default): the scorecard flags any of these
+  names, and any company-like name the brief did not contain, and reminds the learner to
+  anonymize.
+
+## Export
+
+`fde-coach case export --since DATE` prints CSV for the job-hunt Questions tab: Question,
+Category, My rating (1-5), Next drill, Better answer (headline first), Company, Asked on, Times
+asked, Last drilled. `--stories` prints the Friday stories for the Stories tab.
+
+## Settings (`fde-coach config --set case.KEY=VALUE`)
+
+`enabled`, `days` (`["Mon","Tue","Wed","Thu","Fri"]`), `time` (06:30), `redo_day` (Sat),
+`review_day` (Sun), `weekend_time` (10:00; these five reinstall the schedule), `source`
+(auto, claude, bank), `intro_seconds`, `cold_brief_seconds`, `interruption_seconds`,
+`reset_seconds`, `follow_up_seconds`, `question_back_seconds`, `wrap_up_cue_seconds`,
+`min_video_seconds`, `open_card_when_ready`, `min_weeks_per_phase`, `stories`,
+`target_roles`, `private_names`; `transcription.*`; `youtube.case_playlist_id`.
+
+## Files
+
+`assets/case_bank.json` (the offline bank), `case.py` (bank, spine, phases, domains,
+generation), `case_deck.py` (deck, timeline, chapters, windows), `case_card.py` (case card),
+`case_session.py` (spec, YouTube description, public API), `transcribe.py`, state in
+`~/FDE-Impromptu/state/case.json`, pages in `~/FDE-Impromptu/case/`, videos in
+`~/Movies/FDE-Impromptu/case/`, launchd agent `com.fdecoach.case`, calendar event ids
+`fdecaseYYYYMMDD`.

@@ -1,0 +1,57 @@
+---
+name: case
+description: Case Drill practice from FDE Impromptu Coach - every weekday one analytics or applied-AI case story told on camera with the seven-beat story spine (hook, headline, CARE, open loop), defended against three hidden follow-up questions, then scored blind on a six-part rubric beside the coach's scores, with a Saturday redo of the weakest case and a Sunday review. Use when the user types /case or asks for case practice, a case interview, a system design or AI use-case story, a mock case for an FDE, solution architect or AI engineer interview, today's case, scoring their case, the scorecard or model answer, the redo, the weekly review, their phase, or their case streak, status, history or export. Runs the fde-coach CLI on macOS. Impromptu, pronunciation, legato and Weekend Stage have their own skills.
+argument-hint: "[start | prep | brief <topic> | status | history | upload]"
+compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI) and a camera.
+---
+
+# Case Drill (one case a weekday, on camera)
+
+One practice of FDE Impromptu Coach, Monday to Friday at 06:30. A weekend never breaks the
+streak. About 30 minutes: 10 to prepare, 10 on camera, 10 on the scorecard.
+
+1. **Prepare, off camera (about 10 minutes).** The case card opens with a fictional company,
+   the domain and its metrics, the situation, the data reality, one hard constraint, the
+   listener and the story spine (Hook, Headline, Clarity, Alignment, Reality, Execution, Open
+   loop; the middle four are CARE). Friday is the learner's own story, anonymized.
+2. **On camera (about 10 minutes).** QuickTime records while the slides run: the story (six
+   minutes in phase 1), an interruption from phase 2, three follow-ups they see only on their
+   slides (75 seconds each) and one question back to the listener. Stops and saves by itself;
+   the video uploads privately.
+
+The design note is `fde-impromptu-coach/references/case_design.md`; the offline bank is
+`fde-impromptu-coach/assets/case_bank.json`.
+
+Run the CLI as `~/FDE-Impromptu/bin/fde-coach` (written `fde-coach` below). If that file does not exist, the
+coach is not installed: point the user to *Install* in the `fde-impromptu-coach` skill and stop.
+
+## What to run
+
+Slash arguments: `$ARGUMENTS`. When they are empty, or Claude picked this skill from the conversation, use the
+user's own words. Take the first row that fits.
+
+| Arguments or words | Run | Tell the user |
+|---|---|---|
+| empty, `start`, "record my case", "case practice" | `fde-coach case session --detach` | The story, three follow-ups and a question back on camera, about 10 minutes, saves by itself. If they haven't read today's case card, offer `fde-coach case prep` first. Check `fde-coach case status` afterwards. |
+| `prep`, "today's case", "what's my case?" | `fde-coach case prep` | The domain, the company and the page that opened. Never the follow-ups. |
+| `brief <topic>`, "make today's case about Databricks" | `fde-coach case generate --replace --brief "<topic>"` before recording | The new domain and company; the follow-ups stay hidden. |
+| "a case from the bank", "offline case" | `fde-coach case generate --replace --source bank` | |
+| `status`, `streak`, "is my case done?" | `fde-coach case status` | |
+| `history` | `fde-coach case history` | |
+| "move it to 7:00", "case on Mon/Wed/Fri only" | `fde-coach config --set case.time=07:00` or `fde-coach config --set 'case.days=["Mon","Wed","Fri"]'` | The schedule is reinstalled. |
+| "my Friday stories" | `fde-coach config --set 'case.stories=["…","…"]'` | Local config only, never the repo. Anonymized: no client names. |
+| `upload`, "the upload didn't happen" | `fde-coach case upload` | |
+| anything else | the table in the `fde-impromptu-coach` skill | |
+
+## Rules
+
+1. **Keep the follow-ups hidden.** The three follow-ups and the interruption stay off the case
+   card and out of the chat until the day is recorded. Don't read the deck or the state file to
+   find them. In phase 3 the whole brief is cold: it appears on its slide.
+2. **Prepare before the camera.** When they start cold, ask once whether they've read the card.
+3. **Run it detached.** Always `--detach`, then check `fde-coach case status`.
+4. **One recording a day.** If today is recorded, say so; record again only if they ask
+   (`fde-coach case session --force --detach`).
+5. **Fictional companies only.** Never write a case about a real client or the learner's
+   employer, and never put client names in the repo. Friday stories live in local config.
+6. **Videos stay private.** Never change `youtube.privacy_status` unless asked.

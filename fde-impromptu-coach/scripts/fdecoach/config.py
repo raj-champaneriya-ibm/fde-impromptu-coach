@@ -24,7 +24,7 @@ TAG = "[fde-impromptu-coach]"
 
 # The repo's Claude Code skills. Claude Code finds a skill only at ~/.claude/skills/<name>/SKILL.md;
 # link_skills.sh links each of these there. Keep this, link_skills.sh and AGENTS.md in sync (the tests check).
-CLAUDE_SKILLS = ("fde-impromptu-coach", "fde-learn", "impromptu", "pronunciation", "legato", "stage")
+CLAUDE_SKILLS = ("fde-impromptu-coach", "fde-learn", "impromptu", "pronunciation", "legato", "stage", "case")
 
 
 def claude_skills_dir() -> Path:
@@ -154,6 +154,40 @@ DEFAULTS: Dict[str, Any] = {
         "min_video_seconds": 240,
         "open_prep_when_ready": True,       # the scheduled run opens the prep page with the deck
     },
+    # Case Drill: every weekday one analytics or applied-AI case told on camera with the story spine,
+    # three hidden follow-ups, a blind self-score, then the coach's scorecard. Weekday streak.
+    "case": {
+        "enabled": True,
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],   # practice days; the others never break the streak
+        "time": "06:30",
+        "redo_day": "Sat",                  # the week's weakest case again, three new follow-ups (a bonus)
+        "review_day": "Sun",                # no camera: the trend page and next week's focus
+        "weekend_time": "10:00",            # when the redo offer and the review page come (after Weekend Stage)
+        "source": "auto",                   # auto (Claude, then the bank) | claude | bank
+        "intro_seconds": 15,
+        "cold_brief_seconds": 120,          # phase 3: the brief appears on camera with 2 minutes to prepare
+        "interruption_seconds": 30,
+        "reset_seconds": 15,
+        "follow_up_seconds": 75,
+        "question_back_seconds": 30,
+        "wrap_up_cue_seconds": 30,          # "Wrap up" this long before the story ends
+        "min_video_seconds": 300,
+        "open_card_when_ready": True,       # the scheduled run opens the case card with the deck
+        "min_weeks_per_phase": 4,           # a phase moves up when its gate is met and this many weeks have passed
+        "stories": [],                      # Friday briefs (local only, never in the repo)
+        "target_roles": [],                 # month 3: e.g. "Databricks FDE, lakehouse and agents"
+        "private_names": [],                # client or employer names: flagged in transcripts, redacted for Claude
+    },
+    # Local speech-to-text for Case Drill (and later Weekend Stage). Audio never leaves the Mac.
+    "transcription": {
+        "engine": "auto",                   # auto (mlx-whisper, then whisper.cpp) | mlx-whisper | whisper-cpp | none
+        "mlx_whisper_path": "",
+        "mlx_model": "mlx-community/whisper-large-v3-turbo",
+        "whisper_cpp_path": "",
+        "whisper_cpp_model": "~/FDE-Impromptu/models/ggml-large-v3-turbo.bin",
+        "language": "en",
+        "timeout_seconds": 1800,
+    },
     "learn": {
         "enabled": True,
         "repo_path": "",                    # your local clone of the public learning repo (learn init sets it)
@@ -201,6 +235,7 @@ DEFAULTS: Dict[str, Any] = {
         "pronunciation_playlist_id": "",
         "legato_playlist_id": "",
         "stage_playlist_id": "",
+        "case_playlist_id": "",
         "learn_playlist_id": "",           # optional: learning-track videos are added here when you ship
     },
 }
@@ -229,6 +264,8 @@ class Paths:
         self.legato_state = self.state_dir / "legato.json"
         self.stage_state = self.state_dir / "stage.json"
         self.stage = root / "stage"                      # weekly prep pages
+        self.case_state = self.state_dir / "case.json"
+        self.case = root / "case"                        # case cards, transcripts, scorecards, reviews
         self.library = root / "library"
         self.runtime = self.state_dir / "runtime.json"
         self.incoming = self.state_dir / "incoming"

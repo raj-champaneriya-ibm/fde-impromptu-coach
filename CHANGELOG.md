@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased — Case Drill, one case story a weekday
+
+Interviews for Forward Deployed Engineer, architect and AI engineer roles judge the back-and-forth, not the
+monologue. Case Drill is a new practice on the shared engine: every weekday one analytics or applied-AI case
+told on camera with the story spine, defended against three hidden follow-ups. Design note:
+`references/case_design.md`; scenarios in `scripts/tests/features/case.feature`.
+
+**Added**
+
+- `fde-coach case prep | session | daily | generate | status | history | upload`, the `/case` skill
+  (`skills/case/SKILL.md`), the launchd agent `com.fdecoach.case` (weekdays at `case.time` 06:30, the redo and
+  review days at `case.weekend_time` 10:00), state in `~/FDE-Impromptu/state/case.json`, pages in
+  `~/FDE-Impromptu/case/`, videos in `~/Movies/FDE-Impromptu/case/`, calendar ids `fdecaseYYYYMMDD`,
+  `youtube.case_playlist_id`.
+- The case card (off camera): a fictional company, the domain and its metrics, the situation, the data reality,
+  one hard constraint, the listener, the time box, the fix carried from the last scorecard and the story spine.
+  The follow-ups and the interruption never appear on it; phase 3 keeps the whole brief cold.
+- The deck: intro, the story (six minutes with the seven beats in phase 1; five with the cue words and an
+  interruption 90-150 s in from phase 2; three or ten minutes, cold, in phase 3), reset, three 75-second
+  follow-ups (the listener's seat, a technical skeptic, people or the domain), a 30-second question back.
+  YouTube chapters: Intro, Story, Follow-up 1-3, Question back.
+- The cases: Claude writes each weekday case from the rubric in `case_design.md`, checked for novelty and for real
+  company names; `assets/case_bank.json` (46 fictional cases in ten domains, two follow-up sets each) is the
+  offline fallback. Domains follow the month (financial services, telecom, healthcare, retail; then insurance,
+  manufacturing, energy, public sector; then `case.target_roles`). Friday is your story, from `case.stories` in
+  local config, never sent to Claude and kept off YouTube. `--brief` targets an interview before recording.
+- Weekdays only: `case.days` uses the engine's days filter, so a weekend never breaks the streak and calendar
+  alerts wait on practice days only.
+- `--replace` never brings the same case straight back (the engine's `content_id`, generalising the passage rule).
+
 ## Unreleased — practices that fit the week
 
 A weekday case drill on top of five practices can break every streak at once. Two levers keep the

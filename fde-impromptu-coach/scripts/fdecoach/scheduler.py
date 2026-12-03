@@ -1,6 +1,7 @@
 """launchd LaunchAgents: the daily 05:30 FDE run, the 05:45 pronunciation and 06:00 legato
 runs, the 05:50 learning-topic drop, the weekend 08:00 Weekend Stage run (Saturday, and
-Sunday to catch a missed Saturday), and a 15-minute reminder/self-heal tick."""
+Sunday to catch a missed Saturday), the weekday 06:30 Case Drill run (with its Saturday redo
+and Sunday review at 10:00), and a 15-minute reminder/self-heal tick."""
 from __future__ import annotations
 
 import os
@@ -19,10 +20,32 @@ PRON_LABEL = "com.fdecoach.pronounce"
 LEGATO_LABEL = "com.fdecoach.legato"
 LEARN_LABEL = "com.fdecoach.learn"
 STAGE_LABEL = "com.fdecoach.stage"
+CASE_LABEL = "com.fdecoach.case"
 ALL_LABELS = ("com.fdecoach.daily", "com.fdecoach.reminder", "com.fdecoach.pronounce", "com.fdecoach.legato",
-              "com.fdecoach.learn", "com.fdecoach.stage")
+              "com.fdecoach.learn", "com.fdecoach.stage", "com.fdecoach.case")
 REMIND_INTERVAL = 900
 WEEKDAYS = {"sun": 0, "mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6}  # launchd: 0 = Sunday
+
+
+def case_intervals(cfg: Dict[str, Any]) -> List[Dict[str, int]]:
+    """Case Drill: case.time on each day in case.days (Mon-Fri), and case.weekend_time on the redo
+    day (the Saturday offer) and the review day (the Sunday page)."""
+    from .state import parse_days
+    c = cfg.get("case", {})
+    out: List[Dict[str, int]] = []
+
+    def add(days, hhmm: str) -> None:
+        hour, minute = parse_hhmm(hhmm)
+        for d in sorted(days):
+            item = {"Weekday": (d + 1) % 7, "Hour": hour, "Minute": minute}   # Python Mon=0 -> launchd Mon=1
+            if not any(x["Weekday"] == item["Weekday"] for x in out):
+                out.append(item)
+
+    add(parse_days(c.get("days") or "Mon-Fri") or range(7), c.get("time", "06:30"))
+    for key, default in (("redo_day", "Sat"), ("review_day", "Sun")):
+        if c.get(key, default):
+            add(parse_days([c.get(key, default)]) or range(7), c.get("weekend_time", "10:00"))
+    return out
 
 
 def stage_intervals(cfg: Dict[str, Any]) -> List[Dict[str, int]]:
@@ -124,8 +147,17 @@ def build_plists(cfg: Dict[str, Any], paths: Paths, python: str = "") -> Dict[st
         "StandardOutPath": str(paths.logs / "stage.out.log"),
         "StandardErrorPath": str(paths.logs / "stage.err.log"),
     })
+    case = dict(common)
+    case.update({
+        "Label": CASE_LABEL,
+        "ProgramArguments": [python, str(ENTRY_SCRIPT), "case", "daily"],
+        "StartCalendarInterval": case_intervals(cfg),
+        "RunAtLoad": False,
+        "StandardOutPath": str(paths.logs / "case.out.log"),
+        "StandardErrorPath": str(paths.logs / "case.err.log"),
+    })
     return {DAILY_LABEL: daily, REMIND_LABEL: remind, PRON_LABEL: pron, LEGATO_LABEL: leg, LEARN_LABEL: learn,
-            STAGE_LABEL: stage}
+            STAGE_LABEL: stage, CASE_LABEL: case}
 
 
 def _launchctl(*args: str) -> Tuple[int, str]:

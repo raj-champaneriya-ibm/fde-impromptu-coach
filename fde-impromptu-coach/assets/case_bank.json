@@ -1,0 +1,2503 @@
+{
+  "version": 1,
+  "note": "Fictional companies only: never a real client, employer or brand. Offline fallback for fde-coach case generate; Claude writes the daily case from references/case_design.md.",
+  "techniques": [
+    "forecasting",
+    "risk_scoring",
+    "personalization",
+    "document_ai",
+    "rag",
+    "agents",
+    "anomaly_detection",
+    "optimization",
+    "computer_vision",
+    "modernization",
+    "nlp",
+    "recommendation"
+  ],
+  "domains": {
+    "financial_services": {
+      "label": "Financial services",
+      "month": 1,
+      "metrics": [
+        "roll rate",
+        "cure rate",
+        "net charge-off rate",
+        "cost to collect",
+        "right-party contact rate",
+        "false decline rate"
+      ]
+    },
+    "telecom": {
+      "label": "Telecom and customer operations",
+      "month": 1,
+      "metrics": [
+        "average handle time",
+        "first contact resolution",
+        "repeat-call rate",
+        "monthly churn",
+        "truck rolls per fault",
+        "net promoter score"
+      ]
+    },
+    "healthcare": {
+      "label": "Healthcare",
+      "month": 1,
+      "metrics": [
+        "initial denial rate",
+        "days in accounts receivable",
+        "length of stay",
+        "30-day readmission rate",
+        "outpatient no-show rate",
+        "nurse overtime hours"
+      ]
+    },
+    "retail": {
+      "label": "Retail and supply chain",
+      "month": 1,
+      "metrics": [
+        "fresh waste %",
+        "on-shelf availability",
+        "weighted forecast error",
+        "gross margin return on inventory",
+        "markdown %",
+        "shrink %"
+      ]
+    },
+    "insurance": {
+      "label": "Insurance",
+      "month": 2,
+      "metrics": [
+        "claims cycle time",
+        "loss ratio",
+        "claims leakage",
+        "fraud referral hit rate",
+        "quote turnaround time",
+        "subrogation recovery rate"
+      ]
+    },
+    "manufacturing": {
+      "label": "Manufacturing",
+      "month": 2,
+      "metrics": [
+        "overall equipment effectiveness",
+        "unplanned downtime hours",
+        "mean time between failures",
+        "first-pass yield",
+        "scrap rate",
+        "forecast bias"
+      ]
+    },
+    "energy": {
+      "label": "Energy and utilities",
+      "month": 2,
+      "metrics": [
+        "SAIDI",
+        "SAIFI",
+        "peak load forecast error",
+        "non-revenue water %",
+        "customer minutes lost",
+        "vegetation contacts per 100 km"
+      ]
+    },
+    "public_sector": {
+      "label": "Public sector",
+      "month": 2,
+      "metrics": [
+        "case backlog",
+        "time to decision",
+        "appeal overturn rate",
+        "cost per case",
+        "audit yield",
+        "90th percentile response time"
+      ]
+    },
+    "modernization": {
+      "label": "Modernization",
+      "month": 3,
+      "metrics": [
+        "parallel-run mismatch rate",
+        "rules covered by tests",
+        "cost to run",
+        "change lead time",
+        "defect escape rate",
+        "days to close"
+      ]
+    },
+    "enterprise_knowledge": {
+      "label": "Enterprise knowledge",
+      "month": 3,
+      "metrics": [
+        "answer acceptance rate",
+        "citation accuracy",
+        "time to answer",
+        "deflection rate",
+        "content freshness",
+        "compliance rejection rate"
+      ]
+    }
+  },
+  "interruptions": [
+    "Stop. Why should I believe that number?",
+    "Hang on. Who actually owns this decision?",
+    "Wait. What does this cost me if it is wrong?",
+    "Sorry, how is this different from what we tried last year?",
+    "Skip the model. What changes on Monday morning?",
+    "Hold on. Who loses something if we do this?",
+    "Too long. Give me the one-line answer.",
+    "And what if the data is worse than you think?"
+  ],
+  "story_follow_ups": {
+    "listener": [
+      "Why did you pick that option over the obvious one?",
+      "What was the business number you were trying to move, and did it actually move?",
+      "Who signed off on the decision, and what did they need to hear from you first?",
+      "If you had half the budget, which part would you have cut, and why?"
+    ],
+    "skeptic": [
+      "How did you know the solution worked before it went live, and what exactly did you test?",
+      "What was the worst data problem you hit, and how did you work around it?",
+      "Where did it break first when the volume went up, and what did you change?",
+      "What failure mode worried you most, and how did you watch for it in production?"
+    ],
+    "people": [
+      "Who resisted the change, and what did you do to win them over?",
+      "How did the people using it every day come to trust it, or not?",
+      "Looking back, what would you do differently if you started the project tomorrow?",
+      "Who did you nearly forget to keep informed, and what happened when you remembered?"
+    ]
+  },
+  "cases": [
+    {
+      "id": "fin-collections-priority",
+      "domain": "financial_services",
+      "company": "Kestrelmoor Bank",
+      "company_profile": "A mid-size retail bank with 1.8 million customers, 140 branches and a 220-person collections team.",
+      "situation": "Bad loans are rising for the third quarter running, and the collections team still calls 95,000 overdue borrowers a month in the same order, oldest debt first. Roll rate into 90 days past due has climbed from 11% to 16%.",
+      "data_reality": "Payment history sits in the core banking system, call outcomes in a separate dialler log, and agents' notes are free text; the two systems disagree on phone numbers for one account in five.",
+      "constraint": "Fair-practice rules limit how often and when borrowers can be contacted, and there is no new headcount.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Chief Risk Officer",
+        "cares": "lower losses without a conduct breach"
+      },
+      "ask": "Design AI-driven prioritization and next-best action for the collections team.",
+      "techniques": [
+        "risk_scoring",
+        "recommendation",
+        "optimization"
+      ],
+      "interruption": "Stop. Why should I believe a five-point drop in roll rate?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If this works, how many fewer accounts roll into charge-off each month, and what is that worth against the cost of building it?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The dialler log and core banking disagree on one phone number in five, so how do you stop the model ranking borrowers you cannot even reach?"
+          },
+          {
+            "seat": "people",
+            "text": "Your agents have called oldest debt first for years. How do you get them to follow a ranked list they did not build?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Which decision would you ask me to sign first: the priority order, the contact strategy, or the hardship referrals, and why that one?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you test that the next-best action never breaches the contact-frequency rules before a single borrower gets a call?"
+          },
+          {
+            "seat": "people",
+            "text": "How do you make sure the model does not quietly push vulnerable borrowers to the bottom of the list because they rarely pay?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fin-kyc-remediation",
+      "domain": "financial_services",
+      "company": "Larchfield Private Bank",
+      "company_profile": "A private and business bank with 260,000 clients, $14 billion in deposits and an 80-person onboarding team.",
+      "situation": "The regulator found gaps in customer due-diligence files and ordered a review of 42,000 business accounts. Analysts clear 600 files a week by hand, so at this pace the backlog takes 70 weeks.",
+      "data_reality": "Passports, company registry extracts and ownership charts are scanned PDFs in a document store, some photographed on phones; the customer system holds a different director list for about 12% of accounts.",
+      "constraint": "The regulator wants the review finished within nine months, and missing the date means a public enforcement notice.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Chief Operating Officer",
+        "cares": "hit the deadline without hiring an army"
+      },
+      "ask": "Design a document AI pipeline that reads, checks and routes every remediation file.",
+      "techniques": [
+        "document_ai",
+        "nlp",
+        "risk_scoring"
+      ],
+      "interruption": "Wait. Who signs off a file the machine says is clean?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Nine months against a 70-week backlog: how many files a week does your design clear, and what does that cost per file?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you measure extraction accuracy on phone-photographed passports, and what happens to a file when the model is unsure?"
+          },
+          {
+            "seat": "people",
+            "text": "Your analysts will review what the machine pre-fills. How do you stop them rubber-stamping it once they trust it?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "If the regulator samples 200 of your machine-assisted files and finds five errors, what happens to me, and how do you prevent that?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "When the registry extract and the customer system disagree on directors, which one wins, and how does the pipeline record that choice?"
+          },
+          {
+            "seat": "people",
+            "text": "Would you tell the regulator up front that AI is reading the files, and how would you explain the human checks?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fin-card-false-declines",
+      "domain": "financial_services",
+      "company": "Corrin Card Services",
+      "company_profile": "A credit card issuer with 3.2 million cardholders and $28 billion in annual card spend.",
+      "situation": "The fraud engine declines about 1 in 40 good transactions to stop real fraud, and those false declines cost an estimated $95 million in lost spend a year. One in six declined customers moves their spend to another card.",
+      "data_reality": "Transaction and device data stream in real time, but fraud labels arrive 30 to 60 days late through chargebacks, and the vendor engine's rules are a black box.",
+      "constraint": "The vendor contract runs two more years, and there is $600,000 this year for anything that sits beside it.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Head of Payments",
+        "cares": "keep good customers spending without letting fraud rise"
+      },
+      "ask": "Design a second-opinion model that rescues good transactions the vendor engine declines.",
+      "techniques": [
+        "anomaly_detection",
+        "risk_scoring"
+      ],
+      "interruption": "Hang on. What if your model lets the next fraud wave through?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you rescue half the false declines, what fraud loss am I accepting in return, and where is the break-even?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Your second opinion must answer inside the authorization window. What is your latency budget, and what happens when the model times out?"
+          },
+          {
+            "seat": "people",
+            "text": "When a customer is declined anyway, what do they see and hear, and who in the contact centre owns that moment?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Why spend $600,000 beside a vendor engine I already pay for instead of pushing the vendor to tune it?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Fraud labels arrive up to 60 days late. How do you train and monitor a model when you cannot see today's truth?"
+          },
+          {
+            "seat": "people",
+            "text": "How do you make sure the rescue model does not quietly approve more for some customer groups than others?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fin-sme-early-warning",
+      "domain": "financial_services",
+      "company": "Ashcombe Commercial Bank",
+      "company_profile": "A business bank serving 48,000 small and mid-size firms with a $9 billion loan book and 300 relationship managers.",
+      "situation": "Relationship managers usually learn a client is in trouble when a payment bounces, by which point recovery averages 41 cents on the dollar. Last year 220 business loans defaulted with no warning flag at all.",
+      "data_reality": "Twelve months of account transactions are clean, but financial statements arrive yearly as PDFs, and relationship managers keep their real client notes in personal spreadsheets.",
+      "constraint": "Relationship managers own their clients and their bonuses, and they see a model that flags their book as a threat.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Head of Business Banking",
+        "cares": "catch distress early without alienating my best people"
+      },
+      "ask": "Design a cash-flow forecast and early-warning signal for business borrowers.",
+      "techniques": [
+        "forecasting",
+        "risk_scoring",
+        "anomaly_detection"
+      ],
+      "interruption": "Stop. My best relationship manager will say she already knew.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you flag a client six weeks earlier, what does that do to the 41 cents we recover, in dollars across the book?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Seasonal firms like farms and builders look distressed every winter. How does your forecast tell a normal dip from real trouble?"
+          },
+          {
+            "seat": "people",
+            "text": "How do you get 300 relationship managers to act on a flag rather than argue with it in the credit meeting?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What decision do I make differently on Monday because of this: credit limits, pricing, or a phone call, and who approves it?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you backtest the early-warning signal on last year's 220 defaults, and what false-alarm rate could the team actually live with?"
+          },
+          {
+            "seat": "people",
+            "text": "If a flagged client hears the bank is watching them and moves their accounts elsewhere, who carries that loss?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fin-mortgage-retention",
+      "domain": "financial_services",
+      "company": "Pellbridge Building Society",
+      "company_profile": "A mutual mortgage lender with 410,000 mortgage customers, 90 branches and a $36 billion mortgage book.",
+      "situation": "Thirty-one thousand fixed-rate mortgages reach the end of their term in the next six months, and last year 38% of such customers left for a rival. Every customer gets the same renewal letter 60 days out.",
+      "data_reality": "Loan and payment data is clean, but broker-introduced customers have almost no contact history, and credit-bureau alerts that a customer is shopping around arrive in a weekly file nobody reads.",
+      "constraint": "The first big wave of 9,000 maturities starts in ten weeks, before any new marketing platform could be bought.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Head of Mortgages",
+        "cares": "keep good borrowers without giving away margin"
+      },
+      "ask": "Design churn prediction and personalized renewal offers for maturing mortgages.",
+      "techniques": [
+        "risk_scoring",
+        "personalization",
+        "optimization"
+      ],
+      "interruption": "Hold on. Are you telling me to cut rates for everyone?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Of the 9,000 maturities in the first wave, how many more do you keep, and what does each retained mortgage earn us?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Broker customers have almost no contact history. How does your churn model score them fairly instead of just guessing they will leave?"
+          },
+          {
+            "seat": "people",
+            "text": "Brokers bring us half our new lending. How do you retain their customers directly without making the broker network feel we are cutting them out?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "How do you stop the offer engine giving the best rate to customers who were going to stay anyway?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "You have ten weeks and no new platform. What exactly runs where, and how do offers reach customers on time?"
+          },
+          {
+            "seat": "people",
+            "text": "Loyal customers who get a worse rate than new customers will complain. How do you make the pricing fair and defensible?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tel-outage-reply-agent",
+      "domain": "telecom",
+      "company": "Lumenwire Fibre",
+      "company_profile": "A fibre broadband provider with 1.1 million homes connected, 9 contact centres and 1,400 support agents.",
+      "situation": "Agents spend about half of every shift on outage tickets, copying the same status update into thousands of replies. During last month's regional outage, 62,000 tickets arrived in a day and the average reply took 19 hours.",
+      "data_reality": "Network alarms land in an outage feed that runs 40 minutes behind the engineers' chat, the ticketing system holds five years of replies, and the knowledge base contradicts itself.",
+      "constraint": "The outage feed runs late, and a wrong restoration time posted by an agent went viral last year.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "VP Customer Operations",
+        "cares": "faster replies without another viral mistake"
+      },
+      "ask": "Design a grounded reply-drafting agent and a repeat-caller predictor.",
+      "techniques": [
+        "agents",
+        "rag",
+        "risk_scoring"
+      ],
+      "interruption": "Stop. What happens when your agent promises a fix time we miss?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If agents get half their day back, do I cut overtime, cut contractors, or answer faster, and which number goes in the business case?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The outage feed is 40 minutes behind the engineers' chat. How does the agent know what is true right now, and what does it say when it doesn't?"
+          },
+          {
+            "seat": "people",
+            "text": "Your agents posted the viral mistake last time. How do you make them confident enough to send drafts but careful enough to edit them?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What is the repeat-caller predictor worth on its own, if I could fund only one of the two pieces?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you test the drafting agent against last month's 62,000 tickets before it touches a live customer, and what score would let it ship?"
+          },
+          {
+            "seat": "people",
+            "text": "Who in my team owns the knowledge base the agent reads from, and what happens when nobody updates it during an outage?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tel-churn-save-offers",
+      "domain": "telecom",
+      "company": "Corvan Mobile",
+      "company_profile": "A mobile operator with 6.5 million subscribers, $3.1 billion in revenue and 220 retail stores.",
+      "situation": "Monthly churn on postpaid plans has crept from 1.2% to 1.7%, and the save team gives the same $15 discount to anyone who threatens to leave. Half the discounts go to customers who would have stayed anyway.",
+      "data_reality": "Billing, usage and network-quality data sit in a data warehouse, but store and call-centre interactions live in two CRMs, and nobody records which offer was made or refused.",
+      "constraint": "The retention budget has been cut by 30% this year, to $84 million, with no change to the churn target.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Marketing Officer",
+        "cares": "spend less on retention and still hit churn"
+      },
+      "ask": "Design churn risk scoring and personalized save offers within the smaller budget.",
+      "techniques": [
+        "risk_scoring",
+        "personalization",
+        "optimization"
+      ],
+      "interruption": "Wait. How do you know who would have stayed anyway?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "With $84 million instead of $120 million, how much churn do you promise to hold, and how will I see it in the monthly numbers?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Nobody records which offer was made or refused. How do you learn what works without that history, and how long before you can trust it?"
+          },
+          {
+            "seat": "people",
+            "text": "Store staff earn commission on saves. How do you stop them giving the biggest discount every time, whatever the model suggests?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Why not simply stop the blanket discount and save the $36 million? What does your design earn that a policy change doesn't?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you run a holdout test that proves the offers cause customers to stay, without losing too many customers in the control group?"
+          },
+          {
+            "seat": "people",
+            "text": "Customers talk. What happens when a loyal ten-year customer learns her neighbour got a better deal by threatening to leave?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tel-field-dispatch",
+      "domain": "telecom",
+      "company": "Northgale Networks",
+      "company_profile": "A fixed-line and fibre operator with 2.4 million lines and 3,100 field engineers across 14 regions.",
+      "situation": "Nearly one fault visit in four needs a second truck roll because the wrong engineer, part or time slot was booked. Each extra visit costs about $180, and customers wait an average of 4.2 days for a fix.",
+      "data_reality": "Fault codes are chosen by call agents in a hurry, engineers' closing notes are free text, and van stock is counted by hand once a month.",
+      "constraint": "The engineers' union agreement fixes how jobs are allocated, and any change to the dispatch rules needs its sign-off.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Chief Operating Officer",
+        "cares": "fewer repeat visits and faster fixes"
+      },
+      "ask": "Design fault prediction and job matching that cuts repeat truck rolls.",
+      "techniques": [
+        "optimization",
+        "nlp",
+        "forecasting"
+      ],
+      "interruption": "Hang on. Has anyone asked the union what they think?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Cutting repeat visits from one in four to one in eight saves how much a year, and what does it cost to get there?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "If the fault code a call agent picks is wrong a third of the time, what does your model actually predict from, and how do you know?"
+          },
+          {
+            "seat": "people",
+            "text": "The union fixed the allocation rules for a reason. What do you offer the engineers so they want this rather than tolerate it?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Which do you fix first, the booking, the parts or the skills match, and what will I see in the first 90 days?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Van stock is counted once a month. How can you promise the right part is on the van when you cannot see the van?"
+          },
+          {
+            "seat": "people",
+            "text": "Experienced engineers will lose the easy jobs if the model sends them only hard faults. How do you handle that fairness question?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tel-capacity-capex",
+      "domain": "telecom",
+      "company": "Skerrin Telecom",
+      "company_profile": "A mobile network operator with 9,800 cell sites, 7 million customers and a $600 million yearly capital budget.",
+      "situation": "Congestion complaints doubled in a year, yet planners pick which cell sites to upgrade from last year's traffic and loud regional managers. About 30% of last year's upgrades went to sites that never got busy.",
+      "data_reality": "Hourly traffic counters exist for every site, but 8% are missing after equipment swaps, new housing estates appear only in planning permits, and complaints are tagged by postcode, not by site.",
+      "constraint": "The capacity upgrade budget is frozen at $60 million a year for two years, so every misplaced upgrade crowds out a needed one.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Technology Officer",
+        "cares": "put scarce capital where customers will feel it"
+      },
+      "ask": "Design a site-level demand forecast and an upgrade plan for the frozen budget.",
+      "techniques": [
+        "forecasting",
+        "optimization"
+      ],
+      "interruption": "Stop. Why would your forecast beat my planners' twenty years?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If 30% of upgrades were wasted, that is $18 million a year. How much of it do you claim back, and how would I check?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Eight percent of the counters drop out after equipment swaps. How do you fill those gaps without inventing demand that is not there?"
+          },
+          {
+            "seat": "people",
+            "text": "Regional managers lobby hard for their sites today. How do you get them to accept a ranked list that says no to them?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Upgrades take nine months to land. How far ahead must the forecast be right, and what do I lose if it is wrong by a quarter?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you backtest the plan by picking last year's upgrades with your method and comparing where the traffic actually went?"
+          },
+          {
+            "seat": "people",
+            "text": "A rural town with few customers but no other coverage will lose out to a busy city site. Who decides that trade-off, and how?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tel-billing-complaints",
+      "domain": "telecom",
+      "company": "Brackwater Communications",
+      "company_profile": "A converged telecom provider with 2.9 million customers across mobile, broadband and TV, and 900 complaint handlers.",
+      "situation": "Billing complaints reaching the telecoms ombudsman rose 45% this year, and 70% of them were upheld against the company. Complaints sit an average of 11 days before anyone reads them properly.",
+      "data_reality": "Complaints arrive by email, web form, chat and letter into one queue with no categories; billing history is in an old system that call handlers can only see as screenshots.",
+      "constraint": "The regulator's complaint-handling audit starts in 12 weeks, and the board wants a visible improvement before then.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Chief Customer Officer",
+        "cares": "fewer complaints upheld and a clean audit"
+      },
+      "ask": "Design complaint triage and a billing-dispute agent that drafts fair resolutions.",
+      "techniques": [
+        "nlp",
+        "agents",
+        "risk_scoring"
+      ],
+      "interruption": "Wait. Are you letting a machine decide refunds?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Each upheld ombudsman case costs us a fee plus the refund. What does cutting the uphold rate from 70% to 40% save in a year?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Billing history is only visible as screenshots. How does the agent read it reliably, and how do you catch it when it misreads a charge?"
+          },
+          {
+            "seat": "people",
+            "text": "Complaint handlers are measured on cases closed per hour. Will this help them close fairly, or just faster, and how would you know?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What can you show the regulator in 12 weeks that proves we have changed, not just bought software?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you spot vulnerable customers in a complaint, like someone in debt or bereaved, and what does the system do differently for them?"
+          },
+          {
+            "seat": "people",
+            "text": "If the drafted resolution is fairer than what handlers used to offer, refunds go up. Who in finance have you told?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "hc-claim-denial-predict",
+      "domain": "healthcare",
+      "company": "Saltmere Health Group",
+      "company_profile": "A private hospital chain with 11 hospitals, 2,300 beds and $1.6 billion in yearly revenue.",
+      "situation": "Insurers deny 14% of claims on first submission, and the billing team wins back only half of them on appeal. Lost and delayed revenue from denials is close to $60 million a year.",
+      "data_reality": "Claims and remittance codes are structured, but the notes behind each claim are scanned or typed by 400 doctors in their own style, and every insurer uses its own denial codes.",
+      "constraint": "Clinical notes are free text in two languages, and patient data cannot leave the country under health privacy law.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "CFO",
+        "cares": "recover revenue without hiring more billing staff"
+      },
+      "ask": "Design a model that predicts a denial before submission and fixes the paperwork.",
+      "techniques": [
+        "risk_scoring",
+        "document_ai",
+        "nlp"
+      ],
+      "interruption": "Stop. Are you saying our doctors document badly?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you prevent a third of first-time denials, how much of the $60 million lands this year, and how much just arrives sooner?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Notes come in two languages and every insurer uses its own denial codes. How do you evaluate the model per insurer and per language?"
+          },
+          {
+            "seat": "people",
+            "text": "Fixing the paperwork means asking doctors for more documentation. How do you do that without them seeing billing as nagging?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Do I buy a denial-prediction product or build this, given the data cannot leave the country? What does each cost over three years?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Where does the language model run, who can see its prompts and logs, and how do you prove no patient data left the country?"
+          },
+          {
+            "seat": "people",
+            "text": "Where is the line between fixing paperwork and coding claims up to get paid more, and how does the system stay on the right side?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "hc-nurse-staffing",
+      "domain": "healthcare",
+      "company": "Fernwick Regional Hospital",
+      "company_profile": "A 900-bed teaching hospital with 3,200 nurses, an emergency department and 34 inpatient wards.",
+      "situation": "Wards are staffed to last year's average, so some shifts run four nurses short while others have one spare. Agency nurses cost $31 million last year, and nurse turnover has reached 19%.",
+      "data_reality": "Admissions and bed occupancy are recorded hourly, but patient acuity scores are entered late or not at all, and rosters live in a separate system with manual swaps on paper.",
+      "constraint": "The nurses' union contract requires rosters six weeks ahead, and nurses refuse to be moved between wards at short notice.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Chief Nursing Officer",
+        "cares": "safe staffing and keeping the nurses I have"
+      },
+      "ask": "Design a demand forecast and staffing plan the nurses will accept.",
+      "techniques": [
+        "forecasting",
+        "optimization"
+      ],
+      "interruption": "Hold on. My nurses are not chess pieces.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If agency spend falls by a third, that is about $10 million. What do you need from me to get there, and by when?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Acuity scores are entered late or not at all. How does the forecast know how sick the patients are, and how wrong can it be?"
+          },
+          {
+            "seat": "people",
+            "text": "Rosters are fixed six weeks out by contract. What does your plan do with the forecast inside that window, and what does the union get?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "How do you prove this is safer, not just cheaper, when the board asks me about patient falls and missed medications?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "A bad flu season or a major road crash changes admissions overnight. How does the forecast handle a shock it has never seen?"
+          },
+          {
+            "seat": "people",
+            "text": "Turnover is 19%. How does this plan make a nurse's week more predictable, so she stays rather than joining an agency?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "hc-outpatient-no-shows",
+      "domain": "healthcare",
+      "company": "Merrow Valley Clinics",
+      "company_profile": "A network of 26 outpatient clinics running 1.4 million appointments a year with 380 specialists.",
+      "situation": "Eighteen percent of patients miss their appointment, leaving about 250,000 slots empty a year while the waiting list for a specialist stretches to 14 weeks. Each empty slot costs roughly $140 in paid clinician time.",
+      "data_reality": "Appointment history is clean in the patient system, but phone numbers are out of date for one patient in six, and reminder texts are sent by a vendor that keeps no delivery records.",
+      "constraint": "There is no budget for a new scheduling system; everything must work inside the existing patient system for $200,000.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Operating Officer",
+        "cares": "fill empty slots and shorten the waiting list"
+      },
+      "ask": "Design no-show prediction with targeted reminders and smart overbooking.",
+      "techniques": [
+        "risk_scoring",
+        "optimization",
+        "personalization"
+      ],
+      "interruption": "Wait. You want to double-book sick people?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you fill half the empty slots, what does that do to the 14-week waiting list and to clinician cost per visit?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "When the model overbooks and everyone turns up, what happens in the clinic, and how often will that happen at the threshold you choose?"
+          },
+          {
+            "seat": "people",
+            "text": "Patients who miss appointments are often poorer, older or without transport. How do you stop the model making it harder for them to be seen?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Why spend $200,000 on prediction when a second reminder call to everyone might do most of the job?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "One phone number in six is wrong and the text vendor keeps no delivery records. How do you measure whether reminders even arrive?"
+          },
+          {
+            "seat": "people",
+            "text": "Specialists hate running late. How do you get them to accept overbooked clinics, and who decides how much overbooking each one tolerates?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "hc-radiology-triage",
+      "domain": "healthcare",
+      "company": "Calderbrook Imaging Network",
+      "company_profile": "A regional imaging network serving 4 hospitals, reading 310,000 scans a year with 42 radiologists.",
+      "situation": "The reporting backlog has grown to 9,000 scans, and urgent head CT scans wait up to 6 hours for a report because they sit in the same queue as routine ones. Two delayed bleed diagnoses reached the newspapers this year.",
+      "data_reality": "Images are stored in the imaging archive with good metadata, but past reports are free-text dictation, and the urgent flag set by referring doctors is ticked on 60% of requests.",
+      "constraint": "Any software that reads scans is a regulated medical device, so only certified models can touch clinical decisions.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Chief Medical Officer",
+        "cares": "no missed bleeds and a safe backlog"
+      },
+      "ask": "Design AI triage that moves the most urgent scans to the top of the queue.",
+      "techniques": [
+        "computer_vision",
+        "risk_scoring",
+        "nlp"
+      ],
+      "interruption": "Stop. Who is liable if the AI misses a bleed?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Do we buy a certified triage product or build one, given certification takes years? What would you sign in my place?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you test a vendor's bleed detector on our own scanners and patients before trusting its published accuracy?"
+          },
+          {
+            "seat": "people",
+            "text": "Radiologists may start trusting the queue order and read routine scans less carefully. How do you guard against that?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What does the board see in six months that tells them the newspaper risk has actually gone down?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The urgent flag is ticked on 60% of requests. What does your triage use instead, and what happens to a scan the model wrongly scores as routine?"
+          },
+          {
+            "seat": "people",
+            "text": "Referring doctors will notice their urgent requests no longer jump the queue. How do you bring them along?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "hc-discharge-summaries",
+      "domain": "healthcare",
+      "company": "Westerleigh University Hospitals",
+      "company_profile": "A university hospital group with 3 sites, 1,700 beds and 85,000 inpatient discharges a year.",
+      "situation": "Junior doctors spend up to two hours a shift writing discharge summaries, and 30% of patients ready to go home wait over four hours for one. Every delayed discharge blocks a bed the emergency department needs.",
+      "data_reality": "The electronic record holds medications and results in structured fields, but progress notes are free text copied forward day after day, so the same error can repeat for weeks.",
+      "constraint": "Winter bed pressure peaks in ten weeks, and the board wants discharges moving faster before then.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Chief Medical Information Officer",
+        "cares": "faster discharges without unsafe summaries"
+      },
+      "ask": "Design a drafting assistant that writes discharge summaries for doctors to check and sign.",
+      "techniques": [
+        "nlp",
+        "rag",
+        "agents"
+      ],
+      "interruption": "Hang on. Who signs a summary the machine wrote?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If summaries are ready two hours sooner, how many beds does that free on a winter day, and what is that worth to the emergency department?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Progress notes copy errors forward for weeks. How do you stop the draft repeating a stale medication, and how do you measure that?"
+          },
+          {
+            "seat": "people",
+            "text": "A tired junior doctor at 3 a.m. will sign whatever looks fine. How do you design for that doctor rather than an ideal one?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Ten weeks is short. What exactly is live by winter, on which wards, and what stays out of scope?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The summary goes to a family doctor who acts on it. What error rate is acceptable, and how will you audit drafts once live?"
+          },
+          {
+            "seat": "people",
+            "text": "Senior consultants say writing the summary is how juniors learn to think about a patient. How do you answer them?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ret-fresh-forecast-trust",
+      "domain": "retail",
+      "company": "Greenhollow Grocers",
+      "company_profile": "A regional grocery chain with 180 stores, 14,000 staff and $4.2 billion in yearly sales.",
+      "situation": "Some stores throw away 9% of their fresh produce while others run out of salad by noon. Fresh waste costs about $70 million a year, and empty shelves send shoppers to rivals.",
+      "data_reality": "Till data is clean by the hour, but waste is logged by hand at closing, stockouts are invisible in sales data, and weather and local events are never recorded.",
+      "constraint": "Today's forecasts are spreadsheets, and store managers override every order because they are blamed for empty shelves.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "COO",
+        "cares": "less waste and full shelves, with managers on side"
+      },
+      "ask": "Design fresh forecasting and replenishment that store managers will trust.",
+      "techniques": [
+        "forecasting",
+        "optimization"
+      ],
+      "interruption": "Stop. My managers know their stores better than any model.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If fresh waste drops from 9% to 6% in the worst stores, what is that in dollars, and what does it cost to run?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Stockouts are invisible in sales data, so the history understates demand. How does your forecast learn what shoppers wanted but could not buy?"
+          },
+          {
+            "seat": "people",
+            "text": "Managers are blamed for empty shelves, so they over-order. What changes in how they are measured so they can follow the forecast?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Would you start with all 180 stores or a pilot, and how do you prove the pilot result is not just a good month?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "What should the forecast do on a bank holiday heatwave it has never seen, and how fast can a manager correct it?"
+          },
+          {
+            "seat": "people",
+            "text": "When a manager overrides the system and is right, how does the system learn from her instead of fighting her?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ret-markdown-pricing",
+      "domain": "retail",
+      "company": "Velmora Apparel",
+      "company_profile": "A fashion retailer with 240 stores, an online shop and $1.3 billion in yearly sales.",
+      "situation": "End-of-season markdowns start late and go deep, so 32% of stock is sold at more than half off. Gross margin has fallen four points in two years while buyers still set markdowns by gut feel.",
+      "data_reality": "Sales by size and colour are clean online, but store stock counts drift from the system by up to 15%, and past markdowns were never recorded with the reason.",
+      "constraint": "The end-of-season sale starts in seven weeks, and the first markdown decisions must be made in four.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Chief Merchandising Officer",
+        "cares": "clear the season without giving margin away"
+      },
+      "ask": "Design a markdown optimization tool that tells buyers when and how deep to cut.",
+      "techniques": [
+        "optimization",
+        "forecasting"
+      ],
+      "interruption": "Wait. Are you replacing my buyers with an algorithm?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you recover two of the four margin points, what is that in dollars, and how much of it shows up this season?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Store stock drifts from the system by up to 15%. How does the markdown model avoid cutting prices on stock that is not really there?"
+          },
+          {
+            "seat": "people",
+            "text": "Buyers' reputations rest on their markdown calls. How do you present the tool so they use it to argue better, not feel replaced?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Four weeks to the first decisions: what will buyers have on their screens by then, and what is still manual?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Past markdowns have no recorded reason. How do you estimate how price changes demand when promotions, weather and stockouts are mixed together?"
+          },
+          {
+            "seat": "people",
+            "text": "Earlier, smaller markdowns can train shoppers to wait. How do you stop the tool teaching customers never to pay full price?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ret-loyalty-personalization",
+      "domain": "retail",
+      "company": "Hearthstead Home Stores",
+      "company_profile": "A home and garden retailer with 4 million loyalty members, 120 stores and $2 billion in sales.",
+      "situation": "The loyalty app sends the same weekly coupon to all 4 million members, and only 2% redeem it. Coupon costs have reached $45 million a year, and app uninstalls rose 20% after the last campaign.",
+      "data_reality": "Loyalty purchases are linked to members for 60% of sales; online browsing sits in a separate analytics tool, and product data uses two catalogue codes that do not match.",
+      "constraint": "Supplier funding for coupons is fixed at this year's level, so personalization must do more with the same $45 million.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Marketing Officer",
+        "cares": "more redemptions and fewer uninstalls for the same money"
+      },
+      "ask": "Design personalized offers and product recommendations for the loyalty app.",
+      "techniques": [
+        "personalization",
+        "recommendation"
+      ],
+      "interruption": "Hang on. What happens to the suppliers who fund coupons?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "With the same $45 million, how much extra sales do you promise, and how will we tell it apart from customers who would have bought anyway?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Product data uses two catalogue codes that do not match. How do you build recommendations on top of that, and what breaks first?"
+          },
+          {
+            "seat": "people",
+            "text": "Suppliers pay for coupons to promote their own brands. How do you keep them funding offers when the model decides who sees what?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Do I build this in-house or buy a personalization platform, and what does each cost me in year one and year three?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you run experiments on 4 million members without the test groups getting a worse experience for months?"
+          },
+          {
+            "seat": "people",
+            "text": "A member who just bought a cot gets baby offers for a year. Where is the line between helpful and creepy?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ret-self-checkout-shrink",
+      "domain": "retail",
+      "company": "Bramblecross Supermarkets",
+      "company_profile": "A supermarket chain with 310 stores, 2,800 self-checkout lanes and $6 billion in yearly sales.",
+      "situation": "Shrink at self-checkout has doubled in three years to 1.6% of self-checkout sales, about $40 million a year. Staff watch eight lanes each and cannot tell a mistake from a theft.",
+      "data_reality": "Each lane has an overhead camera and a scale, but footage is kept for 30 days and never labelled, and till logs record a weight mismatch without saying what happened next.",
+      "constraint": "Privacy law bans facial recognition in stores, and a wrongful accusation of theft is both a legal and a press risk.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Head of Loss Prevention",
+        "cares": "cut losses without accusing honest shoppers"
+      },
+      "ask": "Design camera-based checks that catch missed scans without identifying shoppers.",
+      "techniques": [
+        "computer_vision",
+        "anomaly_detection"
+      ],
+      "interruption": "Stop. What do my staff actually say to the shopper?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you halve self-checkout shrink, I save $20 million. What does the system cost per lane, and when does it pay back?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The footage has never been labelled. How do you get enough examples of missed scans to train and test, and who labels them?"
+          },
+          {
+            "seat": "people",
+            "text": "Most missed scans are honest mistakes. How should the lane respond so an honest shopper feels helped, not suspected?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Could you show me a version that also cuts friction for honest shoppers, so this is not purely a cost-cutting story?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you prove to a privacy regulator that the cameras track hands and items, not faces, and keep nothing they shouldn't?"
+          },
+          {
+            "seat": "people",
+            "text": "If the system intervenes more often in some neighbourhoods than others, how do you check that it is not biased against certain shoppers?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ret-dc-slotting",
+      "domain": "retail",
+      "company": "Pennacott Discount Stores",
+      "company_profile": "A discount retailer with 520 stores fed by 3 distribution centres and 1,900 warehouse staff.",
+      "situation": "Pickers walk up to 14 kilometres a shift because fast-moving products sit at the back of the warehouse. Pick rates have fallen 12% in two years, and 6% of store orders now ship late.",
+      "data_reality": "The warehouse system logs every pick with a timestamp, but product dimensions are missing for a third of items, and slot locations were last reviewed four years ago.",
+      "constraint": "There is no capital for robots or new racking this year; the whole fix must cost under $250,000.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "VP Supply Chain",
+        "cares": "faster picks and on-time stores with no capex"
+      },
+      "ask": "Design demand-based slotting and pick-path optimization for the three distribution centres.",
+      "techniques": [
+        "optimization",
+        "forecasting"
+      ],
+      "interruption": "Wait. How much stock do we move while still shipping?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If pick rates recover the 12% we lost, is that fewer agency temps or more stores served from the same buildings, and which do you recommend?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "A third of items have no dimensions. How do you slot products when you do not know whether they fit the shelf?"
+          },
+          {
+            "seat": "people",
+            "text": "Re-slotting means pickers lose the layout they know by heart. How do you manage the first two weeks when errors go up?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Fast movers change with the seasons. How often would you re-slot, and what does each re-slot cost in labour and disruption?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you simulate the new layout on last year's pick logs before moving a single pallet, and what result would convince you?"
+          },
+          {
+            "seat": "people",
+            "text": "Pickers are paid partly on pick rate. If the new layout favours some aisles, how do you keep the bonus scheme fair?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ins-motor-photo-claims",
+      "domain": "insurance",
+      "company": "Harbourline Motor Insurance",
+      "company_profile": "A motor insurer with 2.2 million policies, 310,000 claims a year and 450 claims handlers and surveyors.",
+      "situation": "A simple bodywork claim takes 23 days to settle because a surveyor must inspect the car in person, and customer complaints have doubled. The fraud team believes 5% of claims are inflated or staged but checks only a handful.",
+      "data_reality": "Customers already upload photos, but half are dark, blurred or taken too close; repair invoices arrive as PDFs from 1,200 garages, and past fraud outcomes sit in investigators' spreadsheets.",
+      "constraint": "The regulator wants every claim decision explainable to the customer, and surveyors fear the system will cost them their jobs.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Head of Claims",
+        "cares": "settle honest claims fast and stop the fraud"
+      },
+      "ask": "Design photo-based damage assessment and fraud triage for motor claims.",
+      "techniques": [
+        "computer_vision",
+        "risk_scoring",
+        "anomaly_detection"
+      ],
+      "interruption": "Hang on. How do I explain a photo score to the regulator?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If settlement drops from 23 days to 5 for simple claims, what does that save in hire-car and handling costs per claim?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Half the photos are dark, blurred or too close. What does the system do with a bad photo, and how do you measure its accuracy on those?"
+          },
+          {
+            "seat": "people",
+            "text": "Surveyors fear for their jobs. What is their role in your design, and how do you tell them before the rumour mill does?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Fraud triage only pays if investigators act on it. How many referrals a week can they handle, and what hit rate makes it worth it?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Fraudsters will learn what the photo model accepts. How do you detect edited or reused images, and how fast can you adapt?"
+          },
+          {
+            "seat": "people",
+            "text": "When a customer is flagged for fraud review, what do they hear, and how do you avoid treating an honest customer like a suspect?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ins-commercial-submissions",
+      "domain": "insurance",
+      "company": "Stonemarsh Commercial Insurance",
+      "company_profile": "A commercial property insurer writing $900 million in premium through 1,500 brokers, with 120 underwriters.",
+      "situation": "Brokers email submissions as PDFs, spreadsheets and photos, and it takes five working days to send a quote. Rivals quote in one day, and the win rate on new business has fallen from 22% to 14%.",
+      "data_reality": "Schedules of property values come in hundreds of spreadsheet layouts, building details are often missing, and underwriters retype everything into the rating system by hand.",
+      "constraint": "The January renewal season starts in 12 weeks, when submission volume triples and the backlog will get worse.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Chief Underwriting Officer",
+        "cares": "quote faster without writing bad risks"
+      },
+      "ask": "Design submission intake that extracts, checks and prioritizes broker submissions for underwriters.",
+      "techniques": [
+        "document_ai",
+        "nlp",
+        "risk_scoring"
+      ],
+      "interruption": "Stop. Faster quotes on bad risks just lose money faster.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If quotes go out in one day, how much of the lost win rate comes back, and is that business we actually want?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Property schedules come in hundreds of layouts. How do you test extraction across them, and what accuracy is good enough to skip retyping?"
+          },
+          {
+            "seat": "people",
+            "text": "Underwriters trust their own reading of a submission. How do you get them to rely on extracted data without checking every line?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "With renewal season in 12 weeks, what is the smallest version that helps in January, and what waits until spring?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Building details are often missing. Does the system go back to the broker, fill gaps from public data, or flag it, and who decides?"
+          },
+          {
+            "seat": "people",
+            "text": "Brokers decide where to send business. How do you make their experience better, not just ours, so they send us the good risks first?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ins-home-flood-risk",
+      "domain": "insurance",
+      "company": "Fenmoor Home Insurance",
+      "company_profile": "A home insurer covering 1.3 million households, with $780 million in yearly premium and 9 regional offices.",
+      "situation": "Flood claims have tripled in five years to $140 million, yet flood pricing still uses postcode bands set a decade ago. Some homes on high ground pay too much while riverside homes pay too little.",
+      "data_reality": "Claims history is clean, but property addresses are matched to locations for only 80% of policies, public flood maps are coarse, and few customers have recorded flood defences.",
+      "constraint": "The regulator forbids pulling cover from flood-prone areas, and every price rise must be explainable to the household.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Chief Actuary",
+        "cares": "price flood risk fairly without abandoning customers"
+      },
+      "ask": "Design property-level flood risk scoring and a fair pricing and mitigation approach.",
+      "techniques": [
+        "risk_scoring",
+        "computer_vision",
+        "forecasting"
+      ],
+      "interruption": "Wait. Can we even charge riverside homes what they really cost?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you reprice at property level, how much premium moves, who pays more, and what does that do to the $140 million claims problem?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "One address in five is not matched to a location. How do you score those homes without quietly charging them the worst case?"
+          },
+          {
+            "seat": "people",
+            "text": "A retired couple's premium triples because of a model. How do you explain that to them, and what can they do to bring it down?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should we pay for flood doors and defences for some customers instead of only raising prices, and what do the numbers look like for one street?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Using aerial images to spot defences and floor heights sounds good. How accurate is that, and how would you validate it on the ground?"
+          },
+          {
+            "seat": "people",
+            "text": "Pricing flood risk properly can make some towns uninsurable in practice. Who in government or industry should you talk to before launch?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ins-subrogation-recovery",
+      "domain": "insurance",
+      "company": "Copperleigh Mutual",
+      "company_profile": "A general insurer with 1.9 million motor and home policies and $2.4 billion in yearly premium.",
+      "situation": "When another party is at fault, the insurer can recover its payout, yet the six-person recovery team pursues only claims that handlers remember to flag. An internal audit estimates $38 million a year in missed recoveries.",
+      "data_reality": "Who was at fault is buried in claim notes, police reports and customer statements, mostly free text, and the recovery team tracks its cases in a shared spreadsheet.",
+      "constraint": "There is a hiring freeze, so the same six people must handle any extra recovery cases the model finds.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Financial Officer",
+        "cares": "recover money we are owed without new hires"
+      },
+      "ask": "Design a model that reads claim files and flags recoverable claims by value.",
+      "techniques": [
+        "nlp",
+        "risk_scoring",
+        "document_ai"
+      ],
+      "interruption": "Hold on. Can six people chase everything your model finds?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Of the $38 million missed, how much can six people realistically recover in year one, and how do you rank which cases they chase?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Fault is buried in free-text police reports and statements. How do you measure whether the model reads fault correctly before anyone acts on it?"
+          },
+          {
+            "seat": "people",
+            "text": "Claims handlers never flagged these cases. How do you change their habits without making them feel the audit was their fault?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should we hand low-value recoveries to a collection agency on commission instead of building this, and where would you draw the line?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Recovery claims have legal time limits. How does the system make sure no high-value claim runs out of time while waiting in a queue?"
+          },
+          {
+            "seat": "people",
+            "text": "Many at-fault parties are other insurers we also work with. How do you avoid souring those relationships when recoveries suddenly triple?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ins-life-bereavement-claims",
+      "domain": "insurance",
+      "company": "Evenford Life Assurance",
+      "company_profile": "A life insurer with 3 million policyholders, 28,000 death claims a year and an outsourced contact centre.",
+      "situation": "Bereaved families call an average of seven times per claim to ask what is missing, and a death claim takes 41 days to pay. Complaints about insensitive handling have risen 60% in a year.",
+      "data_reality": "Policy records sit in three administration systems from past acquisitions, death certificates and probate papers arrive by post and are scanned, and call notes are short free text.",
+      "constraint": "The outsourced contact centre is paid per call, so the vendor loses revenue if families need to call less.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Chief Customer Officer",
+        "cares": "kinder, faster claims for grieving families"
+      },
+      "ask": "Design a claims assistant that tells families exactly what is missing and why.",
+      "techniques": [
+        "agents",
+        "document_ai",
+        "rag"
+      ],
+      "interruption": "Wait. Grieving families do not want to talk to a bot.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If families call twice instead of seven times, what does that save, and what does it cost to renegotiate the per-call contract?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Policies live in three systems from past acquisitions. How does the assistant know which documents a claim really needs, and what happens when the systems disagree?"
+          },
+          {
+            "seat": "people",
+            "text": "A grieving widow should never feel processed by a machine. Where do you put a human, and how does the hand-off work?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "The vendor profits from every repeat call. How do you bring them on side instead of fighting them, and what would you offer?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Scanned death certificates come from many countries and decades. How do you test the document reader, and what error rate can you accept?"
+          },
+          {
+            "seat": "people",
+            "text": "Some claims involve suspected fraud or family disputes over the payout. How does the assistant stay honest without revealing what it shouldn't?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mfg-pdm-false-alarms",
+      "domain": "manufacturing",
+      "company": "Ironvale Packaging",
+      "company_profile": "A packaging manufacturer running 3 plants, 64 production lines and 1,100 staff, with $850 million in yearly revenue.",
+      "situation": "The predictive-maintenance pilot raised 340 alerts in six months, and only 21 were real faults, so technicians now ignore it. Meanwhile unplanned downtime still costs about 900 hours a year.",
+      "data_reality": "Vibration and temperature sensors cover 40% of critical machines and drop out for hours at a time; maintenance records are free-text work orders with no consistent failure codes.",
+      "constraint": "Sensor data is patchy, and one hour of downtime on the main line costs more than the whole pilot did.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "VP Operations",
+        "cares": "fewer breakdowns and alerts technicians actually act on"
+      },
+      "ask": "Design a predictive-maintenance system that technicians will trust and act on.",
+      "techniques": [
+        "anomaly_detection",
+        "forecasting",
+        "nlp"
+      ],
+      "interruption": "Stop. Why would this version be any different?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If one hour of downtime costs more than the pilot, what is the cost of a false alarm versus a missed failure, and where do you set the threshold?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Only 21 of 340 alerts were real. How will you measure precision on the next version, and what number would earn the technicians' trust?"
+          },
+          {
+            "seat": "people",
+            "text": "Technicians have already been burned once. How do you bring them into designing the alerts so they own the result?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Sensors cover only 40% of critical machines. Do I buy more sensors first or fix the model, and what is the return on each?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Work orders have no consistent failure codes. How do you turn free-text notes into labels you can train on, and how do you check them?"
+          },
+          {
+            "seat": "people",
+            "text": "When the system is right and a technician ignored it, what happens next: blame, retraining or a design change?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mfg-weld-visual-inspection",
+      "domain": "manufacturing",
+      "company": "Brennick Axle Works",
+      "company_profile": "An automotive supplier making 2.6 million axle housings a year across 2 plants with 800 staff.",
+      "situation": "Two batches of faulty welds reached the car maker this year, costing $4.5 million in recalls and penalties. Inspectors check one part in fifty by eye, and porosity defects are hard to see.",
+      "data_reality": "Weld robots log current and voltage for every seam, but defect records list only the batch, not the part, and there are fewer than 300 photos of real defects.",
+      "constraint": "The car maker's quality audit is in ten weeks, and a third escaped defect would cost the contract.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Head of Quality",
+        "cares": "no more escapes before the customer audit"
+      },
+      "ask": "Design inline camera inspection and weld-signal monitoring that catch defects before shipping.",
+      "techniques": [
+        "computer_vision",
+        "anomaly_detection"
+      ],
+      "interruption": "Wait. Can you really train a camera on 300 photos?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "What does the car maker need to see at the audit in ten weeks, and does your plan give them that or only a promise?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "You have fewer than 300 defect photos. How do you build and test a detector that rarely sees what it is meant to catch?"
+          },
+          {
+            "seat": "people",
+            "text": "Inspectors will worry the cameras replace them. What is their job after this goes live, and how do you tell them?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Inline cameras on every line cost money. Why not just inspect one part in ten by eye until the audit is over?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "When the camera and the weld signal disagree about a part, which one wins, and what does the line do with that part?"
+          },
+          {
+            "seat": "people",
+            "text": "If the system stops the line too often, supervisors will switch it off. How do you set it so they leave it on?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mfg-sop-forecast-bias",
+      "domain": "manufacturing",
+      "company": "Halverton Appliances",
+      "company_profile": "A home appliance maker with 4 factories, 6,500 staff and $2.8 billion in yearly sales across 30 countries.",
+      "situation": "Sales teams inflate their forecasts to secure stock, so factories build 18% more than sells. Finished-goods inventory has reached $410 million, yet the best-selling models still run out every spring.",
+      "data_reality": "Shipments to retailers are clean, but true sell-through data arrives from only half the retailers, weeks late, and promotions are planned in slide decks, not in any system.",
+      "constraint": "Regional sales directors are paid bonuses against their own forecasts and run the monthly planning meeting.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Chief Financial Officer",
+        "cares": "release cash from inventory without losing sales"
+      },
+      "ask": "Design a statistical demand forecast that the planning meeting uses as its baseline.",
+      "techniques": [
+        "forecasting",
+        "anomaly_detection"
+      ],
+      "interruption": "Hang on. Sales will just say your forecast is wrong.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you cut forecast bias from 18% to 5%, how much of the $410 million comes back as cash, and over how many quarters?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Sell-through arrives from half the retailers, weeks late. How do you forecast real demand from that, and how do you report your own accuracy?"
+          },
+          {
+            "seat": "people",
+            "text": "Sales directors are paid on their own forecasts. What do you change in the bonus scheme, and who has to agree to it?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Who should own the final number in the planning meeting, finance, sales or supply chain, and what happens when they disagree?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Promotions live in slide decks. How does the model know a promotion is coming, and what is your forecast error with and without that?"
+          },
+          {
+            "seat": "people",
+            "text": "Planners will be caught between the model and powerful sales directors. How do you protect a planner who backs the model and is right?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mfg-furnace-energy",
+      "domain": "manufacturing",
+      "company": "Dunmere Glassworks",
+      "company_profile": "A glass container maker with 2 plants, 9 furnaces and 700 staff, spending $95 million a year on gas and power.",
+      "situation": "Energy is now 30% of production cost, and furnace operators run hotter than needed to avoid defects. Engineers estimate 8% of gas is wasted, about $6 million a year at current prices.",
+      "data_reality": "Furnace temperatures and gas flow are logged every minute, but glass quality is checked by hand hourly, and the two logs use different clocks that drift apart.",
+      "constraint": "The energy contract renews in four months at prices about 40% higher, so savings must show before then.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Plant Director",
+        "cares": "cut gas use without more defective bottles"
+      },
+      "ask": "Design a furnace setpoint advisor that saves energy without raising the defect rate.",
+      "techniques": [
+        "optimization",
+        "anomaly_detection",
+        "forecasting"
+      ],
+      "interruption": "Stop. Who gets blamed when a batch comes out cloudy?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "With prices rising 40% in four months, what is the saving worth next year, and what do you need from me to start now?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Quality is checked by hand once an hour on a different clock. How do you link setpoints to defects, and how sure can you be?"
+          },
+          {
+            "seat": "people",
+            "text": "Operators run hot because a defect is their fault. What changes so they feel safe following a cooler setpoint the advisor suggests?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should the advisor suggest setpoints or control the furnace directly, and what risk am I signing up to with each?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "A furnace is slow to respond and expensive to upset. How do you test new setpoints safely without risking a whole day's output?"
+          },
+          {
+            "seat": "people",
+            "text": "Your best operator has 30 years of feel for these furnaces. How do you capture what she knows rather than overrule it?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mfg-mro-work-instructions",
+      "domain": "manufacturing",
+      "company": "Skyhaven Aero Services",
+      "company_profile": "An aircraft maintenance company servicing 140 regional jets a year in 3 hangars with 650 engineers.",
+      "situation": "A heavy check takes 31 days against a target of 24, and engineers lose about 90 minutes a shift searching manuals and old task cards. A quarter of the most experienced engineers retire within five years.",
+      "data_reality": "Maintenance manuals are 40,000 pages of PDFs revised every quarter, past task cards are scanned with handwritten notes, and tips from senior engineers exist only in their heads.",
+      "constraint": "Aviation rules require every repair step to follow the current approved manual revision, with a full audit trail.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Director of Maintenance",
+        "cares": "shorter checks with zero safety findings"
+      },
+      "ask": "Design a search and guidance assistant that answers engineers from the approved manuals.",
+      "techniques": [
+        "rag",
+        "agents",
+        "document_ai"
+      ],
+      "interruption": "Hang on. What if it quotes last quarter's manual?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If each check drops from 31 to 26 days, how many more aircraft can we service a year, and what is that worth in revenue?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Manuals are revised every quarter. How does the assistant guarantee it only cites the current revision, and how do you test that guarantee?"
+          },
+          {
+            "seat": "people",
+            "text": "Senior engineers' tips are not approved content. How do you capture what they know without putting unapproved advice in front of a junior?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What would the aviation authority's inspector need to see before accepting this in the hangar, and who signs it off here?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Engineers work in noisy hangars with gloves on. What does the assistant look like on the floor, and how fast must it answer?"
+          },
+          {
+            "seat": "people",
+            "text": "If an engineer follows the assistant and something goes wrong, who is accountable, and how does that change how engineers use it?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "en-net-load-forecast",
+      "domain": "energy",
+      "company": "Corriemoor Power",
+      "company_profile": "A regional electricity distributor serving 2.1 million customers, with 340,000 rooftop solar systems and a 5,200 MW peak.",
+      "situation": "Rooftop solar has made net load swing hard, and day-ahead forecasts now miss the evening peak by up to 11%. Last summer the control room bought $28 million of emergency reserve it may not have needed.",
+      "data_reality": "Substation meters report every five minutes, but rooftop solar output is invisible behind customer meters, and weather forecasts come from one provider at coarse resolution.",
+      "constraint": "Summer peak season starts in nine weeks, and the control room will not switch forecasts mid-season.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "Grid Operations Director",
+        "cares": "keep the lights on without overpaying for reserve"
+      },
+      "ask": "Design a net-load forecast that sees rooftop solar and sizes reserve for the evening peak.",
+      "techniques": [
+        "forecasting",
+        "optimization"
+      ],
+      "interruption": "Stop. A blackout costs more than any reserve I overbuy.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If the evening-peak error halves, how much of the $28 million in reserve do I stop buying, and what risk do I take on?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Rooftop solar is invisible behind the meter. How do you estimate it, and how will you show the control room where your forecast is weakest?"
+          },
+          {
+            "seat": "people",
+            "text": "Control room engineers trust the forecast they know. How do you run yours beside theirs so they choose to switch rather than being told?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Nine weeks to summer: what runs in shadow mode, what goes live, and who decides when the new forecast takes over?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "On a cloudy day after a heatwave, the forecast will be most wrong exactly when it matters. How do you give the control room an honest uncertainty band?"
+          },
+          {
+            "seat": "people",
+            "text": "If the new forecast leads to less reserve and a near miss follows, who answers to the regulator, and how do you protect that decision?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "en-wildfire-vegetation",
+      "domain": "energy",
+      "company": "Highcrest Electric",
+      "company_profile": "An electricity utility with 48,000 km of overhead lines across forest and farmland, serving 1.4 million customers.",
+      "situation": "Tree contact with power lines started 14 fires in three years, and the utility spends $210 million a year trimming vegetation on a fixed four-year cycle, whether the trees need it or not.",
+      "data_reality": "Drones and patrol helicopters capture images of every line each year, but nobody has labelled them, tree species data is a decade old, and outage records just say tree.",
+      "constraint": "The wildfire safety regulator must approve any change to the trimming cycle and can fine the utility for every missed span.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "VP Asset Management",
+        "cares": "fewer fire starts for the same trimming budget"
+      },
+      "ask": "Design image-based vegetation risk scoring and a risk-ranked trimming plan.",
+      "techniques": [
+        "computer_vision",
+        "risk_scoring",
+        "optimization"
+      ],
+      "interruption": "Wait. The regulator signed off the four-year cycle, not you.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If you move trimming from a fixed cycle to risk-ranked, what share of the $210 million moves, and how many fire starts do you expect to prevent?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The images have never been labelled. How do you get trustworthy labels across forest types, and how do you test the model in areas it has never seen?"
+          },
+          {
+            "seat": "people",
+            "text": "What evidence does the regulator need before approving a change to the cycle, and how do you run the transition without leaving any span uncovered?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "If a fire starts in a span your model ranked low, what is my legal exposure, and how does the plan protect me?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Trees grow fast after wet years. How often must the risk scores be refreshed, and what does a full re-score cost per year?"
+          },
+          {
+            "seat": "people",
+            "text": "Contract trimming crews are paid per span on the fixed cycle. How do you change their work and pay without losing them to other utilities?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "en-meter-theft",
+      "domain": "energy",
+      "company": "Lanthorn Energy Supply",
+      "company_profile": "An electricity distributor and retailer with 3.6 million smart meters and $4 billion in yearly revenue.",
+      "situation": "Electricity theft and meter tampering cost an estimated $75 million a year, and inspectors visit 20,000 homes a year at random, finding tampering in only 3% of visits.",
+      "data_reality": "Smart meters report half-hourly, but 7% go silent for days, tamper alarms fire constantly on old meter models, and inspection results are typed into a separate field system.",
+      "constraint": "Disconnecting a vulnerable household is front-page news, and the minister has asked the company to show compassion on energy debt.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Commercial Director",
+        "cares": "stop theft without becoming the villain in the news"
+      },
+      "ask": "Design anomaly detection that targets inspections at likely tampering and flags vulnerable homes.",
+      "techniques": [
+        "anomaly_detection",
+        "risk_scoring"
+      ],
+      "interruption": "Hold on. Half these homes are just poor, not criminals.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If inspections find tampering in 15% of visits instead of 3%, what do we recover per year, and what does the programme cost?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Low usage can mean theft, an empty home or a frugal pensioner. How does the model tell them apart, and how do you measure false accusations?"
+          },
+          {
+            "seat": "people",
+            "text": "When an inspector finds a struggling family has bypassed the meter, what should happen next, and who decided that policy?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Some theft is cannabis farms and organized gangs, not households. Should we prioritize those, and what is that worth?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Tamper alarms fire constantly on old meters. How do you separate real tampering from noisy hardware, and what do you do about the silent 7%?"
+          },
+          {
+            "seat": "people",
+            "text": "How would you brief the minister's office on this programme before a journalist does, and what would you promise them?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "en-storm-restoration",
+      "domain": "energy",
+      "company": "Pinecliff Power Distribution",
+      "company_profile": "A power distributor with 1.8 million customers, 1,200 line workers and 60 depots across a storm-prone coast.",
+      "situation": "After big storms, restoring power takes up to four days because crews are sent where calls are loudest, not where damage is worst. Each storm costs about $25 million, a third of it in idle contractor crews.",
+      "data_reality": "The outage system knows which customers are off from smart meters, but damage reports come from crews by phone, and storm-damage history is in PDF post-incident reports.",
+      "constraint": "Contractor crews from other utilities cost $9,000 a day each, and the storm budget is already overspent this year.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Operating Officer",
+        "cares": "restore power faster for less money"
+      },
+      "ask": "Design storm damage prediction and crew dispatch that restores the most customers soonest.",
+      "techniques": [
+        "forecasting",
+        "optimization"
+      ],
+      "interruption": "Stop. Hospitals come first, whatever your model says.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If idle contractor time drops by half, what does a typical storm cost, and how many contractor crews would you call in next time?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Damage history lives in PDF reports and phone calls. How do you build a damage forecast from that, and how do you test it before the next storm?"
+          },
+          {
+            "seat": "people",
+            "text": "Customers judge us by when their own lights come back. How do you explain a plan that restores a big feeder before their street?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should we decide how many contractor crews to book before the storm lands, and what does guessing wrong cost in each direction?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "On storm night the phones and data links may be down. What does the dispatch tool do when it is offline?"
+          },
+          {
+            "seat": "people",
+            "text": "Depot supervisors know their roads and their crews. How do you get them to trust a plan built in head office on the worst night of the year?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "en-water-leakage",
+      "domain": "energy",
+      "company": "Brookhallow Water",
+      "company_profile": "A water utility supplying 1.2 million people through 9,000 km of pipes, with 1,100 staff.",
+      "situation": "Twenty-eight percent of treated water leaks away before it reaches a tap, and the regulator's leakage target is 20% within three years. Crews mostly find leaks when a road floods or a customer calls.",
+      "data_reality": "District meters log flow every 15 minutes, but a fifth are faulty, pipe records from the 1970s are missing materials, and pressure data sits in a separate control system.",
+      "constraint": "There is only $1.5 million for sensors and analytics across the whole network, about $170 per kilometre of pipe.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Head of Network Operations",
+        "cares": "hit the leakage target without digging up every street"
+      },
+      "ask": "Design leak detection and a ranked repair plan that fits the sensor budget.",
+      "techniques": [
+        "anomaly_detection",
+        "optimization",
+        "forecasting"
+      ],
+      "interruption": "Wait. Where exactly do the first hundred sensors go?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "What is each point of leakage worth in treated water and money a year, and how many points does the $1.5 million buy back?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "A fifth of district meters are faulty. How do you tell a real leak from a broken meter, and how many false digs can crews afford?"
+          },
+          {
+            "seat": "people",
+            "text": "Repair crews are used to chasing bursts that customers report. How do you get them to dig where a model says there is a quiet leak?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "If we miss the 20% target, what is the penalty, and why is your plan cheaper than simply paying it?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Pipe records from the 1970s are missing materials. How does the model rank pipe risk without knowing what most pipes are made of?"
+          },
+          {
+            "seat": "people",
+            "text": "Digging up streets annoys residents and councils. How do you plan repairs so a neighbourhood is disrupted once, not five times?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pub-benefit-claims-backlog",
+      "domain": "public_sector",
+      "company": "Northmarch Benefits Agency",
+      "company_profile": "A national benefits agency paying disability and family support to 2.8 million people, with 9,000 staff.",
+      "situation": "The backlog of new disability claims has reached 120,000, and applicants wait an average of 22 weeks for a decision. Some lose their homes while they wait, and every case ends up in a member of parliament's inbox.",
+      "data_reality": "Claims arrive as long forms with medical evidence in PDFs and photos, case notes are free text, and the case system cannot show which claims are urgent.",
+      "constraint": "A previous automated fraud flag was scrapped after a public scandal, and ministers will not survive another one.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Permanent Secretary",
+        "cares": "clear the backlog without another algorithm scandal"
+      },
+      "ask": "Design AI support that summarizes evidence and prioritizes urgent claims for caseworkers.",
+      "techniques": [
+        "document_ai",
+        "nlp",
+        "risk_scoring"
+      ],
+      "interruption": "Stop. Did you read what happened to the last algorithm?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If caseworkers decide 30% faster, when does the 120,000 backlog clear, and what does that cost compared with hiring temporary staff?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you test that the evidence summaries never drop a medical fact a caseworker needs, and who checks the summaries once live?"
+          },
+          {
+            "seat": "people",
+            "text": "After the last scandal, how do you involve disability charities and the staff union before launch rather than after the headlines?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What would you put in front of the minister to approve this, and what evidence would make you recommend we stop it?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Urgency signals like eviction or no income may be buried in free text. How do you catch them, and what is your miss rate?"
+          },
+          {
+            "seat": "people",
+            "text": "If prioritization helps some claimants faster, others wait longer. How do you make that trade-off visible and fair?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pub-tax-audit-selection",
+      "domain": "public_sector",
+      "company": "Calvany Revenue Service",
+      "company_profile": "A national tax authority collecting $60 billion a year from 4 million taxpayers, with 1,200 auditors.",
+      "situation": "Auditors open 35,000 small-business audits a year, chosen by fixed rules and local judgement, and only 28% find any extra tax. Meanwhile the estimated small-business tax gap is $3.4 billion.",
+      "data_reality": "Tax returns are structured, but bank and property data arrive from other agencies in different formats, and audit results are recorded inconsistently across 11 regional offices.",
+      "constraint": "Audit selection must be explainable in court, and the law forbids using protected characteristics or their close proxies.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Director of Compliance",
+        "cares": "more tax recovered per audit, every selection defensible"
+      },
+      "ask": "Design risk-based audit selection that finds more of the tax gap.",
+      "techniques": [
+        "risk_scoring",
+        "anomaly_detection"
+      ],
+      "interruption": "Hang on. Would a judge accept your reason for auditing me?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If the hit rate rises from 28% to 45%, how much extra tax does that bring in, and what does each audit cost us?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Past audits were chosen by rules, so the data only shows taxpayers we already suspected. How do you correct for that bias?"
+          },
+          {
+            "seat": "people",
+            "text": "How do you check the model is not using postcode or industry as a stand-in for ethnicity, and who reviews that check?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should some audit capacity stay random so we keep learning, and how much yield am I giving up to do that?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Eleven regional offices record audit results differently. How do you turn that into labels you trust, and how long will it take?"
+          },
+          {
+            "seat": "people",
+            "text": "Experienced auditors pride themselves on spotting cases. How do you combine their judgement with the model's ranking without either side winning by default?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pub-planning-permits",
+      "domain": "public_sector",
+      "company": "Marrowfield City Council",
+      "company_profile": "A city council serving 650,000 residents, handling 9,000 planning applications a year with 45 planning officers.",
+      "situation": "Planning decisions take 26 weeks on average, and 40% of applications are returned at least once for missing documents. The city is 4,000 homes behind its housing target, and builders blame the planning office.",
+      "data_reality": "Applications arrive as PDFs and drawings through a portal, local planning policies run to 1,100 pages, and past decisions are scanned letters with the reasons in free text.",
+      "constraint": "A new national law requires a decision within eight weeks from April, five months away, or fees must be refunded.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "City Manager",
+        "cares": "decisions inside eight weeks without weaker scrutiny"
+      },
+      "ask": "Design a validation and policy-check agent that prepares applications for planning officers.",
+      "techniques": [
+        "document_ai",
+        "rag",
+        "agents"
+      ],
+      "interruption": "Wait. Who decides an application, the officer or the agent?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If returns for missing documents drop from 40% to 10%, how many weeks come off the average, and is that enough to hit eight?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Local policy runs to 1,100 pages and changes after every review. How does the agent cite the right paragraph, and how do you test that?"
+          },
+          {
+            "seat": "people",
+            "text": "Residents who object to a development will say a machine approved it. How do you keep public trust in the decisions?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What fee refunds are we exposed to in the first year if we miss the eight-week deadline, and how does your plan cut that?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Drawings and site plans are images, not text. What can the agent really check in them, and what must stay with officers?"
+          },
+          {
+            "seat": "people",
+            "text": "Planning officers are proud of their judgement and stretched thin. How do you make the agent feel like a junior colleague, not a monitor?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pub-road-defects-cv",
+      "domain": "public_sector",
+      "company": "Dunholt County Council",
+      "company_profile": "A county council maintaining 7,500 km of roads for 800,000 residents, with a $48 million highways budget.",
+      "situation": "Pothole claims from drivers cost $3 million a year, and inspectors drive each road only once or twice a year. Residents report 26,000 defects a year, many of them duplicates of the same hole.",
+      "data_reality": "Refuse lorries already carry dashcams that film every street weekly, but the footage is deleted after a week, and residents' defect reports have rough locations and blurry photos.",
+      "constraint": "The highways budget was cut 15% this year, so any new tool must pay for itself in repairs and claims avoided.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Director of Highways",
+        "cares": "fix the worst roads first and cut claims"
+      },
+      "ask": "Design camera-based road defect detection and a repair plan ranked by risk.",
+      "techniques": [
+        "computer_vision",
+        "optimization",
+        "forecasting"
+      ],
+      "interruption": "Stop. Do residents get filmed every time a lorry passes?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "With a 15% cut, what does this cost in year one, and how much of the $3 million in claims does it avoid?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Dashcams on refuse lorries vary in angle, light and weather. How do you measure detection accuracy across those conditions before trusting the rankings?"
+          },
+          {
+            "seat": "people",
+            "text": "Councillors want their own wards' roads fixed first. How do you keep the ranked plan from being overridden in every committee meeting?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Does finding more defects mean we owe repairs we cannot afford, and how do you handle the legal duty that creates?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The footage shows faces and number plates. How do you blur, store and delete it so the privacy officer signs off?"
+          },
+          {
+            "seat": "people",
+            "text": "Road inspectors fear the lorries will replace them. What is their job once the cameras find the defects?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pub-ambulance-demand",
+      "domain": "public_sector",
+      "company": "Harrowmere Ambulance Service",
+      "company_profile": "A regional ambulance service answering 900,000 emergency calls a year with 320 ambulances from 44 stations.",
+      "situation": "Response times for the most serious calls average 11 minutes against a 7-minute target, partly because ambulances wait outside emergency departments for up to three hours to hand over patients.",
+      "data_reality": "Every call and vehicle location is logged by the second, but handover delays are recorded by hand, and hospital bed data arrives in a daily email.",
+      "constraint": "Station closures are politically toxic, and the union opposes moving crews to street-corner standby posts.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Director of Operations",
+        "cares": "reach serious calls faster with the same fleet"
+      },
+      "ask": "Design demand forecasting and dynamic ambulance positioning across the region.",
+      "techniques": [
+        "forecasting",
+        "optimization"
+      ],
+      "interruption": "Hang on. You cannot forecast a heart attack.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If positioning saves 90 seconds on serious calls, what is that worth in outcomes, and how would I show it to the board?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Handover delays are recorded by hand and bed data comes in a daily email. How do you plan around delays you cannot see in time?"
+          },
+          {
+            "seat": "people",
+            "text": "Crews hate waiting on street corners between calls. What does your plan give them, and how do you negotiate it with the union?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Would the money be better spent fixing hospital handovers than moving ambulances, and how would you split the effort?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "When a big incident pulls ten ambulances to one place, how fast does the positioning plan rebalance, and how do you test that?"
+          },
+          {
+            "seat": "people",
+            "text": "Rural areas may get slower cover if ambulances shift to busy towns. Who decides that trade-off, and how is it made public?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mod-pricing-rules-extraction",
+      "domain": "modernization",
+      "company": "Cardenby Freight",
+      "company_profile": "A road and rail logistics firm moving 40,000 shipments a day for 12,000 business customers, with $2.1 billion revenue.",
+      "situation": "Pricing rules live in 380 Excel workbooks with VBA macros and a nightly COBOL batch job, so a simple rate change takes six weeks. Last year a broken macro under-billed one customer by $1.9 million.",
+      "data_reality": "The workbooks copy each other with small edits, the COBOL code has no documentation, and five years of invoices are the only record of what the rules actually produced.",
+      "constraint": "The people who wrote the rules have left, a pricing error costs real money, and the mainframe contract ends in 14 months.",
+      "constraint_kind": "timeline",
+      "listener": {
+        "role": "CIO",
+        "cares": "get off the mainframe without a pricing mistake"
+      },
+      "ask": "Design an AI-assisted programme to extract, test and modernize the pricing rules.",
+      "techniques": [
+        "modernization",
+        "document_ai",
+        "nlp"
+      ],
+      "interruption": "Stop. How do you know the AI read the COBOL right?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "Fourteen months is fixed. What does extending the mainframe contract cost versus a pricing error, and which risk do you recommend I take?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "With no documentation, how do you prove an extracted rule matches what the COBOL and macros really do, invoice for invoice?"
+          },
+          {
+            "seat": "people",
+            "text": "Sales teams quietly rely on quirks in these workbooks to win deals. How do you find and handle those before the new system removes them?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Once the rules are extracted, do we rebuild pricing in-house or buy a pricing engine, and what does each cost over five years?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How would you run old and new pricing in parallel on live shipments, and what mismatch rate would let you switch off the old one?"
+          },
+          {
+            "seat": "people",
+            "text": "Who in the business signs off that a rule is correct when its author has gone, and what if two managers disagree?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mod-finance-close",
+      "domain": "modernization",
+      "company": "Saxonbrook Holdings",
+      "company_profile": "A building materials group with 26 operating companies, 9,000 staff and $3.4 billion in yearly revenue.",
+      "situation": "The month-end close takes 12 working days because 300 reports are built from Access databases and spreadsheets, each maintained by one person. Twice this year the board saw numbers that were later restated.",
+      "data_reality": "The 26 companies run four different ledgers with different charts of accounts, intercompany transactions rarely match, and the mapping logic exists only inside spreadsheet formulas.",
+      "constraint": "There is no budget for a new group-wide ERP for three years, so the fix must cost under $1 million.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief Financial Officer",
+        "cares": "a faster close and numbers the board can trust"
+      },
+      "ask": "Design a modernized reporting pipeline with AI-assisted mapping and anomaly checks.",
+      "techniques": [
+        "modernization",
+        "anomaly_detection",
+        "nlp"
+      ],
+      "interruption": "Wait. Why not just wait three years for the ERP?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If the close drops from 12 days to 5, what does finance gain, and what would one more restatement cost us with investors?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "The mapping logic lives only in spreadsheet formulas. How do you extract and test it so the new pipeline reproduces last year's numbers exactly?"
+          },
+          {
+            "seat": "people",
+            "text": "Each report has one owner who knows it. How do you get those owners to hand over what they know instead of defending their spreadsheets?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What does the $1 million buy in the first six months, and what would you cut if I gave you half?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Intercompany transactions rarely match across four ledgers. How do the anomaly checks tell a timing difference from a real error?"
+          },
+          {
+            "seat": "people",
+            "text": "Finance teams in the 26 companies may see this as head office taking control. How do you win over the local finance directors?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mod-cobol-pension-rules",
+      "domain": "modernization",
+      "company": "Glenmorrow Pensions",
+      "company_profile": "A pension administrator running 1.6 million member accounts for 400 employers on a 35-year-old mainframe.",
+      "situation": "Every change to benefit calculations takes nine months and costs about $2 million, and the mainframe costs $14 million a year to run. A rule change from the regulator last year took 14 months to deliver.",
+      "data_reality": "Two million lines of COBOL hold the benefit rules, test cases exist for about 20% of them, and member records carry decades of manual corrections nobody documented.",
+      "constraint": "The nine-person mainframe team holds all the knowledge, fears for their jobs, and could slow the programme by simply not helping.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Chief Technology Officer",
+        "cares": "cut run costs without losing the people who know"
+      },
+      "ask": "Design an AI-assisted migration that documents, tests and rewrites the COBOL benefit rules.",
+      "techniques": [
+        "modernization",
+        "nlp",
+        "agents"
+      ],
+      "interruption": "Hold on. What happens to my nine mainframe people?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "The mainframe costs $14 million a year. What does migration cost, when does it pay back, and what happens to run costs during the overlap?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Only 20% of the rules have tests. How will you generate tests that prove the new code pays every member exactly the same amount?"
+          },
+          {
+            "seat": "people",
+            "text": "The nine-person team could quietly stall this. What do you offer them, and how do you make them owners of the new system rather than its victims?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should we migrate everything at once or wrap the mainframe and move rules one by one, and what is my risk with each?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "AI-translated code can look right and be subtly wrong on edge cases like leap years and part-time service. How do you catch those?"
+          },
+          {
+            "seat": "people",
+            "text": "Members will notice if a single pension payment is wrong. How do you communicate the change to members and employers, and when?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ek-pharma-answer-agent",
+      "domain": "enterprise_knowledge",
+      "company": "Veridane Pharmaceuticals",
+      "company_profile": "A mid-size pharma company with 14 marketed medicines, 1,600 sales reps in 22 countries and $5 billion revenue.",
+      "situation": "Sales reps spend about five hours a week hunting for approved answers to doctors' questions, and one in four answers they give cannot be traced to approved material. Medical information gets 3,000 repeat questions a month.",
+      "data_reality": "Approved content sits across 40 SharePoint sites, thousands of PDFs and the CRM, with many expired versions still visible, and nothing marks which country a document is approved for.",
+      "constraint": "Every answer must trace to currently approved content for that country, and compliance has a veto over launch.",
+      "constraint_kind": "regulation",
+      "listener": {
+        "role": "Chief Commercial Officer",
+        "cares": "reps answering doctors fast, always on-label"
+      },
+      "ask": "Design a governed answer agent that gives reps approved, cited answers.",
+      "techniques": [
+        "rag",
+        "agents",
+        "nlp"
+      ],
+      "interruption": "Stop. What if it answers an off-label question?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If reps get five hours a week back, what do you expect them to do with it, and how would I see that in sales?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Expired versions are still visible across 40 SharePoint sites. How does the agent know a document is current and approved for that country?"
+          },
+          {
+            "seat": "people",
+            "text": "Compliance can veto the launch. What would you show them first, and what would make them a sponsor rather than a gatekeeper?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "What does each answer cost to serve across 1,600 reps, and how does that compare with the medical information team's cost per question?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you build an evaluation set that tests off-label refusals, wrong-country content and missing citations before any rep sees an answer?"
+          },
+          {
+            "seat": "people",
+            "text": "Reps who trusted their own folders will keep using them. How do you get them to use the agent and report its mistakes?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ek-bid-library",
+      "domain": "enterprise_knowledge",
+      "company": "Arnholt Engineering Consultants",
+      "company_profile": "An engineering consultancy with 4,800 staff in 6 business lines, bidding for about 1,200 projects a year.",
+      "situation": "Bid teams rewrite proposals from scratch because past bids are scattered across shared drives, and a typical bid costs $60,000 to prepare. The firm wins only 22% of bids, and partners blame thin evidence of past work.",
+      "data_reality": "Fifteen years of proposals, CVs and project sheets sit in shared drives and email, with no record of which bids won, and client fees appear in many documents.",
+      "constraint": "Partners refuse to share past bids across business lines, fearing pricing leaks and clients poached by colleagues.",
+      "constraint_kind": "politics",
+      "listener": {
+        "role": "Managing Partner",
+        "cares": "win more bids for less effort per bid"
+      },
+      "ask": "Design a governed bid library and drafting assistant that reuses the firm's best past work.",
+      "techniques": [
+        "rag",
+        "recommendation",
+        "nlp"
+      ],
+      "interruption": "Wait. My partners will never open their files to each other.",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "If the win rate rises from 22% to 27% and each bid costs less, what is that worth in fees a year?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "There is no record of which bids won. How does the assistant know which past proposal is worth reusing, and how do you test its picks?"
+          },
+          {
+            "seat": "people",
+            "text": "Partners guard their bids and clients. What permissions model would you propose, and what do you trade to get the first business line to share?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Should we buy a proposal tool or build on our own document stores, and what does each cost over three years?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Old bids contain client fees and staff CVs. How do you stop the assistant leaking a fee or personal data into another team's draft?"
+          },
+          {
+            "seat": "people",
+            "text": "Bid writers fear the assistant makes their craft look easy. How do you make them the editors who make the drafts good?"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "ek-hr-policy-agent",
+      "domain": "enterprise_knowledge",
+      "company": "Orvane Hospitality Group",
+      "company_profile": "A hotel group with 21,000 staff in 14 countries and an HR service team of 160 people.",
+      "situation": "The HR service team answers 40,000 policy questions a month by email and phone, mostly about leave, pay and visas, and the average reply takes three days. Wrong answers led to 12 employment tribunal claims this year.",
+      "data_reality": "Policies exist in 14 country handbooks in seven languages, many out of date, and local managers keep side agreements that never reached the handbooks.",
+      "constraint": "HR has a flat $150,000 budget for the year, and every model and licence cost must fit inside it.",
+      "constraint_kind": "budget",
+      "listener": {
+        "role": "Chief People Officer",
+        "cares": "fast, correct answers for staff in every country"
+      },
+      "ask": "Design a policy answer agent that gives country-specific answers and hands off hard cases.",
+      "techniques": [
+        "rag",
+        "agents",
+        "nlp"
+      ],
+      "interruption": "Hang on. Who is liable when it gets a visa answer wrong?",
+      "follow_ups": [
+        [
+          {
+            "seat": "listener",
+            "text": "With $150,000, how many of the 40,000 monthly questions can the agent handle, and what does each answer cost compared with a person?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "Handbooks are out of date in seven languages. How do you find and fix the stale policies before the agent repeats them to 21,000 staff?"
+          },
+          {
+            "seat": "people",
+            "text": "Local side agreements never reached the handbooks. How do you surface them without embarrassing managers who made promises outside policy?"
+          }
+        ],
+        [
+          {
+            "seat": "listener",
+            "text": "Which questions should the agent never answer alone, like visas or dismissals, and how much of the saving do those exclusions cost?"
+          },
+          {
+            "seat": "skeptic",
+            "text": "How do you test the agent in seven languages when your evaluators mostly read English, and what quality bar must each language meet?"
+          },
+          {
+            "seat": "people",
+            "text": "Hotel staff work shifts and many lack company email. How do they reach the agent, and will they trust it over a colleague?"
+          }
+        ]
+      ]
+    }
+  ]
+}

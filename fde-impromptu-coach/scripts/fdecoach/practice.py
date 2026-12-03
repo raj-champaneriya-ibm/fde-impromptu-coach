@@ -61,10 +61,12 @@ class Practice:
     on_ready: Optional[Callable[[Any, Dict[str, Any]], None]] = None  # scheduled run, before the start prompt
     off_day: Optional[Callable[[Any, dt.date], Dict[str, Any]]] = None  # scheduled run on a day not in `days`
     tick: Optional[Callable[[Any], None]] = None  # the 15-minute tick (after calendar and upload retries)
+    content_id: str = "passage_id"           # session key naming today's content; --replace never brings it back
     extra: Dict[str, Any] = field(default_factory=dict)
 
 
-_MODULES = {"pronunciation": "pronounce_session", "legato": "legato_session", "stage": "stage_session"}
+_MODULES = {"pronunciation": "pronounce_session", "legato": "legato_session", "stage": "stage_session",
+            "case": "case_session"}
 
 
 def spec_for(key: str) -> Practice:
@@ -192,12 +194,13 @@ def ensure_today(ctx, spec: Practice, replace: bool = False, **options: Any) -> 
             return existing, False
         replaced: List[str] = []
         if existing:
-            # A replaced passage counts as served today and must not come straight back.
+            # Replaced content counts as served today and must not come straight back.
             replaced = list(existing.get("replaced") or [])
-            if existing.get("passage_id") and existing["passage_id"] not in replaced:
-                replaced.append(existing["passage_id"])
+            served = existing.get(spec.content_id)
+            if served and served not in replaced:
+                replaced.append(served)
             hist.remove(date)
-            if replaced and not options.get("passage_id"):
+            if replaced and not options.get(spec.content_id):
                 options = dict(options, exclude=tuple(replaced), attempt=len(replaced))
         content, notes = spec.generate(hist, cfg, paths, date, **options)
         session: Dict[str, Any] = {

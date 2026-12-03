@@ -702,12 +702,19 @@ def status(ctx: Ctx) -> Dict[str, Any]:
     except Exception as exc:  # noqa: BLE001 - Weekend Stage must never break the FDE status
         log.debug("stage status unavailable: %s", exc)
         stg = None
+    try:
+        from . import case_session
+        cse = case_session.status(ctx)
+    except Exception as exc:  # noqa: BLE001 - Case Drill must never break the FDE status
+        log.debug("case status unavailable: %s", exc)
+        cse = None
     return {
         "date": date.isoformat(),
         "streak": stats,
         "pronunciation": pron,
         "legato": leg,
         "stage": stg,
+        "case": cse,
         "level": s.get("level") if s else plan_slots(history, rt, ctx.cfg, date)["level"],
         "level_adjust": rt.data.get("level_adjust", 0),
         "today": None if not s else {

@@ -34,6 +34,7 @@ This skill removes the discipline tax. It builds the deck, runs the timer, recor
 | `/pronunciation` (`status`, `words`, `add <word>` …) | the pen method |
 | `/legato` (`status`, `history`, `passage <id>` …) | smooth, connected speech |
 | `/stage` (`prep`, `status`, `segment <M:SS> <M:SS>`, `talks` …) | Weekend Stage: a famous TED talk, three takes on camera |
+| `/case` (`prep`, `brief <topic>`, `status`, `history` …) | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored |
 | `/fde-learn` (`today`, `hint`, `ship <link>` …) | the daily learning track |
 | `/fde-impromptu-coach` | set-up, settings, Google, the passage library, troubleshooting |
 
@@ -46,8 +47,31 @@ Then, if you want, keep going:
 7. **Legato (06:00)**: breath and hum, a linking drill from the passage (*turn it off → tur-ni-toff*), three reads with breath marks, then a 45-second impromptu response to the author
 8. **Add any free book**: `fde-coach library import-gutenberg <number>`
 9. **Weekend Stage (Saturday 08:00)**: one famous TED talk a weekend, studied, then three takes on camera
+10. **Case Drill (weekdays 06:30)**: one analytics or applied-AI case, told on camera, defended against three follow-ups
 
 Miss a day? Reminders escalate on your Mac, iPhone, and calendar until you record.
+
+## New: Case Drill, one case story a weekday
+
+Interviews for Forward Deployed Engineer, architect and AI engineer roles judge the back-and-forth, not the
+monologue. Every weekday at 06:30 a case card opens: a fictional company, the domain and its metrics, the
+situation, the messy data, one hard constraint and the listener. Ten minutes to prepare, then about ten on camera:
+
+- The story, with the seven-beat spine on screen: Hook, Headline, then CARE (Clarity, Alignment, Reality,
+  Execution), then an Open loop that invites the listener in. Six minutes in phase 1, five with an interruption in
+  phase 2, a cold boardroom in phase 3.
+- Three follow-ups you see only on their slides, 75 seconds each: the listener's seat (money, risk), a technical
+  skeptic (evals, failure modes, cost), and people or the domain (adoption, regulation). Then one question back.
+- Friday is your own story, anonymized, from your local config. Weekends never break the weekday streak.
+
+Claude writes each case from the rubric in `references/case_design.md` and checks it against your history; offline,
+46 fictional cases in ten domains take over.
+
+```bash
+fde-coach case prep                                           # today's case card
+fde-coach case session --detach                               # on camera, about 10 minutes
+fde-coach case generate --replace --brief "Databricks FDE"    # target an interview before recording
+```
 
 ## New: Weekend Stage, one famous TED talk a weekend
 
