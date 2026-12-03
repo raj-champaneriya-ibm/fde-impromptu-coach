@@ -51,7 +51,7 @@ user's own words. Take the first row that fits.
 | `review`, "how was my week?", "next week's focus" | `fde-coach case review --open` | The weak spot and next week's focus. To choose the focus: `fde-coach case review --focus "<one line>"`. |
 | `phase`, "can I move up?", "what's missing?" | `fde-coach case phase` | What is met and what is missing. Only on request: `fde-coach case phase --set <1-3>`. |
 | "keep this story", "promote 2026-11-11" | `fde-coach case promote <YYYY-MM-DD>` | It's in the local story library (never the repo). |
-| `export`, "export to my tracker", "my Questions tab" | `fde-coach case export --since <YYYY-MM-DD>` (Stories tab: add `--stories`) | CSV on stdout in the tracker's columns; offer to save it to a file they name. |
+| `export`, "export to my tracker", "my Questions tab" | `fde-coach case export --since <YYYY-MM-DD> --out ~/FDE-Impromptu/case/questions.csv` (Stories tab: `fde-coach case export --since <YYYY-MM-DD> --stories --out ~/FDE-Impromptu/case/stories.csv`) | The file's path, in the tracker's columns. Don't print or read the CSV here: Friday story briefs stay out of the chat. |
 | "my mentor scored my video", "log a mock interview" | `fde-coach case human-score <YYYY-MM-DD> --scores <s1,s2,s3,s4,s5,s6> --by "<name>"` (mock: add `--hire yes` or `--hire no`) | How the three scorers agree; the Sunday review tracks it. |
 | "never say my client's name", "flag my employer's name" | `fde-coach config --set 'case.private_names=["…"]'` | Local config only. Flagged on the scorecard, redacted before the coach sees a transcript. |
 | `brief <topic>`, "make today's case about Databricks" | `fde-coach case generate --replace --brief "<topic>"` before recording | The new domain and company; the follow-ups stay hidden. |

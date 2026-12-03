@@ -210,11 +210,7 @@ def save_self(ctx, date: dt.date, scores: Optional[Dict[str, int]] = None, skip:
 
 # --------------------------------------------------------------------------- the coach (headless Claude)
 
-def redact(text: str, names: Sequence[str]) -> str:
-    """Private names (client, employer) never leave the Mac: they become [name] before Claude sees text."""
-    for n in sorted((str(x).strip() for x in names if str(x).strip()), key=len, reverse=True):
-        text = re.sub(rf"(?i)(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", "[name]", text)
-    return text
+redact = case.redact
 
 
 def _quote_ok(quote: str, transcript_norm: List[str]) -> bool:
@@ -246,7 +242,7 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
     names = (cfg.get("case") or {}).get("private_names") or []
     c = session.get("case") or {}
     lst = c.get("listener") or {}
-    story = session.get("kind") == "story"
+    story = case.is_story(session)
     offset = float(session.get("chapter_offset") or 0.0)
     w = windows(session, cfg, offset)
     mm = transcribe.mmss
@@ -254,12 +250,12 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
              f"{session.get('phase')} {session.get('phase_name', '')}; story {mm(int(session.get('story_seconds', 0)))}",
              f"- Domain: {session.get('domain_label', '')}"]
     if story:
-        lines.append(f"- Brief: {redact(str(c.get('situation', '')), names)}")
+        lines.append("- The brief stays on the learner's Mac: work from the transcript alone.")
     else:
         lines += [f"- Company (fictional): {c.get('company')}: {c.get('company_profile')}",
                   f"- Situation: {c.get('situation')}", f"- Data reality: {c.get('data_reality')}",
                   f"- Constraint ({c.get('constraint_kind')}): {c.get('constraint')}", f"- Ask: {c.get('ask')}"]
-    lines.append(f"- Listener: {lst.get('role')}, who cares about {lst.get('cares')}")
+    lines.append(f"- Listener: {lst.get('role')}. Their goal: {lst.get('cares')}")
     lines.append(f"- The story starts at {mm(w['story'][0][0])}")
     if w["interruption"]:
         lines.append(f"- Interruption at {mm(w['interruption'][0])}: \u201c{session.get('interruption')}\u201d "
@@ -314,7 +310,10 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
             errors.append("scores must be an object with all six dimensions")
         else:
             for k in DIM_KEYS:
-                item = scores.get(k) or {}
+                item = scores.get(k)
+                if not isinstance(item, dict):
+                    errors.append(f"{k}: must be an object with score, quote, at and feedback")
+                    continue
                 sc, quote, at, fbk = item.get("score"), _clean(item.get("quote"), 400), str(item.get("at", "")), \
                     _clean(item.get("feedback"), 300)
                 if not isinstance(sc, int) or not 1 <= sc <= 5:
@@ -351,7 +350,7 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
             ok["interruption_answer"] = ia
         else:
             errors.append("interruption_answer must answer the interruption in at most 45 words")
-    if session.get("kind") == "story":
+    if case.is_story(session):
         bf = _clean(raw.get("best_for"), 200)
         if 3 <= _words(bf) <= 20:
             ok["best_for"] = bf
@@ -366,7 +365,7 @@ def required_sections(session: Dict[str, Any], transcript: Optional[Dict[str, An
         req = ["scores", "fix"] + req
     if session.get("interrupt_at"):
         req.append("interruption_answer")
-    if session.get("kind") == "story":
+    if case.is_story(session):
         req.append("best_for")
     return req
 
@@ -397,7 +396,10 @@ def run_coach(ctx, session: Dict[str, Any], transcript: Optional[Dict[str, Any]]
             if isinstance(exc, FileNotFoundError) or "TimeoutExpired" in type(exc).__name__:
                 break
             continue
-        accepted, errors = validate_coach(raw, session, transcript)
+        try:
+            accepted, errors = validate_coach(raw, session, transcript)
+        except Exception as exc:  # noqa: BLE001 - a malformed reply is a rejected attempt, never a crash
+            accepted, errors = {}, [f"attempt {attempt}: the reply did not follow the schema ({exc})"]
         got.update({k: v for k, v in accepted.items() if k in missing})
         if errors:
             log.info("case coach attempt %d rejected: %s", attempt, "; ".join(errors))
@@ -407,9 +409,18 @@ def run_coach(ctx, session: Dict[str, Any], transcript: Optional[Dict[str, Any]]
 # --------------------------------------------------------------------------- the analysis flow
 
 def start(ctx, date: dt.date) -> None:
-    """Right after a case is marked recorded: transcribe and score it in the background."""
-    update_session(ctx, date, lambda s: s.setdefault("analysis", {}).update(
-        status="pending", requested_at=now().isoformat(timespec="seconds")))
+    """Right after a case is marked recorded: transcribe and score it in the background. Every
+    recording starts fresh (a --force re-record is scored on its own, blind again)."""
+    for stale in (transcript_path(ctx.paths, date), coach_path(ctx.paths, date)):
+        if stale.exists():
+            stale.unlink()
+
+    def fresh(s: Dict[str, Any]) -> None:
+        for key in ("self", "coach", "fix", "headline_at", "human_scores"):
+            s.pop(key, None)
+        s["analysis"] = {"status": "pending", "requested_at": now().isoformat(timespec="seconds")}
+
+    update_session(ctx, date, fresh)
     if macos.dry_run():
         analyze(ctx, date)
     else:
@@ -420,7 +431,14 @@ def start(ctx, date: dt.date) -> None:
 def analyze(ctx, date: dt.date, force: bool = False) -> Dict[str, Any]:
     try:
         with file_lock(ctx.paths, "case-analysis"):
-            return _analyze_locked(ctx, date, force)
+            try:
+                return _analyze_locked(ctx, date, force)
+            except Exception as exc:  # noqa: BLE001 - never leave it "running": the tick retries, bounded
+                log.exception("case analysis failed for %s", date)
+                update_session(ctx, date, lambda x: x.setdefault("analysis", {}).update(
+                    status="retry", last_error=str(exc)[:300],
+                    attempts=int((x.get("analysis") or {}).get("attempts", 0)) + 1))
+                return {"status": "error", "error": str(exc)}
     except LockBusy:
         return {"status": "busy"}
 
@@ -465,9 +483,10 @@ def _analyze_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
 
     def mark(x: Dict[str, Any]) -> None:
         a = x.setdefault("analysis", {})
-        a.update(status="done" if cstate in ("ready", "model-only") else "retry", transcript=tstate,
+        retry = cstate not in ("ready", "model-only") or tstate == "failed"   # a failed transcript is retried
+        a.update(status="retry" if retry else "done", transcript=tstate,
                  engine=(transcript or {}).get("engine", ""), metrics=mets, coach=cstate, missing=missing,
-                 attempts=int(a.get("attempts", 0)) + (1 if missing else 0),
+                 attempts=int(a.get("attempts", 0)) + (1 if retry else 0),
                  updated_at=now().isoformat(timespec="seconds"))
         if note:
             a["transcript_note"] = note
@@ -547,8 +566,10 @@ def summary(ctx, date: dt.date) -> Dict[str, Any]:
 
 
 def scores_of(s: Dict[str, Any]) -> Dict[str, int]:
-    """The scores a trend uses: the coach's when there are any, else the learner's."""
-    return dict((s.get("coach") or {}).get("scores") or (s.get("self") or {}).get("scores") or {})
+    """The scores a trend, the redo, the gate and the export use: the coach's once the learner has
+    scored blind (or skipped it), else the learner's own. Never the coach's before that."""
+    coach = (s.get("coach") or {}).get("scores") if self_done(s) else None
+    return dict(coach or (s.get("self") or {}).get("scores") or {})
 
 
 def _e(text: Any) -> str:
@@ -649,7 +670,7 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
         fus.append(fu_card(f"Follow-up {i + 1} · {SEAT_LABELS.get(q.get('seat'), '')}", q.get("text", ""),
                            answers[i] if i < len(answers) else "pending"))
     flag_html = "".join(f'<div class="flag">{_e(f)}</div>' for f in flags)
-    what = "Your story" if s.get("kind") == "story" else f"{c.get('company', '')} · to the {(c.get('listener') or {}).get('role', '')}"
+    what = "Your story" if case.is_story(s) else f"{c.get('company', '')} · to the {(c.get('listener') or {}).get('role', '')}"
     best = f'<p class="sub"><b>Best for:</b> {_e(coach["best_for"])}</p>' if coach.get("best_for") else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

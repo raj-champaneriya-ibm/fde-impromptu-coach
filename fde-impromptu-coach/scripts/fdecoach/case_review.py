@@ -268,7 +268,7 @@ def human_agreement(hist: History) -> Dict[str, Any]:
     pairs = {"you and the coach": [], "you and humans": [], "the coach and humans": []}
     for s in hist.sessions.values():
         me = (s.get("self") or {}).get("scores") or {}
-        co = (s.get("coach") or {}).get("scores") or {}
+        co = ((s.get("coach") or {}).get("scores") or {}) if self_done(s) else {}
         for a, b, key in ((me, co, "you and the coach"),):
             if a and b:
                 pairs[key] += [(a[k], b[k]) for k in DIM_KEYS]
@@ -290,7 +290,7 @@ def coach_drift(hist: History) -> Dict[str, Any]:
     rows = []
     for k in sorted(hist.sessions):
         s = hist.sessions[k]
-        co = (s.get("coach") or {}).get("scores") or {}
+        co = ((s.get("coach") or {}).get("scores") or {}) if self_done(s) else {}
         hs = s.get("human_scores") or []
         if co and hs:
             hu = _avg([sum(h["scores"].values()) / len(h["scores"]) for h in hs])
@@ -312,7 +312,7 @@ def calibration_anchors(ctx) -> List[str]:
         s = hist.sessions[date]
         hu = s["human_scores"][-1]["scores"]
         co = s["coach"]["scores"]
-        title = "a Friday story" if s.get("kind") == "story" else f"{(s.get('case') or {}).get('company')} ({s.get('domain_label')})"
+        title = "a Friday story" if case.is_story(s) else f"{(s.get('case') or {}).get('company')} ({s.get('domain_label')})"
         out.append(f"{date}, {title}: humans " + ", ".join(f"{k} {hu[k]}" for k in DIM_KEYS)
                    + "; you gave " + ", ".join(f"{k} {co[k]}" for k in DIM_KEYS))
     return out
@@ -326,7 +326,8 @@ def add_human_score(ctx, date: dt.date, scores: Dict[str, int], by: str, hire: s
             "at": today().isoformat()}
     s = update_session(ctx, date, lambda x: x.setdefault("human_scores", []).append(item)) or {}
     hist = _hist(ctx)
-    return {"date": date.isoformat(), "human": item, "coach": (s.get("coach") or {}).get("scores"),
+    return {"date": date.isoformat(), "human": item,
+            "coach": (s.get("coach") or {}).get("scores") if self_done(s) else "hidden until you score yourself",
             "self": (s.get("self") or {}).get("scores"), "agreement": human_agreement(hist), "coach_drift": coach_drift(hist)}
 
 
@@ -353,7 +354,8 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
     mtrend = {w: week_metrics(hist, w) for w in weeks}
     weak = weak_spot(hist, sunday)
     text = focus.strip() or (FOCUS[weak] if weak else "")
-    if text:
+    current = start == monday(today())      # a past week's review never moves today's focus or phase
+    if text and current:
         with file_lock(ctx.paths, "history", blocking=True):
             h2 = _hist(ctx)
             h2.data["focus"] = {"week_of": (start + dt.timedelta(days=7)).isoformat(), "dimension": weak or "",
@@ -362,7 +364,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
             h2.save()
     g = gate(ctx, sunday)
     moved = None
-    if move_phase and g["can_move"]:
+    if move_phase and current and g["can_move"]:
         set_phase(ctx, g["phase"] + 1, how="gate", since=start + dt.timedelta(days=7))
         moved = g["phase"] + 1
     week_sessions = _sessions(hist, start, sunday)
@@ -394,7 +396,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         for s in week_sessions)
     best_html = "<p class='sub'>No scored case this week.</p>"
     if best:
-        title = "Your story" if best.get("kind") == "story" else f"{(best.get('case') or {}).get('company')} · {best.get('domain_label')}"
+        title = "Your story" if case.is_story(best) else f"{(best.get('case') or {}).get('company')} · {best.get('domain_label')}"
         avg = sum(scores_of(best).values()) / len(scores_of(best))
         best_html = (f"<div class='fu'><p class='label'>The week's best story</p><p class='a'><b>{_e(best['date'])}</b>: "
                      f"{_e(title)} (average {avg:.1f})</p><p class='q'>Keep it: <code>fde-coach case promote {_e(best['date'])}</code></p></div>")
@@ -458,7 +460,7 @@ def promote(ctx, date: dt.date) -> Dict[str, Any]:
     coach = _read_json(coach_path(ctx.paths, date), {})
     c = s.get("case") or {}
     entry = {"date": s["date"], "kind": s.get("kind"), "domain": s.get("domain_label"),
-             "title": "Your story" if s.get("kind") == "story" else f"{c.get('company')}: {c.get('ask')}",
+             "title": "Your story" if case.is_story(s) else f"{c.get('company')}: {c.get('ask')}",
              "brief": c.get("situation"), "listener": (c.get("listener") or {}).get("role"),
              "scores": scores_of(s), "fix": s.get("fix") or coach.get("fix", ""),
              "model_answer": coach.get("model_answer"), "best_for": coach.get("best_for", ""),

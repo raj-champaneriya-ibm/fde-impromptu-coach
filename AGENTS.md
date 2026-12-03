@@ -48,7 +48,7 @@ Match on meaning, not spelling: the learner often types "lagato", "pronounciatio
 | "score my case", "how did I do?" | `case` | ask for six blind scores and one fix, then `fde-coach case score --self 3,4,2,3,3,4 --fix "one line"` |
 | "my case scorecard", "the model answer for my case" | `case` | `fde-coach case scorecard --open` (only after recording and the self-score) |
 | "redo my weakest case" (Saturday), "how was my week?", "can I move up a phase?" | `case` | `fde-coach case redo`, `fde-coach case review --open`, `fde-coach case phase` |
-| "export my cases to the tracker", "my mentor scored my video" | `case` | `fde-coach case export --since 2026-11-01` (`--stories`), `fde-coach case human-score 2026-11-11 --scores 3,3,4,2,3,3 --by "Mentor"` |
+| "export my cases to the tracker", "my mentor scored my video" | `case` | `fde-coach case export --since 2026-11-01 --out ~/FDE-Impromptu/case/questions.csv` (`--stories`), `fde-coach case human-score 2026-11-11 --scores 3,3,4,2,3,3 --by "Mentor"` |
 | "read Walden today" | `legato` or `pronunciation` | `fde-coach library list`, then `fde-coach legato generate --replace --passage <id>` |
 | "I've read this passage before", "this passage was too easy" | `legato` or `pronunciation` | `fde-coach legato passage --flag repeated` (`too-easy`, `too-hard`, `unhelpful`), then `fde-coach legato generate --replace` if not recorded |
 | "what's my streak?" (no practice named) | each practice | `fde-coach status`, `fde-coach pronounce status`, `fde-coach legato status`, `fde-coach stage status`, `fde-coach case status`, `fde-coach learn status` |

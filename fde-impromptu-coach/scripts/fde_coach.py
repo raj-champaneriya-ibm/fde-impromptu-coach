@@ -918,7 +918,14 @@ def cmd_case(args) -> int:
         from fdecoach import case_export
         from fdecoach.state import today
         since = dt.date.fromisoformat(args.since) if args.since else today() - dt.timedelta(days=30)
-        sys.stdout.write(case_export.export(ctx, since, stories=args.stories))
+        text = case_export.export(ctx, since, stories=args.stories)
+        if args.out:
+            out = Path(args.out).expanduser()
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8")
+            print(f"Wrote {len(text.splitlines()) - 1} row(s) to {out}")
+        else:
+            sys.stdout.write(text)
         return 0
     if c == "human-score":
         import datetime as dt
@@ -1465,6 +1472,7 @@ def build_parser() -> argparse.ArgumentParser:
     cex = csub.add_parser("export", help="CSV for your job-hunt tracker: the Questions tab (or --stories)")
     cex.add_argument("--since", metavar="YYYY-MM-DD", help="first day to include (default: 30 days ago)")
     cex.add_argument("--stories", action="store_true", help="the Friday stories for the Stories tab")
+    cex.add_argument("--out", metavar="FILE", help="write the CSV to this file instead of printing it")
     cex.set_defaults(func=cmd_case)
 
     s = sub.add_parser("learn", help="daily first-principles learning track (topic drop, ship, streak)")

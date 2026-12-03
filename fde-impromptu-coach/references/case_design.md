@@ -173,7 +173,9 @@ line"`); the coach's scores stay hidden until then (or `--skip-self`).
   model answer (seven beats); model answers to the follow-ups and the interruption, headline
   first, at most 45 words. Names in `case.private_names` are redacted before the transcript
   leaves the Mac.
-* The fix on tomorrow's intro is the learner's own `--fix` when given, else the coach's.
+* The fix on tomorrow's intro is the learner's own `--fix` when given, else the coach's (the coach's
+  only once the learner has scored blind or skipped it). Every view that shows scores (status, the review,
+  trends, export, the redo pick, the gate) uses the coach's scores only after the blind self-score.
 
 ## Weekend
 
@@ -196,7 +198,7 @@ line"`); the coach's scores stay hidden until then (or `--skip-self`).
 
 ## Export
 
-`fde-coach case export --since DATE` prints CSV for the job-hunt Questions tab: Question,
+`fde-coach case export --since DATE [--out FILE]` prints (or writes) CSV for the job-hunt Questions tab: Question,
 Category, My rating (1-5), Next drill, Better answer (headline first), Company, Asked on, Times
 asked, Last drilled. `--stories` prints the Friday stories for the Stories tab.
 

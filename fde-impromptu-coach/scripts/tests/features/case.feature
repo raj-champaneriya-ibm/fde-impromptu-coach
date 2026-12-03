@@ -17,7 +17,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Given Claude is reachable
     When Monday's case is generated
     Then Claude wrote it with a fictional company and two sets of follow-ups
-    And a case that repeats a past company or names a real one falls back to the bank
+    And a case that repeats a past company, names a real one or breaks the schema falls back to the bank
 
   Scenario: Phase 1 tells a six-minute story with the seven beats on screen
     Given the learner is in phase 1
@@ -34,7 +34,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
   Scenario: Phase 3 is cold and alternates the C-suite and the deep dive
     Given the learner is in phase 3
     When Monday's and Tuesday's decks are built
-    Then the brief appears only on a two-minute cold brief slide
+    Then the brief appears only on a two-minute cold brief slide, never in the generate output
     And the first story runs three minutes and the next ten
 
   Scenario: The case card opens with the deck and hides the follow-ups
@@ -61,6 +61,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     When Friday's case is generated
     Then the card tells the first story and the follow-ups probe decisions
     And the brief is never sent to Claude and stays off YouTube
+    And neither its scoring nor its Saturday redo nor later cases send the brief to Claude
     And with no stories configured the default brief is used
 
   Scenario: The recording uploads privately with chapters
@@ -93,6 +94,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     When a case is recorded
     Then a transcript with word timestamps is saved beside the scorecard
     And whisper.cpp and mlx-whisper give the same words
+    And a failed transcription is retried by the tick
 
   Scenario: Delivery metrics are computed in code
     Given a transcript with known timings
@@ -110,14 +112,16 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
   Scenario: The coach's scores stay hidden until mine are saved
     Given a recorded case the coach has scored
     When the learner asks for the score before scoring themselves
-    Then the coach's scores are hidden
+    Then the coach's scores are hidden, in the review page too
     And once the six blind scores are saved the coach's appear with the gap
     And blind scores can't change afterwards
+    And a new recording is scored blind again
 
   Scenario: The coach scores with evidence from the transcript
     Given the coach invents a quote on its first attempt
     When the case is analyzed
     Then the invented quote is refused and the retry quotes the transcript with timestamps
+    And a reply that breaks the schema is retried, never stuck
     And the scorecard has the one fix, a seven-beat model answer and answers to the follow-ups
 
   Scenario: The scorecard puts my scores beside the coach's
@@ -149,7 +153,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     When the Sunday run fires
     Then the review page shows the trend per dimension, the gap and the week's best story
     And next week's focus targets the weak spot and shows on Monday's intro
-    And the learner can set the focus by hand
+    And the learner can set the focus by hand, and reviewing a past week leaves it alone
 
   Scenario: A phase moves up only when its gate is met
     Given five transcribed phase 1 sessions that meet the gate
@@ -175,7 +179,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Given a private name in the local config
     When a transcript names it and a company the brief did not contain
     Then the scorecard flags both and reminds the learner to anonymize
-    And the coach's prompt has the private name redacted
+    And the coach's and the case writer's prompts have the private name redacted
 
   Scenario: Human scores calibrate the coach
     Given four videos a human scored lower than the coach

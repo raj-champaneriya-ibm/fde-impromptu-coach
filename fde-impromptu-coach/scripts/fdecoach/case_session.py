@@ -54,7 +54,7 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
                    streak: int) -> Dict[str, Any]:
     yt = cfg.get("youtube", {})
     c = session.get("case") or {}
-    story = session.get("kind") == "story"
+    story = case.is_story(session)
     what = "Your story" if story else f"{session.get('domain_label', '')} · {c.get('company', '')}"
     title = f"Case Drill · Day {session.get('day_number', '?')} · {what}"
     lines = ["Daily case drill: one analytics or applied-AI case, told with the story spine, then three follow-ups.",

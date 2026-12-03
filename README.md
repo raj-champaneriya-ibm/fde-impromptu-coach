@@ -67,7 +67,8 @@ situation, the messy data, one hard constraint and the listener. Ten minutes to 
   your weak spot and next week's one focus, no camera. Phases move up only when their gate is met.
 - Calibration and safety: log a mentor's scores (`fde-coach case human-score`) and the review shows how often you,
   the coach and humans agree; names in `case.private_names` are flagged and never reach Claude.
-  `fde-coach case export --since <date>` prints CSV for your job-hunt tracker's Questions and Stories tabs.
+  `fde-coach case export --since <date> --out questions.csv` writes CSV for your job-hunt tracker's Questions and
+  Stories (`--stories`) tabs.
 - Then the scorecard: a transcript made on your Mac (mlx-whisper or whisper.cpp; audio never leaves it), words per
   minute, fillers, time to headline, longest pause and seconds per follow-up, your six blind scores, then the
   coach's with a quote from your transcript as evidence, the one fix for tomorrow's intro and a top-1% model answer.

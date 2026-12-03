@@ -13,7 +13,7 @@ import html
 from pathlib import Path
 from typing import Any, Dict
 
-from .case import BEATS, PHASES, domains
+from .case import BEATS, PHASES, domains, is_story
 from .config import Paths
 
 
@@ -51,10 +51,10 @@ def render(session: Dict[str, Any]) -> str:
     if session.get("cold"):
         brief = ('<div class="card cold"><b>Cold case.</b> The brief appears on its slide, on camera, with two '
                  'minutes to prepare. Warm up with the spine below; nothing to read until then.</div>')
-    elif session.get("kind") == "story":
+    elif is_story(session):
         brief = (f'<div class="card"><div class="label">Your story</div><p class="big">{_e(c.get("situation"))}</p>'
                  f'<p>{_e(c.get("data_reality"))}</p><p><b>Constraint:</b> {_e(c.get("constraint"))}</p>'
-                 f'<p><b>Listener:</b> {_e(lst.get("role"))}, who cares about {_e(lst.get("cares"))}.</p></div>')
+                 f'<p><b>Listener:</b> {_e(lst.get("role"))}. Their goal: {_e(lst.get("cares"))}.</p></div>')
     else:
         brief = (
             f'<div class="card"><div class="label">The company (fictional)</div>'
@@ -62,7 +62,7 @@ def render(session: Dict[str, Any]) -> str:
             f'<p><b>Situation.</b> {_e(c.get("situation"))}</p>'
             f'<p><b>Data reality.</b> {_e(c.get("data_reality"))}</p>'
             f'<p><b>Hard constraint ({_e(c.get("constraint_kind"))}).</b> {_e(c.get("constraint"))}</p>'
-            f'<p><b>Listener.</b> {_e(lst.get("role"))}, who cares about {_e(lst.get("cares"))}.</p>'
+            f'<p><b>Listener.</b> {_e(lst.get("role"))}. Their goal: {_e(lst.get("cares"))}.</p>'
             f'<p class="ask"><b>The ask.</b> {_e(c.get("ask"))}</p></div>'
             + (f'<p class="hint">Speak in the domain\'s own metrics: {_e(", ".join(metrics))}.</p>' if metrics else ""))
     brief_note = (f'<p class="hint">Targeting: {_e(session["brief"])}</p>' if session.get("brief") else "")

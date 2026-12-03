@@ -21,7 +21,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Inches
 
-from .case import BEATS, CUE_WORDS, PHASES, SEATS, asked_by, listener_role
+from .case import BEATS, CUE_WORDS, PHASES, SEATS, asked_by, is_story, listener_role
 from .deck import (BAR_H, BAR_Y, BLUE, BLUE_SOFT, BLUE_TINT, CONTENT_W, GRAY, GRAY_LIGHT, MARGIN, NAVY, SLIDE_H,
                    SLIDE_W, _background, _ensure_use_timings, _notes, _rect, _register_notes_master, _spoiler_guard,
                    _text, _timer, fit_font_size, make_show_copy, set_auto_animations, set_transition)
@@ -122,11 +122,12 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], seconds: i
     _text(s, MARGIN, 1.3, 8.0, 1.1, [(f"Day {session['day_number']}", {"size": 60, "color": NAVY})],
           anchor=MSO_ANCHOR.BOTTOM)
     date = dt.date.fromisoformat(session["date"])
-    _text(s, MARGIN, 2.5, 8.3, 0.5, [(f"{date.strftime('%A %d %B %Y')}  ·  {session.get('domain_label', '')}",
+    redo = f"  ·  redo of {dt.date.fromisoformat(session['redo_of']).strftime('%A')}" if session.get("redo_of") else ""
+    _text(s, MARGIN, 2.5, 8.3, 0.5, [(f"{date.strftime('%A %d %B %Y')}  ·  {session.get('domain_label', '')}{redo}",
                                       {"size": 22, "color": GRAY})])
     role, cares = _listener(session)
     company = (session.get("case") or {}).get("company", "")
-    who = f"{company}  ·  to the {role}" if session.get("kind") != "story" else f"Your story  ·  to the {role}"
+    who = f"Your story  ·  to the {role}" if is_story(session) else f"{company}  ·  to the {role}"
     if session.get("cold"):
         who = f"Cold case  ·  to the {role}"
     _text(s, MARGIN, 3.15, 8.3, 0.5, [(who, {"size": 22, "bold": True, "color": NAVY})], name="Listener")
@@ -161,7 +162,7 @@ def _cold_slide(prs, session: Dict[str, Any], seconds: int) -> None:
             ("Constraint  ", {"size": 17, "bold": True, "color": BLUE, "newline": True, "space_before": 8}),
             (c.get("constraint", ""), {"size": 17, "color": NAVY}),
             ("Listener  ", {"size": 17, "bold": True, "color": BLUE, "newline": True, "space_before": 8}),
-            (f"{role}, who cares about {cares}", {"size": 17, "color": NAVY}),
+            (f"{role}. Goal: {cares}", {"size": 17, "color": NAVY}),
             ("Ask  ", {"size": 17, "bold": True, "color": BLUE, "newline": True, "space_before": 8}),
             (c.get("ask", ""), {"size": 17, "bold": True, "color": NAVY})]
     _text(s, MARGIN, 1.95, CONTENT_W, 3.9, body, line_spacing=1.08, name="Brief")
@@ -207,7 +208,7 @@ def _story_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
         variant = {"csuite": "  ·  C-suite", "deep": "  ·  Deep dive with a technical panel"}.get(session.get("variant", ""), "")
         _label(s, f"The story  ·  {_mmss(total)}{variant}")
     _text(s, MARGIN, 1.25, CONTENT_W, 0.5, [(f"TO THE {role.upper()}", {"size": 18, "bold": True, "color": BLUE}),
-                                            (f"  ·  cares about {cares}" if cares else "", {"size": 18, "color": GRAY})],
+                                            (f"  ·  goal: {cares}" if cares else "", {"size": 18, "color": GRAY})],
           name="Listener")
     ask = (session.get("case") or {}).get("ask", "")
     if ask and ph["screen"] != "none":

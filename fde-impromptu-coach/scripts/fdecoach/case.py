@@ -112,6 +112,18 @@ def case_by_id(case_id: str) -> Dict[str, Any]:
     raise KeyError(f"no case {case_id!r} in assets/case_bank.json")
 
 
+def is_story(session: Dict[str, Any]) -> bool:
+    """A Friday story, or a Saturday redo of one: its brief comes from local config and never goes to Claude."""
+    return session.get("kind") == "story" or session.get("redo_kind") == "story"
+
+
+def redact(text: str, names: Sequence[str]) -> str:
+    """Private names (client, employer) never leave the Mac: they become [name] before Claude sees text."""
+    for n in sorted((str(x).strip() for x in names if str(x).strip()), key=len, reverse=True):
+        text = re.sub(rf"(?i)(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", "[name]", text)
+    return text
+
+
 def words(text: Any) -> int:
     return len(str(text or "").split())
 
@@ -291,12 +303,14 @@ def interruption_at(date: dt.date, story_seconds: int) -> int:
 # --------------------------------------------------------------------------- fix and focus carried forward
 
 def last_fix(hist: History, before: dt.date) -> str:
-    """The one fix from the latest scorecard before `before`: the learner's own, else the coach's."""
+    """The one fix from the latest scorecard before `before`: the learner's own, else the coach's,
+    which carries only once the learner has scored blind (or skipped it): it is coach output."""
     for key in sorted(hist.sessions, reverse=True):
         if key >= before.isoformat():
             continue
         s = hist.sessions[key]
-        fix = s.get("fix") or (s.get("coach") or {}).get("fix")
+        mine = s.get("self") or {}
+        fix = s.get("fix") or ((s.get("coach") or {}).get("fix") if mine.get("scores") or mine.get("skipped") else "")
         if fix:
             return str(fix)
     return ""
@@ -325,7 +339,7 @@ def past_cases(hist: History, exclude: Optional[dt.date] = None) -> List[Dict[st
         if exclude and key == exclude.isoformat():
             continue
         c = hist.sessions[key].get("case") or {}
-        if c and hist.sessions[key].get("kind") != "story":
+        if c and not is_story(hist.sessions[key]):
             out.append(c)
     return out
 
@@ -334,12 +348,14 @@ def build_prompt(domain: str, role: str, phase: int, cfg: Dict[str, Any], hist: 
                  brief: str = "", feedback: Sequence[str] = ()) -> str:
     ph = PHASES[phase]
     d = domains().get(domain) or {}
+    names = (cfg.get("case") or {}).get("private_names") or []
+    brief, role = redact(brief, names), redact(role, names)
     recent = past_cases(hist, exclude=date)[-60:]
     recent_lines = "\n".join(f"- {c.get('company', '')}: {str(c.get('situation', ''))[:160]}" for c in recent) \
         or "- (none yet)"
     context = ""
     if str(cfg.get("learner_context") or "").strip():
-        context += f"\n\n# About the learner\n\n{str(cfg['learner_context']).strip()[:800]}"
+        context += f"\n\n# About the learner\n\n{redact(str(cfg['learner_context']).strip()[:800], names)}"
     if role:
         context += (f"\n\n# Target role\n\nThe learner is interviewing for: {role[:200]}. Write the case that "
                     "company's interviewers would give, with a fictional customer.")
@@ -374,8 +390,9 @@ def validate_claude_case(raw: Any, hist: History, cfg: Dict[str, Any], date: dt.
     if isinstance(c.get("listener"), dict):
         c["listener"] = {"role": _clean(c["listener"].get("role"), 80), "cares": _clean(c["listener"].get("cares"), 120)}
     if isinstance(c.get("follow_ups"), list):
-        c["follow_ups"] = [[{"seat": str((x or {}).get("seat", "")), "text": _clean((x or {}).get("text"), 300)}
-                            for x in s] if isinstance(s, list) else s for s in c["follow_ups"]]
+        c["follow_ups"] = [[{"seat": str(x.get("seat", "")), "text": _clean(x.get("text"), 300)}
+                            if isinstance(x, dict) else {"seat": "", "text": ""} for x in s]
+                           if isinstance(s, list) else s for s in c["follow_ups"]]
     private = (cfg.get("case") or {}).get("private_names") or []
     problems = check_case(c, sets=2, private_names=private)
     if problems:
@@ -404,7 +421,10 @@ def generate_with_claude(domain: str, role: str, phase: int, cfg: Dict[str, Any]
             if isinstance(exc, (FileNotFoundError, subprocess.TimeoutExpired)):
                 break
             continue
-        case, feedback = validate_claude_case(data.get("case"), hist, cfg, date)
+        try:
+            case, feedback = validate_claude_case(data.get("case"), hist, cfg, date)
+        except Exception as exc:  # noqa: BLE001 - a malformed reply is a rejected attempt, never a crash
+            case, feedback = None, [f"attempt {attempt}: the reply did not follow the schema ({exc})"]
         if case:
             return case, []
         log.info("case attempt %d rejected: %s", attempt, "; ".join(feedback))
@@ -520,7 +540,8 @@ def generate_content(hist: History, cfg: Dict[str, Any], paths: Paths, date: dt.
             label = "bank"
             domain = the_case["domain"]
         follow, spare = the_case["follow_ups"][0], the_case["follow_ups"][1]
-        notes.append(f"{domain_label(domain)}: {the_case['company']} ({the_case['id']})")
+        if not (PHASES[phase]["cold"]):   # a cold case stays hidden until its slide
+            notes.append(f"{domain_label(domain)}: {the_case['company']} ({the_case['id']})")
     variant, story_seconds = story_shape(hist, phase)
     ph = PHASES[phase]
     interruption = ""
@@ -532,7 +553,8 @@ def generate_content(hist: History, cfg: Dict[str, Any], paths: Paths, date: dt.
     public = {k: v for k, v in the_case.items() if k not in ("follow_ups", "interruption")}
     content = {
         "source": label, "kind": kind, "phase": phase, "phase_name": ph["name"], "variant": variant,
-        "story_seconds": story_seconds, "cold": bool(ph["cold"]), "interrupt_at": at, "interruption": interruption,
+        "story_seconds": story_seconds, "cold": bool(ph["cold"]) and kind != "story", "interrupt_at": at,
+        "interruption": interruption,
         "domain": domain, "domain_label": domain_label(domain) if domain else "Your story", "target_role": role,
         "case": public, "case_id": the_case.get("id", ""), "follow_ups": follow, "spare_follow_ups": spare, "brief": brief.strip()[:500],
         "program_week": program_week(hist, date), "carry_fix": last_fix(hist, date), "focus": week_focus(hist, date),

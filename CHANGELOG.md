@@ -55,7 +55,15 @@ told on camera with the story spine, defended against three hidden follow-ups. D
   prompt as calibration anchors. `case.private_names` (local config, empty by default): the scorecard flags them
   and any company-like name the brief did not contain, and they are redacted before a transcript reaches Claude.
   `fde-coach case export --since DATE` prints CSV in the Questions tab's columns (a redone case counts as asked
-  twice; the next drill date follows the rating), `--stories` the Friday stories for the Stories tab.
+  twice; the next drill date follows the rating), `--stories` the Friday stories for the Stories tab; `--out FILE`
+  writes it to a file instead.
+- Hardening from review: the coach's scores and fix stay hidden everywhere (status, review, trends, export, the
+  redo pick, the gate) until the blind self-score is saved or skipped; Friday briefs never reach Claude, a
+  Saturday redo of a story included; private names are redacted from the case writer's prompt too (learner
+  context, `--brief`, target role); a reply that breaks the JSON schema is a rejected attempt, never a crash or a
+  stuck analysis; a failed transcription is retried; `case session --force` is scored afresh, blind again; a phase
+  3 cold case keeps its company out of the `generate` output; reviewing a past week leaves today's focus and phase
+  alone; Friday stories are never cold; the listener's line reads "goal: ...".
 
 ## Unreleased — practices that fit the week
 

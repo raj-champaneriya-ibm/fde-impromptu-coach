@@ -131,8 +131,7 @@ class CaseHome(Home):
         env = self.words(script())
         for day, sc in scores.items():
             self.record(day, extra=dict(env, FAKE_CLAUDE_COACH_SCORES=sc))
-            if self_scores:
-                self.score(day, "--self", self_scores)
+            self.score(day, *(("--self", self_scores) if self_scores else ("--skip-self",)))
 
 
 class CaseFeature(unittest.TestCase):
@@ -189,6 +188,8 @@ class CaseFeature(unittest.TestCase):
         wed = h.gen(WED, extra={"FAKE_CLAUDE_CASE": "real_name"})
         self.assertEqual(wed["source"], "bank")
         self.assertTrue(any("real organisation" in n for n in wed["notes"]), wed["notes"])
+        thu = h.gen(THU, extra={"FAKE_CLAUDE_CASE": "malformed"})
+        self.assertEqual(thu["source"], "bank")
 
     def test_phase_1_tells_a_six_minute_story_with_the_seven_beats_on_screen(self):
         # Given the learner is in phase 1
@@ -246,6 +247,7 @@ class CaseFeature(unittest.TestCase):
         self.assertIn(x(s["case"]["situation"]), xml[1])
         self.assertEqual(sum(x(s["case"]["situation"]) in sl for sl in xml), 1)
         self.assertEqual(tue["company"], "cold case (on its slide)")
+        self.assertNotIn(t["case"]["company"], json.dumps(tue))
         card = Path(json.loads(self.h.run("case", "prep", "--no-open", "--json", now=f"{TUE}T06:31:00").stdout)["page"])
         self.assertNotIn(t["case"]["situation"].replace("'", "&#x27;"), card.read_text(encoding="utf-8"))
         # And the first story runs three minutes and the next ten
@@ -338,6 +340,18 @@ class CaseFeature(unittest.TestCase):
         meta = case_session.build_metadata(s, cfg, None, streak=1)
         self.assertNotIn(stories[0], json.dumps(meta))
         self.assertEqual(meta["snippet"]["title"], "Case Drill · Day 1 · Your story")
+        # And neither its scoring nor its Saturday redo nor later cases send the brief to Claude
+        h.use_whisper()
+        h.record(FRI, extra=dict(h.words(script()), FAKE_CLAUDE_PROMPT_LOG=str(log)))
+        h.score(FRI, "--skip-self")
+        h.run("case", "daily", now=f"{SAT}T10:00:00", answers="Start now",
+              extra=dict(h.words(script()), FAKE_CLAUDE_PROMPT_LOG=str(log)))
+        self.assertEqual((h.session(SAT)["redo_of"], h.session(SAT)["redo_kind"]), (FRI, "story"))
+        h.gen(NEXT_MON, extra={"FAKE_CLAUDE_PROMPT_LOG": str(log)})
+        prompts = log.read_text(encoding="utf-8")
+        self.assertEqual(prompts.count("# Coach rubric"), 2)
+        self.assertIn("# Case rubric", prompts)
+        self.assertNotIn("zero-downtime cutover", prompts)
         # And with no stories configured the default brief is used
         h.run("config", "--set", "case.stories=[]", now=f"{NEXT_FRI}T06:00:00")
         h.gen(NEXT_FRI)
@@ -443,6 +457,12 @@ class CaseFeature(unittest.TestCase):
         mlx = json.loads(path.read_text())
         self.assertEqual(mlx["engine"], "mlx-whisper")
         self.assertEqual(mlx["words"], cpp["words"])
+        # And a failed transcription is retried by the tick
+        self.h.record(TUE, extra=dict(env, FAKE_WHISPER_FAIL="1"))
+        a = self.h.session(TUE)["analysis"]
+        self.assertEqual((a["transcript"], a["status"], a["attempts"]), ("failed", "retry", 1))
+        self.h.run("remind", now=f"{TUE}T07:35:00", extra=env)
+        self.assertEqual(self.h.session(TUE)["analysis"]["transcript"], "ready")
 
     def test_delivery_metrics_are_computed_in_code(self):
         # Given a transcript with known timings
@@ -500,9 +520,12 @@ class CaseFeature(unittest.TestCase):
         self.assertIn("hidden until you score yourself", out["coach"])
         for text in (json.dumps(out), status):
             self.assertNotIn("Name the metric", text)
+            self.assertNotIn("Say the recommendation before any background", text)   # the coach's fix
             self.assertNotIn('"system_design": 2', text)
         self.assertEqual(refused.returncode, 2)
         self.assertIn("score yourself first", refused.stdout.lower())
+        review = Path(json.loads(h.run("case", "review", now=f"{MON}T08:03:00").stdout)["page"]).read_text()
+        self.assertIn("<td class='num'>-</td><td>not yet</td>", review)
         # And once the six blind scores are saved the coach's appear with the gap
         out = json.loads(h.score(MON, "--self", "3,4,2,3,3,4", "--json").stdout)
         self.assertEqual(out["coach"], {"storytelling": 4, "strategy": 3, "domain": 3, "system_design": 2,
@@ -518,6 +541,13 @@ class CaseFeature(unittest.TestCase):
         skipped = json.loads(h.score(TUE, "--skip-self", "--json").stdout)
         self.assertEqual(skipped["self"], "skipped")
         self.assertIsInstance(skipped["coach"], dict)
+        # And a new recording is scored blind again
+        h.run("case", "session", "--force", now=f"{MON}T09:00:00", extra=dict(h.words(script()),
+                                                                                FAKE_CLAUDE_COACH_SCORES="5,5,5,5,5,5"))
+        again = json.loads(h.score(MON, "--json").stdout)
+        self.assertIsNone(again["self"])
+        out = json.loads(h.score(MON, "--self", "4,4,4,4,4,4", "--json").stdout)
+        self.assertEqual((out["self"]["storytelling"], out["coach"]["storytelling"]), (4, 5))
 
     def test_the_coach_scores_with_evidence_from_the_transcript(self):
         # Given the coach invents a quote on its first attempt
@@ -543,6 +573,10 @@ class CaseFeature(unittest.TestCase):
         self.assertEqual(list(coach["model_answer"]), [k for k, _, _, _ in case.BEATS])
         self.assertEqual(len(coach["follow_up_answers"]), 3)
         self.assertTrue(all(len(a.split()) <= 45 for a in coach["follow_up_answers"]))
+        # And a reply that breaks the schema is retried, never stuck
+        h.record(TUE, extra=dict(h.words(script()), FAKE_CLAUDE_COACH="malformed"))
+        a = h.session(TUE)["analysis"]
+        self.assertEqual((a["status"], a["coach"], a["attempts"]), ("retry", "partial", 1))
 
     def test_the_scorecard_puts_my_scores_beside_the_coachs(self):
         # Given five scored cases
@@ -655,6 +689,8 @@ class CaseFeature(unittest.TestCase):
         # And the learner can set the focus by hand
         h.run("case", "review", "--focus", "Value math out loud, every time.", now=f"{SUN}T11:00:00")
         self.assertEqual(h.state()["focus"]["text"], "Value math out loud, every time.")
+        h.run("case", "review", "--week", "2026-11-02", "--focus", "Something else", now=f"{SUN}T11:05:00")
+        self.assertEqual(h.state()["focus"]["text"], "Value math out loud, every time.")
 
     def test_a_phase_moves_up_only_when_its_gate_is_met(self):
         # Given five transcribed phase 1 sessions that meet the gate
@@ -740,8 +776,13 @@ class CaseFeature(unittest.TestCase):
         # Given a private name in the local config
         h = self.claude_home()
         h.use_whisper()
-        h.run("config", "--set", 'case.private_names=["Globex"]', now=f"{MON}T05:00:00")
+        h.run("config", "--set", 'case.private_names=["Globex"]', "--set", "learner_context=Data engineer at Globex",
+              now=f"{MON}T05:00:00")
         log = h.dir / "prompts.log"
+        h.gen(MON, "--brief", "like my Globex billing project", extra={"FAKE_CLAUDE_PROMPT_LOG": str(log)})
+        writer = log.read_text()
+        self.assertIn("like my [name] billing project", writer)
+        self.assertNotIn("Globex", writer)
         # When a transcript names it and a company the brief did not contain
         words = script()
         for i, w in enumerate(("At", "Globex", "and", "Initech", "Bank", "we", "learned", "this.")):

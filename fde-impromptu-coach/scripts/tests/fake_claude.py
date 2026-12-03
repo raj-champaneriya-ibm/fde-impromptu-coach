@@ -123,6 +123,8 @@ def case_gen(prompt: str) -> int:
                "Who loses work or status if this ships, and how do you keep them on side?")]
     if mode == "bad":
         sets[0] = list(reversed(sets[0]))
+    if mode == "malformed":
+        sets = [[x["text"] for x in s] for s in sets]   # plain strings instead of objects
     case = {
         "company": company,
         "company_profile": f"A regional business with {1000 + 137 * i} staff across {12 + i} sites and a growing backlog",
@@ -167,6 +169,8 @@ def case_coach(prompt: str) -> int:
         body["scores"] = {d: {"score": s, "quote": quote, "at": at,
                               "feedback": "Name the metric and the number before you explain the method."}
                           for d, s in zip(dims, scores)}
+        if os.environ.get("FAKE_CLAUDE_COACH") == "malformed":
+            body["scores"] = {d: s for d, s in zip(dims, scores)}   # plain numbers instead of objects
         body["fix"] = "Say the recommendation before any background, inside 20 seconds."
     print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": json.dumps(body)}))
     return 0
