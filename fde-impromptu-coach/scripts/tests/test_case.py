@@ -124,6 +124,14 @@ class CaseHome(Home):
     def score(self, day: str, *args: str, check: bool = True):
         return self.run("case", "score", "--date", day, *args, now=f"{day}T08:00:00", check=check)
 
+    def scored_week(self, scores: dict, self_scores: str = "") -> None:
+        """Record each day with the coach's scores for it (and the learner's, when given)."""
+        env = self.words(script())
+        for day, sc in scores.items():
+            self.record(day, extra=dict(env, FAKE_CLAUDE_COACH_SCORES=sc))
+            if self_scores:
+                self.score(day, "--self", self_scores)
+
 
 class CaseFeature(unittest.TestCase):
     def setUp(self):
@@ -586,6 +594,112 @@ class CaseFeature(unittest.TestCase):
         h.score(TUE, "--skip-self")
         wed = h.gen(WED)
         self.assertIn("Say the recommendation before any background, inside 20 seconds.", slide_xml(wed["deck"])[0])
+
+    # ------------------------------------------------------------------ slice 3
+
+    def test_saturday_redoes_the_weeks_weakest_case_with_new_follow_ups(self):
+        # Given a scored week with Wednesday the weakest
+        h = self.claude_home()
+        h.use_whisper()
+        h.scored_week({MON: "4,4,4,4,4,4", TUE: "3,4,4,3,4,4", WED: "2,2,3,2,2,3", THU: "3,3,3,3,3,3",
+                       FRI: "4,4,4,4,4,4"})
+        wed = h.session(WED)
+        # When the Saturday run fires and the learner starts the redo
+        out = json.loads(h.run("case", "daily", now=f"{SAT}T10:00:00", answers="Start now",
+                               extra=dict(h.words(script()), FAKE_CLAUDE_COACH_SCORES="3,3,4,3,3,4")).stdout)
+        sat = h.session(SAT)
+        # Then Wednesday's case comes back with three follow-ups never asked before
+        self.assertEqual((out["redo"], sat["kind"], sat["redo_of"]), (WED, "redo", WED))
+        self.assertEqual(sat["case"]["company"], wed["case"]["company"])
+        self.assertEqual([q["seat"] for q in sat["follow_ups"]], ["listener", "skeptic", "people"])
+        asked = {q["text"] for q in wed["follow_ups"]}
+        self.assertFalse(asked & {q["text"] for q in sat["follow_ups"]})
+        self.assertTrue(sat["recorded"])
+        # And its scorecard shows the change per dimension
+        h.score(SAT, "--self", "3,3,3,3,3,3")
+        page = Path(h.run("case", "scorecard", "--date", SAT, now=f"{SAT}T11:00:00").stdout.strip()).read_text()
+        self.assertIn(f"change per dimension since {WED}", page)
+        self.assertIn('<td>Storytelling</td><td class="num">2</td><td class="num">3</td><td class="num up">+1</td>', page)
+        self.assertIn('<td>Domain</td><td class="num">3</td><td class="num">4</td><td class="num up">+1</td>', page)
+        # And the weekday streak is untouched
+        st = json.loads(h.run("case", "status", "--json", now=f"{NEXT_MON}T06:00:00").stdout)
+        self.assertEqual((st["streak"]["current"], st["streak"]["total"]), (5, 6))
+        bad = h.run("case", "redo", now=f"{NEXT_TUE}T10:00:00", check=False)
+        self.assertEqual(bad.returncode, 2)
+
+    def test_sundays_review_shows_the_trend_and_sets_next_weeks_focus(self):
+        # Given a scored week where system design is the weak spot
+        h = self.claude_home()
+        h.use_whisper()
+        h.scored_week({MON: "4,3,3,2,3,4", TUE: "3,4,3,2,3,4", WED: "4,4,4,3,3,4", THU: "3,3,3,2,4,4"},
+                      self_scores="3,4,2,3,3,4")
+        # When the Sunday run fires
+        proc = h.run("case", "daily", now=f"{SUN}T10:00:00")
+        out = json.loads(proc.stdout)
+        page = Path(out["review"]).read_text()
+        # Then the review page shows the trend per dimension, the gap and the week's best story
+        self.assertIn(f"review_{SUN}.html", proc.stderr)
+        self.assertGreaterEqual(page.count("<svg"), 6)
+        for _, label in case.DIMENSIONS:
+            self.assertIn(f"<b>{label}</b>", page)
+        self.assertIn("<td>System design</td><td class='num'>+0.8</td>", page)   # self 3 minus coach 2, 2, 3, 2
+        self.assertIn(f"fde-coach case promote {WED}", page)
+        # And next week's focus targets the weak spot and shows on Monday's intro
+        from fdecoach import case_review
+        self.assertEqual(out["focus"], case_review.FOCUS["system_design"])
+        self.assertEqual(h.state()["focus"]["week_of"], NEXT_MON)
+        mon = h.gen(NEXT_MON)
+        self.assertIn(x(case_review.FOCUS["system_design"]), slide_xml(mon["deck"])[0])
+        # And the learner can set the focus by hand
+        h.run("case", "review", "--focus", "Value math out loud, every time.", now=f"{SUN}T11:00:00")
+        self.assertEqual(h.state()["focus"]["text"], "Value math out loud, every time.")
+
+    def test_a_phase_moves_up_only_when_its_gate_is_met(self):
+        # Given five transcribed phase 1 sessions that meet the gate
+        h = self.claude_home()
+        h.use_whisper()
+        h.scored_week({MON: "3,3,3,3,3,3", TUE: "3,3,3,3,3,3", WED: "3,3,3,3,3,3", THU: "3,3,3,3,3,3",
+                       FRI: "3,3,3,3,3,3"})
+        # When the phase is checked in its first week
+        g = json.loads(h.run("case", "phase", "--json", now=f"{SAT}T09:00:00").stdout)
+        # Then the gate is met but the phase waits for four weeks
+        self.assertTrue(g["met"], g)
+        self.assertFalse(g["can_move"])
+        self.assertIn("4 weeks in the phase (0 so far)", g["missing"])
+        # And after four weeks the Sunday review moves it to phase 2
+        h.set_phase(1)
+        data = h.state()
+        data["phase"]["since"] = "2026-10-12"
+        (h.dir / "home" / "state" / "case.json").write_text(json.dumps(data))
+        out = json.loads(h.run("case", "review", now=f"{SUN}T10:00:00").stdout)
+        self.assertEqual(out["moved_to"], 2)
+        self.assertEqual((h.state()["phase"]["current"], h.state()["phase"]["since"]), (2, NEXT_MON))
+        self.assertTrue(h.gen(NEXT_MON)["phase"] == 2 and h.session(NEXT_MON)["interrupt_at"])
+        # And an unmet gate lists what is missing, and --set overrides it
+        text = h.run("case", "phase", now=f"{NEXT_MON}T09:00:00").stdout
+        self.assertIn("Phase 2 Pressure", text)
+        self.assertIn("averages at least 3.5 over two weeks", text)
+        self.assertIn("Still missing", text)
+        h.run("case", "phase", "--set", "3", now=f"{NEXT_MON}T09:01:00")
+        self.assertEqual(h.state()["phase"]["current"], 3)
+
+    def test_a_story_worth_keeping_is_promoted(self):
+        # Given a scored case
+        h = self.claude_home()
+        h.use_whisper()
+        h.scored_week({MON: "4,4,3,3,4,4"})
+        # When the learner promotes it
+        out = json.loads(h.run("case", "promote", MON, now=f"{MON}T09:00:00").stdout)
+        h.run("case", "promote", MON, now=f"{MON}T09:01:00")
+        # Then the local story library keeps its scores and model answer, once
+        lib = json.loads((h.dir / "home" / "case" / "library.json").read_text())
+        self.assertEqual(out["library"], str(h.dir / "home" / "case" / "library.json"))
+        self.assertEqual(len(lib["stories"]), 1)
+        story = lib["stories"][0]
+        self.assertEqual((story["date"], story["scores"]["storytelling"]), (MON, 4))
+        self.assertIn("headline", story["model_answer"])
+        # And an unrecorded day can't be promoted
+        self.assertEqual(h.run("case", "promote", TUE, now=f"{TUE}T09:00:00", check=False).returncode, 2)
 
     def test_every_scenario_has_one_test_and_back(self):
         wanted = {scenario_test_name(s) for s in scenarios()} | {"test_every_scenario_has_one_test_and_back"}

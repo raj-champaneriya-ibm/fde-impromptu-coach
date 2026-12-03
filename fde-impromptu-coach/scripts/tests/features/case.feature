@@ -136,3 +136,30 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Given Monday's scorecard has a fix
     When Tuesday's deck is built
     Then its intro shows the learner's fix, or the coach's when they gave none
+
+  Scenario: Saturday redoes the week's weakest case with new follow-ups
+    Given a scored week with Wednesday the weakest
+    When the Saturday run fires and the learner starts the redo
+    Then Wednesday's case comes back with three follow-ups never asked before
+    And its scorecard shows the change per dimension
+    And the weekday streak is untouched
+
+  Scenario: Sunday's review shows the trend and sets next week's focus
+    Given a scored week where system design is the weak spot
+    When the Sunday run fires
+    Then the review page shows the trend per dimension, the gap and the week's best story
+    And next week's focus targets the weak spot and shows on Monday's intro
+    And the learner can set the focus by hand
+
+  Scenario: A phase moves up only when its gate is met
+    Given five transcribed phase 1 sessions that meet the gate
+    When the phase is checked in its first week
+    Then the gate is met but the phase waits for four weeks
+    And after four weeks the Sunday review moves it to phase 2
+    And an unmet gate lists what is missing, and --set overrides it
+
+  Scenario: A story worth keeping is promoted
+    Given a scored case
+    When the learner promotes it
+    Then the local story library keeps its scores and model answer, once
+    And an unrecorded day can't be promoted

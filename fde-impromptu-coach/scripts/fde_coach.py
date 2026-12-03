@@ -911,7 +911,69 @@ def cmd_case(args) -> int:
         return 0
     if c in ("score", "scorecard", "analyze"):
         return _case_scoring(ctx, args)
+    if c in ("redo", "review", "phase", "promote"):
+        return _case_week(ctx, args)
     return 2
+
+
+def _case_week(ctx, args) -> int:
+    import datetime as dt
+    from fdecoach import case, case_review, case_session, macos
+    from fdecoach.state import today
+    c = args.case_command
+    if c == "redo":
+        date = today()
+        if date.weekday() != case.weekday_of(ctx.cfg, "redo_day", "Sat"):
+            print("The redo is the Saturday bonus (case.redo_day; move it with: fde-coach config --set case.redo_day=Sun).")
+            return 2
+        hist = case_session.case_history(ctx)
+        existing = hist.get(date)
+        if existing and existing.get("recorded"):
+            print(f"Today's case is already recorded ({existing.get('kind')}).")
+            return 0
+        if case_review.weakest_this_week(hist, date) is None:
+            print("Nothing scored this week yet: score a case first (fde-coach case score --self ...).")
+            return 2
+        replace = bool(existing) and existing.get("kind") != "redo"
+        session, created = case_session.ensure_today(ctx, replace=replace)
+        if args.open:
+            macos.powerpoint_open(Path(session["deck_path"]), ctx.cfg.get("presentation_app"))
+        cc = session.get("case") or {}
+        _print({"date": session["date"], "redo_of": session.get("redo_of"), "created": created,
+                "domain": session.get("domain_label"), "company": cc.get("company"), "deck": session["deck_path"],
+                "follow_ups": "three new ones, hidden until their slides", "next": "fde-coach case session --detach"})
+        return 0
+    if c == "review":
+        date = dt.date.fromisoformat(args.week) if args.week else today()
+        out = case_review.review(ctx, date, focus=args.focus or "")
+        if args.open:
+            macos.open_path(Path(out["page"]))
+        _print(out)
+        return 0
+    if c == "phase":
+        if args.set:
+            case_review.set_phase(ctx, args.set)
+        g = case_review.gate(ctx)
+        if args.json:
+            _print(g)
+            return 0
+        print(f"Phase {g['phase']} {g['name']} · week {g['weeks_in_phase'] + 1} in this phase (since {g['since'] or '-'})")
+        for item in g["criteria"]:
+            print(f"  [{'ok' if item['met'] else '  '}] {item['name']}: {item['detail']}")
+        if g["graduated"]:
+            print("Exit gate met: the 12-week programme is done. Keep the boardroom phase as long as you like.")
+        elif g["can_move"]:
+            print(f"Gate met: phase {g['phase'] + 1} starts after Sunday's review (or now: fde-coach case phase --set "
+                  f"{g['phase'] + 1}).")
+        else:
+            print("Still missing: " + "; ".join(g["missing"]))
+        return 0
+    try:
+        _print(case_review.promote(ctx, dt.date.fromisoformat(args.date)))
+    except (RuntimeError, ValueError) as exc:
+        print(str(exc))
+        return 2
+    return 0
 
 
 def _case_scoring(ctx, args) -> int:
@@ -1360,6 +1422,21 @@ def build_parser() -> argparse.ArgumentParser:
     can.add_argument("--date", help="YYYY-MM-DD (default: today)")
     can.add_argument("--force", action="store_true", help="a fresh transcript and a fresh coach")
     can.set_defaults(func=cmd_case)
+    crd = csub.add_parser("redo", help="Saturday bonus: the week's weakest case again, with three new follow-ups")
+    crd.add_argument("--open", action="store_true", help="open the deck afterwards")
+    crd.set_defaults(func=cmd_case)
+    crv = csub.add_parser("review", help="Sunday review page: 8-week trends, weak spot, next week's focus, the gate")
+    crv.add_argument("--open", action="store_true", help="open the page in the browser")
+    crv.add_argument("--week", metavar="YYYY-MM-DD", help="any day of the week to review (default: this week)")
+    crv.add_argument("--focus", help="set next week's focus yourself instead of the weak spot's")
+    crv.set_defaults(func=cmd_case)
+    cph = csub.add_parser("phase", help="the current phase, its gate and what is still missing")
+    cph.add_argument("--set", type=int, choices=[1, 2, 3], help="override the phase")
+    cph.add_argument("--json", action="store_true")
+    cph.set_defaults(func=cmd_case)
+    cpr = csub.add_parser("promote", help="keep a scored case in your local story library")
+    cpr.add_argument("date", metavar="YYYY-MM-DD")
+    cpr.set_defaults(func=cmd_case)
 
     s = sub.add_parser("learn", help="daily first-principles learning track (topic drop, ship, streak)")
     lsub2 = s.add_subparsers(dest="learn_command", required=True)

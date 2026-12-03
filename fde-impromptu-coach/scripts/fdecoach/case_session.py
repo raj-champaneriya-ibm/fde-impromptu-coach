@@ -45,7 +45,9 @@ def _on_ready(ctx, session: Dict[str, Any]) -> None:
 
 
 def _off_day(ctx, date: dt.date) -> Dict[str, Any]:
-    return {"ok": True, "off_day": True}
+    """Saturday offers the redo of the week's weakest case; Sunday writes the review page."""
+    from .case_review import weekend_run
+    return weekend_run(ctx, date)
 
 
 def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional[List[Tuple[int, str]]],

@@ -40,6 +40,15 @@ told on camera with the story spine, defended against three hidden follow-ups. D
   follow-ups and the interruption. `fde-coach case scorecard --open` shows it all with the metrics beside the
   last four sessions and Say it back. No transcriber: self-scores and the model answer still work, and
   `fde-coach doctor` says how to install one. The 15-minute tick retries what failed (`fde-coach case analyze`).
+- The week (`case_review.py`). Saturday (`case.redo_day`): `fde-coach case redo` brings back the week's
+  lowest-scoring case with its unused follow-up set, and its scorecard shows the change per dimension; the
+  scheduled run offers it as a bonus. Sunday (`case.review_day`): `fde-coach case review --open` writes the review
+  page (8-week trends per dimension and for the metrics in inline SVG, the recurring weak spot, your scores minus
+  the coach's, the week's best story) and sets next week's single focus, shown on every intro slide (`--focus`
+  sets it by hand). `fde-coach case promote DATE` keeps a story in the local library
+  (`~/FDE-Impromptu/case/library.json`). Phases: `fde-coach case phase` shows the gate and what is missing
+  (`--set N` overrides); the Sunday review moves a phase up when its gate is met and `case.min_weeks_per_phase`
+  (4) weeks have passed.
 
 ## Unreleased — practices that fit the week
 

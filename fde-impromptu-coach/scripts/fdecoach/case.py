@@ -487,10 +487,15 @@ def generate_content(hist: History, cfg: Dict[str, Any], paths: Paths, date: dt.
                      source: Optional[str] = None, exclude: Sequence[str] = (),
                      **_: Any) -> Tuple[Dict[str, Any], List[str]]:
     kind = kind_for(cfg, date)
-    if kind == "redo":
-        kind = "new"   # the Saturday redo arrives with the scorecards (case_review.build_redo)
-    phase = current_phase(hist)
     notes: List[str] = []
+    if kind == "redo":
+        from .case_review import build_redo
+        try:
+            return build_redo(hist, cfg, date)
+        except RuntimeError as exc:
+            notes.append(f"{exc} A new case instead.")
+            kind = "new"
+    phase = current_phase(hist)
     domain, role = "", ""
     if kind == "story":
         n = len(_sessions_before(hist, date, "story"))

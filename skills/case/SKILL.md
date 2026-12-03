@@ -1,7 +1,7 @@
 ---
 name: case
 description: Case Drill practice from FDE Impromptu Coach - every weekday one analytics or applied-AI case story told on camera with the seven-beat story spine (hook, headline, CARE, open loop), defended against three hidden follow-up questions, then scored blind on a six-part rubric beside the coach's scores, with a Saturday redo of the weakest case and a Sunday review. Use when the user types /case or asks for case practice, a case interview, a system design or AI use-case story, a mock case for an FDE, solution architect or AI engineer interview, today's case, scoring their case, the scorecard or model answer, the redo, the weekly review, their phase, or their case streak, status, history or export. Runs the fde-coach CLI on macOS. Impromptu, pronunciation, legato and Weekend Stage have their own skills.
-argument-hint: "[start | prep | score | scorecard | brief <topic> | status | history | upload]"
+argument-hint: "[start | prep | score | scorecard | redo | review | phase | brief <topic> | status | history | upload]"
 compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI) and a camera; a local transcriber (mlx-whisper or whisper.cpp) for the coach's scores.
 ---
 
@@ -22,6 +22,11 @@ streak. About 30 minutes: 10 to prepare, 10 on camera, 10 on the scorecard.
    metrics, then the learner's six blind scores, and only then the coach's with evidence, the
    one fix for tomorrow and a top-1% model answer. The rubric is
    `fde-impromptu-coach/references/case_rubric.md`.
+4. **The weekend.** Saturday at 10:00 offers a redo of the week's weakest case with three new
+   follow-ups (a bonus, never required). Sunday at 10:00 opens the review page, no camera:
+   8-week trends, the recurring weak spot, the gap between their scores and the coach's, the
+   week's best story and next week's single focus, which then shows on every intro slide.
+   Phases (Structure, Pressure, Boardroom) move up only when their gate is met.
 
 The design note is `fde-impromptu-coach/references/case_design.md`; the offline bank is
 `fde-impromptu-coach/assets/case_bank.json`.
@@ -42,6 +47,10 @@ user's own words. Take the first row that fits.
 | `scorecard`, "show my scorecard", "the model answer" | `fde-coach case scorecard --open` | Only after recording and the blind self-score. |
 | "the transcript missed my headline, it was at 0:18" | `fde-coach case score --headline-at 0:18` | |
 | "the scorecard is empty", "transcribe it again" | `fde-coach case analyze --force` | Without a transcriber it scores itself only; `fde-coach doctor` shows how to install one. |
+| `redo`, "redo my weakest case" (Saturday) | `fde-coach case redo`, then `fde-coach case session --detach` | Which day's case comes back; the three follow-ups are new and stay hidden. |
+| `review`, "how was my week?", "next week's focus" | `fde-coach case review --open` | The weak spot and next week's focus. To choose the focus: `fde-coach case review --focus "<one line>"`. |
+| `phase`, "can I move up?", "what's missing?" | `fde-coach case phase` | What is met and what is missing. Only on request: `fde-coach case phase --set <1-3>`. |
+| "keep this story", "promote 2026-11-11" | `fde-coach case promote <YYYY-MM-DD>` | It's in the local story library (never the repo). |
 | `brief <topic>`, "make today's case about Databricks" | `fde-coach case generate --replace --brief "<topic>"` before recording | The new domain and company; the follow-ups stay hidden. |
 | "a case from the bank", "offline case" | `fde-coach case generate --replace --source bank` | |
 | `status`, `streak`, "is my case done?" | `fde-coach case status` | |

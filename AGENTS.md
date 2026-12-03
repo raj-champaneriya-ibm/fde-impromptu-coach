@@ -21,7 +21,7 @@ camera) and a first-principles learning track (FDE Learn). Two layers:
 | `pronunciation` | `/pronunciation [start\|status\|history\|words\|add <word>\|passage <id>]` | Pen method on hard words and a public-domain passage | `fde-coach pronounce session --detach` |
 | `legato` | `/legato [start\|status\|history\|passage <id>\|themes <theme>]` | Smooth, connected speech, then a 45-second impromptu response | `fde-coach legato session --detach` |
 | `stage` | `/stage [start\|prep\|status\|history\|segment <M:SS> <M:SS>\|talks\|upload]` | Weekend Stage: one TED talk a weekend, studied, then three takes on camera | `fde-coach stage session --detach` |
-| `case` | `/case [start\|prep\|score\|scorecard\|brief <topic>\|status\|history\|upload]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
+| `case` | `/case [start\|prep\|score\|scorecard\|redo\|review\|phase\|brief <topic>\|status\|history\|upload]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
 | `fde-learn` | `/fde-learn [today\|hint\|check\|ship <link>\|next\|status]` | The 66-topic learning track, shipped in public | `fde-coach learn today --json` |
 | `fde-impromptu-coach` | `/fde-impromptu-coach` | Install, settings, Google, the passage library, troubleshooting, anything else | `fde-coach doctor` |
 
@@ -47,6 +47,7 @@ Match on meaning, not spelling: the learner often types "lagato", "pronounciatio
 | "make today's case about Databricks" | `case` | `fde-coach case generate --replace --brief "Databricks FDE, lakehouse and agents"` |
 | "score my case", "how did I do?" | `case` | ask for six blind scores and one fix, then `fde-coach case score --self 3,4,2,3,3,4 --fix "one line"` |
 | "my case scorecard", "the model answer for my case" | `case` | `fde-coach case scorecard --open` (only after recording and the self-score) |
+| "redo my weakest case" (Saturday), "how was my week?", "can I move up a phase?" | `case` | `fde-coach case redo`, `fde-coach case review --open`, `fde-coach case phase` |
 | "read Walden today" | `legato` or `pronunciation` | `fde-coach library list`, then `fde-coach legato generate --replace --passage <id>` |
 | "I've read this passage before", "this passage was too easy" | `legato` or `pronunciation` | `fde-coach legato passage --flag repeated` (`too-easy`, `too-hard`, `unhelpful`), then `fde-coach legato generate --replace` if not recorded |
 | "what's my streak?" (no practice named) | each practice | `fde-coach status`, `fde-coach pronounce status`, `fde-coach legato status`, `fde-coach stage status`, `fde-coach case status`, `fde-coach learn status` |
