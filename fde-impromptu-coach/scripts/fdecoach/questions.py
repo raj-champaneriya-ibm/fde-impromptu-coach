@@ -16,7 +16,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .config import ASSETS_DIR, REFERENCES_DIR, Paths
+from .config import ASSETS_DIR, REFERENCES_DIR, Paths, unslop_section
 from .state import History, Runtime, difficulty_curve, level_for
 
 log = logging.getLogger("fdecoach")
@@ -469,6 +469,7 @@ def parse_claude_output(stdout: str) -> List[Dict[str, Any]]:
 
 
 def call_claude(prompt: str, cfg: Dict[str, Any], paths: Paths) -> str:
+    prompt = f"{prompt}\n\n# Unslop pass: review and fix every text field before you return it\n\n{unslop_section()}"
     exe = resolve_claude(cfg)
     if not exe:
         raise FileNotFoundError("Claude Code CLI not found (set claude_path in config.json)")

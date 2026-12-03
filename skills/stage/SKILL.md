@@ -60,3 +60,7 @@ user's own words. Take the first row that fits.
 6. **One recording a weekend.** If this weekend is recorded, say so; record again only if
    they want another take (`fde-coach stage session --force --detach`).
 7. **Videos stay private.** The upload is their own camera recording with a TED credit line.
+8. **Unslop before presenting.** Before you show the learner any text you wrote for them, run the
+   pass in `fde-impromptu-coach/references/unslop.md`: scan for each numbered pattern, rewrite the
+   violations, preserve meaning and tone. TED titles and credit lines are exempt, and Take C's
+   twist is never opened just to run the pass.

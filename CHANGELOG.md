@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased — the Unslop pass before text reaches the learner
+
+Every skill now reviews and fixes text written for the learner before it is presented, removing
+AI patterns while preserving meaning and tone. The numbered rules live in one file with stable
+ids; verbatim passages, the learner's own words and literal strings are exempt, and hidden deck
+or state text is never opened just to run the pass.
+
+**Added**
+
+- `references/unslop.md`: the 28 numbered rules, the pass procedure and the exemptions.
+- `call_claude` (`scripts/fdecoach/questions.py`) embeds the rules in every headless generation
+  prompt, so deck questions, exec answer-key answers, case cards, `.drawio` problem maps, coach
+  scorecard feedback, pronunciation word notes and legacy paragraphs are all unslopped where they
+  are written.
+- Ground rule 12 in `AGENTS.md`, ground rule 11 in the umbrella `fde-impromptu-coach/SKILL.md`,
+  ground rule 9 in `fde-learn/SKILL.md`, and one rule in each of the five one-practice skills
+  (`skills/impromptu|pronunciation|legato|stage|case/SKILL.md`), each citing the rules file.
+  Scenarios in `scripts/tests/features/unslop.feature`, tests in `scripts/tests/test_unslop.py`.
+
 ## Unreleased — Case Drill, one case story a weekday
 
 Interviews for Forward Deployed Engineer, architect and AI engineer roles judge the back-and-forth, not the

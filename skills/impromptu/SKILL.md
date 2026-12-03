@@ -45,3 +45,7 @@ Finishing the session offers pronunciation and then legato; the answer key opens
 4. **One take a day.** If today is already recorded, say so; record again only if they want another take
    (`fde-coach session --force --detach`).
 5. **Videos stay private.** Never change `youtube.privacy_status` unless asked.
+6. **Unslop before presenting.** Before you show the learner any text you wrote for them, run the
+   pass in `fde-impromptu-coach/references/unslop.md`: scan for each numbered pattern, rewrite the
+   violations, preserve meaning and tone. Never open the hidden deck or JSON just to run the pass;
+   the prompt that generated them already carries it.

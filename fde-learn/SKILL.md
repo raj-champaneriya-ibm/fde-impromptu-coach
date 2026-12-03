@@ -53,6 +53,11 @@ Everything runs through the FDE Impromptu Coach CLI: `~/FDE-Impromptu/bin/fde-co
    model: a free bigger local model is fine; a paid API only after they have set a hard monthly spending cap,
    written the cost estimate and done the free dry run (the notebook enforces the order). Keys live in `.env`,
    never in a notebook. Never suggest paid courses.
+9. **Unslop before presenting.** Before you show the learner any text you wrote for them (topic
+   summaries, hints, maths explanations, article coaching notes), run the pass in
+   `fde-impromptu-coach/references/unslop.md`: scan for each numbered pattern, rewrite the
+   violations, preserve meaning and tone. Their "In my words" answers and article drafts are
+   their own English practice: only the grammar and clarity fixes rule 5 allows, never a rewrite.
 
 ## What the user says → what to do
 

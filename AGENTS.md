@@ -92,6 +92,11 @@ redo and a Sunday review at 10:00. Each skill's `SKILL.md` has its full table; f
    repo or generated for practice uses `background="#FFFFFF"`, `grid="0"`, `page="0"` and high-contrast monochrome
    ink (`#111111` / `#555555` on `#FFFFFF` / `#FAFAFA`), and is visually inspected and refined for spacing, text
    fit and clean edge routing before it is shown to the learner.
+12. **Unslop before presenting.** Every skill runs the pass in `fde-impromptu-coach/references/unslop.md` on
+   text written for the learner before it is shown (deck slides, model answers, coach notes, case cards,
+   scorecards, learn pages, chat replies): scan for each numbered pattern, rewrite the violations, preserve
+   meaning and tone. Verbatim passages, the learner's own words and literal strings are exempt. The generation
+   prompts embed the same rules, so hidden deck or state text is never opened just to run the pass.
 
 ## Repo layout
 

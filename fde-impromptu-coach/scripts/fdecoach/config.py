@@ -37,6 +37,18 @@ def missing_claude_skills(skills_dir: "Path | None" = None) -> list:
     d = skills_dir or claude_skills_dir()
     return [n for n in CLAUDE_SKILLS if not (d / n / "SKILL.md").is_file()]
 
+
+_UNSLOP_TEXT: "str | None" = None
+
+
+def unslop_section() -> str:
+    """The Unslop rules (references/unslop.md). Every prompt that writes text the learner will
+    read embeds them, and every skill runs the same pass before presenting text it wrote."""
+    global _UNSLOP_TEXT
+    if _UNSLOP_TEXT is None:
+        _UNSLOP_TEXT = (REFERENCES_DIR / "unslop.md").read_text(encoding="utf-8")
+    return _UNSLOP_TEXT
+
 DEFAULTS: Dict[str, Any] = {
     "role": "Forward Deployed Engineer",
     "learner_context": "",

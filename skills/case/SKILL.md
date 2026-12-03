@@ -89,3 +89,7 @@ user's own words. Take the first row that fits.
    (`background="#FFFFFF"`), minimal black ink (`#111111` / `#555555` on `#FFFFFF` / `#FAFAFA`),
    high readability and no visible grid (`grid="0"`, `page="0"`). Visually inspect and refine
    spacing, text fit and connector routing before presenting a diagram to the learner.
+9. **Unslop before presenting.** Before you show the learner any text you wrote for them, run the
+   pass in `fde-impromptu-coach/references/unslop.md`: scan for each numbered pattern, rewrite the
+   violations, preserve meaning and tone. Transcript quotes stay verbatim, and hidden follow-ups
+   and the coach JSON are never opened just to run the pass.

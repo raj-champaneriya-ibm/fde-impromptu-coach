@@ -72,6 +72,12 @@ full intent map.
    follow-ups stay hidden until the day is recorded; the learner scores
    themselves before seeing the coach's scores; cases name fictional companies
    only, and Friday briefs and `case.private_names` stay in local config.
+11. **Unslop before presenting.** Before any text written for the learner reaches them (deck
+   slides, model answers, coach notes, case cards, scorecards, learn pages, chat replies), run
+   the pass in `references/unslop.md`: scan for each numbered pattern, rewrite the violations,
+   preserve meaning and tone. Verbatim passages, the learner's own words and literal strings
+   are exempt. The headless generation prompts embed the same rules, so hidden deck or state
+   text is never opened just to run the pass.
 
 ## What the user says → what to run
 
@@ -278,6 +284,7 @@ YouTube setup and an optional `pmset` wake schedule.
 - `scripts/tests/` — `~/FDE-Impromptu/venv/bin/python -m unittest discover -s scripts/tests` (dry-run, safe anywhere; needs the venv because the CLI imports `pptx`)
 - `scripts/tests/features/*.feature` — Gherkin scenarios for exec mode and the answer key; `test_exec_mode.py`
   has one Given/When/Then test per scenario and fails if the two drift apart
+- `references/unslop.md` — the Unslop pass: numbered rules every skill runs on text before it reaches the learner
 - `references/question_design.md` — question rubric and JSON schema (incl. listeners and exec slots)
 - `references/answer_design.md` — exec answer key rubric and JSON schema
 - `references/pronunciation_design.md` — legacy (AI-written) paragraph rubric and JSON schema

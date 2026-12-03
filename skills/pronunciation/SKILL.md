@@ -46,3 +46,7 @@ Finishing pronunciation offers legato next.
 3. **Run it detached.** Always `--detach`, then check `fde-coach pronounce status`.
 4. **One take a day.** If today is already recorded, say so; record again only if they want another take
    (`fde-coach pronounce session --force --detach`).
+5. **Unslop before presenting.** Before you show the learner any text you wrote for them, run the
+   pass in `fde-impromptu-coach/references/unslop.md`: scan for each numbered pattern, rewrite the
+   violations, preserve meaning and tone. Passage text is exempt, and the hidden deck is never
+   opened just to run the pass.
