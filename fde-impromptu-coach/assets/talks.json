@@ -26,7 +26,7 @@
       "ted_url": "https://www.ted.com/talks/matt_cutts_try_something_new_for_30_days",
       "embed_url": "https://embed.ted.com/talks/lang/en/matt_cutts_try_something_new_for_30_days",
       "youtube_url": "",
-      "move": "One idea, short sentences, light personal evidence, a crisp close",
+      "move": "One idea, short sentences, light personal evidence, a clear close",
       "watch_for": [
         "How short each sentence is, and how each one lands before the next starts",
         "Where he lets a laugh happen instead of rushing past it",
@@ -68,7 +68,7 @@
         "prompt": "Three introductions of 20 words or fewer: a Principal Engineer interview, a customer kickoff, an executive in a lift. Pause after each.",
         "seconds": 150
       },
-      "take_c": {"twist": "They say: “Tell me more.” Give 30 seconds of detail on your best introduction, then stop and hold the silence.", "seconds": 45}
+      "take_c": {"twist": "They say, \"Tell me more.\" Give 30 seconds of detail on your best introduction, then stop and hold the silence.", "seconds": 45}
     },
     {
       "id": "treasure-speak-listen",
@@ -82,7 +82,7 @@
       "ted_url": "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen",
       "embed_url": "https://embed.ted.com/talks/lang/en/julian_treasure_how_to_speak_so_that_people_want_to_listen",
       "youtube_url": "",
-      "move": "Deliberate shifts in register, pace, pitch and volume; silence as a tool",
+      "move": "Deliberate shifts in register, pace, pitch and volume; silence controls attention",
       "watch_for": [
         "He demonstrates each voice tool as he names it: listen for the change",
         "How quiet he gets when he wants attention",
@@ -96,7 +96,7 @@
         "prompt": "Explain an outage you handled with three planned voice shifts: slow down for the cost, drop your pitch for the fix, go quiet for the ask.",
         "seconds": 150
       },
-      "take_c": {"twist": "Say it twice: first completely flat, one pitch and one pace; then with the full toolbox. Hear the difference.", "seconds": 120}
+      "take_c": {"twist": "Say it twice. First use one pitch and one pace. Then use the full set of voice changes. Hear the difference.", "seconds": 120}
     },
     {
       "id": "sinek-inspire-action",
@@ -138,11 +138,11 @@
       "ted_url": "https://www.ted.com/talks/dan_pink_the_puzzle_of_motivation",
       "embed_url": "https://embed.ted.com/talks/lang/en/dan_pink_the_puzzle_of_motivation",
       "youtube_url": "",
-      "move": "Argue like a lawyer: claim, evidence, pause, conclusion",
+      "move": "Make one claim, give evidence, pause, then state the conclusion",
       "watch_for": [
         "He frames the talk as a case put to a jury, and keeps that frame",
         "Each piece of evidence gets a short pause before the conclusion",
-        "Humour about himself early buys trust for the hard claim later"
+        "Humour about himself early builds trust for the hard claim later"
       ],
       "segment": {"label": "The opening case", "start": null, "end": null},
       "take_a_seconds": 180,
@@ -152,7 +152,7 @@
         "prompt": "Make the case for evals before scale: one claim, three pieces of evidence, one conclusion.",
         "seconds": 150
       },
-      "take_c": {"twist": "They interrupt: “What's the biggest risk?” Answer one level deeper, then stop.", "seconds": 60}
+      "take_c": {"twist": "They interrupt and ask, \"What's the biggest risk?\" Answer one level deeper, then stop.", "seconds": 60}
     },
     {
       "id": "rosling-best-stats",
@@ -166,7 +166,7 @@
       "ted_url": "https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen",
       "embed_url": "https://embed.ted.com/talks/lang/en/hans_rosling_the_best_stats_you_ve_ever_seen",
       "youtube_url": "",
-      "move": "Narrate data like live sport: point, build suspense, react to the numbers",
+      "move": "Narrate data by directing attention, building suspense and reacting to the numbers",
       "watch_for": [
         "He tells you where to look before the data moves",
         "His energy rises with the chart: he reacts like a commentator",
@@ -180,7 +180,7 @@
         "prompt": "Narrate a real chart from your work (eval results, a dashboard): where to look, what moved, what it means.",
         "seconds": 150
       },
-      "take_c": {"twist": "The 60-second exec version: the headline number first, one reason, one ask.", "seconds": 60}
+      "take_c": {"twist": "Give the 60-second executive version. State the headline number first, then one reason and one ask.", "seconds": 60}
     },
     {
       "id": "robinson-creativity",
@@ -208,7 +208,7 @@
         "prompt": "Open a customer workshop with a light, true story about a deployment that went wrong, and what it taught you.",
         "seconds": 150
       },
-      "take_c": {"twist": "Cold open: no warm-up and no notes. The first take counts.", "seconds": 90}
+      "take_c": {"twist": "Start cold with no warm-up and no notes. The first take counts.", "seconds": 90}
     },
     {
       "id": "brown-vulnerability",
@@ -264,7 +264,7 @@
         "prompt": "A customer story where your first read of a stakeholder was wrong: the detail that changed your mind.",
         "seconds": 150
       },
-      "take_c": {"twist": "Seated, at half volume: presence without energy tricks.", "seconds": 90}
+      "take_c": {"twist": "Stay seated at half volume. Hold the audience's attention without raising your energy.", "seconds": 90}
     },
     {
       "id": "stevenson-injustice",
@@ -292,7 +292,7 @@
         "prompt": "Capstone: a 5-minute talk on your own idea for FDE work, using moves from weeks 1 to 9.",
         "seconds": 300
       },
-      "take_c": {"twist": "Encore: your capstone's first minute again, standing, no notes, one take. Then watch week 1 beside it.", "seconds": 60}
+      "take_c": {"twist": "Repeat the first minute of your capstone while standing. Use no notes and take one run. Then watch week 1 beside it.", "seconds": 60}
     }
   ]
 }

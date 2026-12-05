@@ -4,6 +4,21 @@ description: "Release history for FDE Impromptu Coach"
 
 # Changelog
 
+## Unreleased: Tailored closing question for Pronunciation and Legato
+
+Ends the untimed Session Complete slide, video closing frame and YouTube description for both
+reading practices with a passage-specific question that reinforces recall and prompts behaviour
+change when applicable.
+
+**Added**
+
+* `assets/passage_questions.json`, `assets/passages.json` and `assets/pronunciation_bank.json`
+  carry a tailored Unslop-clean `closing_question` for every built-in passage and fallback
+  paragraph, with offline passage-aware fallbacks for user-imported books.
+* `pronounce_deck.py` and `legato_deck.py` render a `CLOSING QUESTION` card at the bottom of the
+  untimed Session Complete `.pptx` slide and 1920x1080 closing PNG frame, and include the question
+  in YouTube metadata while keeping it hidden from `status` and `history` until recorded.
+
 ## Unreleased: Case Drill growth layer
 
 Adds blind-spot reporting, coach move checks, delivery measures and local tracking for real
@@ -38,6 +53,8 @@ or state text is never opened just to run the pass.
   ground rule 9 in `fde-learn/SKILL.md`, and one rule in each of the five one-practice skills
   (`skills/impromptu|pronunciation|legato|stage|case/SKILL.md`), each citing the rules file.
   Scenarios in `scripts/tests/features/unslop.feature`, tests in `scripts/tests/test_unslop.py`.
+- Weekend Stage applies the pass to its authored catalogue, prep page, deck and upload text.
+  Catalogue validation catches deterministic violations while exempting TED titles and credits.
 
 ## Unreleased — Case Drill, one case story a weekday
 

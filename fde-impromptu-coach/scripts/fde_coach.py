@@ -1108,7 +1108,7 @@ def cmd_library(args) -> int:
         if args.mine:
             items = [p for p in items if p.get("origin") == "user"]
         if args.json:
-            _print([{k: v for k, v in p.items() if k != "text"} for p in items])
+            _print([{k: v for k, v in p.items() if k not in ("text", "closing_question")} for p in items])
             return 0
         for p in items:
             print(f"{p['id']:28} L{p.get('level', '?')} {p.get('words', 0):4}w  {p.get('theme', ''):10} "
@@ -1130,6 +1130,7 @@ def cmd_library(args) -> int:
         words = (p.get("pronunciation") or {}).get("target_words") or []
         if words:
             print("\nPronunciation targets: " + ", ".join(f"{t['word']} ({t.get('stress', '')})" for t in words))
+        print(f"\nClosing question: {library.closing_question(p)}")
         return 0
     if c == "import-gutenberg":
         res = library.import_gutenberg(ctx.paths, args.book_id, max_n=args.max, theme=args.theme or "",

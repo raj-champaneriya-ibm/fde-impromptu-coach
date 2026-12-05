@@ -289,6 +289,7 @@ def pronounce(prompt: str, mode: str) -> int:
         "target_words": [{"word": w, "respelling": w.upper(), "stress": w.upper(),
                           "tip": "Slow down on this word."} for w in words],
         "focus_sounds": ["th"],
+        "closing_question": "Before your next customer update, which number will you double-check and state in one plain sentence?",
     })
     print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": body}))
     return 0

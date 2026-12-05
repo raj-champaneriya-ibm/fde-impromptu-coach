@@ -55,7 +55,8 @@
      "schwa",
      "st as ch"
     ]
-   }
+   },
+   "closing_question": "Carnegie says no book teaches you to swim on dry land. Which room or audience will you step into this week instead of rehearsing in private?"
   },
   {
    "id": "aps-prepare",
@@ -110,7 +111,8 @@
      "silent letters",
      "v"
     ]
-   }
+   },
+   "closing_question": "Carnegie asks you to work out your opening sentences completely. Before your next high-stakes meeting, will you write and speak your first two lines aloud?"
   },
   {
    "id": "aps-deep-breath",
@@ -165,7 +167,8 @@
      "zh",
      "x sounds"
     ]
-   }
+   },
+   "closing_question": "Carnegie says to begin in a quiet conversational tone as if speaking to one friend. Who is the one person you will picture at the start of your next talk?"
   },
   {
    "id": "aps-practise",
@@ -220,7 +223,8 @@
      "schwa",
      "second-syllable stress"
     ]
-   }
+   },
+   "closing_question": "Carnegie says speech mechanics fail until you practise aloud and listen to yourself. Which recording from this week will you replay today to catch one habit?"
   },
   {
    "id": "aps-lens",
@@ -276,7 +280,8 @@
      "th",
      "-ed endings"
     ]
-   }
+   },
+   "closing_question": "A moving lens never lights the match. Where in your next explanation will you hold a two-second pause so your main claim lands?"
   },
   {
    "id": "aps-silence",
@@ -331,7 +336,8 @@
      "sh spellings",
      "th"
     ]
-   }
+   },
+   "closing_question": "Everyday table talk uses natural pauses that vanish on stage. In your next update, where will you stop after a period instead of rushing on?"
   },
   {
    "id": "aps-take-time",
@@ -386,7 +392,8 @@
      "kw",
      "z spellings"
     ]
-   }
+   },
+   "closing_question": "Carnegie calls hurrying a sign of smallness because your audience will wait. How will you slow down your very first sentence on today's calls?"
   },
   {
    "id": "aps-ready-speaker",
@@ -441,7 +448,8 @@
      "z spellings",
      "-edness"
     ]
-   }
+   },
+   "closing_question": "Carnegie splits fluency into knowing your material and being used to telling it aloud. Which half needs work before your next talk, and how will you practise it today?"
   },
   {
    "id": "aps-breath",
@@ -496,7 +504,8 @@
      "voiced vs voiceless th",
      "silent g"
     ]
-   }
+   },
+   "closing_question": "A voice without deep breath behind it loses force before the sentence ends. Will you take one low belly breath before you unmute on your next call?"
   },
   {
    "id": "washington-miss-lord",
@@ -550,7 +559,8 @@
      "-tion stress",
      "noun/adjective stress"
     ]
-   }
+   },
+   "closing_question": "Washington refused to speak in public just for the sake of talking. What real problem are you solving right now that earns your audience's attention?"
   },
   {
    "id": "washington-twenty-minutes",
@@ -604,7 +614,8 @@
      "str clusters",
      "yoo starts"
     ]
-   }
+   },
+   "closing_question": "Washington turned twenty idle minutes after supper into daily speaking practice. Which wasted twenty-minute gap in your day could hold one deliberate habit?"
   },
   {
    "id": "washington-idea-per-word",
@@ -658,7 +669,8 @@
      "s vs z endings",
      "v"
     ]
-   }
+   },
+   "closing_question": "The General told Washington to give an audience an idea for every word. Which filler phrase will you cut from your updates today to get closer to that rule?"
   },
   {
    "id": "washington-bucket",
@@ -713,7 +725,8 @@
      "-tion",
      "v"
     ]
-   }
+   },
+   "closing_question": "The thirsty crew kept signaling for help while floating in fresh water from the Amazon. What resource right in front of you at work have you failed to use?"
   },
   {
    "id": "washington-message",
@@ -767,7 +780,8 @@
      "d as j",
      "-tion"
     ]
-   }
+   },
+   "closing_question": "Washington says artificial rules matter little unless your message genuinely helps someone. Who specifically benefits if your next talk or proposal succeeds?"
   },
   {
    "id": "franklin-spectator",
@@ -821,7 +835,8 @@
      "soft g",
      "schwa"
     ]
-   }
+   },
+   "closing_question": "Franklin rebuilt essays from short notes days later and compared them with the original to spot his faults. Which strong talk or memo will you reconstruct from memory this week?"
   },
   {
    "id": "franklin-diffidence",
@@ -875,7 +890,8 @@
      "silent b",
      "z spellings"
     ]
-   }
+   },
+   "closing_question": "Franklin dropped 'certainly' and 'undoubtedly' whenever a claim could be disputed. Which overconfident word will you replace with a reasoned statement in your next debate?"
   },
   {
    "id": "douglass-sheridan",
@@ -929,7 +945,8 @@
      "-tion stress",
      "sh spellings"
     ]
-   }
+   },
+   "closing_question": "Sheridan's speeches gave Douglass words for convictions that had died away unspoken. Which conviction of yours still needs plain, exact words so you can say it aloud?"
   },
   {
    "id": "prophet-talking",
@@ -983,7 +1000,8 @@
      "silent l",
      "zh"
     ]
-   }
+   },
+   "closing_question": "Gibran warns that talking to escape silence half-murders thought. When today will you sit with a hard problem in quiet before you talk it through?"
   },
   {
    "id": "prophet-truth-within",
@@ -1037,7 +1055,8 @@
      "silent letters",
      "voiced th"
     ]
-   }
+   },
+   "closing_question": "Gibran says listeners keep your core truth long after they forget your exact words. What single truth do you want people to remember after your next meeting ends?"
   },
   {
    "id": "bacon-studies",
@@ -1092,7 +1111,8 @@
      "silent letters",
      "first-syllable stress"
     ]
-   }
+   },
+   "closing_question": "Bacon says reading builds fullness, conversation builds readiness, and writing builds exactness. Which one have you neglected this month, and what will you do about it today?"
   },
   {
    "id": "emerson-genius",
@@ -1146,7 +1166,8 @@
      "silent gh",
      "-tion"
     ]
-   }
+   },
+   "closing_question": "Emerson says we often dismiss our own thought until someone else states it boldly. Which observation from your work have you held back because nobody else has said it yet?"
   },
   {
    "id": "emerson-trust",
@@ -1200,7 +1221,8 @@
      "ch as k",
      "long-word stress"
     ]
-   }
+   },
+   "closing_question": "Emerson asks people to stop hiding like timid bystanders in a protected corner. Where at work are you waiting for permission when you already see what needs doing?"
   },
   {
    "id": "gatsby-advice",
@@ -1254,7 +1276,8 @@
      "v",
      "long-word stress"
     ]
-   }
+   },
+   "closing_question": "Nick's father asked him to remember that others lacked his advantages before criticizing them. Who frustrated you recently whose constraints you have not stopped to consider?"
   },
   {
    "id": "tagore-cabuliwallah",
@@ -1309,7 +1332,8 @@
      "-teen numbers",
      "silent gh"
     ]
-   }
+   },
+   "closing_question": "The narrator sets aside chapter seventeen of his novel to welcome five-year-old Mini's chatter. When someone interrupts your work today, how will you judge whether the person matters more than the task?"
   },
   {
    "id": "aurelius-morning",
@@ -1364,7 +1388,8 @@
      "schwa",
      "c as s"
     ]
-   }
+   },
+   "closing_question": "Marcus Aurelius prepared at dawn to meet difficult people without losing his temper. If someone tests your patience today, what response will you choose ahead of time?"
   },
   {
    "id": "aurelius-last-act",
@@ -1419,7 +1444,8 @@
      "zh",
      "-ate endings"
     ]
-   }
+   },
+   "closing_question": "Marcus Aurelius says relief comes from doing the task in hand without carelessness or distraction. Which single task today deserves your undivided attention?"
   },
   {
    "id": "walden-woods",
@@ -1473,7 +1499,8 @@
      "-ately",
      "z spellings"
     ]
-   }
+   },
+   "closing_question": "Thoreau went to the woods so he would not discover late in life that he had never lived deliberately. What non-essential obligation can you drop to protect what matters most this week?"
   },
   {
    "id": "walden-simplicity",
@@ -1527,7 +1554,8 @@
      "th",
      "silent b"
     ]
-   }
+   },
+   "closing_question": "Thoreau says life gets frittered away when our affairs grow to a hundred instead of two or three. Which open commitment will you cut today to simplify your week?"
   },
   {
    "id": "walden-drummer",
@@ -1581,7 +1609,8 @@
      "zh",
      "dropped syllables"
     ]
-   }
+   },
+   "closing_question": "Thoreau asks why we rush into desperate enterprises just to match someone else's pace. Where are you hurrying to copy peers instead of keeping a pace you trust?"
   },
   {
    "id": "bennett-daily-miracle",
@@ -1636,7 +1665,8 @@
      "sh spellings",
      "long-word stress"
     ]
-   }
+   },
+   "closing_question": "Bennett calls waking up with twenty-four fresh hours a daily miracle you cannot save for later. Which hour left in today will you spend more deliberately than yesterday?"
   },
   {
    "id": "allen-gardener",
@@ -1691,7 +1721,8 @@
      "ch as k",
      "schwa"
     ]
-   }
+   },
+   "closing_question": "Allen compares tending your mind to weeding a garden plot every day. Which unhelpful thought has been taking up space in your head this week, and what useful action replaces it?"
   },
   {
    "id": "gitanjali-35",
@@ -1745,7 +1776,8 @@
      "str clusters",
      "noun/verb stress"
     ]
-   }
+   },
+   "closing_question": "Tagore warns that clear reason can lose its way in dead habit. Which routine in your workday continues out of habit rather than clear reason?"
   },
   {
    "id": "gitanjali-13",
@@ -1799,7 +1831,8 @@
      "ng",
      "silent gh"
     ]
-   }
+   },
+   "closing_question": "Tagore describes spending whole days tuning the instrument while the song itself stays unsung. What real work have you delayed by endlessly preparing your tools or notes?"
   },
   {
    "id": "prophet-work",
@@ -1853,7 +1886,8 @@
      "v / w",
      "th clusters"
     ]
-   }
+   },
+   "closing_question": "Gibran says work turns empty when you forget the person who will live with what you build. Who will rely on what you ship this week, and what extra care do they deserve?"
   },
   {
    "id": "thoreau-walking",
@@ -1907,7 +1941,8 @@
      "stress shift",
      "-tion"
     ]
-   }
+   },
+   "closing_question": "Thoreau steps outside polite routine to remember that humans belong to nature too. When today will you step away from screens and walk outside without your phone?"
   },
   {
    "id": "muir-sierra-day",
@@ -1961,7 +1996,8 @@
      "z spellings",
      "th"
     ]
-   }
+   },
+   "closing_question": "Muir notices pine spires against white clouds and thunder rolling across ridges because he stops rushing. Which sensory detail in his Sierra scene stays sharpest in your mind?"
   },
   {
    "id": "chesterton-yachtsman",
@@ -2015,7 +2051,8 @@
      "silent letters",
      "-tion"
     ]
-   }
+   },
+   "closing_question": "Chesterton's yachtsman miscalculated his course and mistook Brighton for an undiscovered island. When have you treated an old, familiar truth at work as if you invented it?"
   },
   {
    "id": "twain-saturday",
@@ -2069,7 +2106,8 @@
      "soft g",
      "sh spellings"
     ]
-   }
+   },
+   "closing_question": "Twain makes Saturday morning vivid through locust blossoms, springy steps, and green Cardiff Hill in the distance. Which detail in that scene made you picture the morning first?"
   },
   {
    "id": "twain-coyote",
@@ -2123,7 +2161,8 @@
      "schwa",
      "soft g"
     ]
-   }
+   },
+   "closing_question": "Twain says the rest of the coyote's face apologizes even while its teeth show a threat. Where have you heard someone undercut their own boundary by apologizing for stating it?"
   },
   {
    "id": "dickens-best-of-times",
@@ -2177,7 +2216,8 @@
      "th",
      "ch as k"
     ]
-   }
+   },
+   "closing_question": "Dickens notes that the noisiest voices in every age describe events only in extremes. Which current debate around you becomes clearer once you strip away the extremes?"
   },
   {
    "id": "dickens-scrooge",
@@ -2231,7 +2271,8 @@
      "silent w",
      "consonant clusters"
     ]
-   }
+   },
+   "closing_question": "Dickens says Scrooge carried his own low temperature everywhere and chilled his office even in summer. What mood or tone do you bring into a room before you speak?"
   },
   {
    "id": "austen-truth",
@@ -2285,7 +2326,8 @@
      "silent gh",
      "z and sh"
     ]
-   }
+   },
+   "closing_question": "Austen shows how neighbours state their own wishes as a universal truth. Which assumption on your team gets repeated as fact when it is really just someone's preference?"
   },
   {
    "id": "kipling-father-wolf",
@@ -2339,7 +2381,8 @@
      "-ed endings",
      "consonant clusters"
     ]
-   }
+   },
+   "closing_question": "Kipling sets the whole evening with a yawn, spread paws, four tumbling cubs, and moonlight at the cave mouth. Which single image from that opening stays clearest in your memory?"
   },
   {
    "id": "stevenson-treasure",
@@ -2393,7 +2436,8 @@
      "zh",
      "soft g"
     ]
-   }
+   },
+   "closing_question": "Jim Hawkins hooks the reader in one sentence with unlifted treasure and a scarred seaman at the inn. Which detail in that opening made you want to hear what happened next?"
   },
   {
    "id": "doyle-the-woman",
@@ -2447,7 +2491,8 @@
      "sh spellings",
      "first-syllable stress"
     ]
-   }
+   },
+   "closing_question": "Watson says Holmes mistrusted emotion because it could disturb cold, precise observation. When has strong feeling helped or clouded a technical judgement you had to make?"
   },
   {
    "id": "baum-kansas",
@@ -2501,7 +2546,8 @@
      "silent p",
      "schwa"
     ]
-   }
+   },
+   "closing_question": "Baum builds Dorothy's prairie home from plain nouns like a rusty cookstove, a cupboard, and two beds. Which object in that one room do you still see without rereading?"
   },
   {
    "id": "carroll-rabbit",
@@ -2555,7 +2601,8 @@
      "-ed endings",
      "z"
     ]
-   }
+   },
+   "closing_question": "Alice asks what use a book is without pictures or conversations right before the White Rabbit runs by. Do your own documents give readers concrete examples, or only abstract prose?"
   },
   {
    "id": "melville-ishmael",
@@ -2609,7 +2656,8 @@
      "kyuh / yuh",
      "consonant clusters"
     ]
-   }
+   },
+   "closing_question": "Ishmael goes to sea whenever he grows grim and restless on shore. What healthy reset do you use when frustration starts colouring how you treat people?"
   },
   {
    "id": "london-buck",
@@ -2663,7 +2711,8 @@
      "silent c",
      "z spellings"
     ]
-   }
+   },
+   "closing_question": "Buck had no way to know that a gold strike far north had put every strong, warm-coated dog at risk. Which shift outside your team could reshape your work if you notice it early?"
   },
   {
    "id": "woolf-flowers",
@@ -2717,7 +2766,8 @@
      "soft g",
      "kw"
     ]
-   }
+   },
+   "closing_question": "A tiny squeak of door hinges carries Clarissa Dalloway straight back to mornings at Bourton. Which sensory detail in Woolf's paragraph made that memory feel immediate to you?"
   },
   {
    "id": "tagore-vermilion",
@@ -2772,7 +2822,8 @@
      "zh",
      "str"
     ]
-   }
+   },
+   "closing_question": "Tagore recalls his mother's vermilion mark, red-bordered sari, and peaceful eyes as lifelong provision. Whose calm example still steadies you, and when did you last thank them?"
   },
   {
    "id": "chekhov-seafront",
@@ -2827,7 +2878,8 @@
      "silent letters",
      "French loanwords"
     ]
-   }
+   },
+   "closing_question": "Chekhov opens on the Yalta seafront with fair hair, a beret, and a white Pomeranian running behind. Which of those quiet details anchored the scene in your memory?"
   },
   {
    "id": "jerome-museum",
@@ -2881,7 +2933,8 @@
      "z spellings",
      "consonant clusters"
     ]
-   }
+   },
+   "closing_question": "Jerome went to read about hay fever and walked out convinced he had every disease in the library. Where has reading too many edge cases made a small problem look worse than it is?"
   },
   {
    "id": "jacobs-tiger",
@@ -2936,7 +2989,8 @@
      "th + s",
      "dropped syllables"
     ]
-   }
+   },
+   "closing_question": "The trapped tiger swears eternal gratitude while he is still behind the bars. When evaluating a promise at work, do you judge the words or the incentives once the gate opens?"
   },
   {
    "id": "gatsby-green-light",
@@ -2990,7 +3044,8 @@
      "sp / sk clusters",
      "silent k"
     ]
-   }
+   },
+   "closing_question": "Gatsby reached for the green light without seeing that his dream already lay behind him. Which old goal are you still chasing out of momentum rather than present value?"
   },
   {
    "id": "douglass-twelve",
@@ -3044,7 +3099,8 @@
      "v",
      "silent letters"
     ]
-   }
+   },
+   "closing_question": "At twelve, Douglass read The Columbian Orator in every spare moment he could find. What book or primary source is worth reading closely in your spare minutes this week?"
   }
  ]
 }

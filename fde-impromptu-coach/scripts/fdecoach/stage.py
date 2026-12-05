@@ -12,11 +12,11 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from .config import ASSETS_DIR, Paths
+from .config import ASSETS_DIR, Paths, unslop_problems
 from .state import History
 
 TALKS_FILE = ASSETS_DIR / "talks.json"
-TAKES = ("Take A · Mirror", "Take B · Make it yours", "Take C · Pressure")
+TAKES = ("Take A · Mirror the delivery", "Take B · Use the move", "Take C · Add the twist")
 MAX_NOTE_WORDS = 60  # coach notes describe delivery; they never grow into a summary of the talk
 _TIME = re.compile(r"^(\d{1,2}):([0-5]\d)$")
 
@@ -60,9 +60,9 @@ def parse_time(value: str) -> int:
 
 
 def segment_text(segment: Dict[str, Any]) -> str:
-    """'The opening · 2:05–5:10', or the label with a nudge to find it on the first watch."""
+    """'The opening · 2:05 to 5:10', or the label with a nudge to find it on the first watch."""
     if segment.get("start") and segment.get("end"):
-        return f"{segment['label']} · {segment['start']}–{segment['end']}"
+        return f"{segment['label']} · {segment['start']} to {segment['end']}"
     return f"{segment['label']} · find it on your first watch"
 
 
@@ -158,6 +158,18 @@ def validate_catalogue(data: Optional[Dict[str, Any]] = None) -> List[str]:
         notes = " ".join(t.get("watch_for") or []) + " " + t.get("move", "")
         if len(notes.split()) > MAX_NOTE_WORDS:
             problems.append(f"{tid}: coach notes run {len(notes.split())} words (max {MAX_NOTE_WORDS})")
+        authored = {
+            "move": t.get("move", ""),
+            "watch_for": "\n".join(t.get("watch_for") or []),
+            "segment": (t.get("segment") or {}).get("label", ""),
+            "take_b.listener": (t.get("take_b") or {}).get("listener", ""),
+            "take_b.cares": (t.get("take_b") or {}).get("cares", ""),
+            "take_b.prompt": (t.get("take_b") or {}).get("prompt", ""),
+            "take_c.twist": (t.get("take_c") or {}).get("twist", ""),
+        }
+        for field, text in authored.items():
+            for problem in unslop_problems(str(text)):
+                problems.append(f"{tid}: {field} fails Unslop: {problem}")
     if "CC BY-NC-ND" not in (data.get("license") or {}).get("name", ""):
         problems.append("license: the catalogue must name TED's CC BY-NC-ND licence")
     return problems

@@ -17,11 +17,13 @@ free public-domain books** (Thoreau, Twain, Tagore, Franklin, Gibran, Marcus
 Aurelius, *The Art of Public Speaking* and more; `assets/passages.json`):
 
 * **Pronunciation (pen method), 05:45**: the learner's due hard words plus the
-  passage's own hard words, read three times (Round 2 with a pen between the teeth).
+  passage's own hard words, read three times (Round 2 with a pen between the teeth),
+  ending with a passage-tailored closing question on the Session Complete slide.
 * **Legato, 06:00**: breath and hum warm-up, a linking drill built from the
   passage ("turn it off" → tur-ni-toff), three reads (phrase map with breath
-  marks and underlined joins, intoned, spoken clean), then a 45-second
-  impromptu response to the author.
+  marks and underlined joins, intoned, spoken clean), a 45-second
+  impromptu response to the author, and a passage-tailored closing question on
+  the Session Complete slide.
 
 Everything is driven by one CLI. After installation it is at
 `~/FDE-Impromptu/bin/fde-coach` (also linked as `~/.local/bin/fde-coach`).

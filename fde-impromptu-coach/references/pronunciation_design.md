@@ -56,6 +56,12 @@ up on the individual target words.
   - `stress`: the respelling with the stressed syllable in CAPS;
   - `tip`: ONE line, max ~12 words (under 80 characters), a concrete mouth instruction.
 
+## Closing question
+
+- Include `closing_question`: one plain sentence of 12 to 28 words ending in `?` for the untimed Session Complete slide.
+- Anchor one concrete detail or decision from the paragraph so the listener retains the core point longer, and ask what habit or action they will change next if applicable.
+- Use straight quotes only, with no dashes, parentheses, or mid-sentence colons.
+
 ## Output schema (JSON only, no prose)
 
 ```json
@@ -65,7 +71,8 @@ up on the individual target words.
     {"word": "articulate", "respelling": "ar-TIK-yoo-late", "stress": "ar-TIK-yoo-late",
      "tip": "Stress TIK; the end is -late, not -lit."}
   ],
-  "focus_sounds": ["th", "l/r"]
+  "focus_sounds": ["th", "l/r"],
+  "closing_question": "Before your next customer call, which key constraint will you state in one plain sentence up front?"
 }
 ```
 

@@ -31,6 +31,11 @@ log = logging.getLogger("fdecoach")
 
 MIN_WORDS, MAX_WORDS = 50, 130
 _BUILTIN: Optional[List[Dict[str, Any]]] = None
+_QUESTIONS: Optional[Dict[str, str]] = None
+_ACTION_CUE = re.compile(
+    r"\b(must|should|ought|never|always|habit|practise|practice|prepare|choose|act|learn|let\s+us|do\s+not)\b",
+    re.IGNORECASE,
+)
 GUTENBERG_TEXT_URLS = (
     "https://www.gutenberg.org/cache/epub/{id}/pg{id}.txt",
     "https://www.gutenberg.org/files/{id}/{id}-0.txt",
@@ -91,6 +96,56 @@ def builtin() -> List[Dict[str, Any]]:
         data = json.loads((ASSETS_DIR / "passages.json").read_text(encoding="utf-8"))
         _BUILTIN = [dict(p, origin="builtin") for p in data["passages"]]
     return [dict(p) for p in _BUILTIN]
+
+
+def passage_questions() -> Dict[str, str]:
+    global _QUESTIONS
+    if _QUESTIONS is None:
+        path = ASSETS_DIR / "passage_questions.json"
+        _QUESTIONS = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return dict(_QUESTIONS)
+
+
+def _plain_title(value: Any) -> str:
+    text = str(value or "").replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
+    text = re.sub(r"\s*[—–]\s*|\s+-\s+", ", ", text)
+    text = re.sub(r"\s*\([^)]*\)", "", text)
+    return re.sub(r"\s+", " ", text).strip(" ,")
+
+
+def closing_question(passage: Optional[Dict[str, Any]], paragraph: str = "") -> str:
+    """A tailored takeaway question for the closing slide: action-focused when the
+    passage teaches a habit or principle, retention-focused when it paints a scene."""
+    p = passage or {}
+    explicit = str(p.get("closing_question") or "").strip()
+    if explicit:
+        return explicit
+    pid = str(p.get("id") or "").strip()
+    if pid:
+        curated = str(passage_questions().get(pid) or "").strip()
+        if curated:
+            return curated
+    text = str(p.get("text") or paragraph or "").strip()
+    theme = str(p.get("theme") or "").strip().lower()
+    author = _plain_title(p.get("author"))
+    work = _plain_title(p.get("work"))
+    source = f"from {author} in {work}" if (author and work) else (f"from {work}" if work else "from today's passage")
+    actionable = theme in ("speaking", "reflection") or bool(_ACTION_CUE.search(text))
+    if actionable and not p:
+        return "Which concrete point from today's paragraph stays with you, and what will you do differently on your next call?"
+    if actionable:
+        return f"Which point {source} stays with you, and what will you do differently today because of it?"
+    return f"Which concrete detail {source} stays clearest in your memory right now, and why did it land?"
+
+
+def session_closing_question(session: Dict[str, Any]) -> str:
+    explicit = str(session.get("closing_question") or "").strip()
+    if explicit:
+        return explicit
+    passage = dict(session.get("passage") or {})
+    if session.get("passage_id") and not passage.get("id"):
+        passage["id"] = session["passage_id"]
+    return closing_question(passage or None, str(session.get("paragraph") or ""))
 
 
 def user_file(paths: Paths) -> Path:

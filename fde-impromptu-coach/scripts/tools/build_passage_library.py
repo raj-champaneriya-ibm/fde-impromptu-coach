@@ -13,8 +13,9 @@ capitals. Nothing is paraphrased or written by a model.
     python3 build_passage_library.py verify  [--cache DIR]   # re-extracts, diffs against the asset
 
 Inputs (next to the skill's assets folder):
-    assets/passage_sources.json   books + passage locations
+    assets/passage_sources.json      books + passage locations
     assets/passage_annotations.json  pronunciation target words per passage (coach notes)
+    assets/passage_questions.json    tailored closing question per passage
 """
 from __future__ import annotations
 
@@ -117,6 +118,7 @@ def load_book(key: str, book: Dict[str, Any], cache: Path) -> List[Dict[str, Any
 # --------------------------------------------------------------------------- normalisation + stats
 # One implementation shared with the runtime importer (fdecoach.library).
 sys.path.insert(0, str(SKILL / "scripts"))
+from fdecoach.config import unslop_problems  # noqa: E402
 from fdecoach.library import MAX_WORDS as LIB_MAX, MIN_WORDS as LIB_MIN  # noqa: E402
 from fdecoach.library import level_of, normalize as _normalize  # noqa: E402
 
@@ -161,6 +163,8 @@ def build(cache: Path) -> Dict[str, Any]:
     spec = json.loads((ASSETS / "passage_sources.json").read_text(encoding="utf-8"))
     ann_path = ASSETS / "passage_annotations.json"
     annotations = json.loads(ann_path.read_text(encoding="utf-8")) if ann_path.exists() else {}
+    q_path = ASSETS / "passage_questions.json"
+    questions = json.loads(q_path.read_text(encoding="utf-8")) if q_path.exists() else {}
     books = spec["books"]
     loaded: Dict[str, List[Dict[str, Any]]] = {}
     out: List[Dict[str, Any]] = []
@@ -186,6 +190,13 @@ def build(cache: Path) -> Dict[str, Any]:
             entry["translator"] = book["translator"]
         if p["id"] in annotations:
             entry["pronunciation"] = annotations[p["id"]]
+        question = str(questions.get(p["id"], "")).strip()
+        if not question.endswith("?"):
+            problems.append(f"{p['id']}: missing closing_question ending with '?' in passage_questions.json")
+        else:
+            for prob in unslop_problems(question):
+                problems.append(f"{p['id']}: closing_question fails Unslop: {prob}")
+            entry["closing_question"] = question
         out.append(entry)
     return {"version": 1, "about": spec["about"], "passages": out, "problems": problems}
 

@@ -31,7 +31,7 @@ and sure. Three habits make legato speech:
 | 5 | Read 2 · intone | 60 | Same marks; chant on one note, no gaps |
 | 6 | Read 3 · speak it | 60 | Clean text; natural voice, keep the thread |
 | 7 | Respond | 45 | Impromptu: one rotating prompt about the passage (agree/disagree, retell, apply at work…), "Wrap up" at 0:35 |
-| 8 | Closing | – | Full credit: author, work, year, section, translator, source link |
+| 8 | Closing | – | Full credit: author, work, year, section, translator, source link, plus a tailored closing question |
 
 Total 310 s; `min_audio_seconds` 180 with the same Keep / Try-again loop.
 After recording: "How did the flow feel?" → **Choppy / Mostly smooth / Smooth**, then an optional

@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from . import macos, practice, youtube
 from .config import Paths
+from .library import credit_line, session_closing_question
 from .pronounce import due_words, generate_content, update_after_session, word_state
 from .pronounce_deck import build_deck, chapters, render_slide_pngs, slide_durations
 from .state import History, file_lock, today
@@ -27,6 +28,7 @@ def _session_fields(content: Dict[str, Any]) -> Dict[str, Any]:
         "target_words": content["target_words"],
         "focus_sounds": content.get("focus_sounds", []),
         "words": [t["word"] for t in content["target_words"]],
+        "closing_question": content.get("closing_question") or session_closing_question(content),
     }
     if content.get("passage"):
         fields["passage"] = content["passage"]
@@ -37,9 +39,11 @@ def _session_fields(content: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _describe(s: Dict[str, Any]) -> Dict[str, Any]:
-    from .library import credit_line
-    return {"words": s.get("words", []),
-            "passage": credit_line(s["passage"], short=True) if s.get("passage") else ""}
+    out = {"words": s.get("words", []),
+           "passage": credit_line(s["passage"], short=True) if s.get("passage") else ""}
+    if s.get("recorded"):
+        out["closing_question"] = session_closing_question(s)
+    return out
 
 
 def ask_words_feedback(ctx, date: dt.date) -> None:
@@ -85,6 +89,9 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
     lines += ["", "Target words"]
     for t in session.get("target_words", []):
         lines.append(f"- {t['word']} ({t.get('stress') or t.get('respelling', '')}) — {t.get('tip', '')}")
+    question = session_closing_question(session)
+    if question:
+        lines += ["", "Closing question", question]
     return {
         "snippet": {
             "title": youtube._clean(title, 100),

@@ -75,7 +75,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
     _text(s, MARGIN, 2.75, 8.2, 0.5, [(f"Weekend of {weekend.strftime('%d %B %Y')}", {"size": 24, "color": GRAY})])
     _text(s, MARGIN, 3.55, 8.2, 0.9, [(talk["title"], {"size": 26, "bold": True, "color": NAVY}),
                                        (talk["speaker"], {"size": 20, "color": GRAY, "newline": True})])
-    _text(s, MARGIN, 4.65, 8.2, 0.9, [("Move to steal:  ", {"size": 17, "bold": True, "color": BLUE}),
+    _text(s, MARGIN, 4.65, 8.2, 0.9, [("Delivery move:  ", {"size": 17, "bold": True, "color": BLUE}),
                                        (talk["move"], {"size": 17, "color": NAVY})], line_spacing=1.1)
     px, pw = 9.25, SLIDE_W - MARGIN - 9.25
     _rect(s, px, 1.45, pw, 2.2, BLUE_TINT)
@@ -84,7 +84,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
     _text(s, px, 2.6, pw, 0.35, [("week streak", {"size": 14, "color": NAVY})], align=PP_ALIGN.CENTER)
     _text(s, px, 3.1, pw, 0.35, [("3 takes · on camera", {"size": 13, "color": GRAY_LIGHT})], align=PP_ALIGN.CENTER)
     intro = slide_durations(session, cfg)[0]
-    effects = _timer(s, intro, label=f"Starting in {intro} seconds — stand tall, eyes on the lens", ticks=False)
+    effects = _timer(s, intro, label=f"Starting in {intro} seconds. Stand tall, eyes on the lens", ticks=False)
     set_transition(s, intro * 1000)
     set_auto_animations(s, effects)
     _notes(s, "The camera is recording. Beat sheet in reach, not in hand. Look at the lens, not the screen.")
@@ -103,7 +103,7 @@ def _take_a_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: in
     size = fit_font_size(talk["move"], CONTENT_W, 1.6, sizes=(36, 34, 32, 30, 28))
     _text(s, MARGIN, 2.75, CONTENT_W, 1.6, [(talk["move"], {"size": size, "bold": True, "color": NAVY})],
           anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.05, name="Move")
-    _text(s, MARGIN, 4.6, CONTENT_W, 0.45, [("Hit the beats, not the words.", {"size": 20, "color": BLUE})])
+    _text(s, MARGIN, 4.6, CONTENT_W, 0.45, [("Speak the beats in your own words.", {"size": 20, "color": BLUE})])
     # above the timer row, so it never meets the "Wrap up" cue at the bar's right end
     _text(s, MARGIN, BAR_Y - 0.9, CONTENT_W, 0.3, [("After " + short_credit(talk), {"size": 13, "color": GRAY})],
           name="Credit")
@@ -160,12 +160,12 @@ def _closing_slide(prs, session: Dict[str, Any]) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _background(s)
     _label(s, "Session complete")
-    _text(s, MARGIN, 1.3, CONTENT_W, 0.9, [("That’s this weekend’s stage.", {"size": 44, "color": NAVY})])
+    _text(s, MARGIN, 1.3, CONTENT_W, 0.9, [("That's this weekend's stage.", {"size": 44, "color": NAVY})])
     _text(s, MARGIN, 2.3, CONTENT_W, 0.9, [
-        ("Recording stops on its own. Review: watch Take A beside the original in two windows, "
-         "then pick one fix for next weekend.", {"size": 18, "color": GRAY})], line_spacing=1.1)
+        ("Recording stops on its own. Watch Take A beside the original in two windows. "
+         "Pick one fix for next weekend.", {"size": 18, "color": GRAY})], line_spacing=1.1)
     _text(s, MARGIN, 3.5, CONTENT_W, 1.4, [
-        ("THIS WEEKEND’S TALK", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
+        ("THIS WEEKEND'S TALK", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
         (credit(session["talk"]), {"size": 15, "color": NAVY, "newline": True, "space_before": 6}),
     ], line_spacing=1.1, name="Credit")
     set_transition(s, None)
@@ -181,14 +181,14 @@ def build_deck(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[str, An
     _take_a_slide(prs, session, cfg, d[1])
     _reset_slide(prs, cfg, d[2], TAKES[1], "The same move, your own material, for the listener on the slide.")
     _take_b_slide(prs, session, cfg, d[3])
-    _reset_slide(prs, cfg, d[4], TAKES[2], "A twist you haven't seen. Adapt, don't restart.")
+    _reset_slide(prs, cfg, d[4], TAKES[2], "You'll see the twist now. Adapt, don't restart.")
     _take_c_slide(prs, session, cfg, d[5])
     _closing_slide(prs, session)
     _register_notes_master(prs)
     _ensure_use_timings(prs)
     _spoiler_guard(prs)
     cp = prs.core_properties
-    cp.title = f"Weekend Stage — Week {session['day_number']} ({session['date']})"
+    cp.title = f"Weekend Stage · Week {session['day_number']} ({session['date']})"
     cp.author = "FDE Impromptu Coach"
     stem = f"{session['date']}_Stage"
     pptx_path = out_dir / f"{stem}.pptx"

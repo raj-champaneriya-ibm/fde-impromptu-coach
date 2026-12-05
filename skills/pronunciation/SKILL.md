@@ -8,7 +8,8 @@ compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI).
 # Pronunciation practice (pen method)
 
 One practice of FDE Impromptu Coach, at 05:45: warm-up words (up to 3 of the learner's due hard words, then the
-passage's own), the passage read three times (Round 2 with a pen between the teeth), the words again. Audio only,
+passage's own), the passage read three times (Round 2 with a pen between the teeth), the words again, and a
+tailored closing question on the Session Complete slide. Audio only,
 about 5 minutes; it stops and saves by itself. The text is a verbatim paragraph from a free public-domain book.
 The umbrella skill `fde-impromptu-coach` covers set-up, settings, the passage library and troubleshooting.
 
