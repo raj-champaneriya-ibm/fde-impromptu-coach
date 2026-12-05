@@ -51,7 +51,9 @@ python3 scripts/tools/build_passage_library.py review   # prints every passage w
 ```
 
 Inputs: `assets/passage_sources.json` (books, paragraph locations, start/end
-anchors, metadata) and `assets/passage_annotations.json`. Sources download
+anchors, metadata), `assets/passage_annotations.json` and
+`assets/passage_questions.json` (the tailored closing question shown on the
+Session Complete slide). Sources download
 from the Standard Ebooks and GITenberg (Project Gutenberg) repositories on
 GitHub into `~/.cache/fde-coach-sources`.
 

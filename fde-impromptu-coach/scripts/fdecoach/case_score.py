@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import case, macos, transcribe
-from .case import BEATS, DIM_KEYS, DIMENSIONS, SEATS
+from .case import BEATS, DEFAULT_CARRY_FIX, DIM_KEYS, DIMENSIONS, SEATS
 from .config import REFERENCES_DIR
 from .state import LockBusy, _read_json, _write_json, file_lock, now, today
 
@@ -33,6 +33,56 @@ HEADLINE_MARKERS = tuple(tuple(m.split()) for m in (
     "i recommend", "i'd recommend", "i would recommend", "we recommend", "my recommendation", "the recommendation",
     "recommendation is", "my headline", "the headline", "headline is", "here's what i'd do", "here's what we do",
     "my advice", "i propose", "we should", "you should", "the answer is", "bottom line", "my bet", "my call"))
+MOVES = {
+    "listener_outcome": {"label": "Listener outcome", "beat": "Headline", "dimension": "storytelling",
+                        "criterion": "Name the outcome this listener cares about in the headline",
+                        "drill": "Name the listener's own outcome in your opening headline before any background."},
+    "decision_first": {"label": "Decision first", "beat": "Clarity", "dimension": "strategy",
+                       "criterion": "Name the business decision before any architecture",
+                       "drill": "State the business decision the listener owns before naming any model or pipeline."},
+    "one_metric": {"label": "One metric", "beat": "Clarity", "dimension": "strategy",
+                   "criterion": "Pick one primary success metric with one or two guardrails",
+                   "drill": "Say your one primary metric and its guardrail before any architecture."},
+    "unknowns": {"label": "Unknowns", "beat": "Clarity", "dimension": "strategy",
+                 "criterion": "Name two or three unknowns that could change your call",
+                 "drill": "Name the two or three unknowns that could change your recommendation in Clarity."},
+    "sponsor_skeptic": {"label": "Sponsor and skeptic", "beat": "Alignment", "dimension": "leadership",
+                        "criterion": "Name who wins, who resists, and the trade-off to put to them",
+                        "drill": "Name the sponsor, the resistor, and the concrete trade-off you put to them."},
+    "messy_data": {"label": "Messy data", "beat": "Reality", "dimension": "domain",
+                   "criterion": "Shape the design around the messy feed, with a guardrail for it",
+                   "drill": "Tie the messiest data feed directly to the operational guardrail around it."},
+    "failure_modes": {"label": "Failure modes", "beat": "Reality", "dimension": "system_design",
+                      "criterion": "Name the top two failure modes and their guardrails",
+                      "drill": "Name the top two failure modes and the guardrail for each in Reality."},
+    "eval_plan": {"label": "Evaluation plan", "beat": "Reality", "dimension": "system_design",
+                  "criterion": "Say how you will know it works before it touches a real user",
+                  "drill": "State the offline evaluation and shadow check before any live rollout."},
+    "cost": {"label": "Cost", "beat": "Reality", "dimension": "system_design",
+             "criterion": "State a cost per transaction or a running cost",
+             "drill": "State a concrete cost per transaction or monthly run cost in Reality."},
+    "milestone": {"label": "Decision-ready milestone", "beat": "Execution", "dimension": "product",
+                  "criterion": "Scope the first decision-ready milestone inside the deadline",
+                  "drill": "Scope one user, one workflow, and one metric inside the stated deadline."},
+    "value_math": {"label": "Value math", "beat": "Execution", "dimension": "product",
+                   "criterion": "Say baseline, target, and value against cost out loud, flagging gaps",
+                   "drill": "Say baseline, target, and value against cost out loud, and flag missing denominators."},
+    "open_loop": {"label": "Open-loop choice", "beat": "Open loop", "dimension": "storytelling",
+                  "criterion": "End on a real choice for the listener",
+                  "drill": "End the story on a real trade-off choice for the listener instead of asking for questions."},
+    "answer_first": {"label": "Answer first", "beat": "Follow-ups", "dimension": "leadership",
+                     "criterion": "Start every follow-up answer with the answer",
+                     "drill": "Answer every follow-up in your first sentence, then stop at next step by 60 seconds."},
+    "concede_hold": {"label": "Concede and hold", "beat": "Follow-ups", "dimension": "leadership",
+                     "criterion": "Concede something true and hold what matters when challenged, else null",
+                     "drill": "Concede the fair part of a pushback in one clause, then hold the decision line."},
+    "question_back": {"label": "Question back", "beat": "Question back", "dimension": "leadership",
+                      "criterion": "Ask a question that moves the decision forward",
+                      "drill": "Use the question back to test a decision boundary or unblock the first milestone."},
+}
+MOVE_KEYS = tuple(MOVES)
+HEDGES = ("i think", "i guess", "i feel like", "i suppose", "maybe", "probably", "perhaps", "hopefully",
+          "a little bit", "i'm not sure")
 BEAT_KEYS = tuple(k for k, _, _, _ in BEATS)
 DIM_LABELS = dict(DIMENSIONS)
 SEAT_LABELS = dict(SEATS)
@@ -138,6 +188,57 @@ def metrics(words: List[Dict[str, Any]], session: Dict[str, Any], cfg: Dict[str,
     story_min = sum(_speaking(p) for p in story_parts) / 60.0
     all_min = sum(_speaking(ws) for _, ws in spans) / 60.0
     n_fill = sum(_fillers(ws) for _, ws in spans)
+    thinking_seconds: List[Optional[float]] = []
+    for question, span in zip(session.get("follow_ups") or [], w["follow_ups"]):
+        answer = _inside(words, span)
+        if not answer:
+            thinking_seconds.append(None)
+            continue
+        question_words = sum(bool(norm(token)) for token in str(question.get("text") or "").split())
+        first_word = min(float(word["s"]) for word in answer)
+        thinking_seconds.append(round(max(0.0, first_word - span[0] - question_words / 4.0), 1))
+    known_thinking = sorted(value for value in thinking_seconds if value is not None)
+    if not known_thinking:
+        thinking_time = None
+    elif len(known_thinking) % 2:
+        thinking_time = round(known_thinking[len(known_thinking) // 2], 1)
+    else:
+        middle = len(known_thinking) // 2
+        thinking_time = round((known_thinking[middle - 1] + known_thinking[middle]) / 2.0, 1)
+    pressure_spans = []
+    if w["interruption"]:
+        pressure_spans.append(_inside(words, w["interruption"]))
+    pressure_spans.extend(follow)
+    if w["question_back"]:
+        pressure_spans.append(_inside(words, w["question_back"]))
+    pressure_seconds = sum(_speaking(part) for part in pressure_spans)
+    pressure_fillers = sum(_fillers(part) for part in pressure_spans)
+    pressure_filler_delta = (round(pressure_fillers / (pressure_seconds / 60.0)
+                                   - _fillers(story) / story_min, 1)
+                             if pressure_seconds and story_min else None)
+    case_obj = session.get("case") or {}
+    card_phrases = set()
+    for key in ("company_profile", "situation", "data_reality", "constraint", "ask"):
+        card_tokens = [norm(token) for token in str(case_obj.get(key) or "").split()]
+        card_tokens = [token for token in card_tokens if token]
+        card_phrases.update(" ".join(card_tokens[i:i + 4]) for i in range(len(card_tokens) - 3))
+    story_tokens = [norm(word["w"]) for word in story if norm(word["w"])]
+    story_phrases = {" ".join(story_tokens[i:i + 4]) for i in range(len(story_tokens) - 3)}
+    card_readback = (None if case.is_story(session) or not card_phrases else
+                     round(100.0 * len(card_phrases & story_phrases) / len(card_phrases), 1))
+
+    hedge_phrases = [tuple(norm(token) for token in phrase.split()) for phrase in HEDGES]
+
+    def has_hedge(opening: List[Dict[str, Any]]) -> bool:
+        tokens = [norm(word["w"]) for word in opening if norm(word["w"])]
+        return any(tuple(tokens[i:i + len(phrase)]) == phrase
+                   for phrase in hedge_phrases for i in range(len(tokens) - len(phrase) + 1))
+
+    story_start = w["story"][0][0]
+    hedged_openings = int(has_hedge(_inside(words, (story_start, story_start + 30.0))))
+    for answer in follow:
+        opening = sorted(answer, key=lambda word: float(word["s"]))[:10]
+        hedged_openings += int(has_hedge(opening))
     pause, where = 0.0, ""
     for label, ws in spans:
         for a, b in zip(ws, ws[1:]):
@@ -156,13 +257,23 @@ def metrics(words: List[Dict[str, Any]], session: Dict[str, Any], cfg: Dict[str,
         "longest_pause_in": where,
         "follow_up_seconds": [round(_speaking(ws)) for ws in follow],
         "follow_up_ran_over": ran_over,
+        "thinking_seconds": thinking_seconds,
+        "thinking_time": thinking_time,
+        "freezes": sum(value is not None and value > 5.0 for value in thinking_seconds),
+        "pressure_filler_delta": pressure_filler_delta,
+        "card_readback": card_readback,
+        "hedged_openings": hedged_openings,
         "story_words": len(story),
         "approximate": offset is None or bool(session.get("ended_early")),
     }
 
 
 METRIC_ROWS = (("words_per_minute", "Words per minute", "{:.0f}"), ("fillers_per_minute", "Fillers per minute", "{:.1f}"),
-               ("time_to_headline", "Time to headline (s)", "{:.0f}"), ("longest_pause", "Longest pause (s)", "{:.1f}"))
+               ("time_to_headline", "Time to headline (s)", "{:.0f}"), ("longest_pause", "Longest pause (s)", "{:.1f}"),
+               ("thinking_time", "Thinking time (s)", "{:.1f}"),
+               ("pressure_filler_delta", "Pressure filler delta/min", "{:+.1f}"),
+               ("card_readback", "Card read-back", "{:.1f}%"),
+               ("hedged_openings", "Hedged openings", "{:.0f}/4"))
 
 
 # --------------------------------------------------------------------------- the blind self-score
@@ -211,6 +322,11 @@ def save_self(ctx, date: dt.date, scores: Optional[Dict[str, int]] = None, skip:
 # --------------------------------------------------------------------------- the coach (headless Claude)
 
 redact = case.redact
+
+
+def _has_prior_fix(session: Dict[str, Any]) -> bool:
+    carry_fix = str(session.get("carry_fix") or "").strip()
+    return bool(carry_fix and carry_fix != DEFAULT_CARRY_FIX)
 
 
 def _quote_ok(quote: str, transcript_norm: List[str]) -> bool:
@@ -286,6 +402,10 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
     ctx_line = ""
     if str(cfg.get("learner_context") or "").strip():
         ctx_line = f"\n\n# About the learner\n\n{redact(str(cfg['learner_context']).strip()[:800], names)}"
+    prior_fix = ""
+    if transcript and _has_prior_fix(session):
+        carry_fix = _clean(redact(str(session.get("carry_fix") or ""), names), 240)
+        prior_fix = f"\n\n# Prior fix to check\n\n{carry_fix}"
     fb = ""
     if feedback:
         fb = "\n\nYour previous attempt was rejected for these reasons; fix them:\n" + "\n".join(f"- {f}" for f in feedback)
@@ -294,7 +414,7 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
         f"{cfg.get('role', 'Forward Deployed Engineer')} interviews. Do not use any tools. Do not ask questions. "
         "Reply with the JSON object only.\n\n"
         f"# Coach rubric\n\n{rubric}{anchor}{ctx_line}\n\n# The case\n\n" + "\n".join(lines) + met + "\n\n" + tx + fb +
-        "\n\nReturn only the JSON object described in the Output schema section."
+        prior_fix + "\n\nReturn only the JSON object described in the Output schema section."
     )
 
 
@@ -336,6 +456,53 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
             ok["fix"] = fix
         else:
             errors.append("fix must be one instruction of 4-25 words")
+        dimension = raw.get("fix_dimension")
+        if dimension in DIM_KEYS:
+            ok["fix_dimension"] = dimension
+        else:
+            errors.append("fix_dimension must name one of the six rubric dimensions")
+        raw_moves = raw.get("moves")
+        if not isinstance(raw_moves, dict):
+            errors.append("moves must contain all 15 observable move keys")
+        else:
+            moves: Dict[str, Any] = {}
+            for key in MOVE_KEYS:
+                item = raw_moves.get(key)
+                if not isinstance(item, dict):
+                    errors.append(f"moves.{key} must have hit, quote and at")
+                    continue
+                hit = item.get("hit")
+                if not (hit is True or hit is False or hit is None):
+                    errors.append(f"moves.{key} must have hit, quote and at")
+                    continue
+                quote = _clean(item.get("quote"), 400)
+                at = str(item.get("at", ""))
+                if hit is True:
+                    valid_quote = (3 <= _words(quote) <= 40 and _quote_ok(quote, tnorm)
+                                   and bool(re.match(r"^\d{1,2}:[0-5]\d$", at))
+                                   and parse_mmss(at) <= dur + 5)
+                    moves[key] = ({"hit": True, "quote": quote, "at": at} if valid_quote else
+                                  {"hit": None, "quote": "", "at": ""})
+                else:
+                    moves[key] = {"hit": hit, "quote": quote, "at": at}
+            if len(moves) == len(MOVE_KEYS):
+                ok["moves"] = moves
+            elif not any(error.startswith("moves.") for error in errors):
+                errors.append("moves must contain all 15 observable move keys")
+        if _has_prior_fix(session):
+            item = raw.get("fix_check")
+            if not isinstance(item, dict) or item.get("applied") not in ("yes", "partly", "no"):
+                errors.append("fix_check must report yes, partly or no")
+            elif item.get("applied") in ("yes", "partly"):
+                quote = _clean(item.get("quote"), 400)
+                at = str(item.get("at", ""))
+                valid_quote = (3 <= _words(quote) <= 40 and _quote_ok(quote, tnorm)
+                               and bool(re.match(r"^\d{1,2}:[0-5]\d$", at))
+                               and parse_mmss(at) <= dur + 5)
+                ok["fix_check"] = ({"applied": item["applied"], "quote": quote, "at": at}
+                                   if valid_quote else None)
+            else:
+                ok["fix_check"] = {"applied": "no", "quote": "", "at": ""}
     ma = raw.get("model_answer")
     if isinstance(ma, dict) and all(5 <= _words(ma.get(k)) <= 60 for k in BEAT_KEYS):
         ok["model_answer"] = {k: _clean(ma[k], 500) for k in BEAT_KEYS}
@@ -365,7 +532,9 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
 def required_sections(session: Dict[str, Any], transcript: Optional[Dict[str, Any]]) -> List[str]:
     req = ["model_answer", "follow_up_answers"]
     if transcript:
-        req = ["scores", "fix"] + req
+        req = ["scores", "fix", "fix_dimension", "moves"] + req
+        if _has_prior_fix(session):
+            req.append("fix_check")
     if session.get("interrupt_at"):
         req.append("interruption_answer")
     if case.is_story(session):
@@ -470,11 +639,15 @@ def _analyze_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
     mets = metrics(transcript["words"], s, ctx.cfg, s.get("chapter_offset")) if transcript else None
     cpath = coach_path(ctx.paths, date)
     store = {} if force else _read_json(cpath, {})
-    have = {k: v for k, v in store.items() if k in ("scores", "fix", "model_answer", "follow_up_answers",
-                                                     "interruption_answer", "best_for")}
+    have = {k: v for k, v in store.items() if k in ("scores", "fix", "fix_dimension", "moves", "fix_check",
+                                                     "model_answer", "follow_up_answers", "interruption_answer",
+                                                     "best_for")}
     if transcript is None:
         have.pop("scores", None)
         have.pop("fix", None)
+        have.pop("fix_dimension", None)
+        have.pop("moves", None)
+        have.pop("fix_check", None)
     got, errors = run_coach(ctx, s, transcript, mets, have)
     missing = [k for k in required_sections(s, transcript) if k not in got]
     cstate = "ready" if not missing else ("partial" if got else "pending")
@@ -500,7 +673,17 @@ def _analyze_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
         else:
             a.pop("last_error", None)
         if got.get("scores"):
-            x["coach"] = {"scores": {k: v["score"] for k, v in got["scores"].items()}, "fix": got.get("fix", "")}
+            coach_summary = {"scores": {k: v["score"] for k, v in got["scores"].items()},
+                             "fix": got.get("fix", "")}
+            if got.get("fix_dimension"):
+                coach_summary["fix_dimension"] = got["fix_dimension"]
+            if "fix_check" in got:
+                check = got.get("fix_check")
+                coach_summary["fix_check"] = ({"applied": check.get("applied"), "at": check.get("at")}
+                                              if isinstance(check, dict) else None)
+            if isinstance(got.get("moves"), dict):
+                coach_summary["moves"] = {key: (got["moves"].get(key) or {}).get("hit") for key in MOVE_KEYS}
+            x["coach"] = coach_summary
         after["self"] = self_done(x)
         after["open"] = bool(a.pop("open_when_ready", False))
 
@@ -605,7 +788,8 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
     c = s.get("case") or {}
     a = s.get("analysis") or {}
     mine = (s.get("self") or {}).get("scores") or {}
-    cs = coach.get("scores") or {}
+    visible_coach = coach if self_done(s) else {}
+    cs = visible_coach.get("scores") or {}
     rows = []
     for k, label in DIMENSIONS:
         m, ch = mine.get(k), (cs.get(k) or {}).get("score")
@@ -646,11 +830,37 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
         metrics_html = (f'<div class="pending">No transcript: {_e(a.get("transcript_note") or a.get("transcript") or "pending")}. '
                         'Self-scoring works without one; for the coach\'s scores and the metrics install a local '
                         f'transcriber ({_e(transcribe.INSTALL_HINT)}), then run fde-coach case analyze.</div>')
-    fix = s.get("fix") or coach.get("fix") or ""
-    fix_html = (f'<div class="fixbox"><b>The one fix for tomorrow:</b> {_e(fix)}'
-                + (f'<br><span class="ev">Coach: {_e(coach.get("fix"))}</span>' if s.get("fix") and coach.get("fix") else "")
-                + "</div>") if fix else ""
-    ma = coach.get("model_answer") or {}
+    fix = s.get("fix") or visible_coach.get("fix") or ""
+    fix_lines = [f'<b>The one fix for tomorrow:</b> {_e(fix)}'] if fix else []
+    coach_dimension = visible_coach.get("fix_dimension")
+    if coach_dimension in DIM_LABELS:
+        fix_lines.append(f'<span class="ev">Coach target: {_e(DIM_LABELS[coach_dimension])}</span>')
+    prior_fix = str(s.get("carry_fix") or "").strip()
+    if prior_fix and prior_fix != DEFAULT_CARRY_FIX:
+        check = visible_coach.get("fix_check")
+        status = check.get("applied", "not verified") if isinstance(check, dict) else "not verified"
+        line = f'<b>Last fix:</b> {_e(prior_fix)} <span class="ev">({_e(status)})</span>'
+        if isinstance(check, dict) and check.get("quote"):
+            line += (f'<br><span class="ev"><b>[{_e(check.get("at"))}]</b> '
+                     f'\u201c{_e(check.get("quote"))}\u201d</span>')
+        fix_lines.append(line)
+    fix_html = f'<div class="fixbox">{"<br>".join(fix_lines)}</div>' if fix_lines else ""
+    move_html = ""
+    moves = visible_coach.get("moves") or {}
+    if moves:
+        badges = []
+        for key in MOVE_KEYS:
+            item = moves.get(key) or {}
+            hit = item.get("hit")
+            state = "hit" if hit is True else "missed" if hit is False else "unknown"
+            label = "Hit" if hit is True else "Missed" if hit is False else "Not counted"
+            tooltip = MOVES[key]["criterion"]
+            if hit is True:
+                tooltip += f'\n{item.get("at", "")}: "{item.get("quote", "")}"'
+            badges.append(f'<span class="move-badge {state}" title="{_e(tooltip)}">'
+                          f'<b>{_e(MOVES[key]["label"])}</b> · {_e(label)}</span>')
+        move_html = '<h2>Observable top-1% moves</h2><div class="move-badges">' + "".join(badges) + "</div>"
+    ma = visible_coach.get("model_answer") or coach.get("model_answer") or {}
     if ma:
         beats = "".join(f'<li><span class="chip m-headline">{_e(name)}</span><span class="speak">{_e(ma.get(k))}</span></li>'
                         for k, name, _, _ in BEATS)
@@ -661,7 +871,7 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
                  '<span class="done">✓ Said back</span></div></section>')
     else:
         model = '<div class="pending">The model answer fills in when Claude is reachable (fde-coach case analyze).</div>'
-    answers = coach.get("follow_up_answers") or []
+    answers = visible_coach.get("follow_up_answers") or coach.get("follow_up_answers") or []
     fus = []
     def fu_card(label: str, question: str, ans: str) -> str:
         return (f'<div class="fu"><p class="label">{_e(label)}</p><p class="q">\u201c{_e(question)}\u201d</p>'
@@ -674,7 +884,8 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
                            answers[i] if i < len(answers) else "pending"))
     flag_html = "".join(f'<div class="flag">{_e(f)}</div>' for f in flags)
     what = "Your story" if case.is_story(s) else f"{c.get('company', '')} · to the {(c.get('listener') or {}).get('role', '')}"
-    best = f'<p class="sub"><b>Best for:</b> {_e(coach["best_for"])}</p>' if coach.get("best_for") else ""
+    best_for = visible_coach.get("best_for") or coach.get("best_for")
+    best = f'<p class="sub"><b>Best for:</b> {_e(best_for)}</p>' if best_for else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Case scorecard · Day {_e(s.get('day_number'))}</title><style>{CSS}{EXTRA_CSS}</style></head>
@@ -683,6 +894,7 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
 <h1>Day {_e(s.get('day_number'))}: {_e(s.get('domain_label'))}</h1>
 <p class="sub">{_e(date.strftime('%A %d %B %Y'))} · {_e(what)}</p>
 {flag_html}{fix_html}
+{move_html}
 <table class="grid"><tr><th>Dimension</th><th>You</th><th>Coach</th><th>Gap</th><th>Evidence and how to move it up</th></tr>
 {''.join(rows)}</table>
 {redo}

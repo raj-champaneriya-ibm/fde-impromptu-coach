@@ -122,10 +122,13 @@ def validate_paragraph(raw: Any, past_paragraphs: List[str]) -> Tuple[Optional[D
         })
     if is_duplicate(paragraph, past_paragraphs):
         return None, "too similar to a past paragraph"
+    raw_q = re.sub(r"\s+", " ", str(raw.get("closing_question") or "")).strip()
+    question = raw_q if raw_q.endswith("?") else library.closing_question(None, paragraph)
     return {
         "paragraph": paragraph,
         "target_words": targets,
         "focus_sounds": [str(s) for s in raw.get("focus_sounds") or []][:6],
+        "closing_question": question,
     }, ""
 
 
@@ -372,5 +375,6 @@ def library_content(history: History, cfg: Dict[str, Any], paths: Paths, date: d
     meta = {k: chosen.get(k) for k in ("id", "author", "work", "year", "section", "translator", "source", "level")
             if chosen.get(k) is not None}
     return {"paragraph": text, "target_words": targets, "focus_sounds": list(ann.get("focus_sounds") or []),
+            "closing_question": library.closing_question(chosen, text),
             "passage": meta, "source": "library" if chosen.get("origin") != "user" else "library-user",
             "selection": {"tier": tier, "attempt": attempt} if attempt else {"tier": tier}}, notes

@@ -1,3 +1,7 @@
+---
+description: "Repository instructions and skill routing for FDE Impromptu Coach"
+---
+
 # AGENTS.md: FDE Impromptu Coach
 
 Daily practice for a Forward Deployed Engineer on macOS: three daily speaking practices (impromptu,
@@ -21,7 +25,7 @@ camera) and a first-principles learning track (FDE Learn). Two layers:
 | `pronunciation` | `/pronunciation [start\|status\|history\|words\|add <word>\|passage <id>]` | Pen method on hard words and a public-domain passage | `fde-coach pronounce session --detach` |
 | `legato` | `/legato [start\|status\|history\|passage <id>\|themes <theme>]` | Smooth, connected speech, then a 45-second impromptu response | `fde-coach legato session --detach` |
 | `stage` | `/stage [start\|prep\|status\|history\|segment <M:SS> <M:SS>\|talks\|upload]` | Weekend Stage: one TED talk a weekend, studied, then three takes on camera | `fde-coach stage session --detach` |
-| `case` | `/case [start\|prep\|score\|scorecard\|redo\|review\|phase\|brief <topic>\|status\|history\|export]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
+| `case` | `/case [start\|prep\|score\|scorecard\|redo\|review\|phase\|growth\|real <date> --outcome <advanced\|declined>\|brief <topic>\|status\|history\|export]` | Case Drill: one case story a weekday on camera, three hidden follow-ups, scored blind | `fde-coach case session --detach` |
 | `fde-learn` | `/fde-learn [today\|hint\|check\|ship <link>\|next\|status]` | The 53-topic learning track, shipped in public | `fde-coach learn today --json` |
 | `fde-impromptu-coach` | `/fde-impromptu-coach` | Install, settings, Google, the passage library, troubleshooting, anything else | `fde-coach doctor` |
 
@@ -48,6 +52,9 @@ Match on meaning, not spelling: the learner often types "lagato", "pronounciatio
 | "score my case", "how did I do?" | `case` | ask for six blind scores and one fix, then `fde-coach case score --self 3,4,2,3,3,4 --fix "one line"` |
 | "my case scorecard", "the model answer for my case" | `case` | `fde-coach case scorecard --open` (only after recording and the self-score) |
 | "redo my weakest case" (Saturday), "how was my week?", "can I move up a phase?" | `case` | `fde-coach case redo`, `fde-coach case review --open`, `fde-coach case phase` |
+| "my case blind spots", "what should I work on?" | `case` | `fde-coach case growth --json` (`--open` writes and opens the HTML report) |
+| "I advanced after a real interview" | `case` | ask for the date if needed, then `fde-coach case real <YYYY-MM-DD> --outcome advanced` |
+| "I was declined after a real interview" | `case` | ask for the date if needed, then `fde-coach case real <YYYY-MM-DD> --outcome declined` |
 | "export my cases to the tracker", "my mentor scored my video" | `case` | `fde-coach case export --since 2026-11-01 --out ~/FDE-Impromptu/case/questions.csv` (`--stories`), `fde-coach case human-score 2026-11-11 --scores 3,3,4,2,3,3 --by "Mentor"` |
 | "read Walden today" | `legato` or `pronunciation` | `fde-coach library list`, then `fde-coach legato generate --replace --passage <id>` |
 | "I've read this passage before", "this passage was too easy" | `legato` or `pronunciation` | `fde-coach legato passage --flag repeated` (`too-easy`, `too-hard`, `unhelpful`), then `fde-coach legato generate --replace` if not recorded |

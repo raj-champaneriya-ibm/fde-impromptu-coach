@@ -9,7 +9,8 @@ compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI).
 
 One practice of FDE Impromptu Coach, at 06:00: breath and hum warm-up, a linking drill built from the passage
 ("turn it off" → tur-ni-toff), three reads (phrase map with breath marks and underlined joins, intoned, spoken
-clean), then a 45-second impromptu response to the author. Audio only, about 5 minutes; it stops and saves by
+clean), a 45-second impromptu response to the author, and a tailored closing question on the Session Complete
+slide. Audio only, about 5 minutes; it stops and saves by
 itself. The text is a verbatim paragraph from a free public-domain book. The umbrella skill
 `fde-impromptu-coach` covers set-up, settings, the passage library and troubleshooting.
 

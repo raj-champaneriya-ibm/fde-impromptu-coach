@@ -74,21 +74,22 @@ def render(session: Dict[str, Any]) -> str:
 <div class="card"><b>Segment:</b> {_e(segment_text(seg))}{find}</div>
 <div class="card"><b>Three passes over the segment</b><ol>{passes}</ol>
 <b>Watch for</b><ul>{notes}</ul></div>
-<div class="card"><div class="label">Move to steal</div><div class="move">{_e(talk['move'])}</div></div>
+<div class="card"><div class="label">Delivery move</div><div class="move">{_e(talk['move'])}</div></div>
 
 <h2>2 · Beat sheet (5 min)</h2>
 <p>{_e(BEAT_SHEET)}</p>
 <textarea id="beats" placeholder="hook / ONE idea / ..."></textarea>
-<p class="hint">Kept in this browser only. Paper works just as well.</p>
+<p class="hint">This browser keeps the beat sheet on this Mac. Paper works too.</p>
 
 <h2>3 · Shadow (5 min)</h2>
 <p>{_e(SHADOW)}</p>
 
 <h2>4 · Then record (about 10 min on camera)</h2>
-<div class="card"><b>Take A · Mirror.</b> The segment, from your beat sheet, as the speaker would do it.</div>
-<div class="card"><b>Take B · Make it yours.</b> To <b>{_e(tb['listener'])}</b>, who cares about {_e(tb['cares'])}:
+<div class="card"><b>Take A · Mirror the delivery.</b> Perform the segment from your beat sheet as the speaker would.</div>
+<div class="card"><b>Take B · Use the move.</b> Your listener is <b>{_e(tb['listener'])}</b>. They care about
+{_e(tb['cares'])}.
 {_e(tb['prompt'])}</div>
-<div class="card"><b>Take C · Pressure.</b> A twist you'll see only on its slide.</div>
+<div class="card"><b>Take C · Add the twist.</b> You'll see the twist only on its slide.</div>
 <p>Start with <code>fde-coach stage session</code>, or type <code>/stage</code> in Claude Code.</p>
 
 <footer>{_e(credit(talk))}<br>

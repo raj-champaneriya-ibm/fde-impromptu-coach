@@ -21,8 +21,8 @@ from .deck import (BAR_Y, BLUE, BLUE_TINT, CONTENT_W, GRAY, GRAY_LIGHT, MARGIN, 
                    _background, _ensure_use_timings, _notes, _rect, _register_notes_master, _spoiler_guard, _text,
                    _timer, fit_font_size, make_show_copy, set_auto_animations, set_transition)
 from .legato import marked_tokens, phrase_map
-from .library import credit_line
-from .pronounce_deck import _draw_mixed, _symbol_font
+from .library import credit_line, session_closing_question
+from .pronounce_deck import _closing_question_box, _draw_closing_card, _draw_mixed, _symbol_font
 
 log = logging.getLogger("fdecoach")
 
@@ -218,16 +218,17 @@ def _closing_slide(prs, session: Dict[str, Any]) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _background(s)
     _label(s, "Session complete")
-    _text(s, MARGIN, 1.3, CONTENT_W, 0.9, [("That’s today’s legato.", {"size": 44, "color": NAVY})])
-    _text(s, MARGIN, 2.3, CONTENT_W, 0.5, [("Recording stops on its own. Listen back once: find one place your voice "
-                                            "stopped inside a phrase.", {"size": 18, "color": GRAY})])
+    _text(s, MARGIN, 1.25, CONTENT_W, 0.85, [("That's today's legato.", {"size": 44, "color": NAVY})])
+    _text(s, MARGIN, 2.15, CONTENT_W, 0.45, [("Recording stops on its own. Listen back once and find one place your voice "
+                                              "stopped inside a phrase.", {"size": 18, "color": GRAY})])
     src = (session.get("passage") or {}).get("source") or {}
-    _text(s, MARGIN, 3.3, CONTENT_W, 1.3, [
-        ("TODAY’S PASSAGE", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
+    _text(s, MARGIN, 2.85, CONTENT_W, 1.25, [
+        ("TODAY'S PASSAGE", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
         (credit(session, short=False), {"size": 18, "color": NAVY, "newline": True, "space_before": 6}),
         (f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain",
          {"size": 14, "color": GRAY, "newline": True, "space_before": 4}),
     ], name="Credit")
+    _closing_question_box(s, session_closing_question(session))
     set_transition(s, None)
 
 
@@ -400,12 +401,13 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
 
     img, dr = slide()
     src = (session.get("passage") or {}).get("source") or {}
-    dr.text((128, 90), "SESSION COMPLETE", font=get(34, True), fill=_BLUE)
-    dr.text((128, 200), "That’s today’s legato.", font=get(90, True), fill=_NAVY)
-    dr.text((128, 360), "Listen back once: find one place your voice stopped inside a phrase.", font=get(42),
+    dr.text((128, 80), "SESSION COMPLETE", font=get(34, True), fill=_BLUE)
+    dr.text((128, 170), "That's today's legato.", font=get(86, True), fill=_NAVY)
+    dr.text((128, 305), "Listen back once and find one place your voice stopped inside a phrase.", font=get(38),
             fill=_GRAY)
-    dr.text((128, 520), "TODAY’S PASSAGE", font=get(32, True), fill=_BLUE)
-    dr.text((128, 580), credit(session, short=False), font=get(40), fill=_NAVY)
-    dr.text((128, 650), f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain", font=get(32), fill=_GRAY)
+    dr.text((128, 415), "TODAY'S PASSAGE", font=get(30, True), fill=_BLUE)
+    dr.text((128, 468), credit(session, short=False), font=get(38), fill=_NAVY)
+    dr.text((128, 526), f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain", font=get(30), fill=_GRAY)
+    _draw_closing_card(dr, get, session_closing_question(session))
     save(img, 8, "closing")
     return paths

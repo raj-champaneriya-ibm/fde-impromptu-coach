@@ -41,11 +41,41 @@ about decisions and what they would do differently.
 * `feedback` is one sentence, at most 35 words, saying what would move this score up one
   point. Concrete: name the beat, the number or the move.
 
+## Observable top-1% moves
+
+For each move return `{"hit": true | false | null, "quote": "...", "at": "m:ss"}`. Use a
+verbatim 3 to 40 word transcript quote and its timestamp only when `hit` is `true`. If the
+quote cannot be verified, set `hit` to `null`; do not invent evidence. Use `null` when a move
+does not apply, including `cost` for a Friday story and `concede_hold` when no follow-up
+challenged a claim.
+
+| Beat          | Key                | Dimension       | Observable move                                                                 |
+|---------------|--------------------|-----------------|----------------------------------------------------------------------------------|
+| Headline      | `listener_outcome` | `storytelling`  | Name the outcome this listener cares about in the headline                      |
+| Clarity       | `decision_first`   | `strategy`      | Name the business decision before any architecture                             |
+| Clarity       | `one_metric`       | `strategy`      | Pick one primary success metric with one or two guardrails                      |
+| Clarity       | `unknowns`         | `strategy`      | Name two or three unknowns that could change your call                          |
+| Alignment     | `sponsor_skeptic`  | `leadership`    | Name who wins, who resists, and the trade-off to put to them                    |
+| Reality       | `messy_data`       | `domain`        | Shape the design around the messy feed, with a guardrail for it                 |
+| Reality       | `failure_modes`    | `system_design` | Name the top two failure modes and their guardrails                             |
+| Reality       | `eval_plan`        | `system_design` | Say how you will know it works before it touches a real user                    |
+| Reality       | `cost`             | `system_design` | State a cost per transaction or a running cost                                  |
+| Execution     | `milestone`        | `product`       | Scope the first decision-ready milestone inside the deadline                    |
+| Execution     | `value_math`       | `product`       | Say baseline, target and value against cost, and flag gaps                      |
+| Open loop     | `open_loop`        | `storytelling`  | End on a real choice for the listener                                           |
+| Follow-ups    | `answer_first`     | `leadership`    | Start every follow-up answer with the answer                                    |
+| Follow-ups    | `concede_hold`     | `leadership`    | Concede something true and hold what matters when challenged                    |
+| Question back | `question_back`    | `leadership`    | Ask a question that moves the decision forward                                  |
+
 ## The one fix
 
 `fix` is the single habit to change tomorrow, 4 to 25 words, written as an instruction the
 learner can carry onto camera ("Start your recommendation by 0:30, before any background."). Pick
 the change that would raise the lowest-scoring dimension the most.
+Also return `fix_dimension`, the one rubric dimension this instruction targets. When the prompt
+includes a prior carried fix, return `fix_check` with `applied` set to `yes`, `partly` or `no`.
+For `yes` or `partly`, include a verbatim 3 to 40 word quote and timestamp from today's
+transcript. For `no`, the quote and timestamp may be empty.
 
 ## The model answer
 
@@ -69,7 +99,8 @@ story answers best ("A time your first plan failed; changing course under pressu
 
 When the prompt says there is no transcript, return only `model_answer`,
 `follow_up_answers`, `interruption_answer` (when asked) and `best_for` (for a story). Omit
-`scores` and `fix`: nothing was heard, so nothing is scored.
+`scores`, `fix`, `fix_dimension`, `moves` and `fix_check`: nothing was heard, so nothing is
+scored.
 
 ## Output schema (exactly this JSON, nothing else)
 
@@ -84,6 +115,25 @@ When the prompt says there is no transcript, return only `model_answer`,
     "leadership": {"score": 4, "quote": "...", "at": "7:12", "feedback": "..."}
   },
   "fix": "Say the recommendation before any background, inside 20 seconds.",
+  "fix_dimension": "strategy",
+  "moves": {
+    "listener_outcome": {"hit": true, "quote": "The result this listener needs is fewer late decisions.", "at": "0:18"},
+    "decision_first": {"hit": false, "quote": "", "at": ""},
+    "one_metric": {"hit": false, "quote": "", "at": ""},
+    "unknowns": {"hit": false, "quote": "", "at": ""},
+    "sponsor_skeptic": {"hit": false, "quote": "", "at": ""},
+    "messy_data": {"hit": false, "quote": "", "at": ""},
+    "failure_modes": {"hit": false, "quote": "", "at": ""},
+    "eval_plan": {"hit": false, "quote": "", "at": ""},
+    "cost": {"hit": false, "quote": "", "at": ""},
+    "milestone": {"hit": false, "quote": "", "at": ""},
+    "value_math": {"hit": false, "quote": "", "at": ""},
+    "open_loop": {"hit": false, "quote": "", "at": ""},
+    "answer_first": {"hit": false, "quote": "", "at": ""},
+    "concede_hold": {"hit": null, "quote": "", "at": ""},
+    "question_back": {"hit": false, "quote": "", "at": ""}
+  },
+  "fix_check": {"applied": "yes", "quote": "I led with the decision and the metric.", "at": "0:21"},
   "model_answer": {
     "hook": "Your collectors are calling the right people in the wrong order, and it costs you about 9 million a year.",
     "headline": "Rank every overdue account by likely recovery and best channel, and you cut write-offs by 15% in two quarters with the same team.",

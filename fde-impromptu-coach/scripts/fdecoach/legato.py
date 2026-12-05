@@ -352,6 +352,7 @@ def generate_content(history: History, cfg: Dict[str, Any], paths: Paths, date: 
         "chains": drill_chains(text),
         "response_prompt": prompt_text,
         "response_prompt_id": prompt_id,
+        "closing_question": library.closing_question(chosen, text),
         "selection": selection,
         "source": "library" if chosen.get("origin") != "user" else "library-user",
     }

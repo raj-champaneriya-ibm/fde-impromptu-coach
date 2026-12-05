@@ -19,7 +19,7 @@ from pathlib import Path
 from test_coach import Home  # noqa: E402  (also puts scripts/ on sys.path)
 
 from fdecoach import stage  # noqa: E402
-from fdecoach.config import CLAUDE_SKILLS, Paths, load_config  # noqa: E402
+from fdecoach.config import CLAUDE_SKILLS, Paths, load_config, unslop_problems  # noqa: E402
 
 TESTS = Path(__file__).resolve().parent
 FEATURE = TESTS / "features" / "stage.feature"
@@ -75,7 +75,8 @@ class StageFeature(unittest.TestCase):
         xml = slide_xml(s["deck_path"])
         self.assertIn("The core model explanation", xml[1])
         # And the deck runs Take A, Take B and Take C with a reset between each
-        labels = ["TAKE A · MIRROR", "RESET", "TAKE B · MAKE IT YOURS", "RESET", "TAKE C · PRESSURE"]
+        labels = ["TAKE A · MIRROR THE DELIVERY", "RESET", "TAKE B · USE THE MOVE",
+                  "RESET", "TAKE C · ADD THE TWIST"]
         for slide, label in zip(xml[1:6], labels):
             self.assertIn(label, slide)
         for i, adv in enumerate(("15000", "180000", "20000", "150000", "20000", "120000")):
@@ -131,7 +132,7 @@ class StageFeature(unittest.TestCase):
         # Then a local page shows TED's embedded player, the segment and three watch passes
         self.assertIn(f'<iframe src="{talk["embed_url"]}"', page)
         self.assertTrue(talk["embed_url"].startswith("https://embed.ted.com/talks/"))
-        self.assertIn("The whole talk · 0:00–3:10", page)
+        self.assertIn("The whole talk · 0:00 to 3:10", page)
         for name in ("Normal.", "Muted.", "Eyes closed."):
             self.assertIn(f"<b>{name}</b>", page)
         # And it shows Take B's prompt but not Take C's twist
@@ -142,6 +143,29 @@ class StageFeature(unittest.TestCase):
         link = f'<a href="{talk["ted_url"]}/transcript">Read the transcript on ted.com</a>'
         self.assertEqual(page.count(link), 1)
         self.assertNotIn("transcript", page.replace(link, "").lower())
+
+    def test_weekend_stage_copy_passes_the_unslop_rules(self):
+        # Given Weekend Stage has a prep page, deck and upload description
+        out = json.loads(self.h.run("stage", "prep", "--no-open", "--json", now="2026-11-07T07:30:00").stdout)
+        session = self.stage_state()["sessions"]["2026-11-07"]
+        talk = session["talk"]
+        prep = Path(out["page"]).read_text(encoding="utf-8")
+        from fdecoach import stage_session
+        cfg = load_config(Paths(self.h.dir / "unused"))
+        metadata = stage_session.build_metadata(session, cfg, stage_session.chapters(session, cfg), streak=1)
+        deck = "\n".join(slide_xml(session["deck_path"]))
+        # When their authored text is checked against the deterministic Unslop rules
+        authored = "\n".join((re.sub(r"<[^>]+>", " ", prep), deck,
+                              metadata["snippet"]["title"], metadata["snippet"]["description"]))
+        authored = authored.replace(stage.credit(talk), "").replace(talk["title"], "")
+        # Then the authored text has no violations while TED titles and credit lines stay exempt
+        self.assertEqual(unslop_problems(authored), [])
+        exempt_title = stage.talk_for_week(2)["title"]
+        self.assertIn(" — ", exempt_title)
+        self.assertIn("em dash", unslop_problems(exempt_title))
+        leaky = json.loads(json.dumps(stage.catalogue()))
+        leaky["talks"][0]["take_b"]["prompt"] += " It is crucial."
+        self.assertTrue(any("fails Unslop" in problem for problem in stage.validate_catalogue(leaky)))
 
     def test_a_segment_found_on_the_first_watch_is_saved(self):
         # Given week 4's segment has no times yet
@@ -155,8 +179,8 @@ class StageFeature(unittest.TestCase):
         self.assertTrue(out["deck_rebuilt"])
         # Then the prep page and the Take A slide show those times
         s = self.stage_state()["sessions"]["2026-11-07"]
-        self.assertIn("The core model explanation · 2:05–5:10", slide_xml(s["deck_path"])[1])
-        self.assertIn("The core model explanation · 2:05–5:10", Path(out["page"]).read_text(encoding="utf-8"))
+        self.assertIn("The core model explanation · 2:05 to 5:10", slide_xml(s["deck_path"])[1])
+        self.assertIn("The core model explanation · 2:05 to 5:10", Path(out["page"]).read_text(encoding="utf-8"))
         self.assertEqual(self.stage_state()["segments"]["sinek-inspire-action"], {"start": "2:05", "end": "5:10"})
         bad = self.h.run("stage", "segment", "--start", "5:10", "--end", "2:05", now="2026-11-07T08:21:00", check=False)
         self.assertEqual(bad.returncode, 2)

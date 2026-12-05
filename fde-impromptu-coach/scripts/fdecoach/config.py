@@ -9,6 +9,7 @@ import copy
 import json
 import logging
 import os
+import re
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any, Dict
@@ -48,6 +49,29 @@ def unslop_section() -> str:
     if _UNSLOP_TEXT is None:
         _UNSLOP_TEXT = (REFERENCES_DIR / "unslop.md").read_text(encoding="utf-8")
     return _UNSLOP_TEXT
+
+
+def unslop_problems(text: str) -> list:
+    """Return Unslop rule violations that can be checked without rewriting the text."""
+    banned = (
+        "additionally", "crucial", "delve", "enhance", "foster", "landscape",
+        "pivotal", "showcase", "testament", "underscore", "vibrant",
+        "substrate", "wedge", "vector", "nexus", "primitive", "harness",
+        "surface", "scaffolding", "paradigm", "ratchet", "north star", "flywheel",
+        "utilize", "leverage",
+    )
+    lowered = text.lower()
+    problems = [f"word or phrase: {word}" for word in banned
+                if re.search(r"\b" + re.escape(word) + r"\b", lowered)]
+    if "—" in text:
+        problems.append("em dash")
+    if "–" in text:
+        problems.append("en dash")
+    if re.search(r"\s-\s", text):
+        problems.append("hyphen used as a dash")
+    if any(mark in text for mark in ("“", "”", "‘", "’")):
+        problems.append("curly quote")
+    return problems
 
 DEFAULTS: Dict[str, Any] = {
     "role": "Forward Deployed Engineer",

@@ -17,11 +17,13 @@ free public-domain books** (Thoreau, Twain, Tagore, Franklin, Gibran, Marcus
 Aurelius, *The Art of Public Speaking* and more; `assets/passages.json`):
 
 * **Pronunciation (pen method), 05:45**: the learner's due hard words plus the
-  passage's own hard words, read three times (Round 2 with a pen between the teeth).
+  passage's own hard words, read three times (Round 2 with a pen between the teeth),
+  ending with a passage-tailored closing question on the Session Complete slide.
 * **Legato, 06:00**: breath and hum warm-up, a linking drill built from the
   passage ("turn it off" → tur-ni-toff), three reads (phrase map with breath
-  marks and underlined joins, intoned, spoken clean), then a 45-second
-  impromptu response to the author.
+  marks and underlined joins, intoned, spoken clean), a 45-second
+  impromptu response to the author, and a passage-tailored closing question on
+  the Session Complete slide.
 
 Everything is driven by one CLI. After installation it is at
 `~/FDE-Impromptu/bin/fde-coach` (also linked as `~/.local/bin/fde-coach`).
@@ -32,7 +34,7 @@ installed yet: see **Install** below.
 `~/.claude/skills/` by the installer: this umbrella skill, `impromptu`,
 `pronunciation`, `legato`, `stage`, `case` (short entry points for one practice each; the
 user can type `/impromptu`, `/pronunciation`, `/legato`, `/stage`, `/case`, optionally with
-`status`, `history` and so on) and `fde-learn` (`/fde-learn`). Starting or checking one
+`growth`, `real`, `status`, `history` and so on) and `fde-learn` (`/fde-learn`). Starting or checking one
 practice belongs to its own skill; everything else (install, settings, Google,
 the library, troubleshooting) stays here. `AGENTS.md` at the repo root has the
 full intent map.
@@ -115,6 +117,9 @@ full intent map.
 | "TED talk practice", "this weekend's talk", "weekend practice" | Use the **stage** skill: `fde-coach stage prep` (study page with TED's player), then `fde-coach stage session --detach` (three takes on camera, ~10 min) |
 | "Weekend streak / which talks are coming" | `fde-coach stage status` / `fde-coach stage talks` |
 | "Case practice", "mock case", "system design story", "today's case" | Use the **case** skill: `fde-coach case prep` (the case card), then `fde-coach case session --detach` (story, three follow-ups, question back, ~10 min) |
+| "Case blind spots", "growth report", "what should I work on?" | Use the **case** skill: `fde-coach case growth --json` (`--open` writes and opens the report page) |
+| "I advanced after a real interview" | Use the **case** skill: ask for the date if needed, then `fde-coach case real <YYYY-MM-DD> --outcome advanced` |
+| "I was declined after a real interview" | Use the **case** skill: ask for the date if needed, then `fde-coach case real <YYYY-MM-DD> --outcome declined` |
 | "Move or stop Case Drill" | `fde-coach config --set case.time=07:00` or `--set 'case.days=["Mon","Wed","Fri"]'` (reinstalls the schedule), or `--set case.enabled=false` |
 | "Move or stop Weekend Stage" | `fde-coach config --set stage.time=09:00` or `--set 'stage.days=["Sun"]'` (reinstalls the schedule), or `--set stage.enabled=false` |
 | "Turn legato off / move it" | `fde-coach config --set legato.enabled=false` or `--set legato.daily_time=06:15` |

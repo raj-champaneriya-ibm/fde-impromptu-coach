@@ -293,6 +293,24 @@ class SkillRoutingFeature(unittest.TestCase):
         # And CLAUDE.md imports it
         self.assertIn("@AGENTS.md", (REPO / "CLAUDE.md").read_text(encoding="utf-8").splitlines())
 
+    def test_the_case_skill_routes_blind_spots_and_real_interview_outcomes_to_case_commands(self):
+        # Given the learner asks about blind spots or a real interview result
+        text = skill_file("case").read_text(encoding="utf-8")
+        commands = {tuple(argv) for _, argv in fde_coach_commands(text)}
+        expected = {
+            ("case", "growth", "--json"),
+            ("case", "real", "1", "--outcome", "advanced"),
+            ("case", "real", "1", "--outcome", "declined"),
+        }
+        # When the case skill's commands are parsed
+        parser = fde_coach.build_parser()
+        for command in expected:
+            parser.parse_args(list(command))
+        # Then growth and both interview outcomes map to valid Case Drill commands
+        self.assertTrue(expected.issubset(commands))
+        self.assertIn("blind spot", text.lower())
+        self.assertIn("real interview", text.lower())
+
     def test_every_scenario_has_one_test_and_back(self):
         wanted = {scenario_test_name(s) for s in scenarios()} | {"test_every_scenario_has_one_test_and_back"}
         have = {n for n in dir(self) if n.startswith("test_")}

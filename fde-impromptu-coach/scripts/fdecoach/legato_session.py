@@ -11,7 +11,7 @@ from . import macos, practice, youtube
 from .config import APP_NAME, Paths
 from .legato import generate_content, phrase_map
 from .legato_deck import build_deck, chapters, render_slide_pngs, slide_durations
-from .library import credit_line
+from .library import credit_line, session_closing_question
 from .state import History, file_lock
 
 log = logging.getLogger("fdecoach")
@@ -29,13 +29,17 @@ def _session_fields(content: Dict[str, Any]) -> Dict[str, Any]:
         "chains": content.get("chains", []),
         "response_prompt": content.get("response_prompt", ""),
         "response_prompt_id": content.get("response_prompt_id", ""),
+        "closing_question": content.get("closing_question") or session_closing_question(content),
         "selection": content.get("selection", {}),
     }
 
 
 def _describe(s: Dict[str, Any]) -> Dict[str, Any]:
-    return {"passage": credit_line(s.get("passage") or {}, short=True), "passage_id": s.get("passage_id"),
-            "flow_level": s.get("flow_level"), "feedback": s.get("feedback")}
+    out = {"passage": credit_line(s.get("passage") or {}, short=True), "passage_id": s.get("passage_id"),
+           "flow_level": s.get("flow_level"), "feedback": s.get("feedback")}
+    if s.get("recorded"):
+        out["closing_question"] = session_closing_question(s)
+    return out
 
 
 def ask_flow_feedback(ctx, date: dt.date) -> None:
@@ -76,6 +80,9 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
         lines += [f"- {c['phrase']}" + (f" → {c['flow']}" if c.get("flow") else "") for c in session["chains"]]
         lines.append("")
     lines += ["Respond", session.get("response_prompt", "")]
+    question = session_closing_question(session)
+    if question:
+        lines += ["", "Closing question", question]
     return {
         "snippet": {
             "title": youtube._clean(title, 100),

@@ -16,7 +16,9 @@ ASSETS = SKILL / "assets"
 
 
 def git(cwd, *args):
-    return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, check=True).stdout
+    cwd = Path(cwd)
+    location = ["--git-dir", str(cwd)] if (cwd / "HEAD").is_file() and (cwd / "objects").is_dir() else ["-C", str(cwd)]
+    return subprocess.run(["git", *location, *args], capture_output=True, text=True, check=True).stdout
 
 
 class TestCurriculum(unittest.TestCase):

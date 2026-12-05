@@ -1,3 +1,7 @@
+---
+description: "Design, scoring, growth rules and safety for Case Drill"
+---
+
 # Case Drill: design
 
 A weekday practice (Monday to Friday 06:30, its own streak in practice days), on camera,
@@ -310,6 +314,113 @@ asked, Last drilled. `--stories` prints the Friday stories for the Stories tab.
 `question_back_seconds`, `wrap_up_cue_seconds`, `min_video_seconds`, `open_card_when_ready`,
 `open_diagram_when_ready`, `min_weeks_per_phase`, `stories`, `target_roles`, `private_names`;
 `transcription.*`; `youtube.case_playlist_id`.
+
+## Growth layer
+
+`fde-coach case growth [--json] [--open] [--weeks N]` reports blind spots, observed moves,
+delivery measures, growth drills and real interview readiness. The default window is eight
+weeks. The command reads local Case Drill history. It writes an HTML report only with `--open`.
+
+### Blind spots and carried fixes
+
+The report compares the last six blind-cleared self and coach score pairs for each rubric
+dimension. It needs four pairs before it assigns a quadrant. A positive self-minus-coach gap
+of at least 0.75, with a one-point gap in at least half the pairs, is a blind spot. A negative
+gap of at least 0.75 is a hidden strength under the same rule. A gap within 0.75 that does not
+meet either rule is a known strength or known weakness, based on the phase bar. Two or more
+human-scored videos in the last eight weeks can confirm a blind spot when the human scores are
+at least 0.75 below the learner's average, or at least one point lower in half the pairs.
+Otherwise the report marks it coach-only.
+
+When a previous fix exists, the coach checks the next transcript for it. The check is
+`yes`, `partly` or `no`; a positive check needs a verbatim quote and timestamp. An unsupported
+quote makes the check missing. The coach also names the rubric dimension targeted by its fix.
+Three low-gain fixes in five observations can create a stuck-habit growth area.
+Fix follow-through counts `yes` and `partly` as applied. Its target is 70% through session 20.
+
+### Observable moves
+
+The coach checks these 15 moves against the transcript. A hit needs a verbatim quote and
+timestamp. `concede_hold` is missing when no follow-up challenged a claim.
+
+| Move key           | Dimension       | Observed behavior                                                    |
+|--------------------|-----------------|----------------------------------------------------------------------|
+| `listener_outcome` | Storytelling    | Name the listener's desired outcome in the headline                  |
+| `decision_first`   | Strategy        | Name the business decision before architecture                      |
+| `one_metric`       | Strategy        | Choose one primary metric and one or two guardrails                  |
+| `unknowns`         | Strategy        | Name two or three unknowns that could change the recommendation      |
+| `sponsor_skeptic`  | Leadership      | Name who wins, who resists and the trade-off                         |
+| `messy_data`       | Domain          | Link a messy data feed to an operational guardrail                   |
+| `failure_modes`    | System design   | Name two failure modes and their guardrails                          |
+| `eval_plan`        | System design   | State offline evaluation and a shadow check                          |
+| `cost`             | System design   | State transaction cost or running cost                               |
+| `milestone`        | Product         | Scope a decision-ready milestone to the deadline                     |
+| `value_math`       | Product         | State baseline, target, value and cost, with missing data flagged    |
+| `open_loop`        | Storytelling    | End on a real choice for the listener                                |
+| `answer_first`     | Leadership      | Start each follow-up answer with the answer                          |
+| `concede_hold`     | Leadership      | Concede a fair point and hold the decision line when challenged      |
+| `question_back`    | Leadership      | Ask a question that moves the decision forward                       |
+
+### Delivery measures and trend rules
+
+The scorecard displays four added measures:
+
+| Measure                   | Calculation                                      | Target          |
+| ------------------------- | ------------------------------------------------ | --------------- |
+| Thinking time and freezes | Median adjusted latency; freeze count >5 seconds | Under 5 seconds |
+| Pressure filler delta     | Pressure filler rate delta, rounded to 0.1       | At most 0       |
+| Card read-back            | Distinct normalized four-word phrases            | Under 20%       |
+| Hedged openings           | Literal hedge count across four openings         | 0 of 4          |
+
+Adjusted latency for each follow-up is the nonnegative time from slide start to first spoken
+word, minus estimated reading time at four words per second. The report shows the median
+available latency and counts freezes above five seconds. Pressure filler delta compares
+fillers per minute in the
+interruption, follow-ups and question back with the story rate; it is missing when either
+group has no speaking time. Card read-back counts distinct normalized four-word phrases from
+the company profile, situation, data reality, constraint and ask that are repeated exactly in
+the story, as a percentage; it is missing for Friday stories. Hedge phrases are counted in the first 30 story
+seconds and the first ten words of each follow-up.
+
+The hedge phrases are `i think`, `i guess`,
+`i feel like`, `i suppose`, `maybe`, `probably`, `perhaps`, `hopefully`, `a little bit` and
+`i'm not sure`.
+
+The 22-row scoreboard includes six rubric averages, 15 move rates and calibration error.
+Trends compare the latest five non-redo sessions with the preceding five. Both windows need
+five samples. Scores and calibration error need a 0.5-point change; rates need 20 percentage
+points. Timing and count measures need a 20% relative change and an absolute change of at least
+0.5 seconds or one count. Otherwise the trend is `steady`.
+
+### Growth-area ranking
+
+The report merges candidates for the same dimension, keeps the top three and gives each one
+drill and one watch metric. Confirmed blind spots rank at `4.0 + mean gap`; coach-only blind
+spots rank at `3.0 + mean gap`. Stuck habits rank at `3.0 + fix share`. A dimension below the
+phase bar ranks at `2.0 + phase-bar gap`. A context dip ranks at `1.0 + dip`; it needs six
+non-redo sessions and an average at least 0.5 below the eight-week average. A composure flag
+comes from two or more freezes or filler delta over 1.0 in the latest ten sessions. A move
+below 80% needs five applicable sessions. A dimension drill uses the lowest-rate move below
+80% for blind spots and below-phase-bar areas when five sessions exist, and otherwise uses that
+dimension's existing focus line. A stuck-habit drill uses the dimension's lowest-rate move
+after five applicable sessions, even when its rate is at least 80%. Context dips use a brief
+for that listener family. A single-move area uses that move's drill line.
+
+Listener roles map to fixed families. Context and seat summaries show group averages, counts
+and overruns, never follow-up prompt text. Saturday redos count for calibration and move rates,
+but not score trends, delivery trends or context dips.
+
+### Real interview outcomes
+
+Log a completed loop with one command:
+
+* `fde-coach case real <YYYY-MM-DD> --outcome advanced`
+* `fde-coach case real <YYYY-MM-DD> --outcome declined`
+
+`--stage` and `--note` are optional. The command stores them in local
+`~/FDE-Impromptu/state/case.json`. The report shows only outcome counts and the average
+blind-cleared coach score from the 14 days before each loop. Stage and note values never go to
+Claude or appear in the HTML report.
 
 ## Files
 

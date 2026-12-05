@@ -46,15 +46,15 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
     talk = session["talk"]
     tb = talk["take_b"]
     title = "Weekend Stage · Week {week} · {speaker}".format(week=session.get("day_number", "?"), speaker=talk["speaker"])
-    lines = ["Weekend speaking practice — Forward Deployed Engineer.",
+    lines = ["Weekend speaking practice for a Forward Deployed Engineer.",
              f"Streak {streak} week{'s' if streak != 1 else ''} · move: {talk['move']}", ""]
     if marks:
         lines += [f"{m // 60}:{m % 60:02d} {label}" for m, label in marks]
         lines.append("")
     lines += ["Takes",
-              f"A · Mirror: {stage.segment_text(session.get('segment') or {})}",
-              f"B · Make it yours, to {tb['listener']}: {tb['prompt']}",
-              f"C · Pressure: {session.get('twist', '')}", "",
+              f"A · Mirror the delivery. {stage.segment_text(session.get('segment') or {})}",
+              f"B · Use the move with {tb['listener']}. {tb['prompt']}",
+              f"C · Add the twist. {session.get('twist', '')}", "",
               "This is my own camera recording. It contains no TED audio or video.",
               f"Practising a segment of {stage.credit(talk)}"]
     return {
@@ -71,10 +71,10 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
 SPEC = practice.Practice(
     key="stage", title="Weekend Stage", cli="stage", state_attr="stage_state", file_stem="Stage",
     gcal_prefix=GCAL_PREFIX, gcal_runtime_key="gcal_stage_events", reminder_tag="[stage]",
-    event_summary="Weekend Stage not recorded yet — one TED talk, three takes on camera",
-    ready_body="This weekend's talk is ready: study it, then three takes on camera.",
+    event_summary="Weekend Stage not recorded yet. One TED talk, three takes on camera.",
+    ready_body="This weekend's talk is ready. Study it, then record three takes on camera.",
     prompt_body="Study first: the prep page just opened (about 25 minutes). Then about 10 minutes on camera: "
-                "Take A mirrors the speaker, Take B makes it yours, Take C brings a twist.",
+                "Take A mirrors the speaker. Take B uses the move. Take C adds a twist.",
     generate=stage.generate_content, session_fields=stage.session_fields, build_deck=build_deck,
     render_pngs=render_slide_pngs, durations=default_durations, chapters=chapters, metadata=build_metadata,
     describe=_describe, media="video", cadence="weekly", timeline=slide_durations, on_ready=_on_ready,

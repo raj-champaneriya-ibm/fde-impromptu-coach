@@ -32,6 +32,11 @@ Feature: Weekend Stage turns one famous TED talk a weekend into practice on came
     And it shows Take B's prompt but not Take C's twist
     And the transcript is a link to ted.com, never copied
 
+  Scenario: Weekend Stage copy passes the Unslop rules
+    Given Weekend Stage has a prep page, deck and upload description
+    When their authored text is checked against the deterministic Unslop rules
+    Then the authored text has no violations while TED titles and credit lines stay exempt
+
   Scenario: A segment found on the first watch is saved
     Given week 4's segment has no times yet
     When the learner saves its start and end

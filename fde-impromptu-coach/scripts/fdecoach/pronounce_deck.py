@@ -18,6 +18,7 @@ from .deck import (BAR_Y, BLUE, BLUE_TINT, CONTENT_W, GRAY, GRAY_LIGHT, MARGIN, 
                    _rect, _spoiler_guard, _text, _timer, fit_font_size, make_show_copy,
                    set_auto_animations, set_transition)
 from .legato import marked_tokens
+from .library import session_closing_question
 
 HEADER = "PRONUNCIATION PRACTICE"
 LEGEND = "bold = stress · ‿ = link · ↗ rise · ↘ fall · / short pause · // long pause"
@@ -174,22 +175,35 @@ def _round_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
     _notes(s, f"{cue or 'Read naturally.'} Land every bold word{twice} before the bar runs out.")
 
 
+def _closing_question_box(s, question: str) -> None:
+    if not question:
+        return
+    _rect(s, MARGIN, 4.35, CONTENT_W, 2.3, BLUE_TINT, name="Closing question card")
+    _text(s, MARGIN + 0.35, 4.55, CONTENT_W - 0.7, 0.35,
+          [("CLOSING QUESTION", {"size": 13, "bold": True, "color": BLUE, "spacing": 150})])
+    q_w, q_h = CONTENT_W - 0.7, 1.5
+    q_size = fit_font_size(question, q_w, q_h, sizes=(28, 26, 24, 22, 20))
+    _text(s, MARGIN + 0.35, 4.95, q_w, q_h, [(question, {"size": q_size, "color": NAVY})],
+          anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.15, name="Closing question")
+
+
 def _closing_slide(prs, session: Dict[str, Any]) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _background(s)
     _text(s, MARGIN, 0.7, 8.0, 0.35, [("SESSION COMPLETE", {"size": 14, "bold": True, "color": BLUE,
                                         "spacing": 150})])
-    _text(s, MARGIN, 1.3, CONTENT_W, 0.9, [("That’s today’s pronunciation.", {"size": 44, "color": NAVY})])
-    _text(s, MARGIN, 2.3, CONTENT_W, 0.5, [("Recording stops on its own. Listen back once: find one word to sharpen.",
-                                            {"size": 18, "color": GRAY})])
+    _text(s, MARGIN, 1.25, CONTENT_W, 0.85, [("That's today's pronunciation.", {"size": 44, "color": NAVY})])
+    _text(s, MARGIN, 2.15, CONTENT_W, 0.45, [("Recording stops on its own. Listen back once and find one word to sharpen.",
+                                              {"size": 18, "color": GRAY})])
     if _from_book(session):
         src = session["passage"].get("source") or {}
-        _text(s, MARGIN, 3.3, CONTENT_W, 1.2, [
-            ("TODAY’S PASSAGE", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
+        _text(s, MARGIN, 2.85, CONTENT_W, 1.25, [
+            ("TODAY'S PASSAGE", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
             (credit(session, short=False), {"size": 18, "color": NAVY, "newline": True, "space_before": 6}),
             (f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain",
              {"size": 14, "color": GRAY, "newline": True, "space_before": 4}),
         ], name="Credit")
+    _closing_question_box(s, session_closing_question(session))
     set_transition(s, None)
 
 
@@ -331,6 +345,36 @@ def _draw_paragraph(draw, paragraph: str, targets: Sequence[str], xy, wh, notate
         y0 += int(size * 1.35)
 
 
+def _draw_closing_card(dr, get, question: str) -> None:
+    if not question:
+        return
+    dr.rectangle((128, 625, _W - 128, 985), fill=_TINT)
+    dr.text((176, 660), "CLOSING QUESTION", font=get(30, True), fill=_BLUE)
+    max_w, max_h = _W - 2 * 176, 235
+    size = 46
+    lines: List[str] = [question]
+    while size >= 30:
+        f = get(size)
+        lines, cur = [], ""
+        for word in question.split():
+            trial = f"{cur} {word}".strip()
+            if cur and dr.textlength(trial, font=f) > max_w:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            lines.append(cur)
+        if len(lines) * size * 1.32 <= max_h:
+            break
+        size -= 2
+    f = get(size)
+    y = 724
+    for line in lines:
+        dr.text((176, y), line, font=f, fill=_NAVY)
+        y += int(size * 1.32)
+
+
 def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Path) -> List[Path]:
     """One 1920x1080 PNG per slide (intro..closing). Returns file paths in order."""
     try:
@@ -400,14 +444,15 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
         save(img, idx, name)
 
     img, dr = new_slide()
-    dr.text((128, 90), "SESSION COMPLETE", font=get(34, True), fill=_BLUE)
-    dr.text((128, 200), "That’s today’s pronunciation.", font=get(90, True), fill=_NAVY)
-    dr.text((128, 360), "Recording stops on its own. Listen back once: find one word to sharpen.",
-            font=get(42), fill=_GRAY)
+    dr.text((128, 80), "SESSION COMPLETE", font=get(34, True), fill=_BLUE)
+    dr.text((128, 170), "That's today's pronunciation.", font=get(86, True), fill=_NAVY)
+    dr.text((128, 305), "Recording stops on its own. Listen back once and find one word to sharpen.",
+            font=get(38), fill=_GRAY)
     if _from_book(session):
         src = session["passage"].get("source") or {}
-        dr.text((128, 520), "TODAY’S PASSAGE", font=get(32, True), fill=_BLUE)
-        dr.text((128, 580), credit(session, short=False), font=get(40), fill=_NAVY)
-        dr.text((128, 650), f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain", font=get(32), fill=_GRAY)
+        dr.text((128, 415), "TODAY'S PASSAGE", font=get(30, True), fill=_BLUE)
+        dr.text((128, 468), credit(session, short=False), font=get(38), fill=_NAVY)
+        dr.text((128, 526), f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain", font=get(30), fill=_GRAY)
+    _draw_closing_card(dr, get, session_closing_question(session))
     save(img, 7, "closing")
     return paths

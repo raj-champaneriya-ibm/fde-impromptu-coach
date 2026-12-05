@@ -36,7 +36,8 @@
       ],
       "focus_sounds": [
         "noun/verb stress shift"
-      ]
+      ],
+      "closing_question": "On your next customer call, will you send a short written record of every decision right after you hang up?"
     },
     {
       "paragraph": "Their procurement lead opened with one line: 'We object to the increase.' Fair enough. The price increase is eight percent, and the contract renews in June. I asked what the real object of the call was. It was budget certainty, not the number. Their usage may contract next year, so they wanted room to move. We offered two paths. Sign a two-year contract and the rate stays flat. Or upgrade to the enterprise tier now, and we refund the unused months. Nobody wants to increase spend mid-year, but the refund made the upgrade feel safe. They did not object to that.",
@@ -74,7 +75,8 @@
       ],
       "focus_sounds": [
         "noun/verb stress shift"
-      ]
+      ],
+      "closing_question": "Next time someone pushes back on price or scope, how quickly will you ask what outcome they are actually trying to protect?"
     },
     {
       "paragraph": "Here is my estimate for the clean-up. Roughly eight percent of your customer records duplicate another record. Each duplicate costs you twice: once in storage, once in trust. We will estimate the exact count after a two-day scan. The work has three separate stages. First we separate active accounts from dormant ones. Then we aggregate spend per customer, because the aggregate number is what finance actually reads. Finally, we merge. I will delegate the merge rules to your data steward, since only your team knows which name wins. One delegate from each region joins the Friday review.",
@@ -112,7 +114,8 @@
       ],
       "focus_sounds": [
         "-ate: noun vs verb endings"
-      ]
+      ],
+      "closing_question": "Which rule in your current project belongs with the customer's domain owner rather than your engineering team?"
     },
     {
       "paragraph": "Quick plan for Thursday's design workshop. I will moderate, and Priya, our new associate, will take notes. Keep the tone moderate; this group has strong opinions. Their head of operations is our best advocate, so let her open the session. We advocate for one thing only: a single intake form. If the debate stalls, we alternate between the two teams, five minutes each. Our alternate plan is a short survey afterwards. In the summary, please do not appropriate their ideas. Credit the people who said them. That is the appropriate way to build trust, and people associate fair credit with fair outcomes.",
@@ -150,7 +153,8 @@
       ],
       "focus_sounds": [
         "-ate: adjective vs verb endings"
-      ]
+      ],
+      "closing_question": "In your next meeting summary, whose idea will you credit by name so people trust the process?"
     },
     {
       "paragraph": "This week's latency report comes down to four numbers. Last month the ninety-fifth percentile sat at thirty milliseconds. Today it sits at thirteen. The ninety-ninth percentile fell from fifty milliseconds to fifteen. Those pairs sound alike on a bad line, so I will say them slowly: thirteen, not thirty; fifteen, not fifty. One new index did most of the work. It took fifteen minutes to write and two weeks to prove. Next week we target the top percentile, where a few requests still take three hundred milliseconds. I will send the chart after the call, so nobody has to rely on the audio.",
@@ -195,7 +199,8 @@
       "focus_sounds": [
         "-teen vs -ty stress",
         "numbers"
-      ]
+      ],
+      "closing_question": "When you share numbers that sound alike on a call, do you slow down on the digits and follow up in writing?"
     },
     {
       "paragraph": "Let me explain why the dashboard showed stale prices this morning. A background daemon refreshes the cache every five minutes. Overnight, the schema for the prices table gained a new column. The daemon could not parse the new schema, so it stopped quietly. The cache kept serving yesterday's numbers. Meanwhile, update events piled up in the queue. By eight a.m. the queue held forty thousand messages. We restarted the service, the backlog drained in six minutes, and prices are correct again. Our test suite never covered a schema change mid-flight. It does now: we added three cases to the suite this afternoon.",
@@ -234,7 +239,8 @@
       "focus_sounds": [
         "spelling traps",
         "sk / kw"
-      ]
+      ],
+      "closing_question": "Where in your system would a silent failure keep serving stale data today without raising an alert?"
     },
     {
       "paragraph": "Thanks for the tour of your platform. Let me play it back to check I have it right. Everything runs on Azure, in two regions. Your services are containers on Kubernetes, and each cluster sits behind Nginx as the entry point. The nodes run Linux, mostly one long-term release. Your main database is Postgres, version fifteen, with one read replica. Two questions. First, is the Kubernetes upgrade schedule set by your team or by Azure's managed service? Second, does Nginx terminate TLS, or does that happen earlier? If I have the Postgres or Linux details wrong, please correct me now, before I write the design doc.",
@@ -273,7 +279,8 @@
       "focus_sounds": [
         "tool names",
         "zh"
-      ]
+      ],
+      "closing_question": "Before you write your next design doc, will you play the customer's setup back to them in plain words to catch wrong assumptions early?"
     },
     {
       "paragraph": "The retry design, in plain words. Every write to the payments service must be idempotent. If the same request arrives twice, the second one changes nothing. We make that deterministic with a request key, so the outcome never depends on timing. Processing stays asynchronous: the caller gets an acknowledgement quickly, and the work finishes in the background. Workers are ephemeral. They start, do one job, and disappear, so nothing important lives on their disks. Because workers are ephemeral and calls are asynchronous, orchestration matters. We will reuse the existing orchestration layer rather than build our own. With idempotent writes and deterministic keys, a retry is always safe.",
@@ -312,7 +319,8 @@
       "focus_sounds": [
         "long technical words",
         "ch = k"
-      ]
+      ],
+      "closing_question": "Where in your current design could you reuse an existing component instead of building a new one from scratch?"
     },
     {
       "paragraph": "Your CISO asked three sharp questions, so here are three short answers. One: authentication. Every user signs in through your identity provider, and authentication sessions expire after eight hours. Two: authorization. Roles decide what each person can see, and we review authorization rules every quarter. Admin privileges are limited to four named engineers, and those privileges expire unless renewed. Three: credentials. No credentials live in code, and service credentials rotate every thirty days. Finally, the certificate on the public endpoint renews itself; the next certificate is already issued. If any answer is too vague, push back. I would rather fix a gap now than during your audit.",
@@ -351,7 +359,8 @@
       "focus_sounds": [
         "th",
         "long-word stress"
-      ]
+      ],
+      "closing_question": "What security or operational gap would you rather ask a reviewer to challenge today than discover during an audit?"
     },
     {
       "paragraph": "Quick readout on the fraud model. We compared it with the old heuristic, the rule that flags any order above two thousand dollars. On last quarter's corpus of two million orders, the model caught forty percent more fraud. Inference is fast, under twenty milliseconds per order, so checkout does not slow down. One caution. Training is stochastic, so two runs never match exactly. Because the process is stochastic, we trained five times and report the range. We also found an anomaly: refunds from one region scored high for no clear reason. That anomaly turned out to be a labeling error in the corpus. The heuristic stays as a backstop, and inference cost fits the budget.",
@@ -390,7 +399,8 @@
       "focus_sounds": [
         "ML vocabulary",
         "ch = k"
-      ]
+      ],
+      "closing_question": "Where are you reporting a single best-run number when you should report the range across runs and keep a simple backstop?"
     },
     {
       "paragraph": "Today's session with the support team was all about prompts. First they asked why the same question gets different answers. The honest reply: their prompts ignored the contexts agents work in. A refund ticket and a login ticket are different contexts, and each needs its own instructions. We rewrote six prompts together. The first attempts were long and vague. Later attempts were short and specific, and accuracy rose to ninety-one percent. Then they asked about risks. The two real risks are leaked customer data and confident wrong answers. We wrote two scripts that catch both. Tomorrow I review the scripts with their security lead.",
@@ -434,7 +444,8 @@
       ],
       "focus_sounds": [
         "final consonant clusters"
-      ]
+      ],
+      "closing_question": "Which long, catch-all instruction in your work would get sharper if you split it by task and added an automated check?"
     },
     {
       "paragraph": "Results from the checkout experiment are in. The average order value rose by four dollars. But the average hides a lot, so look at the median too. The median moved by only fifty cents. Why the gap? One outlier: a single customer placed a forty-thousand-dollar bulk order. Remove that outlier and the story is modest. Variance is also high, because weekend traffic behaves differently. With this much variance, the standard deviation is wider than the effect. In plain words, one standard deviation of noise could explain the whole result. My recommendation: run two more weeks before we call it.",
@@ -473,7 +484,8 @@
       "focus_sounds": [
         "v",
         "stats vocabulary"
-      ]
+      ],
+      "closing_question": "Next time someone celebrates an average improvement, will you ask for the median and the largest outlier before acting on it?"
     },
     {
       "paragraph": "Today I hand the dashboard over to Maria, your new analyst. Every chart comes from one analytics pipeline that refreshes hourly. The question you will hear most is why sales dip on Tuesdays. Please do not analyze that by hand again. The analysis already lives in the second tab, with the query underneath. Maria, your analytical skills are strong; what you need now is context. So for the first month, I will join your Monday review as a second analyst. One rule before you analyze any surprise: check the source table first. Every good analysis starts there. Most surprises are pipeline delays. That habit matters more in analytics than any analytical trick.",
@@ -511,7 +523,8 @@
       ],
       "focus_sounds": [
         "stress moving within a word family"
-      ]
+      ],
+      "closing_question": "When a metric looks surprising this week, will you check whether the upstream data arrived on time before building a theory?"
     },
     {
       "paragraph": "You asked for a plain answer on the service level, so here it is. The platform has been reliable for eleven months. Our reliability target is ninety-nine point nine percent, measured monthly. We publish reliability numbers, not promises. Availability is reported per region, and every region is available on the status page. Next, compatibility. Your client library is two versions old, but it is still compatible. We guarantee compatibility for eighteen months after each release. After that, an old library stays available but unsupported. One request: tell us before you change your gateway. A reliable heads-up protects your availability more than any contract clause. And if a release is not compatible, we roll it back.",
@@ -555,7 +568,8 @@
       ],
       "focus_sounds": [
         "-ity stress shift"
-      ]
+      ],
+      "closing_question": "Where can you replace a vague reliability promise with a measured number and one concrete agreement with your customer?"
     },
     {
       "paragraph": "Thanks for making time for this review. I will keep it to the numbers your board cares about. In a tight economy, every tool has to earn its place. Ours saved your claims team eleven thousand hours this year. That is the financial case. The strategic case is speed: claims close four days faster. Your strategy calls for growth without new headcount, and this supports it directly. Commercial terms come next. Our commercial team can offer a three-year price lock. If the economy turns, that lock protects your financial plan. The economic question is simple: is four days faster worth more than the license? In economic terms, the payback is seven months, which fits your strategy and makes the strategic choice easy.",
@@ -600,7 +614,8 @@
       "focus_sounds": [
         "stress shift: noun vs adjective",
         "sh"
-      ]
+      ],
+      "closing_question": "Can you state the payback of your current project in hours saved or days faster without naming a single product feature?"
     },
     {
       "paragraph": "Before we merge, one subtle problem in the data model. The orders table has a column called customer ID, but no foreign key. Without the foreign key, nothing stops an order pointing at a deleted customer. That is technical debt we should not carry into production. Paying down this debt now costs one afternoon. I have no doubt it will cost a week later. A second, more subtle issue: the date column stores local time. Let's align on UTC everywhere. If you doubt the impact, look at last night's report, where two time zones did not align and some orders appeared twice.",
@@ -644,7 +659,8 @@
       ],
       "focus_sounds": [
         "silent b, g, n"
-      ]
+      ],
+      "closing_question": "Which one-afternoon data fix are you postponing today that will cost a full week once real traffic hits it?"
     },
     {
       "paragraph": "Let's agree how we work together. Every Wednesday at ten, I will hold an open hour for your team. Bring anything: bugs, ideas, half-formed questions. People often save questions for a big meeting. Please don't. Small questions, asked often, are cheaper. In return I promise one thing: an honest answer, even when the answer is 'I don't know yet'. To be honest, the first few sessions may be quiet. That is fine. My job in that hour is to listen more than I talk. If you listen to the questions other teams ask, you will learn as much as you learn from me. See you Wednesday.",
@@ -688,7 +704,8 @@
       ],
       "focus_sounds": [
         "silent h, t, w, d"
-      ]
+      ],
+      "closing_question": "How easy do you make it for teammates or customers to ask a small question early instead of waiting for a big meeting?"
     },
     {
       "paragraph": "A few notes before tomorrow's executive demo. You built good rapport with their CTO last month, so use that rapport early. Then segue into the problem. A clean segue sounds like 'which brings me to the claims backlog'. Keep the demo inside their niche: regional insurance, not banking. They will notice if we drift outside the niche. State the one caveat up front: the model needs three months of their data. Say the caveat once, calmly, and move on. Finally, their CFO cares about nuance. If she asks a detailed question, slow down. Nuance beats speed in that room.",
@@ -727,7 +744,8 @@
       "focus_sounds": [
         "French loanwords",
         "silent letters"
-      ]
+      ],
+      "closing_question": "Before your next demo, what is the one limitation you should state calmly up front instead of hoping nobody asks?"
     },
     {
       "paragraph": "Next month our customer, a fintech startup, makes its public debut at a summit in Lisbon. Their founder is a serial entrepreneur, and she wants our team on stage for the demo. I have agreed to act as liaison between her engineers and our product group. As liaison, I own one list of open items and nothing else. The demo belongs to a familiar genre: live sign-up, live payment, live dashboard. That genre only works if the network holds, so we will bring a recorded backup. Marketing wants a printed brochure. I asked them to keep the brochure to one page. A strong debut needs one message, and every entrepreneur in the room will judge it fast.",
@@ -766,7 +784,8 @@
       "focus_sounds": [
         "French loanwords",
         "zh / sh"
-      ]
+      ],
+      "closing_question": "For your next live demo, do you have a recorded backup ready in case the room network fails?"
     },
     {
       "paragraph": "Before the pilot starts, let's write down the success criteria. I suggest three. Each criterion must be measurable by someone outside our team. The first criterion is speed: a contract review in under ten minutes. Behind each one sits a hypothesis we can test. Our main hypothesis is that lawyers trust drafts they can trace to a source. Two smaller hypotheses concern training time and error rates. We will drop any of the hypotheses the data does not support. One phenomenon to watch is early enthusiasm. Usage often spikes in week one and then fades. If we see that phenomenon, we judge the pilot on week four, and the criteria stay unchanged.",
@@ -805,7 +824,8 @@
       "focus_sounds": [
         "Greek and Latin plurals",
         "th"
-      ]
+      ],
+      "closing_question": "Have you written down pilot success criteria that someone outside your team can measure after week-one excitement fades?"
     },
     {
       "paragraph": "I know yesterday's rate limit felt harsh, so let me explain it. The limit exists primarily to protect other customers on the same cluster. It is not set arbitrarily; it comes from load tests we run regularly. Your traffic jumped to six times its normal level. We have temporarily doubled your limit while we look closer. Still, a higher limit is not necessarily the fix. Your batch job retries particularly fast after errors, and that turns a small spike into a storm. With proper back-off, you may not necessarily need more capacity. This week we will review the job together, particularly its retry settings. The limit stays temporarily raised until then. We check usage regularly, so nothing will change arbitrarily. Our goal is primarily your uptime.",
@@ -850,7 +870,8 @@
       "focus_sounds": [
         "r / l",
         "-arily stress"
-      ]
+      ],
+      "closing_question": "Where are you treating a symptom with extra capacity when the real culprit is an aggressive retry loop?"
     },
     {
       "paragraph": "Feedback on the dashboard revision, starting with what works. The visual layout is clear: one big number, then context. Usually I would ask for fewer colors, but here the colors carry meaning. Now the main decision. Leadership wants to measure risk exposure by region. The current chart shows exposure as a table, which nobody reads. A visual map would make that decision easier. Second request: show how we measure each number, in one line under the chart. People usually trust a figure more when they can see where it came from. Send me the next revision by Thursday, and I will book thirty minutes with the risk team.",
@@ -894,7 +915,8 @@
       ],
       "focus_sounds": [
         "zh as in 'measure'"
-      ]
+      ],
+      "closing_question": "Look at the main chart or table you share at work, and ask whether a reader can see in one line how each number was measured?"
     },
     {
       "paragraph": "Our executive sponsor meets her board on Monday, and she is anxious about one slide. Fair enough: the board will ask exactly what changed since the pilot. Here is my plan. We will not give an exhaustive list. An exhaustive list buries the result. Instead, three facts, each with exactly one number. Second, we lend our expertise, not our logo. The board trusts its own executive more than any vendor, so she presents and we sit at the back. Third, we rehearse. Anxious presenters speed up, and rehearsal slows them down. If she wants deeper expertise on the security questions, I will join for those ten minutes only.",
@@ -932,7 +954,8 @@
       ],
       "focus_sounds": [
         "x: gz vs ks"
-      ]
+      ],
+      "closing_question": "In your next executive readout, can you cut an exhaustive list to three facts and let your customer champion take the stage?"
     },
     {
       "paragraph": "Welcome to the account. Here is a quick map before your first call. This business runs three product lines, and each one buys from us for a different reason. Several teams use our platform, but only one, the pricing team, pays the bill. The most interesting work right now is in the returns category. Returns are a small category by volume, yet several million dollars leak through it every year. People call it 'the boring category'. It is the opposite; the interesting questions all start there. Ask about the business first and the software second. That puts you in a different position: a partner, not a vendor.",
@@ -971,7 +994,8 @@
       "focus_sounds": [
         "dropped syllables",
         "schwa"
-      ]
+      ],
+      "closing_question": "On your next discovery call, what question about where money leaks will you ask before you mention software?"
     },
     {
       "paragraph": "Before I leave on Friday, let me walk you through the open work. The billing integration goes live on Tuesday. I won't be here for it, and I don't want you to feel alone, so here is the plan. First, walk through the runbook on Monday with their engineer. Second, the work on reporting can wait; they want it, but it won't block the launch. Third, if the integration has issues once it is live, roll back first and ask questions later. Their team will want answers fast. I'll leave my phone on for real emergencies, but you know this system better than you think.",
@@ -1015,7 +1039,8 @@
       ],
       "focus_sounds": [
         "vowel pairs: walk/work, won't/want, live/leave"
-      ]
+      ],
+      "closing_question": "Before your next handover or launch, does the person on call have clear permission to roll back first and investigate second?"
     },
     {
       "paragraph": "I left a few comments on your pull request. The idea is right; one detail needs work. The connection pool is capped at ten. Under load the pool is full within seconds, and new requests wait in line behind it. Please raise the cap and add a metric, so we can see when we fill it. I also feel the timeout is too long. A request should fail fast rather than sit in a full line. Once you push the fix, I will pull the branch and run the load test myself. If the numbers feel right, we fill in the release notes and merge.",
@@ -1053,7 +1078,8 @@
       ],
       "focus_sounds": [
         "short vs long vowels"
-      ]
+      ],
+      "closing_question": "Where in your service do requests wait in a long silent line when failing fast with a clear metric would be safer?"
     },
     {
       "paragraph": "Capacity plan for the twelfth site, in two parts: breadth and depth. Breadth first. The new site adds four hundred users, so the breadth of this rollout is the largest yet. Network bandwidth is our first worry. Their uplink has half the bandwidth of the other sites. Then depth. Usage per person will be heavier, because this team runs video reviews all day. We tested to a depth of three thousand concurrent streams. One detail from the floor plan: the server room's width limits us to two racks. That width constraint is why the twelfth site will burst to the cloud at peak hours.",
@@ -1091,7 +1117,8 @@
       ],
       "focus_sounds": [
         "th clusters"
-      ]
+      ],
+      "closing_question": "Which physical or network limit at the customer site have you verified firsthand rather than assuming it matches the last site?"
     },
     {
       "paragraph": "The load test finished overnight, and the results are good enough to share. Throughput reached roughly nine thousand requests per second, although memory crept up near the end. That creep is small, but I want a thorough look before we sign off. A thorough look means a six-hour soak test, not another short burst. Roughly half of the memory growth comes from logging buffers. Although that part is easy to fix, it is not enough to explain the rest. My plan: rerun the test with lighter logging, compare throughput, and report by Friday. If throughput holds and memory stays flat, we are done.",
@@ -1130,7 +1157,8 @@
       "focus_sounds": [
         "the many sounds of 'ough'",
         "th"
-      ]
+      ],
+      "closing_question": "What slow leak in your current release would only show up in a six-hour soak test rather than a quick check?"
     },
     {
       "paragraph": "Update on the storage vendor. Their latest firmware version corrupts snapshots on two of our customer's arrays. The vendor has confirmed the bug but has no fix date. For now we have a workaround: we pin the older version and disable automatic updates. The workaround costs about five percent in performance. Two commercial points. First, the arrays are under warranty until next spring, so replacement parts are free. I have asked the vendor to extend the warranty by six months, given the defect. Second, their latest invoice charges for support hours spent on their own bug. I will dispute that invoice this week.",
@@ -1168,7 +1196,8 @@
       ],
       "focus_sounds": [
         "v vs w"
-      ]
+      ],
+      "closing_question": "When a vendor bug costs your customer time or performance, do you check the invoice and warranty terms as carefully as the workaround?"
     },
     {
       "paragraph": "Results from Saturday's disaster recovery drill. The database mirror took over in forty seconds, which is really good. The error rate during the switch peaked at two percent and recovered within a minute. One error, though, was ours: a script still pointed at the old primary. We have already fixed it. The mirror also lagged by six seconds before the switch. That rarely happens, but rarely is not never, so we will alert on any lag above three seconds. I am really pleased with the team. They had already written the runbook, and they followed it calmly.",
@@ -1206,7 +1235,8 @@
       ],
       "focus_sounds": [
         "r / l"
-      ]
+      ],
+      "closing_question": "Which rare failure mode did your team brush off recently that deserves an automated alert today?"
     },
     {
       "paragraph": "Yesterday the customer confirmed they will expand into Europe next year. That changes our plan in three ways. First, data for European users must stay in Europe, so we add a Frankfurt region. Second, usage will roughly double. Their new usage peaks at different hours, which actually helps our capacity. Third, cost. A second region does not yield a second bill of the same size; shared services yield real savings. I estimated yesterday that the extra cost is about eighteen percent. Legal will sign the new data agreement before the end of the quarter. By the end of the year, we should know whether that number holds.",
@@ -1244,7 +1274,8 @@
       ],
       "focus_sounds": [
         "y glide"
-      ]
+      ],
+      "closing_question": "Before estimating the cost of scaling up, have you checked whether new usage peaks at different hours from existing traffic?"
     },
     {
       "paragraph": "Thanks for asking about your career. Let's make this concrete. Your development this year should focus on one skill: running customer calls alone. To determine whether you are ready, we will use a simple test. You lead the next three calls, and I stay silent. If a call goes off track, we debrief after the call, not during it. The partner event in May is a good stage. I would like you to present ten minutes at that event. Ninety percent of career growth here comes from visible work like that. The other ten percent is luck. We cannot determine luck, but we can plan your development.",
@@ -1282,7 +1313,8 @@
       ],
       "focus_sounds": [
         "word stress"
-      ]
+      ],
+      "closing_question": "When you coach someone on a live call, can you stay silent until the debrief so they genuinely own the room?"
     },
     {
       "paragraph": "Planning note for the February upgrade. Our client library moves to version three, and the old library stops receiving security fixes in March. Most teams can upgrade in a day. Your mobile team will probably need a week, especially because of the custom login flow. I would like a specific owner on your side, and a specific date for the test build. February is short, so let's book that date now. Two more things. First, the upgrade will probably change one error code; I will send the details. Second, watch memory use, especially on older Android phones.",
@@ -1320,7 +1352,8 @@
       ],
       "focus_sounds": [
         "commonly misspoken words"
-      ]
+      ],
+      "closing_question": "Which upcoming dependency still lacks a single named owner and a concrete test date on the calendar?"
     },
     {
       "paragraph": "Here is the incident review we promised. It starts with an apology. Your checkout was down for forty minutes on Tuesday, and that is on us. The apology comes with facts. The full chronology is on page two, minute by minute. The short chronology: a config change at 9:02, alerts at 9:05, recovery at 9:42. Our review methodology is blameless, so the report names systems, not people. That methodology helps us find causes instead of culprits. One note on terminology: when we say 'region', we mean a cloud data center, not your sales region. The terminology matters, because the fix is in our technology, not yours. Our technology team owns the actions on page four.",
@@ -1359,7 +1392,8 @@
       "focus_sounds": [
         "-ology stress",
         "ch = k"
-      ]
+      ],
+      "closing_question": "When something breaks on your watch, do you open with a plain apology and exact timestamps before explaining why?"
     },
     {
       "paragraph": "Their store fleet is more heterogeneous than the contract suggested. We expected a homogeneous set of tills. Instead we found four hardware generations and a miscellaneous pile of scanners. A heterogeneous fleet changes the rollout. Simultaneous updates across all stores would be risky, because one failure could hit every model at once. So we split the fleet into groups that are homogeneous by model, and update one group per night. No simultaneous changes, and no spontaneous fixes on the shop floor. If a store manager suggests a spontaneous workaround, log it with the miscellaneous items and review it the next morning.",
@@ -1398,7 +1432,8 @@
       "focus_sounds": [
         "-eous endings",
         "long-word stress"
-      ]
+      ],
+      "closing_question": "Where are you planning an all-at-once rollout that would be much safer split into uniform batches?"
     },
     {
       "paragraph": "The cloud assessment is done, and the headline is good. Your infrastructure is more mature than most banks we visit. Every change follows a written procedure, and the procedure is actually used. Two gaps stand out. First, teams are under pressure to ship, so they skip load tests near quarter end. That pressure is understandable, but it shows in incidents. Second, monitoring is built one feature at a time. Each new feature brings its own dashboard. In the future, one shared view would save hours per incident. The infrastructure team is ready; they just need approval. A mature team asks for that approval in writing, so I will help draft the request. The future roadmap slide has the details.",
@@ -1442,7 +1477,8 @@
       ],
       "focus_sounds": [
         "-ture / -sure / -dure endings"
-      ]
+      ],
+      "closing_question": "Which safety check is your team most tempted to skip near a deadline, and how will you protect it this quarter?"
     },
     {
       "paragraph": "Quick update on patching for the retail client. Their scanner found a critical vulnerability in an image library on Monday. No hyperbole: this one is exploitable from the internet, and we patched it in six hours. The scanner ranks findings with a scoring algorithm, but the algorithm does not know their business. So we built a simple hierarchy. Internet-facing systems sit at the top of the hierarchy, and internal tools sit below. Their team has found a good rhythm: scan Monday, patch Wednesday, verify Friday. That rhythm held this week, even with an urgent vulnerability. I keep these reports free of hyperbole, because calm reports get read.",
@@ -1481,7 +1517,8 @@
       "focus_sounds": [
         "classic stress traps",
         "voiced th"
-      ]
+      ],
+      "closing_question": "Do your risk updates stay calm and ranked by real exposure so people read every word?"
     },
     {
       "paragraph": "Standup update from the customer side. Yesterday we shipped the bulk export feature. It was tested against their largest account first, then deployed to everyone at four p.m. We fixed two bugs found during the rollout. One was a timeout; the other was a date format. Both were fixed before the release, and both were tested again afterwards. The feature launched quietly, without an announcement, because their team wanted a week of real usage first. If usage looks healthy, marketing announces it on Monday. Nothing else shipped this week. The new region is deployed but idle; it will be launched after the security review.",
@@ -1519,7 +1556,8 @@
       ],
       "focus_sounds": [
         "-ed endings: t, d, id"
-      ]
+      ],
+      "closing_question": "Would your next release benefit from a quiet week of real customer usage before any big announcement?"
     },
     {
       "paragraph": "Six weeks after the acquisition, the two sales teams still use different tools. Leadership wants one pipeline before the next quarterly review. Here is the risk. The acquired team counts quota by quantity of deals. Our side counts it by revenue. Merge the systems without agreeing, and half the reps miss quota on paper overnight. So, step one: agree the definition. Step two: migrate the data, checking quality as we go. Data quality in their old system is uneven; about one record in eight has no owner. Quantity is easy to move. Quality is not. If we finish by the quarterly review, the acquisition story gets much simpler.",
@@ -1558,7 +1596,8 @@
       "focus_sounds": [
         "kw",
         "t in -ity"
-      ]
+      ],
+      "closing_question": "Where are two teams using the same metric name for different math without agreeing on the definition first?"
     },
     {
       "paragraph": "Debrief after today's demo. The room was cold, and we earned some of that skepticism. Their architect asked how the approval mechanism handles conflicts, and we answered with a slide, not a demo. Fair criticism. Next time, show the mechanism live. Some criticism was unfair: the latency complaint came from their VPN, not our product. Still, I would not lead with that. Balance optimism with realism. The optimism is justified, because two directors asked for a pilot. The realism is that their skepticism will not fade until we run on their data. Let's offer a two-week pilot and let the results speak.",
@@ -1597,7 +1636,8 @@
       "focus_sounds": [
         "-ism endings",
         "z"
-      ]
+      ],
+      "closing_question": "Which sceptical stakeholder on your account needs a live run on their own data rather than another slide?"
     },
     {
       "paragraph": "Update from the hospital rollout. The pilot runs on two wards: internal medicine and psychiatry. In psychiatry, notes are long and sensitive, so the model only drafts summaries, and a physician approves each one. No summary reaches patients without that sign-off. So far, each physician saves about forty minutes per shift. One request came from the pharmacy. They want medication changes highlighted, because the pharmacy team reads every summary. We will add that next sprint. The tool does not suggest a diagnosis, and it never will. Every diagnosis stays with the clinical team. Patients are told, in writing, how the tool is used.",
@@ -1636,7 +1676,8 @@
       "focus_sounds": [
         "ph = f",
         "silent p"
-      ]
+      ],
+      "closing_question": "Where in your AI workflow must a human sign off every time, and have you stated that boundary clearly in writing?"
     },
     {
       "paragraph": "Notes from the month-end close with the finance team. Their fiscal year ends in June, so this close sets the tone for the audit. The general ledger now syncs with our platform every hour instead of nightly. Revenue posts the same day it is earned, which made the controller very happy. One open issue: accrual entries for annual contracts still need a manual check. We will automate the accrual logic by next month. Their CFO also raised a fiduciary point. Because they manage client funds, every change to the ledger needs a second approver. That fiduciary rule stays manual on purpose. Recognized revenue for the fiscal year is on track.",
@@ -1675,7 +1716,8 @@
       "focus_sounds": [
         "finance vocabulary",
         "j / sh"
-      ]
+      ],
+      "closing_question": "As you automate a workflow, which high-trust step should stay deliberately manual with a second approver?"
     },
     {
       "paragraph": "Summary of the call with the firm's general counsel. Their first question was about jurisdiction. Documents stay in the UK region, so UK courts have jurisdiction over the data. Second, liability. Our contract caps liability at twelve months of fees, which is standard. They asked for a stronger indemnity for data breaches, and legal will review that indemnity request this week. Third, retention. A statute requires them to keep certain records for seven years. Since the statute varies by practice area, deletion must be configurable per matter. Finally, if a subpoena arrives for client data, we notify them first, unless the subpoena forbids it.",
@@ -1714,7 +1756,8 @@
       "focus_sounds": [
         "legal vocabulary",
         "silent letters"
-      ]
+      ],
+      "closing_question": "Which legal or retention rule in your system is hard-coded today when customers actually need it configurable?"
     },
     {
       "paragraph": "Notes for our reply to the city's request for proposals. Municipal procurement is slow and very formal, so we follow their template to the letter. Section four lists mandatory requirements. Any missing mandatory item disqualifies the bid. Section six covers regulatory compliance: accessibility, records retention, and data residency. The regulatory section is where most vendors lose points. They also want a preliminary project plan. Preliminary means honest dates with ranges, not a promise. Their procurement office takes questions until the fifteenth, so send me yours by Tuesday. One last thing: municipal budgets reset in July, so a late answer means a lost year.",
@@ -1753,7 +1796,8 @@
       "focus_sounds": [
         "word stress",
         "-ory endings"
-      ]
+      ],
+      "closing_question": "Where have you given a single optimistic date when an honest range would build more trust?"
     },
     {
       "paragraph": "Report from today's visit to the customer's main warehouse. Their logistics team tracks every pallet, but inventory counts lag by a full day. That lag is why trucks leave half empty. Each freight vehicle is booked the night before, using yesterday's numbers. If inventory updated hourly, planners could load each vehicle properly. The warehouse already has scanners, so the data exists; it just isn't connected. My proposal: connect the scanners to the planning tool and send freight bookings every two hours. Their head of logistics likes it. She wants a two-week test on the night shift first.",
@@ -1792,7 +1836,8 @@
       "focus_sounds": [
         "silent letters",
         "word stress"
-      ]
+      ],
+      "closing_question": "What data does your customer already collect every day that sits disconnected from the people who plan tomorrow's work?"
     },
     {
       "paragraph": "Ten minutes before my talk, here is my checklist. First, the microphone. Clip it to the collar, not the pocket, and test the microphone with one full sentence. Second, the audience. Most of this audience are engineers, so I skip the vocabulary of sales. Plain vocabulary carries further in a big hall. Third, pace. I enunciate the first line of every slide, slowly. When you enunciate the opening, people trust the rest. Last, pronunciation. Product names trip me up, so this morning I checked the pronunciation of each one. Breathe, smile, and speak to the back row.",
@@ -1831,7 +1876,8 @@
       "focus_sounds": [
         "word stress",
         "ph = f"
-      ]
+      ],
+      "closing_question": "Before your next presentation, will you check every unfamiliar name aloud and slow down on the first sentence of each slide?"
     },
     {
       "paragraph": "Travel details for next week's on-site in Denver. The itinerary is in your calendar: fly out Monday, workshops Tuesday and Wednesday, home Thursday night. My colleague Sam joins from the London office, so please share the itinerary with him too. The hotel is next to their office. If you book your own room, keep the receipt; finance rejects claims without an itemized receipt. Pack light, carry-on luggage only, because we go straight from the airport to the customer. Book an aisle seat if you can, since an aisle seat gets you off the plane first. Sam will bring the demo laptops in his luggage. If a flight changes, message me or my colleague first.",
@@ -1870,7 +1916,8 @@
       "focus_sounds": [
         "silent letters",
         "word stress"
-      ]
+      ],
+      "closing_question": "Before your next customer trip or joint session, does your partner have your full schedule and a clear plan if timing changes?"
     },
     {
       "paragraph": "Debrief on the solutions engineer candidate. I ran the technical interview. Strong on APIs, weaker on databases, but she learned fast when I gave hints. On the core competency, explaining trade-offs to a customer, she was the best this month. The second interview, with the sales lead, went less well; she rushed the discovery questions. That competency can be coached. My vote is hire. The recruiter says her salary expectation sits at the top of our band. If the recruiter can't stretch the salary, I would trade a smaller signing bonus for a faster start. A candidate this strong does not stay on the market long.",
@@ -1909,7 +1956,8 @@
       "focus_sounds": [
         "word stress",
         "r"
-      ]
+      ],
+      "closing_question": "When you evaluate a candidate or teammate, do you separate habits that are easy to coach from core judgement?"
     },
     {
       "paragraph": "Status of the data platform migration. Ingestion from all twelve source systems now runs on the new pipeline. We store everything as Parquet files, which cut storage costs by sixty percent. Each table uses a partition per day. That partition choice keeps the nightly jobs fast. The next milestone is lineage. Auditors want to trace any number back to its source, so lineage tracking must be done before go-live. On cadence: ingestion stays hourly for sales and daily for HR. If anyone needs a faster cadence, we can discuss it, but Parquet compaction gets expensive below fifteen minutes.",
@@ -1948,7 +1996,8 @@
       "focus_sounds": [
         "data vocabulary",
         "silent t"
-      ]
+      ],
+      "closing_question": "If an auditor pointed at one number on your dashboard today, could you trace it back to its source row without guessing?"
     },
     {
       "paragraph": "Cloud cost review for October. The bill rose eleven percent, and almost all of it is egress. Their analytics team copies raw data out to another provider every night. Ingress is free and egress is not, so that copy costs more than the compute. We have two options: move the analytics job next to the data, or compress before the copy. Either way, the forecast drops by about nine thousand dollars a month. Second item: reserved capacity. They reserved too many large machines last year. I suggest we allocate those machines to the batch jobs and allocate nothing new until the forecast settles. Ingress traffic is fine and stays as it is.",
@@ -1987,7 +2036,8 @@
       "focus_sounds": [
         "cloud cost vocabulary",
         "z / v"
-      ]
+      ],
+      "closing_question": "Where is your system moving large datasets across networks every night when moving the compute job would cost far less?"
     },
     {
       "paragraph": "Found the cause of the failed orders. Their system sends the quantity parameter as a word, like 'five', and our API expects an integer. The validator rejects it, but the error message was vague, so nobody noticed. Second issue: the gift-wrap parameter arrives as 'yes' or 'no' instead of a boolean. We now accept both forms and log a warning. The payload also includes the full customer record, which adds latency. Each payload is about two hundred kilobytes, mostly unused fields. Trimming it should cut latency in half. I will send them a sample with integer quantities and boolean flags.",
@@ -2026,7 +2076,8 @@
       "focus_sounds": [
         "API vocabulary",
         "soft g"
-      ]
+      ],
+      "closing_question": "Are your API error messages clear enough that a partner engineer can fix a bad request without calling you?"
     }
   ]
 }
