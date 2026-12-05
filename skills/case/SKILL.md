@@ -1,7 +1,7 @@
 ---
 name: case
-description: Case Drill practice from FDE Impromptu Coach - every weekday one analytics or applied-AI case story told on camera with the seven-beat story spine (hook, headline, CARE, open loop), defended against three hidden follow-up questions, then scored blind on a six-part rubric beside the coach's scores, with a Saturday redo of the weakest case and a Sunday review. Use when the user types /case or asks for case practice, a case interview, a system design or AI use-case story, a mock case for an FDE, solution architect or AI engineer interview, today's case, scoring their case, the scorecard or model answer, the redo, the weekly review, their phase, or their case streak, status, history or export. Runs the fde-coach CLI on macOS. Impromptu, pronunciation, legato and Weekend Stage have their own skills.
-argument-hint: "[start | prep | score | scorecard | redo | review | phase | brief <topic> | status | history | export]"
+description: Case Drill practice from FDE Impromptu Coach. Run weekday analytics and applied-AI case stories on camera, defend the recommendation against hidden follow-ups, and score blind beside the coach. Use for case interview practice, growth reports, blind spots, real interview outcomes, the Saturday redo, Sunday review, phases, status, history or export. Runs the fde-coach CLI on macOS. Other practices have their own skills.
+argument-hint: "[start | prep | score | scorecard | redo | review | phase | growth | real <date> --outcome {advanced|declined} | brief <topic> | status | history | export]"
 compatibility: macOS with FDE Impromptu Coach installed (the fde-coach CLI) and a camera; a local transcriber (mlx-whisper or whisper.cpp) for the coach's scores.
 ---
 
@@ -32,6 +32,11 @@ streak. About 30 minutes: 10 to prepare, 10 on camera, 10 on the scorecard.
    8-week trends, the recurring weak spot, the gap between their scores and the coach's, the
    week's best story and next week's single focus, which then shows on every intro slide.
    Phases (Structure, Pressure, Boardroom) move up only when their gate is met.
+5. Review blind spots and drills with `fde-coach case growth --json`; add `--open` to write and
+   open the HTML report. Log real interview outcomes with
+   `fde-coach case real <YYYY-MM-DD> --outcome advanced` or
+   `fde-coach case real <YYYY-MM-DD> --outcome declined`. Interview stages and notes stay in
+   local state and do not appear in reports.
 
 The design note is `fde-impromptu-coach/references/case_design.md`; the offline bank is
 `fde-impromptu-coach/assets/case_bank.json`.
@@ -54,6 +59,9 @@ user's own words. Take the first row that fits.
 | "the scorecard is empty", "transcribe it again" | `fde-coach case analyze --force` | Without a transcriber it scores itself only; `fde-coach doctor` shows how to install one. |
 | `redo`, "redo my weakest case" (Saturday) | `fde-coach case redo`, then `fde-coach case session --detach` | Which day's case comes back; the three follow-ups are new and stay hidden. |
 | `review`, "how was my week?", "next week's focus" | `fde-coach case review --open` | The weak spot and next week's focus. To choose the focus: `fde-coach case review --focus "<one line>"`. |
+| `growth`, "blind spots", "what should I work on?" | `fde-coach case growth --json` | Blind spots, growth areas, delivery metrics and interview readiness. Add `--open` to open the report page. |
+| "I advanced after an interview", "log an advanced real interview" | `fde-coach case real <YYYY-MM-DD> --outcome advanced` | Ask for the interview date if needed. The stage and note stay local. |
+| "I was declined after an interview", "log a declined real interview" | `fde-coach case real <YYYY-MM-DD> --outcome declined` | Ask for the interview date if needed. The stage and note stay local. |
 | `phase`, "can I move up?", "what's missing?" | `fde-coach case phase` | What is met and what is missing. Only on request: `fde-coach case phase --set <1-3>`. |
 | "keep this story", "promote 2026-11-11" | `fde-coach case promote <YYYY-MM-DD>` | It's in the local story library (never the repo). |
 | `export`, "export to my tracker", "my Questions tab" | `fde-coach case export --since <YYYY-MM-DD> --out ~/FDE-Impromptu/case/questions.csv` (Stories tab: `fde-coach case export --since <YYYY-MM-DD> --stories --out ~/FDE-Impromptu/case/stories.csv`) | The file's path, in the tracker's columns. Don't print or read the CSV here: Friday story briefs stay out of the chat. |
@@ -93,3 +101,7 @@ user's own words. Take the first row that fits.
    pass in `fde-impromptu-coach/references/unslop.md`: scan for each numbered pattern, rewrite the
    violations, preserve meaning and tone. Transcript quotes stay verbatim, and hidden follow-ups
    and the coach JSON are never opened just to run the pass.
+10. Growth reports stay blind-first. Do not reveal a session's coach scores, move ratings or fix
+    check before the learner scores or skips the self-score.
+11. Real interview stages and notes stay local. Do not send them to Claude or include them in
+    chat, HTML reports or public files.

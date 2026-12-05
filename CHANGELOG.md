@@ -1,4 +1,24 @@
+---
+description: "Release history for FDE Impromptu Coach"
+---
+
 # Changelog
+
+## Unreleased: Case Drill growth layer
+
+Adds blind-spot reporting, coach move checks, delivery measures and local tracking for real
+interview outcomes.
+
+**Added**
+
+* `fde-coach case growth` reports calibration quadrants, growth drills, scoreboard trends and
+  interview readiness. `--open` writes and opens the HTML report.
+* `fde-coach case real DATE --outcome advanced` and `fde-coach case real DATE --outcome declined`
+  record interview outcomes in local state. Stage and note values stay out of reports.
+* The Sunday review uses the top growth drill as next week's default focus and excludes Saturday
+  redos from score and delivery trends.
+* The scorecard records 15 transcript-backed moves, carried-fix checks and four new displayed
+  delivery measures.
 
 ## Unreleased — the Unslop pass before text reaches the learner
 

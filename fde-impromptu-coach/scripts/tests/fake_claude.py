@@ -164,9 +164,16 @@ def case_diagram(prompt: str) -> int:
     return 0
 
 
+CASE_MOVE_KEYS = (
+    "listener_outcome", "decision_first", "one_metric", "unknowns", "sponsor_skeptic", "messy_data",
+    "failure_modes", "eval_plan", "cost", "milestone", "value_math", "open_loop", "answer_first",
+    "concede_hold", "question_back",
+)
+
+
 def case_coach(prompt: str) -> int:
     """The coach's scorecard. FAKE_CLAUDE_COACH_SCORES sets the six scores (default 3,3,3,3,3,3);
-    FAKE_CLAUDE_COACH=bad_quote invents a quote on the first attempt (the retry quotes properly)."""
+    FAKE_CLAUDE_MOVES, FAKE_CLAUDE_FIX_CHECK and FAKE_CLAUDE_FIX_DIM override growth fields."""
     scores = [int(x) for x in os.environ.get("FAKE_CLAUDE_COACH_SCORES", "3,3,3,3,3,3").split(",")]
     retry = "previous attempt was rejected" in prompt
     beats = ("hook", "headline", "clarity", "alignment", "reality", "execution", "open_loop")
@@ -193,6 +200,18 @@ def case_coach(prompt: str) -> int:
         if os.environ.get("FAKE_CLAUDE_COACH") == "malformed":
             body["scores"] = {d: s for d, s in zip(dims, scores)}   # plain numbers instead of objects
         body["fix"] = "Say the recommendation before any background, inside 20 seconds."
+        body["fix_dimension"] = os.environ.get("FAKE_CLAUDE_FIX_DIM", "strategy")
+        moves = {key: {"hit": False, "quote": "", "at": ""} for key in CASE_MOVE_KEYS}
+        moves["concede_hold"]["hit"] = None
+        if "Kind: Friday story" in prompt:
+            moves["cost"]["hit"] = None
+        if os.environ.get("FAKE_CLAUDE_MOVES"):
+            moves.update(json.loads(os.environ["FAKE_CLAUDE_MOVES"]))
+        body["moves"] = moves
+        if "# Prior fix to check" in prompt:
+            body["fix_check"] = {"applied": "yes", "quote": quote, "at": at}
+            if os.environ.get("FAKE_CLAUDE_FIX_CHECK"):
+                body["fix_check"] = json.loads(os.environ["FAKE_CLAUDE_FIX_CHECK"])
     print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": json.dumps(body)}))
     return 0
 

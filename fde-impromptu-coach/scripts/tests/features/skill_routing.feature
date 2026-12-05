@@ -81,3 +81,8 @@ Feature: Every practice is one command away in Claude Code
     Given AGENTS.md at the repo root
     Then it names every one-practice skill with its slash command and its start command
     And CLAUDE.md imports it
+
+  Scenario: The case skill routes blind spots and real interview outcomes to case commands
+    Given the learner asks about blind spots or a real interview result
+    When the case skill's commands are parsed
+    Then growth and both interview outcomes map to valid Case Drill commands

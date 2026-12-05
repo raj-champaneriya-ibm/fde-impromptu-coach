@@ -173,12 +173,14 @@ def set_phase(ctx, n: int, how: str = "manual", since: Optional[dt.date] = None)
 # --------------------------------------------------------------------------- trends
 
 def week_scores(hist: History, start: dt.date) -> Dict[str, Optional[float]]:
-    ss = [scores_of(s) for s in _sessions(hist, start, start + dt.timedelta(days=6)) if scores_of(s)]
+    ss = [scores_of(s) for s in _sessions(hist, start, start + dt.timedelta(days=6))
+          if s.get("kind") != "redo" and scores_of(s)]
     return {k: _avg([x.get(k) for x in ss]) for k in DIM_KEYS}
 
 
 def week_metrics(hist: History, start: dt.date) -> Dict[str, Optional[float]]:
-    ms = [(s.get("analysis") or {}).get("metrics") or {} for s in _sessions(hist, start, start + dt.timedelta(days=6))]
+    ms = [(s.get("analysis") or {}).get("metrics") or {}
+          for s in _sessions(hist, start, start + dt.timedelta(days=6)) if s.get("kind") != "redo"]
     out = {k: _avg([m.get(k) for m in ms]) for k, _ in METRICS}
     out["follow_up_seconds"] = _avg([sum(m["follow_up_seconds"]) / len(m["follow_up_seconds"])
                                      for m in ms if m.get("follow_up_seconds")])
@@ -344,21 +346,28 @@ def _e(x: Any) -> str:
 def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: bool = True) -> Dict[str, Any]:
     """Write the week's review page and set next week's single focus (shown on every intro slide)."""
     from .state import file_lock
+    from . import case_growth
     date = date or today()
     start = monday(date)
     sunday = start + dt.timedelta(days=6)
     hist = _hist(ctx)
+    growth = case_growth.growth_report(ctx, sunday)
+    growth_areas = growth["growth_areas"]
+    top_growth_area = growth_areas[0] if growth_areas else None
     weeks = [start - dt.timedelta(days=7 * i) for i in range(7, -1, -1)]
     labels = [w.strftime("%d %b") for w in weeks]
     trend = {w: week_scores(hist, w) for w in weeks}
     mtrend = {w: week_metrics(hist, w) for w in weeks}
     weak = weak_spot(hist, sunday)
-    text = focus.strip() or (FOCUS[weak] if weak else "")
+    default_focus = (top_growth_area["drill"] if top_growth_area else FOCUS[weak] if weak else "")
+    text = focus.strip() or default_focus
+    focus_dimension = top_growth_area["dimension"] if top_growth_area and not focus.strip() else weak
     current = start == monday(today())      # a past week's review never moves today's focus or phase
     if text and current:
         with file_lock(ctx.paths, "history", blocking=True):
             h2 = _hist(ctx)
-            h2.data["focus"] = {"week_of": (start + dt.timedelta(days=7)).isoformat(), "dimension": weak or "",
+            h2.data["focus"] = {"week_of": (start + dt.timedelta(days=7)).isoformat(),
+                                "dimension": focus_dimension or "",
                                 "text": text, "set_at": now().isoformat(timespec="seconds"),
                                 "how": "by hand" if focus.strip() else "review"}
             h2.save()
@@ -406,6 +415,42 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
                          f"<td class='num'>{_e('-' if v['within_1'] is None else str(v['within_1']) + '%')}</td></tr>" for k, v in agree.items())
     drift_html = (f"<div class='flag'>The coach averages {drift['drift']:+.2f} above humans over the last 4 human-scored "
                   "videos. Those videos now go to the scoring prompt as calibration anchors.</div>") if drift["warn"] else ""
+    def signed_gap(value: Optional[float]) -> str:
+        return "-" if value is None else f"{value:+.2f}"
+
+    quadrant_rows = "".join(
+        f"<tr><td>{_e(case_growth.DIM_LABELS[key])}</td><td>{_e(row['quadrant'].replace('_', ' '))}</td>"
+        f"<td class='num'>{_e(row['sessions'])}</td>"
+        f"<td class='num'>{_e(signed_gap(row['mean_gap']))}</td>"
+        f"<td>{_e(row['human_confirmation'] or '-')}</td></tr>"
+        for key, row in growth["quadrants"].items()
+    )
+    growth_area_rows = []
+    for index, area in enumerate(growth_areas, 1):
+        evidence = "".join(f"<li>{_e(line)}</li>" for line in area["evidence"])
+        watch = area["watch_metric"]
+        watch_value = case_growth._value(watch["value"], watch["unit"])
+        watch_target = watch["target"] if watch["target"] is not None else "-"
+        growth_area_rows.append(
+            f"<div class='fu'><p class='label'>#{index} · {_e(area['dimension_label'])}</p>"
+            f"<ul>{evidence}</ul><p><b>Drill:</b> {_e(area['drill'])}</p>"
+            f"<p><b>Watch:</b> {_e(watch['label'])} = {_e(watch_value)} "
+            f"(target {_e(watch_target)})</p></div>"
+        )
+    if not growth_area_rows:
+        growth_area_rows.append("<p class='sub'>No active growth area yet. Keep recording and scoring blind.</p>")
+    scoreboard_rows = "".join(
+        f"<tr><td>{_e(row['label'])}</td><td class='num'>{_e(case_growth._value(row['value'], row['unit']))}</td>"
+        f"<td class='num'>{_e(row['target'] if row['target'] is not None else '-')}</td>"
+        f"<td>{_e(row['trend'])}</td></tr>"
+        for row in growth["scoreboard"]
+    )
+    readiness_rows = "".join(
+        f"<tr><td>{_e(outcome)}</td><td class='num'>{_e(row['count'])}</td>"
+        f"<td class='num'>{_e(case_growth._value(row['drill_average'], 'score'))}</td>"
+        f"<td class='num'>{_e(row['sample_size'])}</td></tr>"
+        for outcome, row in growth["readiness"]["outcomes"].items()
+    )
     last_human = max((h.get("at", "") for s in hist.sessions.values() for h in s.get("human_scores") or []), default="")
     human_due = "" if last_human and last_human >= (sunday - dt.timedelta(days=14)).isoformat() else \
         "<p class='sub'>A human score is due: one video every two weeks (fde-coach case human-score DATE --scores ... --by NAME).</p>"
@@ -423,11 +468,17 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
 <h1>Week of {_e(start.strftime('%d %B %Y'))}</h1>
 <p class="sub">{len(week_sessions)} case(s) recorded this week. No camera today: read, decide the one focus, rest.</p>
 {moved_html}
-<div class="fixbox"><b>Next week's focus</b>{' (' + _e(DIM_LABELS.get(weak, '')) + ', the recurring weak spot)' if weak and not focus.strip() else ''}: {_e(text or 'score a few cases first')}</div>
+<div class="fixbox"><b>Next week's focus</b>{' (' + _e(top_growth_area['dimension_label']) + ', top growth area)' if top_growth_area and not focus.strip() else ' (' + _e(DIM_LABELS.get(weak, '')) + ', the recurring weak spot)' if weak and not focus.strip() else ''}: {_e(text or 'score a few cases first')}</div>
 <h2>Eight weeks, per dimension</h2><div class="charts">{charts}</div>
 <h2>Delivery, measured not scored</h2><div class="charts">{mcharts or '<p class="sub">No transcripts yet.</p>'}</div>
 <h2>This week</h2><table class="grid"><tr><th>Date</th><th>Kind</th><th>Domain</th><th>Average</th><th>Self-score</th></tr>{sess_rows}</table>
 {best_html}
+<h2>Blind spots by quadrant</h2><table class="grid"><tr><th>Dimension</th><th>Quadrant</th><th>Paired sessions</th><th>Self minus coach</th><th>Human check</th></tr>{quadrant_rows}</table>
+<h2>Top growth areas</h2>{''.join(growth_area_rows)}
+<h2>Scoreboard and interview readiness</h2>
+<table class="grid"><tr><th>Metric</th><th>Value</th><th>Target</th><th>Trend</th></tr>{scoreboard_rows}</table>
+<h3>Real interview outcomes</h3>
+<table class="grid"><tr><th>Outcome</th><th>Loops</th><th>Prior 14-day drill average</th><th>With drill data</th></tr>{readiness_rows}</table>
 <h2>Your scores minus the coach's</h2><table class="grid"><tr><th>Dimension</th><th>This week</th><th>Eight weeks</th></tr>{gap_rows}</table>
 <h2>Calibration</h2>{drift_html}<table class="grid"><tr><th>Agreement</th><th>Scores</th><th>Exact</th><th>Within 1</th></tr>{agree_rows}</table>{human_due}
 <h2>The phase gate</h2><p class="sub">Phase {_e(g['phase'])} {_e(g['name'])}, week {_e(g['weeks_in_phase'] + 1)} (moves up when the gate is met and {_e(g['min_weeks'])} weeks have passed).</p>

@@ -866,6 +866,41 @@ def cmd_case(args) -> int:
             macos.powerpoint_open(Path(session["deck_path"]), ctx.cfg.get("presentation_app"))
         _print(out)
         return 0
+    if c == "growth":
+        from fdecoach import case_growth, macos
+        try:
+            report = case_growth.growth_report(ctx, weeks=args.weeks)
+        except ValueError as exc:
+            print(str(exc))
+            return 2
+        page = None
+        if args.open:
+            page = case_growth.write_growth_page(ctx, weeks=args.weeks)
+            macos.open_path(page)
+        if args.json:
+            _print(report)
+        else:
+            print(case_growth.format_growth_report(report))
+            if page:
+                print(f"\nGrowth page: {page}")
+        return 0
+    if c == "real":
+        import datetime as dt
+        from fdecoach import case_growth
+        try:
+            interview_date = dt.date.fromisoformat(args.date)
+            result = case_growth.add_real_interview(ctx, interview_date, args.outcome,
+                                                    stage=args.stage or "", note=args.note or "")
+        except ValueError as exc:
+            print(str(exc))
+            return 2
+        if args.json:
+            _print(result)
+        else:
+            counts = result["counts"]
+            print(f"Logged {args.outcome} interview for {result['date']}. "
+                  f"Advanced: {counts['advanced']} | Declined: {counts['declined']}")
+        return 0
     if c == "status":
         st = case_session.status(ctx)
         if args.json:
@@ -1460,6 +1495,11 @@ def build_parser() -> argparse.ArgumentParser:
     crv.add_argument("--week", metavar="YYYY-MM-DD", help="any day of the week to review (default: this week)")
     crv.add_argument("--focus", help="set next week's focus yourself instead of the weak spot's")
     crv.set_defaults(func=cmd_case)
+    cgr = csub.add_parser("growth", help="blind spots, growth areas and delivery metrics")
+    cgr.add_argument("--json", action="store_true")
+    cgr.add_argument("--open", action="store_true", help="write and open the growth report page")
+    cgr.add_argument("--weeks", type=int, default=8, metavar="N", help="reporting window in weeks (default 8)")
+    cgr.set_defaults(func=cmd_case)
     cph = csub.add_parser("phase", help="the current phase, its gate and what is still missing")
     cph.add_argument("--set", type=int, choices=[1, 2, 3], help="override the phase")
     cph.add_argument("--json", action="store_true")
@@ -1474,6 +1514,13 @@ def build_parser() -> argparse.ArgumentParser:
     chs.add_argument("--hire", choices=["yes", "no"], help="for a mock interview: would they hire?")
     chs.add_argument("--note")
     chs.set_defaults(func=cmd_case)
+    cre = csub.add_parser("real", help="log the outcome of a real interview loop locally")
+    cre.add_argument("date", metavar="YYYY-MM-DD")
+    cre.add_argument("--outcome", choices=["advanced", "declined"], required=True)
+    cre.add_argument("--stage", help="interview stage (stored locally)")
+    cre.add_argument("--note", help="private note (stored locally)")
+    cre.add_argument("--json", action="store_true")
+    cre.set_defaults(func=cmd_case)
     cex = csub.add_parser("export", help="CSV for your job-hunt tracker: the Questions tab (or --stories)")
     cex.add_argument("--since", metavar="YYYY-MM-DD", help="first day to include (default: 30 days ago)")
     cex.add_argument("--stories", action="store_true", help="the Friday stories for the Stories tab")
