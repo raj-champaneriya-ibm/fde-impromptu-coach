@@ -80,6 +80,9 @@ full intent map for GitHub Copilot and Claude Code.
    preserve meaning and tone. Verbatim passages, the learner's own words and literal strings
    are exempt. The headless generation prompts embed the same rules, so hidden deck or state
    text is never opened just to run the pass.
+12. **Use QuickTime Player for audio recording.** For pronunciation and legato, use the
+   microphone selected in QuickTime Player. If automation fails, use **File > New Audio Recording**
+   in QuickTime Player. Never use FFmpeg to capture the microphone. It only handles saved files.
 
 ## What the user says → what to run
 
@@ -303,7 +306,7 @@ YouTube setup and an optional `pmset` wake schedule.
   (incl. exec and reply slides, `timeline`), `answers` (exec answer key), `recorder`,
   `macos` (AppleScript), `youtube`, `gcal` (Google Calendar missed-practice alerts),
   `scheduler` (launchd), `state`, `config`; the audio practices share
-  `practice` (build/record/video/upload/calendar engine) and `audio` (ffmpeg);
+  `practice` (build/record/video/upload/calendar engine) and `audio` (saved file processing);
   pronunciation: `pronounce` (words + passage), `pronounce_deck`,
   `pronounce_session`; legato: `legato` (breath groups, links, choice),
   `legato_deck`, `legato_session`; `library` (public-domain passages, imports)

@@ -190,9 +190,9 @@ fde-coach learn init --repo ~/Code/continuous-learning
 
 - Claude Code
 - Microsoft PowerPoint (full automation) or Apple Keynote (manual advance)
-- QuickTime Player (camera + microphone required)
+- QuickTime Player for microphone and camera recording. Pronunciation and legato only need a microphone.
 - YouTube — private uploads only
-- ffmpeg for the audio practices' videos (`brew install ffmpeg`)
+- FFmpeg for building videos from saved pronunciation and legato recordings (`brew install ffmpeg`)
 - Standard Ebooks and Project Gutenberg for the reading passages (public domain)
 - TED.com for Weekend Stage: TED's embedded player and links only (CC BY-NC-ND 4.0; nothing is downloaded)
 - Apple Reminders + Google Calendar for streak protection

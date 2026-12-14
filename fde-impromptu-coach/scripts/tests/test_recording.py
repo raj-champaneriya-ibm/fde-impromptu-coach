@@ -1,21 +1,15 @@
-"""The recorder choice for the audio practices (pronunciation, legato).
+"""QuickTime audio recording scenarios in tests/features/recording.feature.
 
-The scenarios live in tests/features/recording.feature; each has exactly one test in
-RecordingFeature, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart.
-
-Everything runs in-process in a dry-run home: QuickTime helpers are mocked, the
-ffmpeg capture class is mocked, and only the ordering of _record_once is measured.
-Run from the skill folder:
-
-    python3 -m unittest discover -s scripts/tests -p "test_recording.py" -v
+All tests use an isolated dry-run home and never open the microphone.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from test_coach import Home  # noqa: E402  (also puts scripts/ on sys.path)
@@ -40,83 +34,95 @@ class RecordingFeature(unittest.TestCase):
     def setUp(self) -> None:
         self.home = Home(claude=False)
         self.addCleanup(self.home.cleanup)
-        env = dict(os.environ)
-        env.update({"FDE_COACH_HOME": str(self.home.dir / "home"),
-                    "FDE_COACH_DRYRUN": "1",
-                    "FDE_COACH_RECORDINGS": str(self.home.dir / "movies"),
-                    "FDE_COACH_NOW": "2026-11-10T06:00:00"})
+        self.now = "2026-11-10T06:00:00"
+        env = dict(self.home.env, FDE_COACH_NOW=self.now)
         patcher = mock.patch.dict(os.environ, env)
         patcher.start()
         self.addCleanup(patcher.stop)
         self.paths = Paths()
-        self.paths.ensure()
 
-    def _record(self, cfg_overrides: dict, quicktime_ok: bool = True) -> dict:
-        cfg = load_config(self.paths)
-        for dotted, value in cfg_overrides.items():
-            node = cfg
-            keys = dotted.split(".")
-            for k in keys[:-1]:
-                node = node.setdefault(k, {})
-            node[keys[-1]] = value
+    def _record(self, key: str) -> dict:
         session = {"date": "2026-11-10", "day_number": 42,
                    "deck_path": "/tmp/deck.pptx", "show_path": "/tmp/deck.pptx"}
-        dest = None
+        return practice._record_once(session, load_config(self.paths), self.paths, practice.spec_for(key))
 
-        def capture_stub(dest_arg, device):  # noqa: ANN001
-            nonlocal dest
-            dest = dest_arg
+    def test_both_audio_practices_record_without_ffmpeg(self):
+        # Given the default settings and no FFmpeg tools on the path
+        with mock.patch.object(practice.audio.shutil, "which", return_value=None), \
+                mock.patch.object(macos, "quicktime_start_audio_recording",
+                                  wraps=macos.quicktime_start_audio_recording) as start:
+            for key in ("pronunciation", "legato"):
+                with self.subTest(practice=key):
+                    start.reset_mock()
+                    # When pronunciation and legato record their audio
+                    result = self._record(key)
+                    # Then QuickTime saves an M4A file for each practice
+                    start.assert_called_once()
+                    self.assertTrue(result["ok"], result.get("error"))
+                    self.assertEqual(result["method"], "quicktime:dry-run")
+                    recorded = Path(result["audio"])
+                    self.assertEqual(recorded.suffix, ".m4a")
+                    self.assertEqual(recorded.parent.name, key)
+                    self.assertGreater(recorded.stat().st_size, 0)
 
-            class Cap:
-                def start(self, warmup: float = 1.0) -> bool:
-                    return True
-
-                def stop(self, min_bytes: int = 100_000):
-                    dest.write_bytes(b"\0" * 1024)
-                    return dest
-
-            return Cap()
-
-        with mock.patch.object(macos, "quicktime_start_audio_recording", return_value=quicktime_ok) as qt_start, \
-                mock.patch.object(macos, "quicktime_stop_audio_save",
-                                  side_effect=lambda d, since: (d.write_bytes(b"\0" * 1024), (True, "dry-run"))[1]), \
-                mock.patch.object(macos, "quit_app"), \
-                mock.patch.object(practice.audio, "AudioCapture", side_effect=capture_stub) as cap:
-            result = practice._record_once(session, cfg, self.paths, practice.spec_for("pronunciation"))
-        result["_qt_start_called"] = qt_start.called
-        result["_capture_called"] = cap.called
-        return result
-
-    def test_audio_practices_record_through_ffmpeg_by_default(self):
-        # Given the default settings
-        # When a pronunciation session records its audio
-        result = self._record({})
-        # Then ffmpeg captures the take and QuickTime audio recording is never started
+    def test_old_recorder_settings_cannot_restore_ffmpeg_capture(self):
+        # Given a config file with the old recorder and microphone settings
+        cfg = json.loads(self.paths.config.read_text(encoding="utf-8"))
+        cfg["recording"]["audio_recorder"] = "ffmpeg"
+        cfg["pronunciation"]["audio_device"] = "Old microphone"
+        cfg["legato"]["audio_device"] = "Old microphone"
+        self.paths.config.write_text(json.dumps(cfg), encoding="utf-8")
+        # When legato records and an unrelated setting is saved
+        result = self._record("legato")
+        self.home.run("config", "--set", "legato.start_level=2", now=self.now)
+        # Then QuickTime records and the saved config no longer lists the old settings
         self.assertTrue(result["ok"], result.get("error"))
-        self.assertEqual(result["method"], "ffmpeg")
-        self.assertTrue(result["_capture_called"])
-        self.assertFalse(result["_qt_start_called"])
+        self.assertEqual(result["method"], "quicktime:dry-run")
+        saved = json.loads(self.paths.config.read_text(encoding="utf-8"))
+        self.assertEqual(saved["legato"]["start_level"], 2)
+        self.assertNotIn("audio_recorder", saved["recording"])
+        self.assertNotIn("audio_device", saved["pronunciation"])
+        self.assertNotIn("audio_device", saved["legato"])
 
-    def test_quicktime_records_first_when_audio_recorder_is_quicktime(self):
-        # Given recording.audio_recorder is set to quicktime
-        # When a pronunciation session records its audio
-        result = self._record({"recording.audio_recorder": "quicktime"})
-        # Then QuickTime starts an audio recording and the ffmpeg capture is never constructed
-        self.assertTrue(result["ok"], result.get("error"))
-        self.assertTrue(result["method"].startswith("quicktime"), result["method"])
-        self.assertTrue(result["_qt_start_called"])
-        self.assertFalse(result["_capture_called"])
+    def test_the_recorder_option_cannot_be_set_again(self):
+        # Given QuickTime is the only supported recorder
+        # When the learner tries to set the old recorder option
+        proc = self.home.run("config", "--set", "recording.audio_recorder=ffmpeg", now=self.now, check=False)
+        # Then the CLI rejects it and explains where to select the microphone
+        self.assertEqual(proc.returncode, 2, proc.stdout)
+        self.assertIn("Select the microphone in QuickTime Player", proc.stdout)
 
-    def test_a_failed_quicktime_start_falls_back_to_ffmpeg(self):
-        # Given recording.audio_recorder is set to quicktime
-        # And QuickTime cannot start an audio recording
-        # When a pronunciation session records its audio
-        result = self._record({"recording.audio_recorder": "quicktime"}, quicktime_ok=False)
-        # Then the take is captured through ffmpeg instead and still saved
-        self.assertTrue(result["ok"], result.get("error"))
-        self.assertEqual(result["method"], "ffmpeg")
-        self.assertTrue(result["_qt_start_called"])
-        self.assertTrue(result["_capture_called"])
+    def test_a_failed_quicktime_start_leaves_the_practice_unrecorded(self):
+        ctx = SimpleNamespace(paths=self.paths, cfg=load_config(self.paths))
+        spec = practice.spec_for("pronunciation")
+        # Given QuickTime cannot start an audio recording
+        with mock.patch.object(macos, "quicktime_start_audio_recording", return_value=False), \
+                mock.patch.object(practice, "_run_show", return_value=0.0) as show, \
+                mock.patch.object(macos, "quicktime_stop_audio_save") as save, \
+                mock.patch.object(macos, "dialog", return_value="Later") as dialog:
+            # When the learner starts a pronunciation session and declines to retry
+            result = practice.run_session(ctx, spec, offer_next=False)
+        # Then the coach reports the QuickTime error without playing the deck or marking the practice recorded
+        self.assertFalse(result["ok"])
+        self.assertIsNone(result["audio"])
+        show.assert_not_called()
+        save.assert_not_called()
+        self.assertIn("QuickTime Player could not start", dialog.call_args.args[0])
+        self.assertIn("fde-coach doctor", dialog.call_args.args[0])
+        session = practice.history(self.paths, spec, ctx.cfg).get(practice.period(spec))
+        self.assertFalse(session["recorded"])
+
+    def test_a_failed_quicktime_save_leaves_the_app_open(self):
+        # Given QuickTime starts recording but cannot save the take
+        with mock.patch.object(macos, "quicktime_stop_audio_save", return_value=(False, "save-failed")), \
+                mock.patch.object(macos, "quit_app") as quit_app:
+            # When a pronunciation session ends
+            result = self._record("pronunciation")
+        # Then the coach reports the save failure and leaves QuickTime open so the learner can save the take
+        self.assertFalse(result["ok"])
+        self.assertIsNone(result["audio"])
+        self.assertIn("QuickTime Player could not save", result["error"])
+        quit_app.assert_not_called()
 
     def test_every_scenario_has_one_test_and_back(self):
         wanted = {scenario_test_name(s) for s in scenarios()} | {"test_every_scenario_has_one_test_and_back"}

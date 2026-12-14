@@ -388,19 +388,15 @@ def cmd_doctor(args) -> int:
     line(macos.app_exists(cfg.get("presentation_app", "Microsoft PowerPoint")), "Microsoft PowerPoint installed")
     line(macos.app_exists("QuickTime Player"), "QuickTime Player installed")
     from fdecoach import audio
-    line(audio.has_ffmpeg(), "ffmpeg (pronunciation video)",
-         "found" if audio.has_ffmpeg() else "not found - pronunciation videos are skipped, audio is kept "
-         "(brew install ffmpeg)")
-    want_device = str(cfg.get("pronunciation", {}).get("audio_device", ""))
-    devices = audio.avfoundation_audio_devices() if audio.has_ffmpeg() else []
-    resolved = audio.resolve_audio_device(want_device) if devices else None
-    line(bool(resolved is not None or not devices), "Pronunciation audio input",
-         f"{devices[resolved][1] if resolved is not None and devices else want_device or 'first available'}"
-         if devices else "dry-run or no ffmpeg")
+    has_ffmpeg = audio.has_ffmpeg()
+    line(has_ffmpeg, "ffmpeg (pronunciation and legato video assembly)",
+         "found" if has_ffmpeg else "not found. QuickTime Player still records audio "
+         "(brew install ffmpeg for video assembly)")
     if not macos.dry_run() and macos.is_macos():
         ok_audio = macos.quicktime_audio_check()
         line(ok_audio, "QuickTime audio recording",
-             "works" if ok_audio else "blocked - approve the microphone prompt (doctor --warmup)")
+             "audio recording window opened" if ok_audio else
+             "blocked. Check Automation and Microphone permissions (doctor --warmup)")
     else:
         line(True, "QuickTime audio recording", "dry-run")
     cam, mic = macos.has_camera(), macos.has_microphone()
@@ -495,6 +491,7 @@ def _coerce(value: str):
 
 def cmd_config(args) -> int:
     from fdecoach import scheduler
+    from fdecoach.config import RETIRED_AUDIO_SETTINGS
     _ctx(args)
     paths = Paths()
     user = json.loads(paths.config.read_text(encoding="utf-8")) if paths.config.exists() else {}
@@ -506,6 +503,12 @@ def cmd_config(args) -> int:
                 print(f"bad --set {item!r}; use key=value (dotted keys for nested values, JSON for lists/bools)")
                 return 2
             value = _coerce(raw)
+            section, _, field = key.partition(".")
+            retired = RETIRED_AUDIO_SETTINGS.get(section)
+            if retired and (field == retired or (not field and isinstance(value, dict) and retired in value)):
+                print(f"{section}.{retired} is no longer used. QuickTime Player records all practice audio. "
+                      "Select the microphone in QuickTime Player.")
+                return 2
             if key == "daily_time" or key.endswith(".daily_time") or key in ("learn.drop_time", "stage.time",
                                                                            "case.time", "case.weekend_time"):
                 parse_hhmm(str(value))

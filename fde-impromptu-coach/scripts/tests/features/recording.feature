@@ -1,24 +1,28 @@
-Feature: Audio practices can record through QuickTime instead of raw ffmpeg
-  Pronunciation and legato capture straight from the AVFoundation device by
-  default: no macOS audio processing, so a quiet desk mic records a weak
-  signal with the full noise floor. The learner's screen recordings prove
-  the same mic sounds fine through QuickTime, whose chain applies the
-  system mic mode, AGC and noise suppression before the file is written.
-  recording.audio_recorder=quicktime puts the audio practices on that
-  chain, with ffmpeg kept as the fallback when QuickTime automation fails.
+Feature: QuickTime Player records audio for both audio practices
+  Pronunciation and legato use the microphone selected in QuickTime Player.
+  FFmpeg can build a video after the session, but it never records the microphone.
 
-  Scenario: Audio practices record through ffmpeg by default
-    Given the default settings
-    When a pronunciation session records its audio
-    Then ffmpeg captures the take and QuickTime audio recording is never started
+  Scenario: Both audio practices record without FFmpeg
+    Given the default settings and no FFmpeg tools on the path
+    When pronunciation and legato record their audio
+    Then QuickTime saves an M4A file for each practice
 
-  Scenario: QuickTime records first when audio_recorder is quicktime
-    Given recording.audio_recorder is set to quicktime
-    When a pronunciation session records its audio
-    Then QuickTime starts an audio recording and the ffmpeg capture is never constructed
+  Scenario: Old recorder settings cannot restore FFmpeg capture
+    Given a config file with the old recorder and microphone settings
+    When legato records and an unrelated setting is saved
+    Then QuickTime records and the saved config no longer lists the old settings
 
-  Scenario: A failed QuickTime start falls back to ffmpeg
-    Given recording.audio_recorder is set to quicktime
-    And QuickTime cannot start an audio recording
-    When a pronunciation session records its audio
-    Then the take is captured through ffmpeg instead and still saved
+  Scenario: The recorder option cannot be set again
+    Given QuickTime is the only supported recorder
+    When the learner tries to set the old recorder option
+    Then the CLI rejects it and explains where to select the microphone
+
+  Scenario: A failed QuickTime start leaves the practice unrecorded
+    Given QuickTime cannot start an audio recording
+    When the learner starts a pronunciation session and declines to retry
+    Then the coach reports the QuickTime error without playing the deck or marking the practice recorded
+
+  Scenario: A failed QuickTime save leaves the app open
+    Given QuickTime starts recording but cannot save the take
+    When a pronunciation session ends
+    Then the coach reports the save failure and leaves QuickTime open so the learner can save the take

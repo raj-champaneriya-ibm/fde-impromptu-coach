@@ -256,9 +256,13 @@ alerts). A 7-slide deck trains the words you find hard to pronounce: warm-up
 words with respellings, today's passage three times (once with a pen held
 horizontally between your teeth — over-articulate — then without it, slow and
 clear), and the words again. The passage is a verbatim paragraph from a
-public-domain book, credited on the slides and in the video description. It records **audio only** with QuickTime, keeps
-the `.m4a` in `~/Movies/FDE-Impromptu/pronunciation/`, assembles a
-slides-plus-voice MP4 with ffmpeg and uploads it privately to YouTube.
+public-domain book, credited on the slides and in the video description. QuickTime Player
+records the audio and saves the `.m4a` in `~/Movies/FDE-Impromptu/pronunciation/`.
+After recording, FFmpeg assembles a slides-plus-voice MP4 for private YouTube upload.
+
+Both pronunciation and legato use the microphone selected in QuickTime Player. To change it,
+choose **File > New Audio Recording** and use the menu next to the record button.
+Neither practice falls back to FFmpeg if QuickTime Player cannot record.
 
 | You want to… | Do this |
 |---|---|
@@ -280,9 +284,8 @@ never writes or edits the text, and without it the practice still works.
 Prefer the original AI-written work paragraphs? `fde-coach config --set
 pronunciation.paragraph_source=claude` brings back the Claude-written paragraph
 (`references/pronunciation_design.md`) with its 51-paragraph bank as fallback.
-ffmpeg missing?
-The audio is still kept and you are told how to fix it
-(`brew install ffmpeg`, then `fde-coach pronounce upload`).
+Without FFmpeg, QuickTime Player still saves the audio. To build and upload the video,
+run `brew install ffmpeg`, then `fde-coach pronounce upload`.
 
 ### Legato practice (smooth, connected speech)
 
