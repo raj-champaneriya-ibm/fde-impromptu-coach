@@ -4,6 +4,12 @@ description: "Release history for FDE Impromptu Coach"
 
 # Changelog
 
+## Unreleased: QuickTime audio recording
+
+* Pronunciation and legato record through QuickTime Player without an FFmpeg fallback.
+  Select the microphone in QuickTime Player. Old recorder and device settings no longer
+  apply. FFmpeg still assembles videos from saved recordings.
+
 ## Unreleased: GitHub Copilot Agent Skills support
 
 Links and checks all seven practice skills for GitHub Copilot alongside Claude Code, and adapts skill

@@ -296,11 +296,6 @@ def _run_show(deck: Path, show: Path, cfg: Dict[str, Any], total: int, grace: in
     return t_show
 
 
-def _audio_device(cfg: Dict[str, Any], spec: Practice) -> str:
-    """Each practice may name its own input; empty falls back to pronunciation's."""
-    return str(section(cfg, spec).get("audio_device") or cfg.get("pronunciation", {}).get("audio_device", ""))
-
-
 def _record_video(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths, spec: Practice) -> Dict[str, Any]:
     """Camera + microphone through QuickTime while the deck plays (the impromptu recorder,
     pointed at this practice's folder, length and minimum)."""
@@ -316,60 +311,30 @@ def _record_video(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths, sp
 def _record_once(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths, spec: Practice) -> Dict[str, Any]:
     if spec.media == "video":
         return _record_video(session, cfg, paths, spec)
-    sec = section(cfg, spec)
     folder = recordings_dir(paths, cfg, spec)
     dest = folder / f"{session['date']}_{spec.file_stem}_Day{session.get('day_number', 0)}.m4a"
     deck = Path(session["deck_path"])
     show = Path(session.get("show_path") or deck)
     total = session_seconds(cfg, spec)
-    grace = int(cfg.get("recording", {}).get("stop_grace_seconds", 4))
+    rec_cfg = cfg.get("recording", {})
+    grace = int(rec_cfg.get("stop_grace_seconds", 4))
     result: Dict[str, Any] = {"ok": False, "audio": None, "offset": None, "ended_early": False}
-    min_secs = int(sec.get("min_audio_seconds", 180))
+    min_secs = int(section(cfg, spec).get("min_audio_seconds", 180))
 
-    # Default: capture straight from the AVFoundation input (QuickTime's own input
-    # selection goes stale when devices are reconnected and records silence).
-    # recording.audio_recorder=quicktime flips the order: QuickTime's chain applies
-    # the system mic mode, AGC and noise suppression, which carries a quiet desk
-    # mic that the raw device records too softly.
-    def ffmpeg_take() -> Optional[Dict[str, Any]]:
-        cap = audio.AudioCapture(dest, _audio_device(cfg, spec))
-        if not cap.start():
-            return None
-        t_rec = time.time()
-        t_show = _run_show(deck, show, cfg, total, grace)
-        out = cap.stop()
-        if out is None:
-            return {"error": "audio was not saved"}
-        return {"audio": str(out), "method": "ffmpeg", "offset": round(t_show - t_rec, 1)}
-
-    def quicktime_take() -> Optional[Dict[str, Any]]:
-        # needs its own microphone permission
-        if not macos.quicktime_start_audio_recording(float(cfg.get("recording", {}).get("camera_warmup_seconds", 2))):
-            return None
-        t_rec = time.time()
-        t_show = _run_show(deck, show, cfg, total, grace)
-        saved, how = macos.quicktime_stop_audio_save(dest, since=t_rec)
-        macos.quit_app("QuickTime Player")
-        if not saved:
-            return {"error": "audio was not saved"}
-        return {"audio": str(dest), "method": f"quicktime:{how}", "offset": round(t_show - t_rec, 1)}
-
-    prefer_quicktime = str(cfg.get("recording", {}).get("audio_recorder", "ffmpeg")).lower() == "quicktime"
-    order = (quicktime_take, ffmpeg_take) if prefer_quicktime else (ffmpeg_take, quicktime_take)
-    take: Optional[Dict[str, Any]] = None
-    for capture in order:
-        take = capture()
-        if take is not None:
-            break
-    if take is None:
-        result["error"] = "audio capture did not start (neither ffmpeg AVFoundation nor QuickTime could record)"
+    if not macos.quicktime_start_audio_recording(float(rec_cfg.get("camera_warmup_seconds", 2))):
+        result["error"] = ("QuickTime Player could not start audio recording. Run fde-coach doctor "
+                           "to check Automation and Microphone permissions")
         return result
-    if take.get("error"):
-        result["error"] = take["error"]
+    t_rec = time.time()
+    t_show = _run_show(deck, show, cfg, total, grace)
+    saved, how = macos.quicktime_stop_audio_save(dest, since=t_rec)
+    if not saved:
+        result["error"] = ("QuickTime Player could not save the audio automatically. "
+                           "Check QuickTime Player for the recording before retrying")
         return result
-    result.update(take)
-    duration = audio.audio_duration_seconds(Path(result["audio"]))
-    result["duration"] = duration
+    macos.quit_app("QuickTime Player")
+    duration = audio.audio_duration_seconds(dest)
+    result.update(audio=str(dest), method=f"quicktime:{how}", offset=round(t_show - t_rec, 1), duration=duration)
     if duration is not None and duration < min_secs:
         result["error"] = f"recording too short ({int(duration)} s < {min_secs} s)"
     else:

@@ -35,8 +35,9 @@ If today is at risk, protect the streak first: record any way you can
 | Calendar: "authorization expired" | OAuth app in Testing, or access removed | publish the app (In production), then `fde-coach calendar-auth` |
 | Leftover "FDE practice not recorded yet" events | tool uninstalled without cleanup | `fde-coach calendar-sync --clear`, or delete them in Google Calendar |
 | Upload status "missing" | video file moved or deleted | Put it back at the recorded path, or upload it by hand |
-| Pronunciation or legato video skipped | ffmpeg not installed | `brew install ffmpeg`; the .m4a is always kept. Retry with `fde-coach pronounce upload` / `fde-coach legato upload` (the 15-minute tick also retries) |
-| Pronunciation audio not saved | QuickTime save quirk on macOS 26 | Same fallbacks as the FDE recording; the guided dialog asks you to press ⌘S. The .m4a lands in `~/Movies/FDE-Impromptu/pronunciation/` |
+| Pronunciation or legato video skipped | FFmpeg not installed | QuickTime Player keeps the `.m4a`. Run `brew install ffmpeg`, then retry with `fde-coach pronounce upload` or `fde-coach legato upload`. The 15-minute tick also retries. |
+| Pronunciation or legato recording does not start | QuickTime Player cannot access the microphone, or macOS blocks automation | Run `fde-coach doctor --warmup`. In QuickTime Player, choose **File > New Audio Recording**, select your microphone next to the record button, and check the input meter before retrying. There is no FFmpeg fallback. |
+| Pronunciation or legato audio did not save automatically | QuickTime Player could not save the file | Check QuickTime Player for the recording and save it before retrying. Automatic recordings go into the practice's subfolder under `~/Movies/FDE-Impromptu/` by default. |
 | Pronunciation words never change | every word retired (4 easy answers in a row) | `fde-coach pronounce words --add WORD` — new words enter the schedule immediately |
 | Nothing happened at 05:45 | pronouncing agent not loaded | `fde-coach install-agents` (installs all four agents); check `pronounce.err.log` |
 | Nothing happened at 06:00 | legato agent not loaded, or legato turned off | `fde-coach install-agents`; `fde-coach legato status` says if it is off (`config --set legato.enabled=true`); check `legato.err.log` |

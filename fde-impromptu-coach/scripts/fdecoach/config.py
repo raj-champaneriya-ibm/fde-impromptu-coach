@@ -156,9 +156,6 @@ DEFAULTS: Dict[str, Any] = {
         "camera_warmup_seconds": 2,
         "stop_grace_seconds": 4,
         "min_video_seconds": 150,
-        # "ffmpeg": raw AVFoundation capture (default); "quicktime": QuickTime's
-        # processed chain first (mic mode, AGC, noise suppression), ffmpeg fallback
-        "audio_recorder": "ffmpeg",
     },
     "pronunciation": {
         "daily_time": "05:45",
@@ -168,7 +165,6 @@ DEFAULTS: Dict[str, Any] = {
         # the hard words); "claude": the original AI-written work paragraphs
         "paragraph_source": "library",
         "themes": [],
-        "audio_device": "Brio 100",
         "focus_sounds": [],
         "intro_seconds": 10,
         "warmup_seconds": 45,
@@ -183,7 +179,6 @@ DEFAULTS: Dict[str, Any] = {
         "enabled": True,
         "daily_time": "06:00",
         "prompt_after_pronunciation": True,
-        "audio_device": "",
         "themes": [],
         "include_user_passages": True,
         "start_level": 1,
@@ -367,6 +362,22 @@ class Paths:
         return path
 
 
+RETIRED_AUDIO_SETTINGS = {
+    "recording": "audio_recorder",
+    "pronunciation": "audio_device",
+    "legato": "audio_device",
+}
+
+
+def _without_retired_audio_settings(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    cfg = cfg.copy()
+    for section, key in RETIRED_AUDIO_SETTINGS.items():
+        settings = cfg.get(section)
+        if isinstance(settings, dict) and key in settings:
+            cfg[section] = {k: v for k, v in settings.items() if k != key}
+    return cfg
+
+
 def load_config(paths: Paths) -> Dict[str, Any]:
     user: Dict[str, Any] = {}
     if paths.config.exists():
@@ -374,13 +385,13 @@ def load_config(paths: Paths) -> Dict[str, Any]:
             user = json.loads(paths.config.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             logging.getLogger("fdecoach").error("config.json unreadable (%s); using defaults", exc)
-    return deep_merge(DEFAULTS, user)
+    return _without_retired_audio_settings(deep_merge(DEFAULTS, user))
 
 
 def save_config(paths: Paths, cfg: Dict[str, Any]) -> None:
     paths.ensure()
     tmp = paths.config.with_suffix(".tmp")
-    tmp.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(_without_retired_audio_settings(cfg), indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, paths.config)
 
 

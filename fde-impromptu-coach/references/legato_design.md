@@ -1,9 +1,9 @@
 # Legato practice — design
 
-Third daily practice (06:00, its own streak, reminders and calendar alerts),
-built on the same engine as the pronunciation practice (`fdecoach/practice.py`):
-a timed deck runs while ffmpeg records the voice, then a slides-plus-voice
-MP4 is uploaded privately to YouTube.
+Legato runs at 06:00 with its own streak, reminders and calendar alerts.
+It shares the pronunciation engine in `fdecoach/practice.py`. QuickTime Player
+records the voice while the timed deck runs. FFmpeg uses the saved audio to
+build a slides-plus-voice MP4 for private YouTube upload.
 
 ## What it trains
 
@@ -88,12 +88,13 @@ to match the original text exactly: marks never change the words.
 
 ## Settings (`fde-coach config --set legato.KEY=VALUE`)
 
-`enabled`, `daily_time` (06:00), `prompt_after_pronunciation`, `audio_device`
-(empty = pronunciation's), `themes`, `include_user_passages`, `start_level`,
-`sessions_per_level`, the seven `*_seconds`, `min_audio_seconds`,
+`enabled`, `daily_time` (06:00), `prompt_after_pronunciation`, `themes`,
+`include_user_passages`, `start_level`, `sessions_per_level`, the seven `*_seconds`, `min_audio_seconds`,
 `audio_clean_preset` (`none`: legato takes no audio treatment), `prompt_cooldown_sessions`;
 `passages.cooldown_days`, `recent_sessions`, `exclude_days`, `ask_feedback`;
 `youtube.legato_playlist_id`.
+
+Select the microphone in QuickTime Player, not in the practice settings.
 
 ## Files
 
