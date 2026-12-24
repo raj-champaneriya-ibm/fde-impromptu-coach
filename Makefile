@@ -9,7 +9,7 @@ PYTHON ?= $(shell if [ -x "$$HOME/FDE-Impromptu/venv/bin/python" ]; then echo "$
 LOG ?= $(CURDIR)/.test-output.log
 PY39_VENV ?= $(CURDIR)/.venv-py39
 
-.PHONY: help test test-one py39 sandbox
+.PHONY: help test test-one py39 sandbox bundle
 
 help:
 	@echo "make test                  run the whole suite once; the full output is in .test-output.log"
@@ -17,6 +17,7 @@ help:
 	@echo "make py39                  run the whole suite under Python 3.9 (needs uv)"
 	@echo "make sandbox ARGS='stage status --json' [NOW=2026-11-07T08:00:00] [ANSWERS='Start now,Later']"
 	@echo "                           run one fde-coach command in a temporary dry-run home"
+	@echo "make bundle                build the release bundle from the last commit, in dist/"
 	@echo "Python: $(PYTHON) (change it with PYTHON=...)"
 
 # Shows the failing tests and the summary, and keeps the rest (with tracebacks) in $(LOG).
@@ -43,3 +44,7 @@ py39:
 sandbox:
 	@if [ -z "$(ARGS)" ]; then echo "usage: make sandbox ARGS='stage status --json' [NOW=...] [ANSWERS=...]"; exit 2; fi
 	@PYTHON="$(PYTHON)" bash $(SKILL)/scripts/tools/sandbox.sh $(ARGS)
+
+# The release workflow publishes these files when a version tag is pushed (see AGENTS.md, "Releasing").
+bundle:
+	@"$(PYTHON)" $(SKILL)/scripts/tools/release.py build --out dist
