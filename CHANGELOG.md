@@ -12,21 +12,32 @@ This change applies the Unslop rules to the repo's own text.
 
 **Changed**
 
-- The READMEs, `AGENTS.md`, the skills, the references, this file, the specs, the learning starters and the text in the
-  assets, slides, pages, dialogs and prompts use plain sentences. They have no em dashes, arrows, curly quotes or
-  emojis. Verbatim book passages, TED titles and code are unchanged.
+- The READMEs, `AGENTS.md`, the skills, the references, this file, the specs, the test scenarios, the learning starters
+  and the text in the assets, slides, pages, dialogs and prompts use plain sentences. Our own text has no em dashes,
+  curly quotes or emojis, and no arrows between words. Verbatim book passages, TED titles, code and legato's pitch marks
+  are unchanged.
 - `references/unslop.md` uses the stable rule ids 3 to 33. The earlier copy had renumbered the rules from 1 to 28. The
   test now accepts the gap that a removed rule leaves.
-- `architecture.drawio` and `architecture.png` show all six practices in black ink on white, as ground rule 11 asks.
+- `architecture.drawio` and `architecture.png` show the four steps of a practice, FDE Learn and the online services, in
+  black ink on white as ground rule 11 asks.
+- **Regression baseline.** The question bank now has straight quotes, so the impromptu part was recorded again. The
+  questions are the same.
 
 **Fixed**
 
 - `link_skills.sh --remove` works when it runs through a linked skill folder. The guide told you to run
   `~/.claude/skills/fde-impromptu-coach/uninstall.sh`, which left 12 of the 14 skill links behind.
 - When the last recording attempt fails, the dialog no longer offers **Try again**. That button did nothing.
-- The docs match the code. The question bank has 253 questions, `install.sh` installs seven launchd agents, a Case Drill
-  recording takes about 12 minutes, and the privacy section says that the Case Drill scorecard sends your transcript to
-  Claude.
+- The Case Drill problem map no longer cuts off the box with today's fix and the week's focus.
+- One growth drill told the learner to name "the resistor". It now says "the skeptic".
+- The FDE Learn starters and `learning_path.json` point to the right projects and steps after the November reorder. The
+  skill's budget rule matches the curriculum: one capped cloud budget per project from project 3. The generated track
+  README no longer names a time zone.
+- The docs match the code. The question bank has 253 questions, `install.sh` installs seven launchd agents and a Case
+  Drill recording takes about 12 minutes. The privacy section says that the Case Drill scorecard sends your transcript
+  and your positioning line to Claude. The docs also said that audio never leaves the Mac, but the recordings go to
+  YouTube as private videos. Two reads a day use the 56 built-in passages in 28 days, so repeats inside 30 days are
+  possible until you import more.
 
 ## 2026-12-14: QuickTime audio recording only
 
