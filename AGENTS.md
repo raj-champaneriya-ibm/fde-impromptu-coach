@@ -16,6 +16,10 @@ track (FDE Learn). The repo has two layers:
   `fde-impromptu-coach/link_skills.sh` links each one into `~/.copilot/skills/<name>/` and
   `~/.claude/skills/<name>/`, so they work in every GitHub Copilot and Claude Code session.
 
+To help the learner practise, read the next three sections. To change the code, start at
+[Where to find X](#where-to-find-x), [Runtime prompts](#runtime-prompts) and
+[Working on this repo](#working-on-this-repo).
+
 ## Skills and slash commands
 
 | Skill | Slash command | What it is for | First command |
@@ -63,7 +67,7 @@ Match on meaning, not spelling. The learner often types "lagato", "pronounciatio
 | "my mentor scored my video" | `case` | `fde-coach case human-score 2026-11-11 --scores 3,3,4,2,3,3 --by "Mentor"` |
 | "read Walden today" | `legato` or `pronunciation` | `fde-coach library list`, then `fde-coach legato generate --replace --passage <id>` |
 | "I've read this passage before", "this passage was too easy" | `legato` or `pronunciation` | `fde-coach legato passage --flag repeated` (or `too-easy`, `too-hard`, `unhelpful`), then `fde-coach legato generate --replace` if today is not recorded |
-| "what's my streak?" with no practice named | each practice | `fde-coach status`, `fde-coach pronounce status`, `fde-coach legato status`, `fde-coach stage status`, `fde-coach case status`, `fde-coach learn status` |
+| "what's my streak?" with no practice named | `fde-impromptu-coach` | `fde-coach status` shows every practice's streak. Each practice also has its own, such as `fde-coach case status` |
 | "today's topic", "FDE learn", "what do I do today?" | `fde-learn` | `fde-coach learn today --json` |
 | "I'm stuck", "hint" | `fde-learn` | Give the next step of the hint ladder in `fde-learn/references/coaching.md`. |
 | "ship it" | `fde-learn` | Check the work, run the explain-back, then run `fde-coach learn done --video <link>`. |
@@ -112,20 +116,65 @@ redo and a Sunday review at 10:00. Each skill's `SKILL.md` has its full table. F
     meaning and tone. Verbatim passages, the learner's own words and literal strings are exempt. The generation
     prompts embed the same rules, so never open hidden deck or state text to run the pass.
 
+## Where to find X
+
+Paths start in `fde-impromptu-coach/`, unless they start with `skills/` or `fde-learn/` or name a file at the repo
+root. `test_agent_navigation.py` fails when a file named here does not exist or a module is missing.
+
+| To find | Look in |
+|---|---|
+| A CLI command and its flags | `scripts/fde_coach.py`. Start at `build_parser()`, then read the command's `cmd_*` function |
+| The impromptu flow: plan, deck, session, upload, status | `scripts/fdecoach/app.py`, with `questions.py`, `deck.py` and `recorder.py`. `ennico.py` has the Ennico slots and `answers.py` the exec answer key |
+| The session code that the other practices share | `scripts/fdecoach/practice.py`. It has the `Practice` spec and `_MODULES`, which registers each practice |
+| Pronunciation | `pronounce.py`, `pronounce_deck.py` and `pronounce_session.py`. Each `*_session.py` file has the practice's `SPEC` |
+| Legato | `legato.py`, `legato_deck.py` and `legato_session.py` |
+| Weekend Stage | `stage.py`, `stage_deck.py`, `stage_prep.py` and `stage_session.py` |
+| Case Drill | `case.py` for the bank, the phases and the new case. `case_classics.py`, `case_card.py`, `case_deck.py` and `case_session.py` for the session. `transcribe.py`, `case_score.py`, `case_review.py`, `case_growth.py` and `case_export.py` for what follows it |
+| FDE Learn | `scripts/fdecoach/learn.py` and `learn_video.py`. The skill and the curriculum are in `fde-learn/`, and the starter files in `assets/learn_starters/` |
+| The passage library | `scripts/fdecoach/library.py` and `assets/passages.json`. `scripts/tools/build_passage_library.py` builds the JSON file from `assets/passage_sources.json`, `assets/passage_annotations.json` and `assets/passage_questions.json` |
+| Sessions, streaks and locks | `scripts/fdecoach/state.py`. The lock order is session, then generate, then history. `migrate.py` upgrades old state files |
+| Defaults, data paths and the skill list | `scripts/fdecoach/config.py`: `DEFAULTS`, `Paths` and `CLAUDE_SKILLS` |
+| The launchd schedule | `scripts/fdecoach/scheduler.py`: `ALL_LABELS` and `build_plists()` |
+| macOS, Google Calendar, YouTube and FFmpeg | `macos.py`, `gcal.py`, `youtube.py` and `audio.py` |
+| Content | `question_bank.json`, `case_bank.json`, `opener_bank.json`, `talks.json`, `legato_prompts.json`, `pronunciation_bank.json` and `learning_path.json`, all in `assets/`. The cases, openers and talks hold hidden follow-ups and twists, so never open those files while you help the learner |
+| The test home and the fakes | `scripts/tests/test_coach.py` (class `Home`), `fake_claude.py` and `fake_whisper.py` |
+| BDD scenarios | `scripts/tests/features/`, with one test per scenario in the matching `test_*.py` |
+| The `FDE_COACH_*` switches | The table at the end of `references/troubleshooting.md`. `scripts/tools/sandbox.sh` sets the ones for testing |
+| Why something was built that way | `references/plan.md`, `references/pronunciation_plan.md`, `references/legato_design.md`, `references/stage_design.md`, `references/case_design.md`, `references/ennico_design.md` and `CHANGELOG.md` |
+| The learner's manual and fixes | `fde-impromptu-coach/README.md` and `references/troubleshooting.md` |
+| The learner's data, and the copy that launchd runs | `~/FDE-Impromptu/` has the state, logs and decks. `~/FDE-Impromptu/src/` has the code, which `install.sh` refreshes. Videos are in `~/Movies/FDE-Impromptu/` |
+
+## Runtime prompts
+
+The code reads these files and sends them to Claude, so an edit changes what Claude writes for the learner. Review it as
+you review code. The tests use `fake_claude.py` and cannot judge a changed prompt, so say in the pull request that you
+changed one. Claude never gets the other files in `references/`.
+
+| File | Sent by | For |
+|---|---|---|
+| `references/question_design.md` | `scripts/fdecoach/questions.py` | The five daily questions, with their listeners, exec slots and Ennico slots |
+| `references/answer_design.md` | `scripts/fdecoach/answers.py` | The exec answer key |
+| `references/pronunciation_annotation.md` | `scripts/fdecoach/pronounce.py` | Coach notes for hard words |
+| `references/pronunciation_design.md` | `scripts/fdecoach/pronounce.py` | The paragraph that Claude writes when `pronunciation.paragraph_source` is `claude` |
+| `references/case_design.md` | `scripts/fdecoach/case.py` and `case_card.py` | The case of the day and its problem map. Only the parts between the `case-rubric` and `case-diagram-rubric` markers are sent |
+| `references/case_rubric.md` | `scripts/fdecoach/case_score.py` | The coach's scores, evidence and model answers |
+| `references/unslop.md` | `unslop_section()` in `scripts/fdecoach/config.py` | The writing rules, added to every prompt that writes text for the learner |
+
 ## Repo layout
 
 ```
 AGENTS.md, CLAUDE.md            this file; CLAUDE.md imports it
+Makefile                        make test, test-one, py39 and sandbox
 skills/                         one-practice skills that route to the CLI
   impromptu, pronunciation, legato, stage, case
 fde-impromptu-coach/            the umbrella skill and the runtime
   SKILL.md                      full intent table, daily flow, install
   install.sh, uninstall.sh      install (venv, launchd, permissions, skill links) and remove
-  link_skills.sh                links all seven skills into ~/.copilot/skills and ~/.claude/skills (--check, --remove)
+  link_skills.sh                links every skill into ~/.copilot/skills and ~/.claude/skills (--check, --remove)
   scripts/fde_coach.py          the CLI (build_parser() lists every command)
   scripts/fdecoach/             modules (app, questions, deck, answers, pronounce*, legato*, stage*, case*, library, learn)
   scripts/tests/                unittest suite and features/*.feature (BDD scenarios)
-  scripts/tools/                build_curriculum.py, build_passage_library.py
+  scripts/tools/                build_curriculum.py, build_passage_library.py, sandbox.sh
   assets/                       question bank, passages, TED talk catalogue, case bank, learning path, learn starters
   references/                   rubrics and design notes that the skills load when they need them
 fde-learn/                      the learning-track skill (SKILL.md, references/curriculum.md, coaching.md)
@@ -134,9 +183,18 @@ spec/case/                      the plans Case Drill was built from
 
 ## Working on this repo
 
-- **Tests.** From `fde-impromptu-coach/`, run `python3 -m unittest discover -s scripts/tests`. On the Mac, use
-  `~/FDE-Impromptu/venv/bin/python`. Every test runs in dry-run mode (`FDE_COACH_DRYRUN=1` in an isolated home), so the
-  suite is safe on any machine. Four tests render video frames with macOS fonts and fail on Linux.
+- **Tests.** From the repo root, `make test` runs the whole suite, prints the failing tests and the summary, and keeps
+  the full output with tracebacks in `.test-output.log`. Read that file instead of running the suite again.
+  `make test-one T=stage` runs one module, and `make py39` runs the suite under Python 3.9 and needs uv. Without make,
+  run `python3 -m unittest discover -s scripts/tests` from `fde-impromptu-coach/`. On the Mac, use
+  `~/FDE-Impromptu/venv/bin/python`. Always use `discover`, because the test modules import `test_coach` by its short
+  name. Every test runs in dry-run mode (`FDE_COACH_DRYRUN=1` in an isolated home), so the suite is safe on any machine.
+- **A clean run ends in `OK`.** The tests that draw video frames skip when macOS's Apple Symbols font is missing
+  (`pronounce_deck.SYMBOL_FONT`). The tests that need a clone skip in the copy that `install.sh` deploys. Any failure
+  or error is new.
+- **Trying a command.** `make sandbox ARGS='stage status --json' NOW=2026-11-07T08:00:00` runs one `fde-coach` command
+  in a temporary dry-run home (`scripts/tools/sandbox.sh`). It uses no launchd, QuickTime, Google or YouTube, and
+  `fake_claude.py` answers instead of Claude. `ANSWERS='Start now,Later'` answers the dialogs in order.
 - **BDD first.** A behaviour change starts as a scenario in `scripts/tests/features/*.feature`. Each scenario has
   exactly one Given / When / Then test named after it, and a sync test fails when the two differ.
 - **Skills.** The frontmatter must parse as YAML. A colon followed by a space inside an unquoted `description` breaks
@@ -144,7 +202,27 @@ spec/case/                      the plans Case Drill was built from
   description under 1024 characters, with the practice's name in the first sentence. Every `fde-coach` command that a
   skill names must parse. `test_skill_routing.py` checks all of this.
 - **Adding a skill.** Create `skills/<name>/SKILL.md`. Then add the skill to `SKILLS` in `link_skills.sh`, to
-  `CLAUDE_SKILLS` in `scripts/fdecoach/config.py` and to the tables above. The tests fail until all four agree.
+  `CLAUDE_SKILLS` in `scripts/fdecoach/config.py`, to the tables above, and to `PRACTICES` (or `FOLDERS`) and `LEADS`
+  in `scripts/tests/test_skill_routing.py`. The tests fail until they all agree.
+- **Adding a practice.** Weekend Stage and Case Drill needed all of these steps:
+  1. Write `<name>.py` for the content, `<name>_deck.py`, and `<name>_session.py` with its
+     `SPEC = practice.Practice(...)`. Register it in `_MODULES` in `practice.py`.
+  2. Add a `DEFAULTS` section and a `Paths` state file in `config.py`. Uploads read `youtube.<key>_playlist_id`.
+  3. Add a label to `ALL_LABELS`, a plist to `build_plists()` in `scheduler.py`, and the label to the loop in
+     `uninstall.sh`.
+  4. Add `cmd_<name>` and its subparser in `fde_coach.py`, a line in `cmd_status`, an entry in `app.status()`, the slash
+     command in the skill lines of `cmd_doctor`, and checks in `cmd_config` for its time and day settings.
+  5. Follow *Adding a skill*. Add the practice to `START` and `HIDDEN_RULE` in `test_skill_routing.py`, and to the
+     sentence about other skills in every practice skill's description.
+  6. Write `features/<name>.feature` and `test_<name>.py` with one test per scenario, and add evals for the skill's rules
+     to `evals/evals.json`.
+  7. Update both READMEs, the umbrella `SKILL.md`, `references/troubleshooting.md` and `CHANGELOG.md`. Write
+     `references/<name>_design.md`.
+- **Docs.** Do not write how many skills or launchd agents there are. Write "every skill" or "every agent", because the
+  number goes stale with the next practice. You may state the size of the question bank, the case bank, the passage
+  library and the learning path. `test_agent_navigation.py` compares those numbers with the data. `architecture.png` is
+  a picture of `architecture.drawio`, so change both together. `CHANGELOG.md` and the design notes describe the past,
+  and their numbers stay as they are.
 - **Curriculum.** Edit `assets/learning_path.json`, then run `python3 scripts/tools/build_curriculum.py`.
 - **Talks.** `assets/talks.json` is the Weekend Stage curriculum. It holds links, segment labels and times, delivery
   notes of at most 60 words a talk, Take B prompts and Take C twists. `stage.validate_catalogue()` refuses a transcript
@@ -160,4 +238,6 @@ spec/case/                      the plans Case Drill was built from
   `python3 scripts/tools/build_passage_library.py build`. The `verify` command checks every passage against its source.
 - **Shipping.** Keep Python compatible with 3.9 and shell scripts compatible with bash 3.2, which are the macOS
   defaults. Add a `CHANGELOG.md` entry. launchd runs the copy in `~/FDE-Impromptu/src`, so run `install.sh` on the Mac
-  again after changing runtime code.
+  again after changing runtime code. In Claude's cloud sandbox `gh pr create` fails, because GitHub's GraphQL API is
+  blocked there. Open the pull request with `gh api repos/<owner>/<repo>/pulls` and its `title`, `head`, `base` and
+  `body` fields.

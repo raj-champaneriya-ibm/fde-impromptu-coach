@@ -81,10 +81,9 @@ mkdir -p "$HOME/.local/bin"
 ln -sf "$DATA_DIR/bin/fde-coach" "$HOME/.local/bin/fde-coach"
 
 # GitHub Copilot reads personal skills from ~/.copilot/skills/<name>/SKILL.md and Claude Code from
-# ~/.claude/skills/<name>/SKILL.md. Link all seven skills of this repo (this one, fde-learn and the
-# one-practice skills impromptu, pronunciation, legato, stage, case) into both folders so
-# /impromptu, /pronunciation, /legato, /stage, /case and /fde-learn work in every session. Never
-# overwrites a real folder.
+# ~/.claude/skills/<name>/SKILL.md. link_skills.sh links every skill in this repo (this one,
+# fde-learn and one skill per practice) into both folders, so each slash command works in every
+# session. It never overwrites a real folder.
 say "Linking Agent Skills into ~/.claude/skills and ~/.copilot/skills"
 if ! bash "$SKILL_DIR/link_skills.sh"; then
   echo "Warning: some skills could not be linked (see above). Fix it, then run: bash \"$SKILL_DIR/link_skills.sh\""

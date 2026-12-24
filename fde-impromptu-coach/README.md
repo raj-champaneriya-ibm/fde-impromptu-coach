@@ -56,11 +56,12 @@ The installer does the following:
 
 - It creates `~/FDE-Impromptu/` for your history, decks, logs and settings, with a Python virtual environment inside.
 - It writes the launcher `~/FDE-Impromptu/bin/fde-coach` and links it to `~/.local/bin/fde-coach`.
-- It installs seven launchd agents: impromptu at 05:30, pronunciation at 05:45, FDE Learn at 05:50, legato at 06:00,
-  Case Drill, Weekend Stage, and a reminder agent that runs every 15 minutes.
+- It installs a launchd agent for each practice: impromptu at 05:30, pronunciation at 05:45, FDE Learn at 05:50, legato
+  at 06:00, Case Drill at 06:30 and Weekend Stage at 08:00. One more agent runs every 15 minutes for reminders.
+  `fde-coach doctor` shows if each agent is loaded.
 - It copies the scripts and assets to `~/FDE-Impromptu/src`, and the schedule runs from that copy. macOS blocks
   background jobs from reading protected folders such as Downloads and Documents.
-- It links all seven skills into `~/.copilot/skills` and `~/.claude/skills` with `link_skills.sh`. Then `/impromptu`,
+- It links every skill into `~/.copilot/skills` and `~/.claude/skills` with `link_skills.sh`. Then `/impromptu`,
   `/pronunciation`, `/legato`, `/stage`, `/case` and `/fde-learn` work in every GitHub Copilot and Claude Code session.
 
 Both agents look only at `<skills-dir>/<name>/SKILL.md`. A repo cloned *into* `~/.copilot/skills` or

@@ -22,6 +22,9 @@ from .library import session_closing_question
 
 HEADER = "PRONUNCIATION PRACTICE"
 LEGEND = "bold = stress · ‿ = link · ↗ rise · ↘ fall · / short pause · // long pause"
+# The marks ↗ ↘ ‿ on the video frames need macOS's Apple Symbols font. There is no other font for
+# them, so the code draws frames, and the tests check them, only where this file exists.
+SYMBOL_FONT = Path("/System/Library/Fonts/Apple Symbols.ttf")
 
 
 def _from_book(session: Dict[str, Any]) -> bool:
@@ -275,7 +278,7 @@ def _symbol_font(size: int):
     """Apple Symbols has the pitch/link glyphs (↗ ↘ ‿) that Arial lacks."""
     from PIL import ImageFont
     if size not in _SYM_CACHE:
-        _SYM_CACHE[size] = ImageFont.truetype("/System/Library/Fonts/Apple Symbols.ttf", size)
+        _SYM_CACHE[size] = ImageFont.truetype(str(SYMBOL_FONT), size)
     return _SYM_CACHE[size]
 
 

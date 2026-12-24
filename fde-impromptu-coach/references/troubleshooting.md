@@ -13,7 +13,7 @@ or your phone, and run `fde-coach complete --video PATH` or `fde-coach complete 
 |---|---|---|
 | `/legato`, `/impromptu`, `/pronunciation`, `/stage`, `/case` or `/fde-learn` is "unknown", or Copilot or Claude does not recognise a practice | The skills are not linked in `~/.copilot/skills/<name>/SKILL.md` or `~/.claude/skills/<name>/SKILL.md`. The folder was copied, or the repo was cloned *inside* a skills folder, which is one level too deep. | `fde-coach doctor` shows the *GitHub Copilot skills* and *Claude Code skills* lines. From your clone, run `bash fde-impromptu-coach/link_skills.sh`, check it with `--check`, then reload the VS Code window or start a new session. If the clone is inside a skills folder, move it (for example to `~/Code/fde-impromptu-coach`) and run `install.sh` again. |
 | Nothing happened at 05:30 | The Mac was asleep or off. | The 15-minute agent prepares everything when the Mac wakes. To have it ready on time, run `sudo pmset repeat wakeorpoweron MTWRFSU 05:25:00`. |
-| Nothing happened at 05:45 | The pronunciation agent is not loaded. | Run `fde-coach install-agents`, which installs all seven agents. Check `pronounce.err.log`. |
+| Nothing happened at 05:45 | The pronunciation agent is not loaded. | Run `fde-coach install-agents`, which installs every agent again. Check `pronounce.err.log`. |
 | Nothing happened at 06:00 | The legato agent is not loaded, or legato is turned off. | Run `fde-coach install-agents`. `fde-coach legato status` says if it is off, and `fde-coach config --set legato.enabled=true` turns it on. Check `legato.err.log`. |
 | `doctor` shows an agent as "not loaded" | The agents were removed or failed to load. | `fde-coach install-agents` |
 | No dialogs or banners appear | Focus or Do Not Disturb is on, or notifications are off for Script Editor. | In **System Settings > Notifications > Script Editor**, turn notifications on. Allow Script Editor in your Focus mode too. |
@@ -71,20 +71,30 @@ or your phone, and run `fde-coach complete --video PATH` or `fde-coach complete 
 
 ## Running the tests
 
-From the `fde-impromptu-coach/` folder of your clone:
+From your clone, `make test` runs the whole suite once and keeps the full output in `.test-output.log`. Without make, run
+this in the `fde-impromptu-coach/` folder:
 
 ```bash
 ~/FDE-Impromptu/venv/bin/python -m unittest discover -s scripts/tests -v
 ```
 
 The suite simulates macOS (`FDE_COACH_DRYRUN=1`), uses a temporary data folder and a fake Claude CLI, and never records,
-uploads or changes your schedule.
+uploads or changes your schedule. A clean run ends in `OK`. The tests that draw video frames skip when the Apple Symbols
+font is missing, as it is off macOS.
 
 ## Environment variables for testing and debugging
+
+`make sandbox ARGS='stage status --json'` in your clone sets the test variables and runs one command in a temporary home.
 
 | Variable | Effect |
 |---|---|
 | `FDE_COACH_HOME` | Uses another data folder |
 | `FDE_COACH_DRYRUN=1` | Simulates every macOS action, with no dialogs, recording or upload |
-| `FDE_COACH_NOW=2026-10-01T07:31:00` | Pretends it is that time, for testing reminders |
+| `FDE_COACH_DRYRUN_ANSWERS='Start now,Later'` | Answers the next dialogs in this order, in a dry run |
+| `FDE_COACH_NOW=2026-10-01T07:31:00` | Uses this time instead of the clock, for testing reminders |
+| `FDE_COACH_TODAY=2026-10-01` | Uses this day. It replaces the date in `FDE_COACH_NOW` |
 | `FDE_COACH_RECORDINGS` | Uses another recordings folder |
+| `FDE_COACH_AGENTS_DIR` | Writes the launchd agents to another folder than `~/Library/LaunchAgents` |
+| `FDE_COACH_NO_CLAUDE_DISCOVERY=1` | Uses only `claude_path` from the settings and never looks for the real `claude` |
+| `FDE_COACH_NO_TOOL_DISCOVERY=1` | Never looks for a transcriber on the Mac |
+| `FDE_COACH_SKIP_NETWORK_WAIT=1` | Calls Claude without waiting for the network |

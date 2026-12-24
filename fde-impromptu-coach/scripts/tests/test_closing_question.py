@@ -103,6 +103,7 @@ class ClosingQuestionFeature(unittest.TestCase):
         for pid in DESCRIPTIVE_IDS:
             self.assertRegex(questions[pid].lower(), r"\b(detail|image|object|scene|memory|mind|see|next)\b", pid)
 
+    @unittest.skipUnless(pronounce_deck.SYMBOL_FONT.is_file(), "the frames need macOS's Apple Symbols font")
     def test_pronunciation_ends_its_session_complete_slide_video_frame_and_upload_with_the_closing_question(self):
         # Given a pronunciation session from the passage library and one from Claude mode
         self.h.run("pronounce", "generate", "--passage", "aps-plunge", now="2026-10-01T05:45:00")
@@ -131,6 +132,7 @@ class ClosingQuestionFeature(unittest.TestCase):
             desc = pronounce_session.build_metadata(session, cfg, None, streak=1)["snippet"]["description"]
             self.assertIn("Closing question\n" + q, desc)
 
+    @unittest.skipUnless(pronounce_deck.SYMBOL_FONT.is_file(), "the frames need macOS's Apple Symbols font")
     def test_legato_ends_its_session_complete_slide_video_frame_and_upload_with_the_closing_question(self):
         # Given a legato session built for a passage
         self.h.run("legato", "generate", "--passage", "washington-bucket", now="2026-10-01T06:00:00")

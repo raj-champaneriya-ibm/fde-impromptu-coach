@@ -18,9 +18,9 @@ catches a missed Saturday. The streak counts weekends.
    B uses the same move on the learner's own material, for the listener on the slide. Take C adds a twist that they see
    only on its slide. The recording stops and saves by itself, and the video uploads as private.
 
-`fde-impromptu-coach/assets/talks.json` holds the curriculum, and `fde-coach stage talks` lists it: Cutts, Okamoto,
-Treasure, Sinek, Pink, Rosling, Robinson, Brown, Adichie, Stevenson. The design note is
-`fde-impromptu-coach/references/stage_design.md`.
+`fde-coach stage talks` lists the curriculum: Cutts, Okamoto, Treasure, Sinek, Pink, Rosling, Robinson, Brown, Adichie,
+Stevenson. Use the command and do not open `fde-impromptu-coach/assets/talks.json`, because that file has every Take C
+twist. The design note is `fde-impromptu-coach/references/stage_design.md`.
 
 The CLI is `~/FDE-Impromptu/bin/fde-coach`, written `fde-coach` in this file. If it does not exist, the coach is not
 installed. Point the learner to *Install* in the `fde-impromptu-coach` skill and stop. Paths written as

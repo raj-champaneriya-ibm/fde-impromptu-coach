@@ -8,18 +8,32 @@ Each heading has the date of the change. Version numbers stopped at v9, so later
 
 ## Unreleased
 
-This change applies the Unslop rules to the repo's own text.
+This change applies the Unslop rules to the repo's own text. It also brings in pull request #8 from 2026-11-05, which
+was merged into another branch and never reached `main`.
+
+**Added**
+
+- **A code map for agents.** `AGENTS.md` has *Where to find X*, which names every module by its job, and *Runtime
+  prompts*, which lists the `references/` files that Claude gets. It also has checklists for adding a skill and a
+  practice.
+- **One-command checks.** `make test` runs the suite once and keeps the full output in `.test-output.log`.
+  `make test-one T=stage` runs one module, `make py39` uses Python 3.9, and `make sandbox ARGS='stage status --json'`
+  runs one command in a temporary dry-run home (`scripts/tools/sandbox.sh`).
+- **Docs that match the data.** `agent_navigation.feature` fails when the map misses a module, when a doc counts
+  skills or agents, when a size in a doc differs from the data, or when `uninstall.sh` misses an agent.
 
 **Changed**
 
-- The READMEs, `AGENTS.md`, the skills, the references, this file, the specs, the test scenarios, the learning starters
-  and the text in the assets, slides, pages, dialogs and prompts use plain sentences. Our own text has no em dashes,
-  curly quotes or emojis, and no arrows between words. Verbatim book passages, TED titles, code and legato's pitch marks
-  are unchanged.
+- The tests that draw video frames skip when macOS's Apple Symbols font is missing. Before, they failed on Linux.
+- Troubleshooting lists every `FDE_COACH_*` switch.
+- The READMEs, `AGENTS.md`, the skills, the references, this file, the specs, the test scenarios, the learning
+  starters and the text in the assets, slides, pages, dialogs and prompts use plain sentences. Our own text has no em
+  dashes, curly quotes or emojis, and no arrows between words. Verbatim book passages, TED titles, code and legato's
+  pitch marks are unchanged.
 - `references/unslop.md` uses the stable rule ids 3 to 33. The earlier copy had renumbered the rules from 1 to 28. The
   test now accepts the gap that a removed rule leaves.
-- `architecture.drawio` and `architecture.png` show the four steps of a practice, FDE Learn and the online services, in
-  black ink on white as ground rule 11 asks.
+- `architecture.drawio` and `architecture.png` show the four steps of a practice, FDE Learn and the online services,
+  in black ink on white as ground rule 11 asks.
 - **Regression baseline.** The question bank now has straight quotes, so the impromptu part was recorded again. The
   questions are the same.
 
@@ -29,14 +43,14 @@ This change applies the Unslop rules to the repo's own text.
   `~/.claude/skills/fde-impromptu-coach/uninstall.sh`, which left 12 of the 14 skill links behind.
 - When the last recording attempt fails, the dialog no longer offers **Try again**. That button did nothing.
 - The Case Drill problem map no longer cuts off the box with today's fix and the week's focus.
-- The phrase-map slides of pronunciation and legato printed the timer label over the legend. The legend now has that place
-  to itself.
+- The phrase-map slides of pronunciation and legato printed the timer label over the legend. The legend now has that
+  place to itself.
 - The growth report and the Sunday review printed code names such as `insufficient_human_data` and a target of 80.0
   beside a rate of 0.0%. They now say "not enough human scores" and 80.0%.
 - One growth drill told the learner to name "the resistor". It now says "the skeptic".
-- The FDE Learn starters and `learning_path.json` point to the right projects and steps after the November reorder. The
-  skill's budget rule matches the curriculum: one capped cloud budget per project from project 3. The generated track
-  README no longer names a time zone.
+- The FDE Learn starters and `learning_path.json` point to the right projects and steps after the November reorder.
+  The skill's budget rule matches the curriculum: one capped cloud budget per project from project 3. The generated
+  track README no longer names a time zone.
 - The docs match the code. The question bank has 253 questions, `install.sh` installs seven launchd agents and a Case
   Drill recording takes about 12 minutes. The privacy section says that the Case Drill scorecard sends your transcript
   and your positioning line to Claude. The docs also said that audio never leaves the Mac, but the recordings go to

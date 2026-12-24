@@ -27,12 +27,12 @@ One CLI runs everything. After installation it is at `~/FDE-Impromptu/bin/fde-co
 `~/.local/bin/fde-coach`. In this file, `fde-coach` means that path. If it does not exist, the skill is not installed
 yet. See **Install** below.
 
-**One skill per practice.** The repo has seven skills, and the installer links all of them into `~/.copilot/skills/`
-and `~/.claude/skills/`. They are this umbrella skill, the five one-practice skills `impromptu`, `pronunciation`,
-`legato`, `stage` and `case`, and the learning track `fde-learn`. The learner can type `/impromptu`, `/pronunciation`,
-`/legato`, `/stage`, `/case` or `/fde-learn`, with an argument such as `status`, `history`, `growth` or `real`.
-Starting or checking one practice belongs to its own skill. Install, settings, Google, the library and
-troubleshooting stay here. `AGENTS.md` at the repo root has the full intent map.
+**One skill per practice.** The installer links every skill in the repo into `~/.copilot/skills/` and
+`~/.claude/skills/`. They are this umbrella skill, the one-practice skills `impromptu`, `pronunciation`, `legato`,
+`stage` and `case`, and the learning track `fde-learn`. The learner can type `/impromptu`, `/pronunciation`, `/legato`,
+`/stage`, `/case` or `/fde-learn`, with an argument such as `status`, `history`, `growth` or `real`. Starting or
+checking one practice belongs to its own skill. Install, settings, Google, the library and troubleshooting stay here.
+`AGENTS.md` at the repo root has the full intent map, the code map and the list of prompts that Claude gets.
 
 ## Ground rules
 
@@ -251,7 +251,7 @@ bash ~/Code/fde-impromptu-coach/fde-impromptu-coach/install.sh
 ```
 
 The installer creates a Python virtual environment in `~/FDE-Impromptu/venv`, installs `requirements.txt`, writes the
-launcher and installs the launchd agents. It links all seven skills into `~/.copilot/skills/` and `~/.claude/skills/`
+launcher and installs the launchd agents. It links every skill into `~/.copilot/skills/` and `~/.claude/skills/`
 with `link_skills.sh`. Both agents look only at `<skills-dir>/<name>/SKILL.md`, so they cannot see a clone inside either
 folder. It also triggers every macOS permission prompt: Automation for QuickTime, PowerPoint and Reminders, camera and
 microphone for QuickTime, and notifications. Tell the learner to click **OK** or **Allow** on each. After that,
