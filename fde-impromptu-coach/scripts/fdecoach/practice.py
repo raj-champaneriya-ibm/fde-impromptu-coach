@@ -375,16 +375,17 @@ def _run_session_locked(ctx, spec: Practice, force: bool, max_tries: int) -> Dic
             return result
         kept = result.get("audio") or result.get("video")
         keep = "Keep this video" if spec.media == "video" else "Keep this audio"
-        buttons = ["Later", keep, "Try again"] if kept else ["Later", "Try again"]
-        safe = "Your streak is safe until Sunday night." if spec.cadence == "weekly" else \
-            "Your streak is safe until midnight."
+        # The last attempt has no Try again button, because the coach would not record a third time.
+        retry = ["Try again"] if attempt < max_tries else []
+        buttons = ["Later"] + ([keep] if kept else []) + retry
+        until = "Sunday night" if spec.cadence == "weekly" else "midnight"
         answer = macos.dialog(
-            f"The {spec.title.lower()} recording didn't finish cleanly: {result.get('error')}.\n\n{safe}",
-            APP_NAME, buttons, "Try again", timeout_seconds=300, icon="caution")
+            f"The {spec.title.lower()} recording failed: {result.get('error')}.\n\nYour streak holds until {until}.",
+            APP_NAME, buttons, "Try again" if retry else "Later", timeout_seconds=300, icon="caution")
         if answer == keep and kept:
             result["ok"] = True
             break
-        if answer != "Try again" or attempt == max_tries:
+        if not retry or answer != "Try again":
             return result
     mark_recorded(ctx, spec, date, result)
     if spec.feedback:

@@ -299,15 +299,17 @@ def _run_session_locked(ctx: Ctx, force: bool, max_tries: int) -> Dict[str, Any]
             break
         if result.get("error") == "cancelled":
             return result
-        buttons = ["Later", "Keep this video", "Try again"] if result.get("video") else ["Later", "Try again"]
+        # The last attempt has no Try again button, because the coach would not record a third time.
+        retry = ["Try again"] if attempt < max_tries else []
+        buttons = ["Later"] + (["Keep this video"] if result.get("video") else []) + retry
         answer = macos.dialog(
-            f"The recording didn't finish cleanly: {result.get('error')}.\n\nYour streak is safe until midnight.",
-            APP_NAME, buttons, "Try again", timeout_seconds=300, icon="caution")
+            f"The recording failed: {result.get('error')}.\n\nYour streak holds until midnight.",
+            APP_NAME, buttons, "Try again" if retry else "Later", timeout_seconds=300, icon="caution")
         if answer == "Keep this video" and result.get("video"):
             result["ok"] = True
             result["kept_despite"] = result.pop("error", "")
             break
-        if answer != "Try again" or attempt == max_tries:
+        if not retry or answer != "Try again":
             return result
 
     mark_recorded(ctx, date, video=result.get("video"), offset=result.get("offset"),

@@ -5,6 +5,7 @@ All tests use an isolated dry-run home and never open the microphone.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import unittest
@@ -14,7 +15,7 @@ from unittest import mock
 
 from test_coach import Home  # noqa: E402  (also puts scripts/ on sys.path)
 
-from fdecoach import macos, practice  # noqa: E402
+from fdecoach import app, macos, practice, recorder  # noqa: E402
 from fdecoach.config import Paths, load_config  # noqa: E402
 
 TESTS = Path(__file__).resolve().parent
@@ -123,6 +124,32 @@ class RecordingFeature(unittest.TestCase):
         self.assertIsNone(result["audio"])
         self.assertIn("QuickTime Player could not save", result["error"])
         quit_app.assert_not_called()
+
+    def test_the_last_failed_take_does_not_offer_try_again(self):
+        logging.disable(logging.CRITICAL)
+        self.addCleanup(logging.disable, logging.NOTSET)
+        ctx = app.Ctx()
+        # Given QuickTime cannot start a recording
+        failed = {"ok": False, "error": "no video file was saved", "video": None}
+        with mock.patch.object(recorder, "record", return_value=failed) as take, \
+                mock.patch.object(macos, "quicktime_start_audio_recording", return_value=False) as audio_take, \
+                mock.patch.object(macos, "dialog", return_value="Try again") as dialog:
+            sessions = {"impromptu": (lambda: app.run_session(ctx), take),
+                        "pronunciation": (lambda: practice.run_session(ctx, practice.spec_for("pronunciation"),
+                                                                       offer_next=False), audio_take)}
+            for name, (run, takes) in sessions.items():
+                with self.subTest(practice=name):
+                    dialog.reset_mock()
+                    # When the learner picks Try again after a failed impromptu or audio session
+                    result = run()
+                    self.assertFalse(result["ok"])
+                    self.assertEqual(takes.call_count, 2)
+                    first, last = (call.args[2] for call in dialog.call_args_list)
+                    # Then the first message offers Try again
+                    self.assertEqual(first, ["Later", "Try again"])
+                    # And the message after the second take offers only what the coach will do
+                    self.assertEqual(last, ["Later"])
+                    self.assertEqual(dialog.call_args.args[3], "Later")
 
     def test_every_scenario_has_one_test_and_back(self):
         wanted = {scenario_test_name(s) for s in scenarios()} | {"test_every_scenario_has_one_test_and_back"}
