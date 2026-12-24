@@ -4,11 +4,11 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import fcntl
-import json
 import os
 from pathlib import Path
 from typing import Any, Dict, FrozenSet, Iterator, List, Optional, Sequence, Union
 
+from . import jsonfile
 from .config import Paths
 
 WEEKDAY_NAMES = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")   # date.weekday() order
@@ -58,27 +58,6 @@ def now() -> dt.datetime:
     if override:
         return dt.datetime.fromisoformat(override)
     return dt.datetime.now()
-
-
-def _read_json(path: Path, default: Any) -> Any:
-    if not path.exists():
-        return default
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        backup = path.with_suffix(path.suffix + ".corrupt")
-        try:
-            path.replace(backup)
-        except OSError:
-            pass
-        return default
-
-
-def _write_json(path: Path, data: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
 
 
 # --------------------------------------------------------------------------- locks
@@ -141,7 +120,7 @@ class History:
         self.file = file or paths.history
         self.cadence = cadence
         self.days = days
-        self.data: Dict[str, Any] = _read_json(self.file, {"version": 1, "sessions": {}})
+        self.data: Dict[str, Any] = jsonfile.load_state(self.file, {"version": 1, "sessions": {}})
         self.data.setdefault("sessions", {})
 
     def save(self) -> None:
@@ -150,7 +129,7 @@ class History:
         snapshot = streaks(self)
         snapshot["as_of"] = today().isoformat()
         self.data["streak"] = snapshot
-        _write_json(self.file, self.data)
+        jsonfile.write(self.file, self.data)
 
     @property
     def sessions(self) -> Dict[str, Dict[str, Any]]:
@@ -319,10 +298,10 @@ class Runtime:
 
     def __init__(self, paths: Paths):
         self.paths = paths
-        self.data: Dict[str, Any] = _read_json(paths.runtime, {})
+        self.data: Dict[str, Any] = jsonfile.load_state(paths.runtime, {})
 
     def save(self) -> None:
-        _write_json(self.paths.runtime, self.data)
+        jsonfile.write(self.paths.runtime, self.data)
 
     def fired_today(self, date: dt.date) -> List[str]:
         fired = self.data.setdefault("reminders_fired", {})

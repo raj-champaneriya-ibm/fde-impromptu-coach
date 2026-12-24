@@ -14,10 +14,10 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import case, macos
+from . import case, jsonfile, macos
 from .case import DIM_KEYS, DIMENSIONS, HEADLINE_BY_SECONDS, HEADLINE_ELITE_SECONDS, PHASES
 from .case_score import scores_of, self_done
-from .state import History, _read_json, _write_json, now, today
+from .state import History, now, today
 
 FOCUS = {
     "storytelling": f"Start your headline by 0:{HEADLINE_BY_SECONDS:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for the top 1%), before any background, and end on a real choice.",
@@ -518,7 +518,7 @@ def promote(ctx, date: dt.date) -> Dict[str, Any]:
         raise RuntimeError(f"No recorded case on {date.isoformat()}.")
     if not scores_of(s):
         raise RuntimeError(f"Score the case on {date.isoformat()} first (fde-coach case score --date {date.isoformat()} --self ...).")
-    coach = _read_json(coach_path(ctx.paths, date), {})
+    coach = jsonfile.load_state(coach_path(ctx.paths, date), {})
     c = s.get("case") or {}
     entry = {"date": s["date"], "kind": s.get("kind"), "domain": s.get("domain_label"),
              "title": "Your story" if case.is_story(s) else f"{c.get('company')}: {c.get('ask')}",
@@ -529,10 +529,10 @@ def promote(ctx, date: dt.date) -> Dict[str, Any]:
              "video": s.get("video_path"), "youtube": (s.get("youtube") or {}).get("url", ""),
              "promoted_at": now().isoformat(timespec="seconds")}
     path = library_path(ctx.paths)
-    lib = _read_json(path, {"stories": []})
+    lib = jsonfile.load_state(path, {"stories": []})
     lib["stories"] = [x for x in lib.get("stories") or [] if x.get("date") != entry["date"]] + [entry]
     lib["stories"].sort(key=lambda x: x["date"])
-    _write_json(path, lib)
+    jsonfile.write(path, lib)
     return {"library": str(path), "date": entry["date"], "title": entry["title"], "stories": len(lib["stories"])}
 
 

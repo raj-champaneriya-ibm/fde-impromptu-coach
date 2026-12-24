@@ -19,7 +19,7 @@ or your phone, and run `fde-coach complete --video PATH` or `fde-coach complete 
 | No dialogs or banners appear | Focus or Do Not Disturb is on, or notifications are off for Script Editor. | In **System Settings > Notifications > Script Editor**, turn notifications on. Allow Script Editor in your Focus mode too. |
 | "Python" is not allowed to control QuickTime, PowerPoint or Reminders | The Automation permission was denied. | In **System Settings > Privacy & Security > Automation**, turn on the switches under Python, and under Terminal if you start from Terminal or Claude Code. Then run `fde-coach doctor --warmup`. |
 | The coach broke after a Homebrew Python upgrade | The virtual environment points at a Python that is gone. | Run `install.sh` again. Your history is kept. |
-| A launchd agent keeps running after an uninstall | An old `uninstall.sh` did not know that agent. | Run `launchctl bootout gui/$(id -u)/com.fdecoach.pronounce`, with the agent's own label. The current script removes all seven. |
+| A launchd agent keeps running after an uninstall | An old `uninstall.sh` did not know that agent. | Run `launchctl bootout gui/$(id -u)/com.fdecoach.pronounce`, with the agent's own label. The current script removes every agent. |
 | You want to start again from nothing | | Run `bash uninstall.sh --purge`, then `install.sh`. |
 
 ## Recording and slides
@@ -35,6 +35,17 @@ or your phone, and run `fde-coach complete --video PATH` or `fde-coach complete 
 | A pronunciation or legato recording does not start | QuickTime Player cannot use the microphone, or macOS blocks the automation. | Run `fde-coach doctor --warmup`. In QuickTime Player, choose **File > New Audio Recording**, select your microphone next to the record button and check the input meter. Then try again. The coach has no FFmpeg fallback. |
 | Pronunciation or legato audio did not save by itself | QuickTime Player could not save the file. | Look for the recording in QuickTime Player and save it before you try again. Automatic recordings go into the practice's subfolder under `~/Movies/FDE-Impromptu/`. |
 | A pronunciation or legato video was skipped | FFmpeg is not installed. | QuickTime Player keeps the `.m4a`. Run `brew install ffmpeg`, then `fde-coach pronounce upload` or `fde-coach legato upload`. The 15-minute tick also tries again. |
+
+## State files
+
+`~/FDE-Impromptu/state/` has one JSON file for each practice, with every session and streak. The coach reads a file up to
+four times in about two seconds before it reports a problem.
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| "history.json was damaged", a streak is suddenly 0, or `doctor` names a `.corrupt` file | The file is not valid JSON, for example after an edit by hand or a power cut. The coach kept it as `history.json.corrupt-<date>-<time>` and started a new one. | With no practice running, restore `history.json` from Time Machine. Or find the mistake with `python3 -m json.tool` and the name of the `.corrupt` file, fix it in a text editor and save it as `history.json`. If you recorded a session after the problem, first copy its entry under `sessions` from the new file. Delete the `.corrupt` file at the end. |
+| "Could not read .../history.json" | macOS refused every read, for example because another user owns the file after a migration. The coach has not changed the file. | Run the command again. If it fails again, look at the owner with `ls -l ~/FDE-Impromptu/state` and run `sudo chown -R $(whoami) ~/FDE-Impromptu`. |
+| "config.json is not valid JSON" | You edited the settings by hand and left a mistake. Until you fix it, every command uses the default settings and no command saves over the file. | The message gives the line. Fix it in a text editor, then run `fde-coach config` to check. |
 
 ## Questions, answers and passages
 

@@ -26,6 +26,13 @@ was merged into another branch and never reached `main`.
 
 **Changed**
 
+- **State files.** The coach reads a JSON file up to four times before it reports a problem. It used to rename a
+  history after one failed read and start an empty one without telling you. Now an unreadable file stops the command
+  and stays where it is. A file counts as damaged only when two reads in a row return the same broken content. The
+  coach then keeps it as `history.json.corrupt-<date>-<time>`, sends a notification and starts a new file.
+  `fde-coach doctor` lists these files, and troubleshooting explains how to restore one.
+- **Settings and imported passages.** `fde-coach library import-gutenberg` no longer saves over a library file that it
+  cannot read. When `config.json` has a typing mistake, `fde-coach config --set` names the file and the line.
 - The tests that draw video frames skip when macOS's Apple Symbols font is missing. Before, they failed on Linux.
 - Troubleshooting lists every `FDE_COACH_*` switch.
 - The READMEs, `AGENTS.md`, the skills, the references, this file, the specs, the test scenarios, the learning

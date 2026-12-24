@@ -8,12 +8,12 @@ removed or rewritten, so the old code still reads the new files.
 """
 from __future__ import annotations
 
-import json
 import logging
 import shutil
 from typing import Any, Dict, List
 
-from .config import Paths, save_config
+from . import jsonfile
+from .config import Paths, save_config, user_config
 from .legato import prompt_bank
 from .state import History, file_lock, now
 
@@ -70,11 +70,9 @@ def _legato(history: History) -> List[str]:
 
 def _no_audio_treatment(paths: Paths) -> List[str]:
     """Legato and pronunciation take no audio clean-up: switch an explicit preset to "none"."""
-    if not paths.config.exists():
-        return []
     try:
-        user = json.loads(paths.config.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        user = user_config(paths)
+    except jsonfile.ReadError:
         return []
     changes = []
     for key in NO_AUDIO_TREATMENT:

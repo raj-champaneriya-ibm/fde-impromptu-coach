@@ -333,8 +333,7 @@ def cmd_calendar_sync(args) -> int:
 
 
 def cmd_doctor(args) -> int:
-    from fdecoach import app, gcal, macos, questions, scheduler, youtube
-    from fdecoach.state import Runtime
+    from fdecoach import app, gcal, jsonfile, macos, questions, scheduler, youtube
     ctx = _ctx(args)
     cfg, paths = ctx.cfg, ctx.paths
     problems = []
@@ -405,6 +404,11 @@ def cmd_doctor(args) -> int:
              "found" if cam and mic else
              "not found. Run sessions on a Mac with a camera, turn recording off (config --set recording.mode=none), "
              "or practise and mark the day: fde-coach complete --no-video")
+    damaged = jsonfile.check([paths.history, paths.pron_state, paths.legato_state, paths.stage_state,
+                              paths.case_state, paths.runtime],
+                             [paths.state_dir, paths.answers, paths.case])
+    line(not damaged, "State files", " ".join(damaged + ["See 'State files' in references/troubleshooting.md"])
+         if damaged else "sessions and streaks are readable")
     try:
         from fdecoach import library
         built, mine = len(library.builtin()), len(library.user_passages(paths))
@@ -443,9 +447,12 @@ def cmd_doctor(args) -> int:
         line(connected, "Google Calendar missed-practice alerts",
              f"on (event {gc.get('event_time')}, alerts {', '.join(gc.get('popup_times') or [])})" if connected
              else "run: fde-coach calendar-auth")
-    rt = Runtime(paths)
-    if rt.data.get("warmup_results"):
-        print(f"     background permission check ({rt.data.get('warmup_at')}): " + "; ".join(rt.data["warmup_results"]))
+    try:
+        rt = ctx.runtime()
+        if rt.data.get("warmup_results"):
+            print(f"     background permission check ({rt.data.get('warmup_at')}): " + "; ".join(rt.data["warmup_results"]))
+    except jsonfile.Unreadable:
+        pass                                    # the State files line above has the reason
     if args.warmup:
         print("Permission warm-up from this terminal (click OK/Allow on every macOS prompt):")
         for r in app.run_warmup(ctx):
@@ -489,10 +496,10 @@ def _coerce(value: str):
 
 def cmd_config(args) -> int:
     from fdecoach import scheduler
-    from fdecoach.config import RETIRED_AUDIO_SETTINGS
+    from fdecoach.config import RETIRED_AUDIO_SETTINGS, user_config
     _ctx(args)
     paths = Paths()
-    user = json.loads(paths.config.read_text(encoding="utf-8")) if paths.config.exists() else {}
+    user = user_config(paths)
     if args.set:
         reinstall = False
         for item in args.set:
@@ -643,16 +650,16 @@ def cmd_pronounce(args) -> int:
             print(f"     {r['paragraph']}")
         return 0
     if args.pron_command == "words":
-        from fdecoach.config import save_config
+        from fdecoach.config import save_config, user_config
         if args.add:
             words = [w.strip().lower() for w in args.add if w.strip()]
-            user = json.loads(ctx.paths.config.read_text(encoding="utf-8")) if ctx.paths.config.exists() else {}
+            user = user_config(ctx.paths)
             have = [w.lower() for w in user.get("pronunciation", {}).get("words", [])]
             user.setdefault("pronunciation", {})["words"] = have + [w for w in words if w not in have]
             save_config(ctx.paths, user)
             print(f"Added: {', '.join(words)}")
         if args.remove:
-            user = json.loads(ctx.paths.config.read_text(encoding="utf-8")) if ctx.paths.config.exists() else {}
+            user = user_config(ctx.paths)
             gone = [w.strip().lower() for w in args.remove]
             pron_list = user.get("pronunciation", {}).get("words", [])
             user.setdefault("pronunciation", {})["words"] = [w for w in pron_list if w.lower() not in gone]
@@ -1650,8 +1657,13 @@ def main(argv=None) -> int:
         return 130
     except Exception as exc:  # noqa: BLE001 - log it and show a readable message
         import logging
+        from fdecoach import jsonfile, macos
+        from fdecoach.config import APP_NAME
         logging.getLogger("fdecoach").exception("command %s failed", args.command)
         print(f"error: {exc}", file=sys.stderr)
+        # A detached session has no terminal. The 15-minute tick would repeat the message all day.
+        if isinstance(exc, jsonfile.Unreadable) and args.command != "remind":
+            macos.notify(APP_NAME, f"Could not read {exc.path.name}: {exc.reason}. Run: fde-coach doctor")
         return 1
 
 

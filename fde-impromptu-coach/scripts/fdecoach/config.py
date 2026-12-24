@@ -14,6 +14,8 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any, Dict
 
+from . import jsonfile
+
 SKILL_DIR = Path(__file__).resolve().parents[2]
 ASSETS_DIR = SKILL_DIR / "assets"
 REFERENCES_DIR = SKILL_DIR / "references"
@@ -378,13 +380,21 @@ def _without_retired_audio_settings(cfg: Dict[str, Any]) -> Dict[str, Any]:
     return cfg
 
 
+def user_config(paths: Paths) -> Dict[str, Any]:
+    """Only the learner's own settings. Raises jsonfile.ReadError for a file with a typing mistake, so that no command
+    saves over it."""
+    try:
+        return jsonfile.load(paths.config)
+    except FileNotFoundError:
+        return {}
+
+
 def load_config(paths: Paths) -> Dict[str, Any]:
-    user: Dict[str, Any] = {}
-    if paths.config.exists():
-        try:
-            user = json.loads(paths.config.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            logging.getLogger("fdecoach").error("config.json unreadable (%s); using defaults", exc)
+    try:
+        user = user_config(paths)
+    except jsonfile.ReadError as exc:
+        logging.getLogger("fdecoach").error("%s This run uses the default settings", exc)
+        user = {}
     return _without_retired_audio_settings(deep_merge(DEFAULTS, user))
 
 

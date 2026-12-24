@@ -24,8 +24,9 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from . import jsonfile
 from .config import ASSETS_DIR, unslop_problems
-from .state import History, _read_json, parse_days
+from .state import History, parse_days
 
 BANK_FILE = ASSETS_DIR / "opener_bank.json"
 
@@ -301,7 +302,7 @@ def _probes(entry: Dict[str, Any]) -> List[int]:
 def coverage(paths) -> List[Dict[str, Any]]:
     """For each classic a story can prove (1, 2, 5, 6, 7 and 9): the strongest promoted story that answers
     it (its date, the coach's best_for label and its average), or None. Briefs are never included."""
-    lib = _read_json(library_path(paths), {"stories": []})
+    lib = jsonfile.load_state(library_path(paths), {"stories": []})
     entries = [e for e in (lib.get("stories") if isinstance(lib, dict) else None) or [] if isinstance(e, dict)]
     rows = []
     for c in COVERAGE_CLASSICS:

@@ -8,11 +8,11 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import case
+from . import case, jsonfile
 from . import case_classics as cc
 from .case import DIM_KEYS, DIMENSIONS, SEATS
 from .case_score import MOVE_KEYS, MOVES, coach_path, self_done
-from .state import _read_json, file_lock, now, today
+from .state import file_lock, now, today
 
 DIM_LABELS = dict(DIMENSIONS)
 SEAT_KEYS = tuple(key for key, _ in SEATS)
@@ -424,7 +424,7 @@ def _latest_quote(ctx, sessions: List[Dict[str, Any]], dimension: str) -> Tuple[
     for session in reversed(sessions):
         if not _coach_scores(session):
             continue
-        coach = _read_json(coach_path(ctx.paths, dt.date.fromisoformat(session["date"])), {})
+        coach = jsonfile.load_state(coach_path(ctx.paths, dt.date.fromisoformat(session["date"])), {})
         item = (coach.get("scores") or {}).get(dimension) or {}
         if item.get("quote"):
             return str(item["quote"]), str(item.get("at") or ""), str(session["date"])

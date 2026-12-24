@@ -28,9 +28,9 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import ennico, macos
+from . import ennico, jsonfile, macos
 from .config import REFERENCES_DIR
-from .state import LockBusy, _read_json, _write_json, file_lock, now, today
+from .state import LockBusy, file_lock, now, today
 
 log = logging.getLogger("fdecoach")
 
@@ -282,7 +282,7 @@ def _prepare_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
     session = ctx.history().get(date)
     if not session:
         return {"status": "no-session"}
-    store = _read_json(json_path(ctx.paths, date), {}) if not force else {}
+    store = jsonfile.load_state(json_path(ctx.paths, date), {}) if not force else {}
     known = {int(k): v for k, v in (store.get("answers") or {}).items()
              if int(k) <= len(session["questions"]) and v.get("question") == session["questions"][int(k) - 1]["text"]}
     missing = [i for i in range(1, len(session["questions"]) + 1) if i not in known]
@@ -292,7 +292,7 @@ def _prepare_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
         known.update(got)
     missing = [i for i in range(1, len(session["questions"]) + 1) if i not in known]
     status = "ready" if not missing else ("partial" if known else "pending")
-    _write_json(json_path(ctx.paths, date), {
+    jsonfile.write(json_path(ctx.paths, date), {
         "date": date.isoformat(), "updated_at": now().isoformat(timespec="seconds"),
         "answers": {str(k): v for k, v in sorted(known.items())}})
     page = write_page(ctx, session, known)
@@ -641,7 +641,7 @@ def write_index(ctx) -> Path:
         date = dt.date.fromisoformat(key)
         if not s.get("recorded") or not html_path(ctx.paths, date).exists():
             continue
-        store = _read_json(json_path(ctx.paths, date), {}).get("answers") or {}
+        store = jsonfile.load_state(json_path(ctx.paths, date), {}).get("answers") or {}
         items = []
         for i, q in enumerate(s.get("questions", []), 1):
             a = store.get(str(i))

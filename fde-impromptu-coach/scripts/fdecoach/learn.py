@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from . import gcal, learn_video, macos
+from . import gcal, jsonfile, learn_video, macos
 from .config import ASSETS_DIR, parse_hhmm
 from .state import file_lock, now
 
@@ -213,10 +213,10 @@ def _fmt(t: dt.datetime) -> str:
 # --------------------------------------------------------------------------- progress (lives in the repo)
 
 def load_progress(cfg: Dict[str, Any]) -> Dict[str, Any]:
-    path = state_path(cfg, "progress.json")
-    if not path.exists():
-        raise LearnError("Track not initialised. Run: fde-coach learn init --repo PATH")
-    return json.loads(path.read_text(encoding="utf-8"))
+    try:
+        return jsonfile.load(state_path(cfg, "progress.json"))
+    except FileNotFoundError:
+        raise LearnError("Track not initialised. Run: fde-coach learn init --repo PATH") from None
 
 
 def save_progress(cfg: Dict[str, Any], progress: Dict[str, Any]) -> Path:
@@ -694,7 +694,7 @@ def write_track_readme(cfg: Dict[str, Any], progress: Dict[str, Any]) -> Path:
 # --------------------------------------------------------------------------- commands
 
 def init(ctx, repo: Path, start: str = "tomorrow", track: str = "") -> List[str]:
-    from .config import save_config
+    from .config import save_config, user_config
     repo = repo.expanduser().resolve()
     code, out = _git(repo, "rev-parse", "--show-toplevel")
     if code != 0:
@@ -704,7 +704,7 @@ def init(ctx, repo: Path, start: str = "tomorrow", track: str = "") -> List[str]
     if any(str(repo).startswith(str(p)) for p in protected):
         raise LearnError("macOS blocks the 05:50 background job from Documents, Desktop and Downloads. Move the "
                          "clone (for example to ~/Code/continuous-learning) and run init again.")
-    user = json.loads(ctx.paths.config.read_text(encoding="utf-8")) if ctx.paths.config.exists() else {}
+    user = user_config(ctx.paths)
     learn_cfg = user.setdefault("learn", {})
     learn_cfg["repo_path"] = str(repo)
     if track:

@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from . import jsonfile
 from .config import ASSETS_DIR, Paths
 
 log = logging.getLogger("fdecoach")
@@ -153,13 +154,10 @@ def user_file(paths: Paths) -> Path:
 
 
 def user_passages(paths: Paths) -> List[Dict[str, Any]]:
-    path = user_file(paths)
-    if not path.exists():
-        return []
+    """The imported passages. Raises jsonfile.ReadError, so that no command saves over a file it could not read."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        log.error("library file unreadable (%s); ignoring it", exc)
+        data = jsonfile.load(user_file(paths))
+    except FileNotFoundError:
         return []
     return [dict(p, origin="user") for p in data.get("passages", [])]
 
@@ -175,7 +173,14 @@ def _save_user(paths: Paths, entries: List[Dict[str, Any]]) -> None:
 
 
 def all_passages(paths: Paths, include_user: bool = True) -> List[Dict[str, Any]]:
-    return builtin() + (user_passages(paths) if include_user else [])
+    """The practices still run on the built-in passages when the import file cannot be read."""
+    mine: List[Dict[str, Any]] = []
+    if include_user:
+        try:
+            mine = user_passages(paths)
+        except jsonfile.ReadError as exc:
+            log.error("%s This run uses only the built-in passages", exc)
+    return builtin() + mine
 
 
 def get(paths: Paths, pid: str) -> Optional[Dict[str, Any]]:
@@ -278,11 +283,12 @@ def read_log(paths: Paths, current: Optional[Tuple[str, Dict[str, Dict[str, Any]
         if current and current[0] == practice:
             sessions = current[1]
         else:
-            f = getattr(paths, STATE_ATTR[practice])
             try:
-                sessions = json.loads(f.read_text(encoding="utf-8")).get("sessions", {}) if f.exists() else {}
-            except (OSError, ValueError) as exc:
-                log.warning("could not read %s for the seen-history: %s", f.name, exc)
+                sessions = jsonfile.load(getattr(paths, STATE_ATTR[practice])).get("sessions", {})
+            except FileNotFoundError:
+                sessions = {}
+            except jsonfile.ReadError as exc:
+                log.warning("The passage history leaves out %s. %s", practice, exc)
                 sessions = {}
         reads += reads_from_sessions(practice, sessions)
     return sorted(reads, key=lambda r: (r.date, _PRACTICE_ORDER.get(r.practice, 9), not r.replaced))

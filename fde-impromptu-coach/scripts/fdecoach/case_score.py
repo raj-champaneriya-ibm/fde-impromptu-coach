@@ -22,11 +22,11 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-from . import case, macos, transcribe
+from . import case, jsonfile, macos, transcribe
 from . import case_classics as cc
 from .case import BEATS, DEFAULT_CARRY_FIX, DIM_KEYS, DIMENSIONS, SEATS
 from .config import REFERENCES_DIR
-from .state import LockBusy, _read_json, _write_json, file_lock, now, today
+from .state import LockBusy, file_lock, now, today
 
 log = logging.getLogger("fdecoach")
 
@@ -867,7 +867,7 @@ def _analyze_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
     if mets is not None and (s.get("opener") or {}).get("classic"):
         mets["self_readback"] = readback_against_last(ctx, s, opener_window_words(s, transcript, ctx.cfg))
     cpath = coach_path(ctx.paths, date)
-    store = {} if force else _read_json(cpath, {})
+    store = {} if force else jsonfile.load_state(cpath, {})
     have = {k: v for k, v in store.items() if k in ("scores", "fix", "fix_dimension", "moves", "fix_check",
                                                      "model_answer", "follow_up_answers", "interruption_answer",
                                                      "best_for", "probes", "opener", "questions_for_us",
@@ -888,7 +888,7 @@ def _analyze_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
     if not transcript and not missing:
         cstate = "model-only"
     extra = {"self_evidence": evidence} if evidence is not None else {}
-    _write_json(cpath, dict(got, date=date.isoformat(), updated_at=now().isoformat(timespec="seconds"),
+    jsonfile.write(cpath, dict(got, date=date.isoformat(), updated_at=now().isoformat(timespec="seconds"),
                             transcript=bool(transcript), **extra))
     after: Dict[str, Any] = {}
 
@@ -1318,7 +1318,7 @@ def name_flags(ctx, s: Dict[str, Any], transcript: Optional[Dict[str, Any]]) -> 
 def write_scorecard(ctx, date: dt.date) -> Path:
     hist = _history(ctx)
     s = hist.get(date)
-    coach = _read_json(coach_path(ctx.paths, date), {})
+    coach = jsonfile.load_state(coach_path(ctx.paths, date), {})
     recent = [hist.sessions[k] for k in sorted(hist.sessions) if k < date.isoformat()
               and (hist.sessions[k].get("analysis") or {}).get("metrics")][-4:]
     original = hist.get(dt.date.fromisoformat(s["redo_of"])) if s.get("redo_of") else None

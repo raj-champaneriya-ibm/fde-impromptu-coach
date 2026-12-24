@@ -133,6 +133,7 @@ root. `test_agent_navigation.py` fails when a file named here does not exist or 
 | FDE Learn | `scripts/fdecoach/learn.py` and `learn_video.py`. The skill and the curriculum are in `fde-learn/`, and the starter files in `assets/learn_starters/` |
 | The passage library | `scripts/fdecoach/library.py` and `assets/passages.json`. `scripts/tools/build_passage_library.py` builds the JSON file from `assets/passage_sources.json`, `assets/passage_annotations.json` and `assets/passage_questions.json` |
 | Sessions, streaks and locks | `scripts/fdecoach/state.py`. The lock order is session, then generate, then history. `migrate.py` upgrades old state files |
+| Reading and writing JSON files | `scripts/fdecoach/jsonfile.py`. Use `load_state()` for a file that only the coach writes, and `load()` for one that the learner edits |
 | Defaults, data paths and the skill list | `scripts/fdecoach/config.py`: `DEFAULTS`, `Paths` and `CLAUDE_SKILLS` |
 | The launchd schedule | `scripts/fdecoach/scheduler.py`: `ALL_LABELS` and `build_plists()` |
 | macOS, Google Calendar, YouTube and FFmpeg | `macos.py`, `gcal.py`, `youtube.py` and `audio.py` |
