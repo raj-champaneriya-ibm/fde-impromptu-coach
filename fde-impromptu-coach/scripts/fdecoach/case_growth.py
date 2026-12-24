@@ -18,9 +18,9 @@ DIM_LABELS = dict(DIMENSIONS)
 SEAT_KEYS = tuple(key for key, _ in SEATS)
 PHASE_BARS = {1: 3.0, 2: 3.5, 3: 4.0}
 DELIVERY_TARGETS = {
-    "thinking_time": ("Thinking time", "< 5.0 s", "s", "timing"),
-    "pressure_filler_delta": ("Pressure filler delta", "≤ 0.0/min", "/min", "count_rate"),
-    "card_readback": ("Card read-back", "< 20%", "%", "rate"),
+    "thinking_time": ("Thinking time", "under 5.0 s", "s", "timing"),
+    "pressure_filler_delta": ("Pressure filler delta", "0.0/min or less", "/min", "count_rate"),
+    "card_readback": ("Card read-back", "under 20%", "%", "rate"),
     "hedged_openings": ("Hedged openings", "0 of 4", "count", "count"),
 }
 REAL_OUTCOMES = ("advanced", "declined")
@@ -652,7 +652,7 @@ def _growth_areas(quadrants: Dict[str, Dict[str, Any]], moves: Dict[str, Dict[st
     for key, row in moves.items():
         if row["applicable"] < 5 or row["rate"] is None or row["rate"] >= 80.0:
             continue
-        evidence = (f"{row['label']} landed in {row['hits']} of {row['applicable']} applicable sessions "
+        evidence = (f"The coach saw {row['label']} in {row['hits']} of {row['applicable']} sessions where it applies "
                     f"({row['rate']:.1f}%, target 80%).")
         add(row["dimension"], 1.0 + (0.8 - row["rate"] / 100.0), "move_gap",
             row["drill"], _metric_watch(key, row["label"], row["rate"], 80.0, "%"), evidence)
@@ -757,7 +757,7 @@ def format_growth_report(report: Dict[str, Any]) -> str:
                          f"(gap {_value(row['mean_gap'], 'points')}, n={row['sessions']}{suffix})")
     lines.append("\nTop growth areas")
     if not report["growth_areas"]:
-        lines.append("* No active growth area yet; keep recording and scoring blind.")
+        lines.append("* No active growth area yet. Keep recording and scoring blind.")
     for index, area in enumerate(report["growth_areas"], 1):
         lines.append(f"{index}. {area['dimension_label']} (priority {area['priority']:.2f})")
         lines.extend(f"   {evidence}" for evidence in area["evidence"])
@@ -805,7 +805,7 @@ def classics_lines(report: Dict[str, Any]) -> List[str]:
         lines.append(f"* {row['label']}: {row['value']} (target {row['target']}{state})")
     lines.append("\nStory coverage (promoted stories, labels and scores only)")
     lines.extend(f"* {row['classic']} {row['label']}: {_story_text(row['story'])}" for row in report["coverage"])
-    lines.append("\nSelf-evidence (what your answers to classics 2 and 9 can stand on)")
+    lines.append("\nSelf-evidence (data for your answers to classics 2 and 9)")
     lines.extend(f"* {line}" for line in cc.self_evidence_lines(report["self_evidence"]))
     return lines
 
@@ -831,7 +831,7 @@ def classics_html(report: Dict[str, Any]) -> str:
     else:
         strength = ev.get("strength")
         if strength:
-            quote = (f"<p class='q'><b>[{_e(strength['at'])}]</b> “{_e(strength['quote'])}” ({_e(strength['date'])})</p>"
+            quote = (f"<p class='q'><b>[{_e(strength['at'])}]</b> \"{_e(strength['quote'])}\" ({_e(strength['date'])})</p>"
                      if strength.get("quote") else "")
             cards.append(f"<div class='fu'><p class='label'>A strength with proof</p><p class='a'>{_e(strength['label'])}, "
                          f"coach average {_e(_value(strength['coach_average'], 'score'))} "
@@ -848,7 +848,7 @@ def classics_html(report: Dict[str, Any]) -> str:
                  f"(trend {_e(pressure['freezes_trend'])}), pressure filler delta "
                  f"{_e(_value(pressure['pressure_filler_delta'], '/min'))}</p></div>")
     return f"""<h2>Interview classics</h2>
-<p class="sub">The ten questions every loop asks. Openers come back by your ratings; Friday stories prove them.</p>
+<p class="sub">These are ten questions that interview loops ask. A lower rating brings an opener back sooner. Friday stories supply the evidence.</p>
 <table class="grid"><tr><th>Opener measure</th><th>Value</th><th>Target</th><th>State</th></tr>{measures}</table>
 <table class="grid"><tr><th>Classic</th><th>Times asked</th><th>Last asked</th><th>Last rating</th><th>Comes back</th></tr>{rotation}</table>
 <h3>Story coverage</h3>
@@ -942,10 +942,10 @@ def write_growth_page(ctx, date: Optional[dt.date] = None, weeks: int = 8) -> Pa
 </tr>{readiness_rows}</table>
 <h2>Contexts and seats</h2>
 <table class="grid"><tr><th>Listener family</th><th>Sessions</th><th>Coach average</th></tr>{context_rows}</table>
-<p class="sub">Follow-up seats show counts only; prompt text and private interview notes are not included.</p>
+<p class="sub">Follow-up seats show counts only. This page leaves out prompt text and private interview notes.</p>
 <table class="grid"><tr><th>Seat</th><th>Answers</th><th>Overruns</th><th>Mean answer time</th></tr>{seat_rows}</table>
 {classics_html(report)}
-<footer>Older sessions without growth fields count as missing, not misses. Scores appear only after a blind self-score.</footer>
+<footer>Older sessions without growth fields count as missing data, not as misses. Scores appear only after a blind self-score.</footer>
 </main></body></html>"""
     out = growth_page_path(ctx.paths, date)
     out.parent.mkdir(parents=True, exist_ok=True)

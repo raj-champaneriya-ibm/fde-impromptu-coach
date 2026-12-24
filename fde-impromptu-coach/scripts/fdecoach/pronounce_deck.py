@@ -29,8 +29,8 @@ def _from_book(session: Dict[str, Any]) -> bool:
 
 
 def target_rule(session: Dict[str, Any]) -> str:
-    return ("Bold words are today's targets — land every one." if _from_book(session)
-            else "Every target word appears twice — land both.")
+    return ("Bold words are today's targets. Say each one clearly." if _from_book(session)
+            else "Every target word appears twice. Say it clearly both times.")
 
 
 def credit(session: Dict[str, Any], short: bool = True) -> str:
@@ -116,7 +116,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
         (target_rule(session), {"size": 22, "color": NAVY, "newline": True}),
     ], line_spacing=1.3)
     if _from_book(session):
-        _text(s, MARGIN, 5.25, 11.5, 0.4, [("Today’s passage:  ", {"size": 15, "bold": True, "color": BLUE}),
+        _text(s, MARGIN, 5.25, 11.5, 0.4, [("Today's passage:  ", {"size": 15, "bold": True, "color": BLUE}),
                                             (credit(session), {"size": 15, "color": GRAY})])
     px, pw = 9.25, SLIDE_W - MARGIN - 9.25
     _rect(s, px, 1.45, pw, 1.6, BLUE_TINT)
@@ -124,10 +124,10 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
           align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _text(s, px, 2.6, pw, 0.35, [("day streak", {"size": 14, "color": NAVY})], align=PP_ALIGN.CENTER)
     intro = int(_pron(cfg).get("intro_seconds", 10))
-    effects = _timer(s, intro, label=f"Starting in {intro} seconds — pen ready, shoulders down", ticks=False)
+    effects = _timer(s, intro, label=f"Starting in {intro} seconds. Pen ready, shoulders down", ticks=False)
     set_transition(s, intro * 1000)
     set_auto_animations(s, effects)
-    _notes(s, "Audio recording is running. Settle, breathe, keep the pen within reach for Round 2.")
+    _notes(s, "Audio recording is running. Settle, breathe and keep the pen within reach for Round 2.")
 
 
 def _words_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int, label: str,
@@ -146,7 +146,7 @@ def _words_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
             runs.append((tip[:80], {"size": 13, "color": GRAY, "newline": True}))
     _text(s, MARGIN, 1.3, CONTENT_W, 4.6, runs, line_spacing=1.0)
     foot = "Each word slowly, then at normal speed." if again else "Say each word twice, slowly."
-    # The instruction rides on the timer label: as a separate line it overlapped the label.
+    # The instruction is part of the timer label, because a separate line would overlap it.
     effects = _timer(s, seconds, label=f"{label}  ·  {foot}", ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
@@ -166,13 +166,13 @@ def _round_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
     if notated:
         _text(s, MARGIN, BAR_Y - 0.42, 7.0, 0.3, [(LEGEND, {"size": 12, "color": GRAY_LIGHT})], name="Legend")
     if _from_book(session):
-        _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [("— " + credit(session), {"size": 13, "color": GRAY})],
+        _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [("From " + credit(session), {"size": 13, "color": GRAY})],
               align=PP_ALIGN.RIGHT, name="Credit")
     effects = _timer(s, seconds, label=label, ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
     twice = "" if _from_book(session) else " twice"
-    _notes(s, f"{cue or 'Read naturally.'} Land every bold word{twice} before the bar runs out.")
+    _notes(s, f"{cue or 'Read naturally.'} Say every bold word clearly{twice} before the bar runs out.")
 
 
 def _closing_question_box(s, question: str) -> None:
@@ -193,7 +193,7 @@ def _closing_slide(prs, session: Dict[str, Any]) -> None:
     _text(s, MARGIN, 0.7, 8.0, 0.35, [("SESSION COMPLETE", {"size": 14, "bold": True, "color": BLUE,
                                         "spacing": 150})])
     _text(s, MARGIN, 1.25, CONTENT_W, 0.85, [("That's today's pronunciation.", {"size": 44, "color": NAVY})])
-    _text(s, MARGIN, 2.15, CONTENT_W, 0.45, [("Recording stops on its own. Listen back once and find one word to sharpen.",
+    _text(s, MARGIN, 2.15, CONTENT_W, 0.45, [("Recording stops on its own. Listen back once and find one word to practise again.",
                                               {"size": 18, "color": GRAY})])
     if _from_book(session):
         src = session["passage"].get("source") or {}
@@ -224,7 +224,7 @@ def build_deck(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[str, An
     _ensure_use_timings(prs)
     _spoiler_guard(prs)
     cp = prs.core_properties
-    cp.title = f"Pronunciation Practice — Day {session['day_number']} ({session['date']})"
+    cp.title = f"Pronunciation Practice, Day {session['day_number']} ({session['date']})"
     cp.author = "FDE Impromptu Coach"
     stem = f"{session['date']}_Pronunciation"
     pptx_path = out_dir / f"{stem}.pptx"
@@ -405,7 +405,7 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
                               target_rule(session)]):
         dr.text((128, 520 + i * 70), line, font=get(44, True), fill=_NAVY)
     if _from_book(session):
-        dr.text((128, 800), "Today’s passage: " + credit(session), font=get(34), fill=_GRAY)
+        dr.text((128, 800), "Today's passage: " + credit(session), font=get(34), fill=_GRAY)
     save(img, 1, "intro")
 
     def words_img(idx: int, name: str, title: str, foot: str) -> None:
@@ -438,7 +438,7 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
         if name == "round1":
             _draw_mixed(dr, (128, 148), LEGEND, 30, _GRAY, get)
         if _from_book(session):
-            line = "— " + credit(session)
+            line = "From " + credit(session)
             dr.text((_W - 128 - dr.textlength(line, font=get(30)), 950), line, font=get(30), fill=_GRAY)
         dr.rectangle((128, 1000, _W - 128, 1020), fill=_SOFT)
         save(img, idx, name)
@@ -446,7 +446,7 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
     img, dr = new_slide()
     dr.text((128, 80), "SESSION COMPLETE", font=get(34, True), fill=_BLUE)
     dr.text((128, 170), "That's today's pronunciation.", font=get(86, True), fill=_NAVY)
-    dr.text((128, 305), "Recording stops on its own. Listen back once and find one word to sharpen.",
+    dr.text((128, 305), "Recording stops on its own. Listen back once and find one word to practise again.",
             font=get(38), fill=_GRAY)
     if _from_book(session):
         src = session["passage"].get("source") or {}

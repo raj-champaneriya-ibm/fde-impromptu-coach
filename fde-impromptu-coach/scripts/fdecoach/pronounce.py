@@ -105,7 +105,7 @@ def validate_paragraph(raw: Any, past_paragraphs: List[str]) -> Tuple[Optional[D
         return None, f"paragraph must be {MIN_WORDS}-{MAX_WORDS} words (got {len(words)})"
     targets_raw = raw.get("target_words")
     if not isinstance(targets_raw, list) or not 3 <= len(targets_raw) <= 8:
-        return None, "target_words must be a list of 3-8 items"
+        return None, "target_words must be a list of 3 to 8 items"
     targets: List[Dict[str, Any]] = []
     for t in targets_raw:
         if not isinstance(t, dict) or not t.get("word"):
@@ -138,7 +138,7 @@ def build_prompt(cfg: Dict[str, Any], date: dt.date, due: List[str], past_paragr
                  practiced: Optional[List[str]] = None) -> str:
     rubric = (REFERENCES_DIR / "pronunciation_design.md").read_text(encoding="utf-8")
     pron = cfg.get("pronunciation", {})
-    due_line = "\n".join(f"- {w}" for w in due) or "- (none due: pick 5-6 words the learner is likely to " \
+    due_line = "\n".join(f"- {w}" for w in due) or "- (none due: pick 5 to 6 words the learner is likely to " \
         "struggle with, consistent with the focus sounds below)"
     focus = ", ".join(pron.get("focus_sounds") or []) or "your choice of commonly confused sounds"
     past = "\n".join(f"- {p[:140]}" for p in past_paragraphs[-40:]) or "- (none yet)"
@@ -149,11 +149,11 @@ def build_prompt(cfg: Dict[str, Any], date: dt.date, due: List[str], past_paragr
         "Do not use any tools. Do not ask questions. Reply with the JSON object only.\n\n"
         f"# Rubric\n\n{rubric}\n\n"
         f"# Today ({date.isoformat()})\n\n"
-        f"# Words due today (use every one of them, or explain in nothing — they are required)\n\n{due_line}\n\n"
-        "# Already practiced — never pick one of these as an extra word yourself\n\n"
+        f"# Words due today\n\nUse every one of them. They are required.\n\n{due_line}\n\n"
+        "# Already practiced\n\nNever pick one of these as an extra word.\n\n"
         f"{seen}\n\n"
         f"# Focus sounds\n\n{focus}\n\n"
-        "# Past paragraphs — do not repeat or lightly reword any of these\n\n"
+        "# Past paragraphs\n\nDo not repeat or lightly reword any of these.\n\n"
         f"{past}\n\n"
         "Return only the JSON object described in the Output schema section."
     )

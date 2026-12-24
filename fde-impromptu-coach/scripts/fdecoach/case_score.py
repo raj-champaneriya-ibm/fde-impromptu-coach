@@ -1,13 +1,15 @@
-"""Case Drill scoring: after the day is recorded, a local transcript, delivery metrics computed in
-code, the learner's blind self-score, the coach's scores with evidence, the one fix and a top-1%
-model answer, all on one scorecard page.
+"""Case Drill scoring. One scorecard page holds the delivery metrics computed in code from a local
+transcript, the learner's blind self-score, the coach's scores with evidence, the one fix and a
+top-1% model answer.
 
-Flow (like the exec answer key): recording -> `start` marks the analysis pending and runs
-`analyze` in the background (transcribe, metrics, coach) -> the learner scores blind
-(`fde-coach case score --self ...`); the coach's scores stay hidden until then -> the scorecard
-(`fde-coach case scorecard --open`). With no transcriber the coach still writes the model answers
-and nothing is scored but the learner's own scores. The 15-minute tick retries what Claude or the
-transcriber could not do at the time.
+The steps, as in the exec answer key:
+1. After the recording, `start` marks the analysis pending and runs `analyze` in the background
+   (transcribe, metrics, coach).
+2. The learner scores blind (`fde-coach case score --self ...`). The coach's scores stay hidden until then.
+3. The learner opens the scorecard (`fde-coach case scorecard --open`).
+
+With no transcriber the coach still writes the model answers, and only the learner's own scores count.
+The 15-minute tick retries what Claude or the transcriber could not do at the time.
 """
 from __future__ import annotations
 
@@ -49,7 +51,7 @@ MOVES = {
                  "drill": "Name the two or three unknowns that could change your recommendation in Clarity."},
     "sponsor_skeptic": {"label": "Sponsor and skeptic", "beat": "Alignment", "dimension": "leadership",
                         "criterion": "Name who wins, who resists, and the trade-off to put to them",
-                        "drill": "Name the sponsor, the resistor, and the concrete trade-off you put to them."},
+                        "drill": "Name the sponsor, the skeptic and the trade-off you put to them."},
     "messy_data": {"label": "Messy data", "beat": "Reality", "dimension": "domain",
                    "criterion": "Shape the design around the messy feed, with a guardrail for it",
                    "drill": "Tie the messiest data feed directly to the operational guardrail around it."},
@@ -64,22 +66,22 @@ MOVES = {
              "drill": "State a concrete cost per transaction or monthly run cost in Reality."},
     "milestone": {"label": "Decision-ready milestone", "beat": "Execution", "dimension": "product",
                   "criterion": "Scope the first decision-ready milestone inside the deadline",
-                  "drill": "Scope one user, one workflow, and one metric inside the stated deadline."},
+                  "drill": "Scope one user, one workflow and one metric inside the stated deadline."},
     "value_math": {"label": "Value math", "beat": "Execution", "dimension": "product",
-                   "criterion": "Say baseline, target, and value against cost out loud, flagging gaps",
-                   "drill": "Say baseline, target, and value against cost out loud, and flag missing denominators."},
+                   "criterion": "Say baseline, target and value against cost out loud, and name the gaps",
+                   "drill": "Say baseline, target and value against cost out loud, and name any missing denominator."},
     "open_loop": {"label": "Open-loop choice", "beat": "Open loop", "dimension": "storytelling",
                   "criterion": "End on a real choice for the listener",
                   "drill": "End the story on a real trade-off choice for the listener instead of asking for questions."},
     "answer_first": {"label": "Answer first", "beat": "Follow-ups", "dimension": "leadership",
                      "criterion": "Start every follow-up answer with the answer",
-                     "drill": "Answer every follow-up in your first sentence, then stop at next step by 60 seconds."},
+                     "drill": "Answer every follow-up in your first sentence, give a next step and stop by 60 seconds."},
     "concede_hold": {"label": "Concede and hold", "beat": "Follow-ups", "dimension": "leadership",
-                     "criterion": "Concede something true and hold what matters when challenged, else null",
-                     "drill": "Concede the fair part of a pushback in one clause, then hold the decision line."},
+                     "criterion": "Concede something true and hold what matters when challenged",
+                     "drill": "Concede the fair part of a pushback in one clause, then hold your decision."},
     "question_back": {"label": "Question back", "beat": "Question back", "dimension": "leadership",
                       "criterion": "Ask a question that moves the decision forward",
-                      "drill": "Use the question back to test a decision boundary or unblock the first milestone."},
+                      "drill": "Use the question back to test what the listener can decide, or to unblock the first milestone."},
 }
 MOVE_KEYS = tuple(MOVES)
 HEDGES = ("i think", "i guess", "i feel like", "i suppose", "maybe", "probably", "perhaps", "hopefully",
@@ -428,14 +430,14 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
         rec = op.get("receiver") or {}
         role = f"; the role: {redact(str(op['target']), names)}" if op.get("target") else ""
         lines.append(f"- Opener at {mm(w['opener'][0])}, before the case: interview classic {op['classic']}, "
-                     f"“{card['question']}”, asked as “{op.get('text')}” by the {rec.get('role')} "
+                     f"\"{card['question']}\", asked as \"{op.get('text')}\" by the {rec.get('role')} "
                      f"(cares about {rec.get('cares')}){role}. Write the `opener` block.")
         lines.append(f"- Opener shape: {card['shape']} The trap: {card['trap']}")
     if story:
-        lines.append("- The brief stays on the learner's Mac: work from the transcript alone.")
+        lines.append("- The brief stays on the learner's Mac, so work from the transcript alone.")
     else:
         c_mets = case.case_metrics(c, str(session.get("domain") or ""))
-        lines += [f"- Company (fictional): {c.get('company')}: {c.get('company_profile')}",
+        lines += [f"- Company (fictional): {c.get('company')}. {c.get('company_profile')}",
                   f"- Situation: {c.get('situation')}", f"- Data reality: {c.get('data_reality')}",
                   f"- Constraint ({c.get('constraint_kind')}): {c.get('constraint')}", f"- Ask: {c.get('ask')}"]
         if c_mets:
@@ -443,19 +445,19 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
     lines.append(f"- Listener: {lst.get('role')}. Their goal: {lst.get('cares')}")
     lines.append(f"- The story starts at {mm(w['story'][0][0])}")
     if w["interruption"]:
-        lines.append(f"- Interruption at {mm(w['interruption'][0])}: \u201c{session.get('interruption')}\u201d "
+        lines.append(f"- Interruption at {mm(w['interruption'][0])}: \"{session.get('interruption')}\" "
                      "(write `interruption_answer`)")
     for i, (q, span) in enumerate(zip(session.get("follow_ups") or [], w["follow_ups"]), 1):
-        lines.append(f"- Follow-up {i} ({SEAT_LABELS.get(q.get('seat'), '')}) at {mm(span[0])}: \u201c{q.get('text')}\u201d")
+        lines.append(f"- Follow-up {i} ({SEAT_LABELS.get(q.get('seat'), '')}) at {mm(span[0])}: \"{q.get('text')}\"")
     lines.append(f"- Question back at {mm(w['question_back'][0])}")
     if session.get("question_back"):
-        lines.append(f"- The question back is the interviewer's close, “{session['question_back']}”: the learner "
+        lines.append(f"- The question back is the interviewer's close, \"{session['question_back']}\" The learner "
                      "asks them one question. Also write "
                      + ("`question_back_kind` and `questions_for_us`." if transcript else "`questions_for_us`."))
     if story:
         if session.get("story_classic"):
             lines.append(f"- The story is told as the answer to interview classic {session['story_classic']}: "
-                         f"“{cc.classic(int(session['story_classic']))['question']}”.")
+                         f"\"{cc.classic(int(session['story_classic']))['question']}\"")
         lines.append("- A Friday story: also write `best_for` and `probes`.")
     blocks = ""
     if op.get("classic") in cc.SELF_CLASSICS and transcript:
@@ -469,15 +471,16 @@ def build_coach_prompt(session: Dict[str, Any], transcript: Optional[Dict[str, A
                    "Say in `opener.positioning` whether the opener agrees with it.")
     met = ""
     if mets:
-        met = ("\n\n# Delivery metrics (computed from the transcript; context only, do not score them)\n\n"
+        met = ("\n\n# Delivery metrics\n\nCode computed these from the transcript. Use them as context, and do not score "
+               "them.\n\n"
                + "\n".join(f"- {label}: {mets.get(k)}" for k, label, _ in METRIC_ROWS)
                + f"\n- Seconds per follow-up answer: {mets.get('follow_up_seconds')}")
     if transcript:
         body = redact("\n".join(transcribe.timed_lines(transcript["words"])), names)
         tx = f"# Transcript (timestamps from the start of the video)\n\n{body}"
     else:
-        tx = ("# Transcript\n\nNone: no transcriber on this Mac. Follow the No transcript section: model answers "
-              "only, no scores, no fix.")
+        tx = ("# Transcript\n\nNone: no transcriber on this Mac. Follow the No transcript section. Write model "
+              "answers only, with no scores and no fix.")
     anchor = ""
     if anchors:
         anchor = ("\n\n# Calibration anchors\n\nHuman reviewers scored these videos lower than you did. Score "
@@ -524,7 +527,7 @@ def validate_opener(raw: Any, opener: Dict[str, Any], transcript: Optional[Dict[
     answer (headline, proof, bridge); without one the model answer only. A move or trap whose quote is not
     in the transcript is kept as missing (never a retry); positioning and self_check are optional. On
     classics 2 and 9 without ready self-evidence, calibrated_self is null and self_check is dropped,
-    whatever the reply says: the learner never reads a mirror held up to data that does not exist."""
+    whatever the reply says: the learner never reads a self-check that has no data behind it."""
     if not isinstance(raw, dict):
         return None, ["opener must be an object with score, quote, at, feedback, moves, trap and model_answer"]
     errors: List[str] = []
@@ -535,7 +538,7 @@ def validate_opener(raw: Any, opener: Dict[str, Any], transcript: Optional[Dict[
             sum(_words(ma.get(k)) for k in parts) <= 60:
         good["model_answer"] = {k: _clean(ma[k], 300) for k in parts}
     else:
-        errors.append("opener.model_answer needs headline, proof and bridge: 3-30 words each, at most 60 in total")
+        errors.append("opener.model_answer needs headline, proof and bridge: 3 to 30 words each, at most 60 in total")
     if not transcript:
         return (good if "model_answer" in good else None), errors
     tnorm = [norm(w["w"]) for w in transcript["words"] if norm(w["w"])]
@@ -545,7 +548,7 @@ def validate_opener(raw: Any, opener: Dict[str, Any], transcript: Optional[Dict[
     if not isinstance(score, int) or isinstance(score, bool) or not 1 <= score <= 5:
         errors.append("opener.score must be an integer from 1 to 5")
     elif not 3 <= _words(quote) <= 40 or not _quote_ok(quote, tnorm):
-        errors.append("opener.quote must be 3-40 words copied exactly from the transcript")
+        errors.append("opener.quote must be 3 to 40 words copied exactly from the transcript")
     elif not _at_ok(at, dur):
         errors.append("opener.at must be the m:ss of the quoted line")
     elif not 4 <= _words(fbk) <= 40:
@@ -621,7 +624,7 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
                 if not isinstance(sc, int) or not 1 <= sc <= 5:
                     errors.append(f"{k}: score must be an integer from 1 to 5")
                 elif not 3 <= _words(quote) <= 40 or not _quote_ok(quote, tnorm):
-                    errors.append(f"{k}: the quote must be 3-40 words copied exactly from the transcript")
+                    errors.append(f"{k}: the quote must be 3 to 40 words copied exactly from the transcript")
                 elif not re.match(r"^\d{1,2}:[0-5]\d$", at) or parse_mmss(at) > dur + 5:
                     errors.append(f"{k}: `at` must be the m:ss of the quoted line")
                 elif not 4 <= _words(fbk) <= 40:
@@ -634,7 +637,7 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
         if 4 <= _words(fix) <= 25:
             ok["fix"] = fix
         else:
-            errors.append("fix must be one instruction of 4-25 words")
+            errors.append("fix must be one instruction of 4 to 25 words")
         dimension = raw.get("fix_dimension")
         if dimension in DIM_KEYS:
             ok["fix_dimension"] = dimension
@@ -686,7 +689,7 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
     if isinstance(ma, dict) and all(5 <= _words(ma.get(k)) <= 60 for k in BEAT_KEYS):
         ok["model_answer"] = {k: _clean(ma[k], 500) for k in BEAT_KEYS}
     else:
-        errors.append("model_answer needs all seven beats (" + ", ".join(BEAT_KEYS) + "), 5-60 words each")
+        errors.append("model_answer needs all seven beats (" + ", ".join(BEAT_KEYS) + "), 5 to 60 words each")
     fua = raw.get("follow_up_answers")
     n = len(session.get("follow_ups") or [])
     if isinstance(fua, list) and len(fua) == n and all(4 <= _words(a) <= 50 for a in fua):
@@ -704,7 +707,7 @@ def validate_coach(raw: Any, session: Dict[str, Any], transcript: Optional[Dict[
         if 3 <= _words(bf) <= 20:
             ok["best_for"] = bf
         else:
-            errors.append("best_for must be 3-20 words")
+            errors.append("best_for must be 3 to 20 words")
         probes = raw.get("probes")
         if isinstance(probes, list) and probes and all(type(p) is int and p in cc.COVERAGE_CLASSICS for p in probes):
             ok["probes"] = sorted(set(probes))
@@ -940,7 +943,7 @@ def _analyze_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
                          subtitle=page.name)
     elif cstate in ("ready", "partial", "model-only"):
         macos.notify("Case Drill: score yourself first",
-                     "Six scores, blind, then the coach's: /case score (or fde-coach case score --self ...)")
+                     "Give your six scores before you see the coach's: /case score (or fde-coach case score --self ...)")
     log.info("case analysis %s: transcript %s, coach %s", date, tstate, cstate)
     return {"status": cstate, "transcript": tstate, "note": note, "missing": missing, "errors": errors,
             "metrics": mets}
@@ -1083,7 +1086,7 @@ def _opener_section(s: Dict[str, Any], visible: Dict[str, Any], coach: Dict[str,
     rec = op.get("receiver") or {}
     role = f' · the role: {_e(op["target"])}' if op.get("target") else ""
     head = (f'<h2>The opener: {_e(card["question"])}</h2><p class="sub">Interview classic {_e(op["classic"])}, asked as '
-            f'“{_e(op.get("text"))}” by the {_e(rec.get("role"))} ({_e(rec.get("cares"))}){role}. Shape: '
+            f'"{_e(op.get("text"))}" by the {_e(rec.get("role"))} ({_e(rec.get("cares"))}){role}. Shape: '
             f'{_e(card["shape"])}</p>')
     if not self_done(s):
         return head + '<div class="pending">Score yourself first, blind.</div>'
@@ -1091,7 +1094,7 @@ def _opener_section(s: Dict[str, Any], visible: Dict[str, Any], coach: Dict[str,
     mine = (s.get("opener_self") or {}).get("score")
     theirs = ob.get("score")
     gap = f"{mine - theirs:+d}" if isinstance(mine, int) and isinstance(theirs, int) else ""
-    evidence = (f'<span class="ev"><b>[{_e(ob.get("at"))}]</b> “{_e(ob.get("quote"))}”<br>'
+    evidence = (f'<span class="ev"><b>[{_e(ob.get("at"))}]</b> "{_e(ob.get("quote"))}"<br>'
                 f'{_e(ob.get("feedback"))}</span>') if ob.get("quote") else '<span class="ev">-</span>'
     parts = [head, '<table class="grid"><tr><th>Opener</th><th>You</th><th>Coach</th><th>Gap</th>'
                    '<th>Evidence and how to move it up</th></tr>'
@@ -1108,12 +1111,12 @@ def _opener_section(s: Dict[str, Any], visible: Dict[str, Any], coach: Dict[str,
     if trap.get("avoided") is True:
         lines.append(f'<b>Trap avoided:</b> {_e(trap_text)}')
     elif trap.get("avoided") is False:
-        quote = f' <span class="ev"><b>[{_e(trap.get("at"))}]</b> “{_e(trap.get("quote"))}”</span>' \
+        quote = f' <span class="ev"><b>[{_e(trap.get("at"))}]</b> "{_e(trap.get("quote"))}"</span>' \
             if trap.get("quote") else ""
         lines.append(f'<b>Fell into the trap:</b> {_e(trap_text)}{quote}')
     pos = ob.get("positioning")
     if isinstance(pos, dict) and pos.get("agrees") is not None:
-        verdict = "the answer agrees with it" if pos["agrees"] else "the answer strays from it"
+        verdict = "the answer agrees with it" if pos["agrees"] else "the answer does not match it"
         note = f' <span class="ev">{_e(pos.get("note"))}</span>' if pos.get("note") else ""
         lines.append(f'<b>Positioning line:</b> {verdict}.{note}')
     if int(op["classic"]) in cc.SELF_CLASSICS:
@@ -1135,8 +1138,8 @@ def _opener_section(s: Dict[str, Any], visible: Dict[str, Any], coach: Dict[str,
     if ma:
         steps = "".join(f'<li><span class="chip m-headline">{_e(name.capitalize())}</span><span class="speak">'
                         f'{_e(ma.get(name))}</span></li>' for name in ("headline", "proof", "bridge"))
-        parts.append(f'<section class="card" data-slot="opener" data-seconds="20"><p class="label">A top answer to the '
-                     f'opener: its headline</p><p class="breath">{_e(ma.get("headline"))}</p><p class="label">Headline, '
+        parts.append(f'<section class="card" data-slot="opener" data-seconds="20"><p class="label">The headline of a '
+                     f'top answer to the opener</p><p class="breath">{_e(ma.get("headline"))}</p><p class="label">Headline, '
                      f'proof, bridge</p><ul class="moves">{steps}</ul>'
                      '<div class="drill"><button class="say" type="button">Say it back</button>'
                      '<div class="timer" role="progressbar" aria-label="20 second timer"><i></i></div>'
@@ -1154,7 +1157,7 @@ def _questions_for_us_section(s: Dict[str, Any], visible: Dict[str, Any], coach:
             "how_they_decide": "Your question was about <b>how they decide</b>.",
             "open_objection": "Your question invited <b>the open objection</b>.",
             "none": "You asked <b>no real question</b>. Take one of these next time."}
-    out = [f'<h2>Questions for us</h2><p class="sub">The interviewer asked “{_e(s["question_back"])}”'
+    out = [f'<h2>Questions for us</h2><p class="sub">The interviewer asked "{_e(s["question_back"])}"'
            + (f' {said[kind]}' if kind in said else "") + "</p>"]
     if asks:
         out.append('<div class="fu">' + "<br>".join(
@@ -1177,7 +1180,7 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
         m, ch = mine.get(k), (cs.get(k) or {}).get("score")
         gap = "" if m is None or ch is None else f"{m - ch:+d}"
         ev = cs.get(k) or {}
-        evidence = (f'<span class="ev"><b>[{_e(ev.get("at"))}]</b> \u201c{_e(ev.get("quote"))}\u201d<br>'
+        evidence = (f'<span class="ev"><b>[{_e(ev.get("at"))}]</b> "{_e(ev.get("quote"))}"<br>'
                     f'{_e(ev.get("feedback"))}</span>') if ev else '<span class="ev">-</span>'
         rows.append(f'<tr><td><b>{_e(label)}</b></td><td class="num">{_e(m if m is not None else "-")}</td>'
                     f'<td class="num">{_e(ch if ch is not None else "-")}</td><td class="num">{_e(gap)}</td>'
@@ -1205,12 +1208,12 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
                        zip(mets.get("follow_up_seconds") or [], mets.get("follow_up_ran_over") or []))
         metrics_html = (f'<table class="grid"><tr><th>Measured, not scored</th><th>Today</th>{heads}</tr>{"".join(mrows)}'
                         f'</table><p class="sub">Seconds per follow-up answer: {_e(fu)}. Longest pause in '
-                        f'{_e(mets.get("longest_pause_in"))}. Watch the trend; don\'t chase the numbers.'
-                        + (" Timing is approximate (the show and the recording didn't start together)." if mets.get("approximate") else "")
+                        f'{_e(mets.get("longest_pause_in"))}. Watch the trend over several days.'
+                        + (" The timing is approximate, because the show and the recording did not start together." if mets.get("approximate") else "")
                         + "</p>")
     else:
         metrics_html = (f'<div class="pending">No transcript: {_e(a.get("transcript_note") or a.get("transcript") or "pending")}. '
-                        'Self-scoring works without one; for the coach\'s scores and the metrics install a local '
+                        'You can score yourself without one. For the coach\'s scores and the metrics, install a local '
                         f'transcriber ({_e(transcribe.INSTALL_HINT)}), then run fde-coach case analyze.</div>')
     fix = s.get("fix") or visible_coach.get("fix") or ""
     fix_lines = [f'<b>The one fix for tomorrow:</b> {_e(fix)}'] if fix else []
@@ -1224,7 +1227,7 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
         line = f'<b>Last fix:</b> {_e(prior_fix)} <span class="ev">({_e(status)})</span>'
         if isinstance(check, dict) and check.get("quote"):
             line += (f'<br><span class="ev"><b>[{_e(check.get("at"))}]</b> '
-                     f'\u201c{_e(check.get("quote"))}\u201d</span>')
+                     f'"{_e(check.get("quote"))}"</span>')
         fix_lines.append(line)
     fix_html = f'<div class="fixbox">{"<br>".join(fix_lines)}</div>' if fix_lines else ""
     move_html = ""
@@ -1246,17 +1249,17 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
     if ma:
         beats = "".join(f'<li><span class="chip m-headline">{_e(name)}</span><span class="speak">{_e(ma.get(k))}</span></li>'
                         for k, name, _, _ in BEATS)
-        model = (f'<section class="card" data-slot="model" data-seconds="20"><p class="label">The top-1% answer: its headline</p>'
+        model = (f'<section class="card" data-slot="model" data-seconds="20"><p class="label">The headline of the top-1% answer</p>'
                  f'<p class="breath">{_e(ma.get("headline"))}</p><p class="label">All seven beats</p>'
                  f'<ul class="moves">{beats}</ul><div class="drill"><button class="say" type="button">Say it back</button>'
                  '<div class="timer" role="progressbar" aria-label="20 second timer"><i></i></div>'
                  '<span class="done">✓ Said back</span></div></section>')
     else:
-        model = '<div class="pending">The model answer fills in when Claude is reachable (fde-coach case analyze).</div>'
+        model = '<div class="pending">The model answer appears when Claude is reachable. To retry now, run fde-coach case analyze.</div>'
     answers = visible_coach.get("follow_up_answers") or coach.get("follow_up_answers") or []
     fus = []
     def fu_card(label: str, question: str, ans: str) -> str:
-        return (f'<div class="fu"><p class="label">{_e(label)}</p><p class="q">\u201c{_e(question)}\u201d</p>'
+        return (f'<div class="fu"><p class="label">{_e(label)}</p><p class="q">"{_e(question)}"</p>'
                 f'<p class="a">{_e(ans)}</p></div>')
 
     if s.get("interruption"):
@@ -1292,14 +1295,14 @@ def render_scorecard(ctx, s: Dict[str, Any], coach: Dict[str, Any], recent: List
 {opener_html}
 {redo}
 {metrics_html}
-<h2>What winning the room sounds like</h2>
+<h2>What a top-1% answer sounds like</h2>
 {model}
 <h2>The follow-ups, answered headline first</h2>
 {''.join(fus)}
 {close_html}
 {best}
-<footer>Your scores were saved blind, before the coach's. Rubric: references/case_rubric.md. A model answer is one good way to
-say it, not the only one: keep your words, borrow the shape.</footer>
+<footer>You saved your scores blind, before you saw the coach's. Rubric: references/case_rubric.md. Each model answer is one
+good way to say it. Use its shape and keep your own words.</footer>
 </main><script>{JS}</script></body></html>
 """
 

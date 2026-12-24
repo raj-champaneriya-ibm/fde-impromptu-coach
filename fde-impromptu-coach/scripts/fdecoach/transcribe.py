@@ -1,6 +1,6 @@
 """Local speech-to-text with word timestamps, behind one function: transcribe().
 
-Two engines, both running on the Mac, so audio never leaves it:
+Both engines run on the Mac, so no transcription service gets the audio:
 
 * mlx-whisper (`mlx_whisper` CLI; Apple Silicon): word timestamps from Whisper's own alignment.
   Install: `brew install ffmpeg`, then `uv tool install mlx-whisper` (or `pipx install mlx-whisper`).
@@ -93,10 +93,10 @@ def find_engine(cfg: Dict[str, Any]) -> Tuple[Optional[Dict[str, str]], str]:
 def doctor_line(cfg: Dict[str, Any]) -> Tuple[bool, str]:
     eng, why = find_engine(cfg)
     if eng is None:
-        return False, f"not installed ({why}) - Case Drill scores itself only. Install: {INSTALL_HINT}"
+        return False, f"not installed ({why}). Case Drill keeps your own scores only. Install: {INSTALL_HINT}"
     ff = _ffmpeg() or (macos.dry_run() and "dry-run")
     if not ff:
-        return False, f"{eng['engine']} found but ffmpeg is missing - brew install ffmpeg"
+        return False, f"{eng['engine']} found, but ffmpeg is missing. Run: brew install ffmpeg"
     return True, f"{eng['engine']} ({eng['exe']}, model {eng['model']})"
 
 

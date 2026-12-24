@@ -52,7 +52,7 @@ def phase_for(week: int) -> str:
 
 
 def parse_time(value: str) -> int:
-    """'2:05' -> 125 seconds. Minutes and seconds only: a segment never runs an hour."""
+    """'2:05' gives 125 seconds. Minutes and seconds only, because a segment never runs an hour."""
     m = _TIME.match(str(value).strip())
     if not m:
         raise ValueError(f"time {value!r} must look like M:SS, for example 2:05")
@@ -88,7 +88,7 @@ def save_segment(hist: History, talk_id: str, start: str, end: str) -> Dict[str,
 
 def credit(talk: Dict[str, Any]) -> str:
     lic = catalogue().get("license") or {}
-    return (f"“{talk['title']}” by {talk['speaker']} ({talk['event']}). © {lic.get('holder', 'TED Conferences, LLC')}, "
+    return (f"\"{talk['title']}\" by {talk['speaker']} ({talk['event']}). © {lic.get('holder', 'TED Conferences, LLC')}, "
             f"licensed {lic.get('name', 'CC BY-NC-ND 4.0')}. Original: {talk['ted_url']}")
 
 

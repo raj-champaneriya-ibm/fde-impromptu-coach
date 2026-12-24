@@ -1,13 +1,11 @@
-"""The Case Drill case card and companion draw.io problem-space map for the ten minutes off
-camera before the story.
+"""The Case Drill case card and the draw.io problem map, for the ten minutes off camera before the story.
 
-Writes both a local HTML card (`YYYY-MM-DD_Case_card.html`) and a draw.io problem-space diagram
-(`YYYY-MM-DD_Case_problem.drawio`). Styled in a distraction-free light theme (`background="#FFFFFF"`,
-`grid="0"`, `page="0"`, minimal black `#111111`/`#555555` ink). Claude authors the bespoke diagram
-from `references/case_design.md` (`case.diagram_source`), `inspect_diagram_xml()` checks visual/layout
-invariants (hidden grid, monochrome palette, zero overlaps, text fit, valid edges, spoiler safety)
-with a refinement retry, and `render_diagram()` provides the verified monochrome fallback for offline
-runs and Friday personal stories. In phase 3 (cold cases) no diagram is written until recorded.
+It writes a local HTML card (`YYYY-MM-DD_Case_card.html`) and a draw.io problem map
+(`YYYY-MM-DD_Case_problem.drawio`). The map has a light theme (`background="#FFFFFF"`, `grid="0"`, `page="0"`,
+black `#111111` and `#555555` ink). Claude draws it from the rubric in `references/case_design.md`
+(`case.diagram_source`). `inspect_diagram_xml()` checks the layout (hidden grid, monochrome palette, no overlaps,
+text that fits, valid edges, no spoilers) and gives Claude one retry. `render_diagram()` draws the map in code for
+offline runs and Friday stories. In phase 3 (cold cases) the coach writes no map until the case is recorded.
 """
 from __future__ import annotations
 
@@ -71,13 +69,13 @@ def _box_text(session: Dict[str, Any]) -> str:
     story = int(session["story_seconds"])
     opener = session.get("opener") or {}
     lead = (f"An interview classic opens the session ({int(opener.get('seconds') or 90)} s, to the "
-            f"{(opener.get('receiver') or {}).get('role', 'interviewer')}; the question stays hidden until "
-            "its slide). Then the story runs " if opener.get("classic") else "The story runs ")
+            f"{(opener.get('receiver') or {}).get('role', 'interviewer')}), and its question stays hidden until "
+            "its slide. Then the story runs " if opener.get("classic") else "The story runs ")
     close = ("and the interviewer's \"Do you have any questions for us?\" (30 s)." if session.get("question_back")
              else "and one question back (30 s).")
     return (f"{lead}{_mmss(story)}"
             + (", with an interruption somewhere between 1:30 and 2:30" if session.get("interrupt_at") else "")
-            + f", then three follow-ups of 75 seconds each {close}")
+            + f". Three follow-ups of 75 seconds each come next, {close}")
 
 
 def _carry_fix(session: Dict[str, Any]) -> str:
@@ -89,7 +87,7 @@ def _cap_first(text: str) -> str:
 
 
 def _data_clauses(text: Any) -> List[str]:
-    """Split `data_reality` into 1-3 readable clauses without losing a word."""
+    """Split `data_reality` into 1 to 3 readable clauses without losing a word."""
     raw = re.sub(r"\s+", " ", str(text or "")).strip()
     if not raw:
         return ["Data sources and quality not specified."]
@@ -174,7 +172,7 @@ def inspect_diagram_xml(xml_text: str, session: Dict[str, Any]) -> List[str]:
             issues.append(f"missing required vertex {req!r}")
     data_ids = sorted(k for k in cells if re.match(r"^data_\d+$", k))
     if not 1 <= len(data_ids) <= 4:
-        issues.append("diagram needs 1-4 data_N vertices")
+        issues.append("diagram needs 1 to 4 data_N vertices")
 
     boxes: Dict[str, Tuple[float, float, float, float]] = {}
     for cid, el in cells.items():
@@ -215,7 +213,7 @@ def inspect_diagram_xml(xml_text: str, session: Dict[str, Any]) -> List[str]:
         elif el.attrib.get("edge") == "1":
             src, dst = el.attrib.get("source", ""), el.attrib.get("target", "")
             if src not in cells or dst not in cells:
-                issues.append(f"{cid}: edge connects unknown cells ({src!r} -> {dst!r})")
+                issues.append(f"{cid}: edge connects unknown cells ({src!r} to {dst!r})")
 
     if "your_call" in boxes:
         yx, yy, yw, yh = boxes["your_call"]
@@ -309,7 +307,7 @@ def render_diagram(session: Dict[str, Any]) -> str:
              f"Phase {_e(session.get('phase'))} {_e(ph['name'])}")
     vertex("title", 32, 20, 690, 28, title,
            "text;html=1;fontFamily=Helvetica;fontSize=19;fontStyle=1;fontColor=#111111;align=left;verticalAlign=middle;")
-    sub = "Problem-space map (as-is): grasp where data breaks, what hurts and who decides before framing your call."
+    sub = "Problem map of today: see where the data breaks, what hurts and who decides, before you frame your call."
     if session.get("brief"):
         sub += f" Targeting: {_e(session['brief'])}"
     vertex("subtitle", 32, 50, 690, 24, sub,
@@ -325,7 +323,7 @@ def render_diagram(session: Dict[str, Any]) -> str:
            "strokeWidth=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;")
 
     # Lane 1 (x=32..336): Data reality & domain metrics
-    vertex("lane_data", 32, 94, 304, 20, "1 · DATA REALITY &amp; GAPS", hdr_style)
+    vertex("lane_data", 32, 94, 304, 20, "1 · DATA REALITY AND GAPS", hdr_style)
     clauses = _data_clauses(c.get("data_reality"))
     n_cl = len(clauses)
     box_h = {1: 124, 2: 128, 3: 100}.get(n_cl, 74)
@@ -333,7 +331,7 @@ def render_diagram(session: Dict[str, Any]) -> str:
     for idx, clause in enumerate(clauses, 1):
         cy = 122 + (idx - 1) * (box_h + gap)
         messy = _is_messy(clause)
-        tag = "DATA GAP / FRICTION" if messy else f"DATA INPUT {idx}"
+        tag = "DATA GAP" if messy else f"DATA INPUT {idx}"
         fill = "#FAFAFA" if messy else "#FFFFFF"
         stroke = "strokeColor=#111111;dashed=1;dashPattern=6 4;strokeWidth=1.2;" if messy else "strokeColor=#111111;strokeWidth=1;"
         vertex(f"data_{idx}", 32, cy, 304, box_h,
@@ -341,19 +339,19 @@ def render_diagram(session: Dict[str, Any]) -> str:
                base + f"fontSize=12;fontColor=#111111;fillColor={fill};{stroke}align=left;verticalAlign=middle;" + pad)
 
     if story_mode:
-        metrics_html = ("<b>ANONYMIZATION GUARDRAIL</b><br>"
-                        "Name no real client or employer on camera, and alter any identifying figure.")
+        metrics_html = ("<b>ANONYMIZE</b><br>"
+                        "Name no real client or employer on camera, and change any number that identifies one.")
     elif metrics:
         primary, guards = metrics[0], metrics[1:4]
         guard_line = f"<br><b>Guardrails:</b> {_e(' · '.join(guards))}" if guards else ""
         metrics_html = f"<b>METRICS THAT FIT THIS CASE</b><br><b>Primary:</b> {_e(primary)}{guard_line}"
     else:
-        metrics_html = "<b>METRICS TO USE</b><br>One primary outcome + 1-2 guardrails; flag missing denominators."
+        metrics_html = "<b>METRICS TO USE</b><br>One primary outcome and 1 or 2 guardrails. Name any missing denominator."
     vertex("metrics", 32, 468, 304, 116, metrics_html,
            base + "fontSize=12;fontColor=#111111;fillColor=#FAFAFA;strokeColor=#555555;dashed=1;dashPattern=4 4;strokeWidth=1;align=left;verticalAlign=middle;" + pad)
 
     # Lane 2 (x=390..764): Company, broken state & hard constraint
-    vertex("lane_problem", 390, 94, 374, 20, "2 · CURRENT STATE &amp; BUSINESS PAIN", hdr_style)
+    vertex("lane_problem", 390, 94, 374, 20, "2 · CURRENT STATE AND BUSINESS PAIN", hdr_style)
     comp_title = (f"<b>{_e(c.get('company'))}</b> · anonymized story" if story_mode
                   else f"<b>{_e(c.get('company'))}</b> · fictional company")
     vertex("company", 390, 122, 374, 88,
@@ -369,7 +367,7 @@ def render_diagram(session: Dict[str, Any]) -> str:
            base + "fontSize=12;fontColor=#111111;fillColor=#FAFAFA;strokeColor=#111111;dashed=1;dashPattern=6 4;strokeWidth=1.5;align=left;verticalAlign=middle;" + pad)
 
     # Lane 3 (x=848..1208): Listener, the ask & blank Your Call canvas
-    vertex("lane_call", 848, 94, 360, 20, "3 · WHO DECIDES &amp; YOUR CALL", hdr_style)
+    vertex("lane_call", 848, 94, 360, 20, "3 · WHO DECIDES AND YOUR CALL", hdr_style)
     vertex("listener", 848, 122, 360, 88,
            f"<b>LISTENER · {_e(role)}</b><br>Goal right now: {_e(cares)}",
            base + "fontSize=12;fontColor=#111111;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.2;align=left;verticalAlign=middle;" + pad)
@@ -378,19 +376,19 @@ def render_diagram(session: Dict[str, Any]) -> str:
            base + "fontSize=12;fontColor=#111111;fillColor=#FAFAFA;strokeColor=#111111;strokeWidth=1.8;align=left;verticalAlign=middle;" + pad)
 
     vertex("your_call", 848, 350, 360, 382,
-           "<b>YOUR CALL · JOT KEYWORDS (NEVER A SCRIPT)</b>",
+           "<b>YOUR CALL · KEYWORDS ONLY, NO SCRIPT</b>",
            base + "fontSize=11;fontColor=#111111;fillColor=#FAFAFA;strokeColor=#111111;dashed=1;dashPattern=6 4;strokeWidth=1.2;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;spacingRight=14;")
     slice_lbl = f"{horizon} milestone" if horizon else "first milestone"
     call_cards = (
-        ("call_headline", 384, 58, f"1-2 · Hook &amp; Headline (by 0:{HEADLINE_BY_SECONDS:02d})",
-         "[ tension + recommendation + outcome ]"),
-        ("call_clarity", 450, 62, "3-4 · Clarity &amp; Alignment",
-         "[ decision · 1 metric · 2-3 unknowns · trade-off ]"),
-        ("call_reality", 520, 66, "5 · Reality (Defer Until Decision Clear)",
-         "[ messy-data guardrails · evals · 2 failure modes ]"),
-        ("call_execution", 594, 64, "6 · Execution (Scope &amp; Honest Math)",
-         f"[ {slice_lbl} · value vs cost (flag gaps) ]"),
-        ("call_open_loop", 666, 54, "7 · Open Loop", f"[ real choice to hand back to {_e(role)} ]"),
+        ("call_headline", 384, 58, f"1, 2 · Hook and headline (by 0:{HEADLINE_BY_SECONDS:02d})",
+         "[ tension, recommendation, outcome ]"),
+        ("call_clarity", 450, 62, "3, 4 · Clarity and alignment",
+         "[ decision, 1 metric, 2 or 3 unknowns, trade-off ]"),
+        ("call_reality", 520, 66, "5 · Reality (after the decision is clear)",
+         "[ messy data, guardrails, evals, 2 failure modes ]"),
+        ("call_execution", 594, 64, "6 · Execution (scope and honest math)",
+         f"[ {slice_lbl}, value against cost, data gaps ]"),
+        ("call_open_loop", 666, 54, "7 · Open loop", f"[ a real choice for the {_e(role)} ]"),
     )
     for cid, cy, ch, head, prompt in call_cards:
         vertex(cid, 862, cy, 332, ch,
@@ -400,8 +398,8 @@ def render_diagram(session: Dict[str, Any]) -> str:
     # Footer across Lanes 1 & 2 (x=32..764, y=608..732)
     vertex("guardrail", 32, 608, 732, 124,
            f"<b>ON CAMERA</b> · {_e(_box_text(session))}<br>"
-           "• Prep order: lock the decision, 1 metric &amp; key unknowns first; scope the first milestone to the deadline before architecture.<br>"
-           "• Do not parrot these boxes or invent missing baselines: state assumptions and data gaps out loud.",
+           "• Prepare the decision, 1 metric and the key unknowns first. Then scope the first milestone to the deadline. The architecture comes last.<br>"
+           "• Do not read these boxes aloud or invent a missing baseline. Say your assumptions and the data gaps out loud.",
            base + "fontSize=12;fontColor=#333333;fillColor=#FAFAFA;strokeColor=#D4D4D4;strokeWidth=1;align=left;verticalAlign=middle;" + pad)
 
     # Clean orthogonal connectors with non-colliding pins
@@ -427,7 +425,7 @@ def render_diagram(session: Dict[str, Any]) -> str:
 
 
 def diagram_rubric_text() -> str:
-    """The draw.io problem-map rubric: the part of case_design.md between its two markers."""
+    """The draw.io problem map rubric: the part of case_design.md between its two markers."""
     text = DESIGN_FILE.read_text(encoding="utf-8")
     start, end = "<!-- case-diagram-rubric:start -->", "<!-- case-diagram-rubric:end -->"
     if start in text and end in text:
@@ -447,14 +445,14 @@ def build_diagram_prompt(session: Dict[str, Any], cfg: Dict[str, Any], feedback:
               + "\n".join(f"- {f}" for f in feedback))
     seed = render_diagram(session)
     return (
-        "You are authoring today's Case Drill problem-space `.drawio` diagram for a learner preparing for "
+        "You are drawing today's Case Drill problem map, a `.drawio` diagram, for a learner preparing for "
         f"{cfg.get('role', 'Forward Deployed Engineer')} interviews. Do not use any tools. Do not ask questions. "
         "Reply with the JSON object only.\n\n"
         f"# Case diagram rubric\n\n{diagram_rubric_text()}\n\n"
         f"# Today's case ({session['date']})\n\n"
         f"- Day: {session.get('day_number')} · Phase {session.get('phase')} ({ph['name']})\n"
         f"- Domain: {session.get('domain_label')}; metrics: {', '.join(metrics) or '-'}\n"
-        f"- Company (fictional): {redact(str(c.get('company', '')), names)} — {redact(str(c.get('company_profile', '')), names)}\n"
+        f"- Company (fictional): {redact(str(c.get('company', '')), names)}. {redact(str(c.get('company_profile', '')), names)}\n"
         f"- Situation: {redact(str(c.get('situation', '')), names)}\n"
         f"- Data reality: {redact(str(c.get('data_reality', '')), names)}\n"
         f"- Hard constraint ({c.get('constraint_kind')}): {redact(str(c.get('constraint', '')), names)}\n"
@@ -462,15 +460,15 @@ def build_diagram_prompt(session: Dict[str, Any], cfg: Dict[str, Any], feedback:
         f"- Ask: {redact(str(c.get('ask', '')), names)}\n"
         f"- Carry today: {redact(_carry_fix(session), names)}\n"
         f"- Time box: {_box_text(session)}\n\n"
-        "# Verified baseline geometry (you may sharpen wording/clauses while keeping IDs, light theme, minimal black ink and grid=0)\n\n"
+        "# Verified baseline geometry\n\nYou may improve the wording. Keep the IDs, the light theme, the black ink and grid=0.\n\n"
         f"```xml\n{seed.strip()}\n```{fb}\n\n"
-        "Visually inspect every bounding box, line wrap and orthogonal connector before replying. "
+        "Check every bounding box, line wrap and orthogonal connector before you reply. "
         "Return only the JSON object described in the Diagram output schema section."
     )
 
 
 def generate_diagram_with_claude(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths) -> Tuple[Optional[str], List[str]]:
-    """Ask Claude to author and self-inspect the `.drawio` XML, then run `inspect_diagram_xml` and refine if needed."""
+    """Ask Claude to draw and check the `.drawio` XML, run `inspect_diagram_xml`, and retry with its findings."""
     from .questions import _wait_for_network, call_claude, extract_json_object, resolve_claude
     if is_story(session) or not resolve_claude(cfg):
         return None, []
@@ -498,7 +496,7 @@ def generate_diagram_with_claude(session: Dict[str, Any], cfg: Dict[str, Any], p
 
 
 def render_diagram_preview_html(xml_text: str) -> str:
-    """1:1 standalone HTML/SVG visual preview of an `<mxfile>` diagram for browser visual inspection."""
+    """A standalone HTML and SVG preview of an `<mxfile>` diagram at full size, to look at in a browser."""
     tree = ET.fromstring(xml_text.strip())
     model = tree.find(".//mxGraphModel")
     assert model is not None
@@ -605,7 +603,7 @@ def _spine(session: Dict[str, Any]) -> str:
     return (f'<table class="spine"><tr><th>Beat</th><th>Budget ({_mmss(story_secs)})</th><th>What you say</th></tr>{rows}</table>'
             f'<p class="hint">All seven beats total <b>{_mmss(sum(s for _, _, s, _ in beats))}</b> '
             f'(beats 3 to 6 are CARE: Clarity, Alignment, Reality, Execution). '
-            f'Start your headline by <b>0:{HEADLINE_BY_SECONDS:02d}</b> (<b>0:{HEADLINE_ELITE_SECONDS:02d}</b> for top-1%).</p>')
+            f'Start your headline by <b>0:{HEADLINE_BY_SECONDS:02d}</b> (<b>0:{HEADLINE_ELITE_SECONDS:02d}</b> for the top 1%).</p>')
 
 
 def render(session: Dict[str, Any]) -> str:
@@ -622,23 +620,23 @@ def render(session: Dict[str, Any]) -> str:
     map_box = ""
     if _cold_hidden(session):
         brief = ('<div class="card cold"><b>Cold case.</b> The brief appears on its slide, on camera, with two '
-                 'minutes to prepare. Warm up with the spine below; nothing to read until then.</div>')
+                 'minutes to prepare. Warm up with the spine below. There is nothing to read until then.</div>')
     elif is_story(session):
         brief = (f'<div class="card"><div class="label">Your story</div><p class="big">{_e(c.get("situation"))}</p>'
                  f'<p>{_e(c.get("data_reality"))}</p><p><b>Constraint:</b> {_e(c.get("constraint"))}</p>'
                  f'<p><b>Listener:</b> {_e(lst.get("role"))}. Their goal: {_e(lst.get("cares"))}.</p></div>')
-        map_box = (f'<div class="card map"><b>Problem-space map (draw.io):</b> '
+        map_box = (f'<div class="card map"><b>Problem map (draw.io):</b> '
                    f'<a href="{_e(diag_name)}">{_e(diag_name)}</a>'
-                   '<div class="hint">Open in draw.io or VS Code (<code>fde-coach case prep --diagram</code>) '
-                   'to map your context, constraint and blank <i>Your Call</i> beats before speaking.</div></div>')
+                   '<div class="hint">Open it in draw.io or VS Code (<code>fde-coach case prep --diagram</code>). It shows your '
+                   'context, your constraint and the blank <i>Your Call</i> beats.</div></div>')
     else:
         metric_hint = ""
         if metrics:
             primary, guards = metrics[0], metrics[1:4]
             guard_txt = f"; <b>guardrails:</b> {_e(', '.join(guards))}" if guards else ""
             metric_hint = (f'<p class="hint"><b>Metrics that fit this case</b>: <b>primary outcome:</b> '
-                           f'{_e(primary)}{guard_txt}. Pick one primary success metric; call out missing '
-                           'denominators instead of inventing numbers.</p>')
+                           f'{_e(primary)}{guard_txt}. Pick one primary success metric. Name any missing '
+                           'denominator, and never invent a number.</p>')
         brief = (
             f'<div class="card"><div class="label">The company (fictional)</div>'
             f'<p class="big"><b>{_e(c.get("company"))}</b>: {_e(c.get("company_profile"))}</p>'
@@ -648,17 +646,16 @@ def render(session: Dict[str, Any]) -> str:
             f'<p><b>Listener.</b> {_e(lst.get("role"))}. Their goal: {_e(lst.get("cares"))}.</p>'
             f'<p class="ask"><b>The ask.</b> {_e(c.get("ask"))}</p></div>'
             + metric_hint)
-        map_box = (f'<div class="card map"><b>Problem-space map (draw.io):</b> '
+        map_box = (f'<div class="card map"><b>Problem map (draw.io):</b> '
                    f'<a href="{_e(diag_name)}">{_e(diag_name)}</a>'
-                   '<div class="hint">Open in draw.io or VS Code (<code>fde-coach case prep --diagram</code>) '
-                   'to see the messy data, broken workflow, hard constraint and blank <i>Your Call</i> canvas '
-                   'at a glance before you speak.</div></div>')
+                   '<div class="hint">Open it in draw.io or VS Code (<code>fde-coach case prep --diagram</code>). It shows the '
+                   'messy data, the broken workflow, the hard constraint and the blank <i>Your Call</i> beats.</div></div>')
     brief_note = (f'<p class="hint">Targeting: {_e(session["brief"])}</p>' if session.get("brief") else "")
-    milestone_ph = f"{horizon} milestone" if horizon and not _cold_hidden(session) else "First milestone (scoped to deadline)"
+    milestone_ph = f"{horizon} milestone" if horizon and not _cold_hidden(session) else "First milestone"
     prep_focus = (
-        '<div class="card"><b>Prep focus (in order):</b> 1) name the business decision and one primary success '
-        'measure; 2) list the 2-3 unknowns that could change your recommendation; 3) scope the first '
-        'decision-ready milestone to the deadline. Defer detailed architecture until those three are clear.</div>'
+        '<div class="card"><b>Prepare in this order.</b> 1) Name the business decision and one primary success '
+        'metric. 2) List the 2 or 3 unknowns that could change your recommendation. 3) Scope the first '
+        'decision-ready milestone to the deadline. Leave the detailed architecture until these three are clear.</div>'
     )
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -691,14 +688,14 @@ def render(session: Dict[str, Any]) -> str:
 <h2>1 · The case</h2>
 {brief}{map_box}{brief_note}
 <h2>2 · The time box</h2>
-<p>{_e(box)} Start your recommendation by <b>0:{HEADLINE_BY_SECONDS:02d}</b> (<b>0:{HEADLINE_ELITE_SECONDS:02d}</b> for top-1%).
+<p>{_e(box)} Start your recommendation by <b>0:{HEADLINE_BY_SECONDS:02d}</b> (<b>0:{HEADLINE_ELITE_SECONDS:02d}</b> for the top 1%).
 The follow-ups stay hidden until their slides: one from the listener's seat, one technical skeptic, one on people or the domain.</p>
 <h2>3 · The story spine</h2>
 {prep_focus}
 {_spine(session)}
 <h2>4 · Your notes</h2>
-<textarea id="notes" placeholder="Decision &amp; 1 metric: ...&#10;Headline (by 0:{HEADLINE_BY_SECONDS:02d}): ...&#10;2-3 unknowns that could change the call: ...&#10;{_e(milestone_ph)} &amp; honest value math (flag missing data): ..."></textarea>
-<p class="hint">Kept in this browser only. Five keywords beat a script.</p>
+<textarea id="notes" placeholder="Decision and 1 metric: ...&#10;Headline (by 0:{HEADLINE_BY_SECONDS:02d}): ...&#10;2 or 3 unknowns that could change the call: ...&#10;{_e(milestone_ph)}, honest value math and missing data: ..."></textarea>
+<p class="hint">Your notes stay in this browser. Write five keywords, not a script.</p>
 <h2>5 · Then record</h2>
 <p>Start with <code>fde-coach case session</code>, or type <code>/case</code> in GitHub Copilot or Claude Code.</p>
 <footer>Every company here is fictional. Never name a real client or your employer on camera.</footer>

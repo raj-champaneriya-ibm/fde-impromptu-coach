@@ -33,7 +33,7 @@ Feature: Ennico slots train persuasion without pressure
   Scenario: Ennico slides show the shape and the six checks
     Given an Ennico question at level 4
     When the deck is built
-    Then the slide shows "Ennico shape: Ask → Fear or passion → Fix → After → Verdict"
+    Then the slide shows "Ennico shape: Ask, Fear or passion, Fix, After, Verdict"
     And the wrap-up cue reads "Land the verdict"
     And the speaker notes list the six Ennico checks
 

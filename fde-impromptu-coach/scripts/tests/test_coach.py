@@ -227,7 +227,7 @@ class TestEndToEnd(unittest.TestCase):
             s = self.h.history()["sessions"]["2026-10-01"]
             res = recorder.record(s, {"recording": {"mode": "auto"}}, Paths(self.h.dir / "home"))
             self.assertFalse(res["ok"])
-            self.assertIn("no camera/microphone", res["error"])
+            self.assertIn("no camera or microphone", res["error"])
             self.assertIn("complete --no-video", res["error"])
         finally:
             macos.has_camera, macos.has_microphone = orig_cam, orig_mic
@@ -298,7 +298,7 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIn("prompted", self.h.run("remind", now="2026-10-03T06:52:00", answers="Later").stdout)
         self.assertIn("nothing-due", self.h.run("remind", now="2026-10-03T07:05:00").stdout)
         last = self.h.run("remind", now="2026-10-03T22:05:00", answers="Later")
-        self.assertIn("Last call", last.stderr)
+        self.assertIn("last reminder", last.stderr)
         self.assertIn("quiet-hours", self.h.run("remind", now="2026-10-03T22:50:00").stdout)
 
     def test_claude_failures_fall_back_to_bank(self):
@@ -492,7 +492,7 @@ class TestGoogleCalendarAlerts(unittest.TestCase):
         self.assertEqual(st["fdecoach20261004"]["status"], "confirmed")
         (self.h.dir / "home" / "secrets" / "calendar_token.json").write_text("{}")  # "connected" for status
         status = self.h.run("status", now="2026-10-02T23:05:00").stdout
-        self.assertIn("Google Calendar alert today: armed", status)
+        self.assertIn("Google Calendar alert today: on", status)
 
     def test_no_new_alert_after_the_event_time(self):
         self.h.run("calendar-sync", now="2026-10-05T22:00:00")

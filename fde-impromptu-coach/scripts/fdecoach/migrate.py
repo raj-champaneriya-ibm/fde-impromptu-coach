@@ -1,4 +1,4 @@
-"""One-time upgrade of the learner's legato and pronunciation state (state version 1 -> 2) for the
+"""One-time upgrade of the learner's legato and pronunciation state (state version 1 to 2) for the
 shared passage history, the passage-feedback flags and the legato prompt bank.
 
 Run by `fde-coach migrate` and by `fde-coach setup` (so install.sh does it). Safe to run any number
@@ -80,7 +80,7 @@ def _no_audio_treatment(paths: Paths) -> List[str]:
     for key in NO_AUDIO_TREATMENT:
         section = user.get(key)
         if isinstance(section, dict) and section.get("audio_clean_preset", "none") != "none":
-            changes.append(f"{key}.audio_clean_preset {section['audio_clean_preset']} -> none")
+            changes.append(f"{key}.audio_clean_preset {section['audio_clean_preset']} changed to none")
             section["audio_clean_preset"] = "none"
     if changes:
         save_config(paths, user)

@@ -1,5 +1,5 @@
 {
- "recorded_on_commit": "798feed (passages, evals); impromptu re-recorded on feat/question-bank-voice",
+ "recorded_on_commit": "798feed (passages, evals); impromptu re-recorded on docs/unslop",
  "impromptu": {
   "2026-10-01": [
    {
@@ -9,7 +9,7 @@
     "difficulty": 2,
     "audience": "business",
     "constraint": "",
-    "text": "The customer asks whether your AI system is “unbiased.” Give an honest answer."
+    "text": "The customer asks whether your AI system is \"unbiased.\" Give an honest answer."
    },
    {
     "id": "PSH-05",
@@ -27,7 +27,7 @@
     "difficulty": 3,
     "audience": "interviewer",
     "constraint": "",
-    "text": "Tell me about a time a customer’s request had two reasonable readings and you built the wrong one. What do you do differently now?"
+    "text": "Tell me about a time a customer's request had two reasonable readings and you built the wrong one. What do you do differently now?"
    },
    {
     "id": "DIS-06",
@@ -36,7 +36,7 @@
     "difficulty": 3,
     "audience": "business",
     "constraint": "",
-    "text": "The customer has defined success as “users like it.” Explain why that is risky and propose better success criteria."
+    "text": "The customer has defined success as \"users like it.\" Explain why that is risky and propose better success criteria."
    },
    {
     "id": "INF-09",
@@ -56,7 +56,7 @@
     "difficulty": 2,
     "audience": "exec",
     "constraint": "",
-    "text": "The demo you’re giving to the customer’s leadership crashes in the first minute. Say what you say next."
+    "text": "The demo you're giving to the customer's leadership crashes in the first minute. Say what you say next."
    },
    {
     "id": "EXE-15",
@@ -65,7 +65,7 @@
     "difficulty": 2,
     "audience": "technical_peer",
     "constraint": "",
-    "text": "22 slides, four of them titled “Architecture (cont.)”: that is what a senior engineer on your team plans to show a hospital board on Friday. Explain to him which slide survives, and why."
+    "text": "22 slides, four of them titled \"Architecture (cont.)\": that is what a senior engineer on your team plans to show a hospital board on Friday. Explain to him which slide survives, and why."
    },
    {
     "id": "PRI-12",
@@ -83,7 +83,7 @@
     "difficulty": 4,
     "audience": "exec",
     "constraint": "",
-    "text": "A newspaper’s publisher asks what her newsroom should look like in three years because of AI, and her reporters are listening. Give her your answer."
+    "text": "A newspaper's publisher asks what her newsroom should look like in three years because of AI, and her reporters are listening. Give her your answer."
    },
    {
     "id": "TEC-18",
@@ -92,7 +92,7 @@
     "difficulty": 4,
     "audience": "account_leader",
     "constraint": "",
-    "text": "Your partner manager wants to tell a telecoms reseller that the assistant “never forgets a conversation”. It forgets on purpose, for privacy. Pitch him a way to sell the forgetting instead."
+    "text": "Your partner manager wants to tell a telecoms reseller that the assistant \"never forgets a conversation\". It forgets on purpose, for privacy. Pitch him a way to sell the forgetting instead."
    }
   ],
   "2026-10-03": [
@@ -103,7 +103,7 @@
     "difficulty": 3,
     "audience": "account_leader",
     "constraint": "",
-    "text": "Your account director asks why the customer’s accuracy dropped after the model update, because the customer will ask her tomorrow. Explain it so she can repeat it."
+    "text": "Your account director asks why the customer's accuracy dropped after the model update, because the customer will ask her tomorrow. Explain it so she can repeat it."
    },
    {
     "id": "OWN-18",
@@ -112,7 +112,7 @@
     "difficulty": 4,
     "audience": "exec",
     "constraint": "",
-    "text": "By month two you knew your estimate for a tax agency’s project was four months short, and you hoped to catch up. You didn’t. Tell the agency’s director."
+    "text": "By month two you knew your estimate for a tax agency's project was four months short, and you hoped to catch up. You didn't. Tell the agency's director."
    },
    {
     "id": "PSH-17",
@@ -159,7 +159,7 @@
     "difficulty": 2,
     "audience": "account_leader",
     "constraint": "",
-    "text": "Your sales director wants to email a shipping line’s CEO because its IT director keeps stalling. Explain to her why going around him will backfire, and what you’ll do instead."
+    "text": "Your sales director wants to email a shipping line's CEO because its IT director keeps stalling. Explain to her why going around him will backfire, and what you'll do instead."
    },
    {
     "id": "DIS-12",
@@ -186,7 +186,7 @@
     "difficulty": 4,
     "audience": "exec",
     "constraint": "",
-    "text": "A trustee has told a university’s chancellor that your student-advice assistant is “a solution looking for a problem”. She faces him at Thursday’s board and asks you for her reply. Give it to her."
+    "text": "A trustee has told a university's chancellor that your student-advice assistant is \"a solution looking for a problem\". She faces him at Thursday's board and asks you for her reply. Give it to her."
    }
   ],
   "2026-10-05": [
@@ -206,7 +206,7 @@
     "difficulty": 2,
     "audience": "technical_peer",
     "constraint": "",
-    "text": "A water utility’s IT lead says her team is far too busy for a practice outage drill before the winter peak. Pitch her on running one anyway."
+    "text": "A water utility's IT lead says her team is far too busy for a practice outage drill before the winter peak. Pitch her on running one anyway."
    },
    {
     "id": "PRI-17",
@@ -215,7 +215,7 @@
     "difficulty": 3,
     "audience": "exec",
     "constraint": "",
-    "text": "A water utility’s steering committee has spent its whole meeting on the chat widget’s colour and none on how long customer data is kept. The meeting is nearly over. Steer them back."
+    "text": "A water utility's steering committee has spent its whole meeting on the chat widget's colour and none on how long customer data is kept. The meeting is nearly over. Steer them back."
    },
    {
     "id": "AMB-05",
@@ -224,7 +224,7 @@
     "difficulty": 3,
     "audience": "account_leader",
     "constraint": "",
-    "text": "The customer’s project lead and your own account executive give you conflicting instructions. Decide what you’ll do and tell both."
+    "text": "The customer's project lead and your own account executive give you conflicting instructions. Decide what you'll do and tell both."
    },
    {
     "id": "COM-19",
@@ -244,7 +244,7 @@
     "difficulty": 4,
     "audience": "account_leader",
     "constraint": "",
-    "text": "Your account director asks you to promise the customer a custom integration by quarter end to close the renewal. It can’t be done well in that time. Respond to her."
+    "text": "Your account director asks you to promise the customer a custom integration by quarter end to close the renewal. It can't be done well in that time. Respond to her."
    },
    {
     "id": "TRU-15",
@@ -253,7 +253,7 @@
     "difficulty": 2,
     "audience": "business",
     "constraint": "",
-    "text": "Explain to a law firm’s first-year associates why “the AI said so” will never satisfy a judge, and what they must do before citing anything it gives them."
+    "text": "Explain to a law firm's first-year associates why \"the AI said so\" will never satisfy a judge, and what they must do before citing anything it gives them."
    },
    {
     "id": "EXE-07",
@@ -271,7 +271,7 @@
     "difficulty": 3,
     "audience": "business",
     "constraint": "",
-    "text": "The head of sales asks why the model can’t “just learn from our CRM overnight.” Explain retrieval, fine-tuning and prompting in plain language."
+    "text": "The head of sales asks why the model can't \"just learn from our CRM overnight.\" Explain retrieval, fine-tuning and prompting in plain language."
    },
    {
     "id": "AMB-09",
@@ -300,7 +300,7 @@
     "difficulty": 2,
     "audience": "business",
     "constraint": "",
-    "text": "A bug in your deployment sent incorrect summaries to 30 users this morning. Say, out loud, your first message to the customer’s project lead."
+    "text": "A bug in your deployment sent incorrect summaries to 30 users this morning. Say, out loud, your first message to the customer's project lead."
    },
    {
     "id": "LEA-16",
@@ -327,7 +327,7 @@
     "difficulty": 4,
     "audience": "exec",
     "constraint": "",
-    "text": "An airport operator’s chief executive wants IT to choose the next use case. Pitch her on letting the baggage and security teams choose it instead."
+    "text": "An airport operator's chief executive wants IT to choose the next use case. Pitch her on letting the baggage and security teams choose it instead."
    }
   ]
  },

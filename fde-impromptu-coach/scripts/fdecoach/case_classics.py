@@ -1,5 +1,5 @@
-"""Case Drill's interview classics: the ten questions every interview loop asks, as probe cards
-(assets/opener_bank.json), practised inside Case Drill instead of as a practice of their own.
+"""Case Drill's interview classics: ten questions that interview loops ask, as cards in
+assets/opener_bank.json, practised inside Case Drill.
 
 * Monday to Thursday (case.opener.days) one classic opens the case on its own slide, hidden until it
   appears. The first opener of a week is always "Tell us a bit about yourself"; the others come back by
@@ -49,7 +49,7 @@ OPENER_MOVES = {
     "opener_answer_first": {"label": "Answer first", "criterion": "The first sentence answers the question asked"},
     "opener_proof": {"label": "Proof with a number", "criterion": "One specific result with a number backs the claim"},
     "opener_receiver": {"label": "Fits the receiver", "criterion": "Framed for what this receiver cares about"},
-    "opener_bridge": {"label": "Bridge", "criterion": "Ends on why this role, with a hook toward a strong story"},
+    "opener_bridge": {"label": "Bridge", "criterion": "Ends on why this role, and leads to a strong story"},
 }
 SELF_MOVE = "calibrated_self"
 SELF_MOVE_INFO = {"label": "Calibrated self",

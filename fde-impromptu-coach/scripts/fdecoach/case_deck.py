@@ -222,7 +222,7 @@ def _cold_slide(prs, session: Dict[str, Any], seconds: int) -> None:
             ("Ask  ", {"size": 17, "bold": True, "color": BLUE, "newline": True, "space_before": 8}),
             (c.get("ask", ""), {"size": 17, "bold": True, "color": NAVY})]
     _text(s, MARGIN, 1.95, CONTENT_W, 3.9, body, line_spacing=1.08, name="Brief")
-    _timed(s, seconds, "Prepare in silence: think in the spine")
+    _timed(s, seconds, "Prepare in silence, beat by beat")
     _notes(s, "Phase 3 cold case: two minutes, then the story starts on its own.")
 
 
@@ -281,7 +281,7 @@ def _story_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
     if part in (0, 1):
         _headline_mark(s, seconds)
     _timed(s, seconds, "The story" if part != 2 else "The story, continued", cue=cue)
-    _notes(s, f"Hook, headline by 0:{HEADLINE_BY:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for top-1%), then Clarity, "
+    _notes(s, f"Hook, headline by 0:{HEADLINE_BY:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for the top 1%), then Clarity, "
               "Alignment, Reality, Execution, and end on a real choice.")
 
 
@@ -290,14 +290,14 @@ def _interruption_slide(prs, session: Dict[str, Any], seconds: int) -> None:
     _background(s)
     role, _ = _listener(session)
     _label(s, f"Interruption  ·  the {role}")
-    line = f"\u201c{session.get('interruption', '')}\u201d"
+    line = f'"{session.get("interruption", "")}"'
     size = fit_font_size(line, CONTENT_W, 2.4, sizes=(48, 44, 40, 36, 32))
     _text(s, MARGIN, 1.6, CONTENT_W, 2.4, [(line, {"size": size, "bold": True, "color": NAVY})],
           anchor=MSO_ANCHOR.MIDDLE, name="Interruption")
     _text(s, MARGIN, 4.4, CONTENT_W, 0.5, [("Answer in 30 seconds, then pick the story up where you left it.",
                                             {"size": 20, "color": BLUE})])
     _timed(s, seconds, "Interruption")
-    _notes(s, "First sentence answers. Then back to the story.")
+    _notes(s, "Answer in the first sentence. Then go back to the story.")
 
 
 def _reset_slide(prs, seconds: int) -> None:
@@ -305,8 +305,8 @@ def _reset_slide(prs, seconds: int) -> None:
     _background(s)
     _label(s, "Reset")
     _text(s, MARGIN, 1.6, CONTENT_W, 1.0, [("Breathe out. Three follow-ups next.", {"size": 34, "color": NAVY})])
-    _text(s, MARGIN, 2.8, CONTENT_W, 1.0, [("First sentence answers the question. Concede what is true, hold what "
-                                            "matters, end on a next step.", {"size": 20, "color": GRAY})],
+    _text(s, MARGIN, 2.8, CONTENT_W, 1.0, [("Answer in the first sentence. Concede what is true, hold what "
+                                            "matters and end on a next step.", {"size": 20, "color": GRAY})],
           line_spacing=1.1)
     _timed(s, seconds, "Reset")
     _notes(s, "Keep recording.")
@@ -357,7 +357,7 @@ def _closing_slide(prs, session: Dict[str, Any]) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _background(s)
     _label(s, "Session complete")
-    _text(s, MARGIN, 1.2, CONTENT_W, 0.9, [("That\u2019s today\u2019s case.", {"size": 44, "color": NAVY})])
+    _text(s, MARGIN, 1.2, CONTENT_W, 0.9, [("That's today's case.", {"size": 44, "color": NAVY})])
     scores = ("six scores, one for the opener, one fix" if (session.get("opener") or {}).get("classic")
               else "six scores, one fix")
     _text(s, MARGIN, 2.15, CONTENT_W, 0.6, [(
@@ -404,7 +404,7 @@ def build_deck(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[str, An
     _ensure_use_timings(prs)
     _spoiler_guard(prs)
     cp = prs.core_properties
-    cp.title = f"Case Drill \u2014 Day {session['day_number']} ({session['date']})"
+    cp.title = f"Case Drill, Day {session['day_number']} ({session['date']})"
     cp.author = "FDE Impromptu Coach"
     stem = f"{session['date']}_Case"
     pptx_path = out_dir / f"{stem}.pptx"

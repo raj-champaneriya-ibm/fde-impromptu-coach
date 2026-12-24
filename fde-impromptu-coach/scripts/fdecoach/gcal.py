@@ -141,13 +141,13 @@ def build_event(date: dt.date, cfg: Dict[str, Any], streak: int) -> Dict[str, An
         "On your Mac: double-click 'Start Practice' in the FDE-Impromptu folder in your home folder, "
         "or tell GitHub Copilot or Claude Code: start my FDE practice.\n\n"
         f"{streak_line}\n\n"
-        "This event only exists while the day is unrecorded: recording deletes it automatically, "
+        "This event exists only while the day is unrecorded. When you record, the coach deletes it, "
         "so its alerts reach you only when you miss the practice.\n"
         "Created by FDE Impromptu Coach."
     )
     return {
         "id": event_id(date),
-        "summary": gc.get("title", "FDE practice not recorded yet \u2014 record now to keep your streak"),
+        "summary": gc.get("title", "FDE practice not recorded yet. Record now to keep your streak"),
         "description": description,
         "start": {"dateTime": start.isoformat()},
         "end": {"dateTime": end.isoformat()},

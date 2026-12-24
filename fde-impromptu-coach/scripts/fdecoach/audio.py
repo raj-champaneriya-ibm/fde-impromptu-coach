@@ -50,5 +50,5 @@ def clean(src: Path, dest: Path, preset: str = "light") -> Optional[Path]:
     if proc.returncode != 0 or not dest.exists() or dest.stat().st_size == 0:
         log.warning("audio clean-up failed (%s): %s", preset, (proc.stderr or "")[-300:])
         return None
-    log.info("audio clean-up (%s): %s -> %s", preset, src.name, dest.name)
+    log.info("audio clean-up (%s): %s saved as %s", preset, src.name, dest.name)
     return dest

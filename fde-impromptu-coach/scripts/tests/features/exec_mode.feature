@@ -25,7 +25,7 @@ Feature: Exec slots train headline-plus-offer
     Given a slot whose listener is "exec"
     When the deck is built
     Then the slide's bar runs for 25 seconds and is labelled "Headline window"
-    And the hint reads "Headline → So what → What I need → Offer detail"
+    And the hint reads "Headline, So what, What I need, Offer detail"
     And a constraint that needs more time than the window is dropped
 
   Scenario: The exec says that's all they needed

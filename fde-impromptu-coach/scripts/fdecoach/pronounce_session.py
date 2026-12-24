@@ -75,7 +75,7 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
     yt = cfg.get("youtube", {})
     title = "Pronunciation · Day {day} · {date}".format(day=session.get("day_number", "?"), date=session["date"])
     lines = [
-        "Daily pronunciation practice (pen method) — Forward Deployed Engineer.",
+        "Daily pronunciation practice for a Forward Deployed Engineer, with the pen method.",
         f"Streak {streak} day{'s' if streak != 1 else ''} · {len(session.get('target_words', []))} target words",
         "",
     ]
@@ -85,10 +85,10 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
     lines.append("Paragraph")
     lines.append(session.get("paragraph", ""))
     if session.get("passage"):
-        lines.append("— " + practice.passage_credit(session["passage"]))
+        lines.append("From " + practice.passage_credit(session["passage"]))
     lines += ["", "Target words"]
     for t in session.get("target_words", []):
-        lines.append(f"- {t['word']} ({t.get('stress') or t.get('respelling', '')}) — {t.get('tip', '')}")
+        lines.append(f"- {t['word']} ({t.get('stress') or t.get('respelling', '')}): {t.get('tip', '')}")
     question = session_closing_question(session)
     if question:
         lines += ["", "Closing question", question]
@@ -107,8 +107,8 @@ SPEC = practice.Practice(
     key="pronunciation", title="Pronunciation", cli="pronounce", state_attr="pron_state",
     file_stem="Pronunciation", gcal_prefix=GCAL_PREFIX, gcal_runtime_key="gcal_pron_events",
     reminder_tag="[pronunciation]",
-    event_summary="Pronunciation practice not recorded yet — 5 minutes with the pen",
-    ready_body="Five minutes with the pen method keeps the streak alive.",
+    event_summary="Pronunciation practice not recorded yet. Five minutes with the pen.",
+    ready_body="Five minutes with the pen method keeps your streak.",
     prompt_body="Audio only, about 5 minutes. Pen ready for Round 2.",
     generate=generate_content, session_fields=_session_fields, build_deck=build_deck,
     render_pngs=render_slide_pngs, durations=slide_durations, chapters=chapters, metadata=build_metadata,

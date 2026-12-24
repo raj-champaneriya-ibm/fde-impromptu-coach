@@ -44,7 +44,7 @@
   {"id": "lp-033", "type": "challenge", "level": 1, "text": "What is one thing the author leaves out?"},
   {"id": "lp-034", "type": "challenge", "level": 2, "text": "Give the strongest objection to this passage, then answer it."},
   {"id": "lp-035", "type": "challenge", "level": 2, "text": "What would a sceptical engineer say about this, and how would you reply?"},
-  {"id": "lp-036", "type": "challenge", "level": 3, "text": "Steelman the opposite view for 20 seconds, then say where you land."},
+  {"id": "lp-036", "type": "challenge", "level": 3, "text": "Give the strongest case for the opposite view for 20 seconds, then say what you think."},
   {"id": "lp-037", "type": "challenge", "level": 3, "text": "Find the hidden assumption in the passage and test it with an example."},
 
   {"id": "lp-038", "type": "teach", "level": 1, "text": "Explain the passage to a ten-year-old in three sentences."},

@@ -1,9 +1,9 @@
-"""Case Drill: the Practice spec for the shared engine (practice.py), on camera, on weekdays
-(case.days), plus the case card, the YouTube description and the public API.
+"""Case Drill: the Practice spec for the shared session code (practice.py), plus the case card, the
+YouTube description and the public API. The practice is on camera, on weekdays (case.days).
 
-Monday to Thursday a new case, Friday your own story, Saturday (case.redo_day) the week's
-weakest case again with new follow-ups, Sunday (case.review_day) the review page, no camera.
-Weekends never break the weekday streak (the engine's days filter).
+Monday to Thursday bring a new case and Friday your own story. Saturday (case.redo_day) repeats the
+week's weakest case with new follow-ups. Sunday (case.review_day) writes the review page, with no camera.
+Weekends never break the weekday streak, because practice.py counts only case.days.
 """
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
         if session.get("interruption"):
             lines.append(f"Interruption: {session['interruption']}")
     lines += ["", "Follow-ups"] + [f"{i}. {q.get('text', '')}" for i, q in enumerate(session.get("follow_ups") or [], 1)]
-    lines += ["", "Fictional companies only; no client or employer data."]
+    lines += ["", "Fictional companies only. No client or employer data."]
     return {
         "snippet": {
             "title": youtube._clean(title, 100),
@@ -106,10 +106,10 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
 SPEC = practice.Practice(
     key="case", title="Case Drill", cli="case", state_attr="case_state", file_stem="Case",
     gcal_prefix=GCAL_PREFIX, gcal_runtime_key="gcal_case_events", reminder_tag="[case]",
-    event_summary="Case Drill not recorded yet: one case story, three follow-ups",
-    ready_body="Today's case is ready: prepare off camera, then tell it on camera.",
-    prompt_body="Prepare first: the case card just opened (about 10 minutes). Then about 10 minutes on camera: "
-                "the story with the spine, three follow-ups you haven't seen, one question back.",
+    event_summary="Case Drill not recorded yet. One case story, three follow-ups.",
+    ready_body="Today's case is ready. Prepare off camera, then tell it on camera.",
+    prompt_body="Prepare first. The case card just opened (about 10 minutes). Then record for about 12 minutes: "
+                "the story with the spine, three follow-ups you haven't seen and one question back.",
     generate=case.generate_content, session_fields=case.session_fields, build_deck=build_deck,
     render_pngs=render_slide_pngs, durations=default_durations, chapters=chapters, metadata=build_metadata,
     describe=_describe, media="video", cadence="daily", timeline=slide_durations, on_ready=_on_ready,

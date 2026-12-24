@@ -101,12 +101,12 @@ DEFAULTS: Dict[str, Any] = {
     "sessions_per_level": 6,
     "show_framework_hint_until_level": 2,
     "focus_categories": [],
-    # Exec mode: slots whose listener is an executive or an account leader train
-    # "say what has to happen, offer the detail, stop": a short headline window,
-    # the exec answer shape on the slide, then the listener replies on a slide of its own.
+    # Exec mode: a slot whose listener is an executive or an account leader trains the learner to
+    # say what has to happen, offer the detail and stop. The slide shows the exec answer shape and
+    # a short headline window. Then the listener replies on a slide of its own.
     "exec_mode": {
         "enabled": True,
-        "audiences": ["exec", "account_leader"],          # listeners that get the exec treatment
+        "audiences": ["exec", "account_leader"],          # listeners that get an exec slot
         "focus_audiences": ["exec", "account_leader"],    # listeners guaranteed in every daily set
         "focus_slots": 2,                                 # how many of the five slots get one
         "headline_seconds": 25,
@@ -125,8 +125,8 @@ DEFAULTS: Dict[str, Any] = {
         "words_per_minute": 150,
         "max_attempts": 6,
     },
-    # Ennico mode (off until the learner turns it on): slots that train persuasion without
-    # pressure in Cliff Ennico's shape, Ask -> Fear or passion -> Fix -> After -> Verdict.
+    # Ennico mode is off until the learner turns it on. Its slots train persuasion without
+    # pressure in Cliff Ennico's shape: Ask, Fear or passion, Fix, After, Verdict.
     # Ennico slots go to listeners who can say no but are not executives or account leaders
     # (those keep the headline window). Rubric and design: references/ennico_design.md.
     "ennico_mode": {
@@ -223,7 +223,7 @@ DEFAULTS: Dict[str, Any] = {
         "review_day": "Sun",                # no camera: the trend page and next week's focus
         "weekend_time": "10:00",            # when the redo offer and the review page come (after Weekend Stage)
         "source": "auto",                   # auto (Claude, then the bank) | claude | bank
-        "diagram_source": "auto",           # auto (Claude prompt + inspection, then monochrome template) | claude | template
+        "diagram_source": "auto",           # auto (Claude, then the built-in template) | claude | template
         "intro_seconds": 15,
         "cold_brief_seconds": 120,          # phase 3: the brief appears on camera with 2 minutes to prepare
         "interruption_seconds": 30,
@@ -236,14 +236,14 @@ DEFAULTS: Dict[str, Any] = {
         "open_diagram_when_ready": False,   # true: also open YYYY-MM-DD_Case_problem.drawio at the daily run
         "min_weeks_per_phase": 4,           # a phase moves up when its gate is met and this many weeks have passed
         "stories": [],                      # Friday briefs (local only, never in the repo)
-        "target_roles": [],                 # month 3: e.g. "Databricks FDE, lakehouse and agents"
+        "target_roles": [],                 # from month 3, such as "Databricks FDE, lakehouse and agents"
         "private_names": [],                # client or employer names: flagged in transcripts, redacted for Claude
         # Interview classics (assets/opener_bank.json): one hidden classic opens the case on these days,
         # before the story; seconds by phase 1, 2, 3. Friday's story and question back answer 6, 7 and 10.
         "opener": {"enabled": True, "days": ["Mon", "Tue", "Wed", "Thu"], "seconds": [90, 75, 60]},
         "positioning": "",                  # your one-sentence positioning line (local only); classics 1, 4, 5, 8 check it
     },
-    # Local speech-to-text for Case Drill (and later Weekend Stage). Audio never leaves the Mac.
+    # Local speech-to-text for Case Drill, so no transcription service gets the audio.
     "transcription": {
         "engine": "auto",                   # auto (mlx-whisper, then whisper.cpp) | mlx-whisper | whisper-cpp | none
         "mlx_whisper_path": "",

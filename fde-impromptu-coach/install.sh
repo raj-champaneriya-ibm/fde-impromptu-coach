@@ -1,7 +1,7 @@
 #!/bin/bash
 # FDE Impromptu Coach installer (macOS).
 # Usage: bash install.sh [--time HH:MM] [--no-warmup]
-# Safe to re-run: upgrades dependencies and reinstalls the schedule; keeps your history.
+# You can run it again at any time. It upgrades dependencies, reinstalls the schedule and keeps your history.
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -96,8 +96,8 @@ Installed.
 
 Next steps
   1. Approve the macOS prompts that appear in the next minute (Automation for
-     QuickTime / PowerPoint / Reminders, Camera + Microphone for QuickTime,
-     Notifications). A QuickTime camera preview opens for 3 seconds - that is the check.
+     QuickTime, PowerPoint and Reminders, Camera and Microphone for QuickTime, and
+     Notifications). A QuickTime camera preview opens for 3 seconds. That is the check.
   2. Check everything:        $DATA_DIR/bin/fde-coach doctor
   3. Connect Google (once):   see README.md "Google setup", then
                               $DATA_DIR/bin/fde-coach youtube-auth
@@ -105,9 +105,9 @@ Next steps
   4. Try a session now:       double-click "$DATA_DIR/Start Practice.command"
                               (it offers pronunciation and legato practice afterwards)
   5. Browse the reading passages (public-domain books): $DATA_DIR/bin/fde-coach library list
-  6. Daily learning track (06:00 topic drop): $DATA_DIR/bin/fde-coach learn init --repo ~/Code/continuous-learning
+  6. Start the daily learning track (a topic drops at 05:50): $DATA_DIR/bin/fde-coach learn init --repo ~/Code/continuous-learning
   7. In GitHub Copilot or Claude Code: /impromptu, /pronunciation, /legato, /stage, /case, /fde-learn
      (add status, history, ...), or say "start legato". Reload the window or start a new session if one was open.
 
-Tip: add ~/.local/bin to your PATH to type just 'fde-coach'.
+To type only 'fde-coach', add ~/.local/bin to your PATH.
 MSG

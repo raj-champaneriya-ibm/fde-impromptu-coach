@@ -246,7 +246,7 @@ class CaseFeature(unittest.TestCase):
         self.assertEqual(sum(secs for _, _, secs, _ in case.story_beats(300)), 300)
         self.assertEqual(sum(secs for _, _, secs, _ in case.story_beats(600)), 600)
         self.assertIn("Budget (6:00)", page)
-        self.assertIn("by <b>0:30</b> (<b>0:20</b> for top-1%)", page)
+        self.assertIn("by <b>0:30</b> (<b>0:20</b> for the top 1%)", page)
         self.assertIn("(by 0:30)", diag)
         # And the card and problem map show only relevant primary and guardrail metrics without off-subsector noise
         self.assertIn("32% of seasonal units", page)
@@ -259,8 +259,8 @@ class CaseFeature(unittest.TestCase):
         self.assertNotIn("6-week slice", page)
         self.assertNotIn("6-week slice", diag)
         self.assertIn("missing denominators", page)
-        self.assertIn("Prep focus (in order):", page)
-        self.assertIn("Defer detailed architecture", page)
+        self.assertIn("Prepare in this order.", page)
+        self.assertIn("Leave the detailed architecture", page)
 
     def test_from_phase_2_an_interruption_cuts_into_the_story(self):
         # Given the learner is in phase 2
@@ -383,7 +383,7 @@ class CaseFeature(unittest.TestCase):
         self.assertIn(html.escape(c["listener"]["role"], quote=True), cells["listener"].attrib["value"])
         self.assertIn(html.escape(c["listener"]["cares"], quote=True), cells["listener"].attrib["value"])
         self.assertIn(html.escape(c["ask"], quote=True), cells["ask"].attrib["value"])
-        self.assertIn("[ tension + recommendation + outcome ]", cells["call_headline"].attrib["value"])
+        self.assertIn("[ tension, recommendation, outcome ]", cells["call_headline"].attrib["value"])
         data_cells = [v for k, v in sorted(cells.items()) if k.startswith("data_")]
         self.assertTrue(1 <= len(data_cells) <= 3)
         edges = {(el.attrib.get("source"), el.attrib.get("target")) for el in cells.values() if el.attrib.get("edge") == "1"}
@@ -709,7 +709,7 @@ class CaseFeature(unittest.TestCase):
         # Then the invented quote is refused and the retry quotes the transcript with timestamps
         prompts = [p for p in log.read_text().split("\n=====\n") if "# Coach rubric" in p]
         self.assertEqual(len(prompts), 2)
-        self.assertIn("quote must be 3-40 words copied exactly from the transcript", prompts[1])
+        self.assertIn("quote must be 3 to 40 words copied exactly from the transcript", prompts[1])
         coach = json.loads((h.dir / "home" / "case" / f"{MON}_coach.json").read_text())
         text = " ".join(w for _, _, w in script())
         for k in case.DIM_KEYS:
@@ -941,8 +941,8 @@ class CaseFeature(unittest.TestCase):
         h.score(MON, "--self", "3,3,3,3,3,3")
         # Then the scorecard flags both and reminds the learner to anonymize
         page = Path(h.run("case", "scorecard", "--date", MON, now=f"{MON}T08:05:00").stdout.strip()).read_text()
-        self.assertIn("Private name in the transcript: \u201cGlobex\u201d", page)
-        self.assertIn("\u201cInitech Bank\u201d is not in the brief", page)
+        self.assertIn("Private name in the transcript: &quot;Globex&quot;", page)
+        self.assertIn("&quot;Initech Bank&quot; is not in the brief", page)
         out = json.loads(h.score(MON, "--json").stdout)
         self.assertEqual(len(out["name_check"]), 2)
         # And the coach's prompt has the private name redacted

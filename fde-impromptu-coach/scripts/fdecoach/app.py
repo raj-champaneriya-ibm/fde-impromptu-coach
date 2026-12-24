@@ -1,8 +1,10 @@
 """Services behind every CLI command: build today's deck, run the daily flow,
-record a session, protect the streak with reminders, and upload privately.
+record a session, remind the learner about an unrecorded day, and upload privately.
 
-Lock order (always acquired in this order to avoid deadlocks):
-    session -> generate -> history        upload -> history        prompt (standalone)
+Lock order (always taken in this order to avoid deadlocks):
+    session, then generate, then history
+    upload, then history
+    prompt on its own
 """
 from __future__ import annotations
 
@@ -66,7 +68,7 @@ def update_runtime(ctx: Ctx, fn: Callable[[Runtime], None]) -> None:
 
 
 def notify_once(ctx: Ctx, key: str, title: str, message: str) -> None:
-    """Throttle repeated notifications (e.g. 'YouTube not set up') to once per day."""
+    """Show a repeated notification, such as 'YouTube not set up', at most once a day."""
     stamp = today().isoformat()
     fired = {"yes": False}
 
@@ -177,7 +179,7 @@ def daily(ctx: Ctx, from_reminder: bool = False) -> Dict[str, Any]:
         macos.powerpoint_open(Path(session["deck_path"]), ctx.cfg.get("presentation_app"))
     subtitle = f"Day {session['day_number']} \u00b7 Level {session['level']} \u00b7 {_fmt_streak(stats['current'])}"
     macos.notify(f"Today's {len(session['questions'])} questions are ready",
-                 "Five minutes on camera keeps the streak alive.", subtitle=subtitle)
+                 "Five minutes on camera today keeps your streak.", subtitle=subtitle)
 
     rem = ctx.cfg.get("reminders", {})
     if rem.get("use_reminders_app", True):
@@ -210,11 +212,11 @@ def _prompt_message(cfg: Dict[str, Any], stats: Dict[str, Any], session: Dict[st
     elif reason == "catch-up":
         head = f"Day {session['day_number']} is ready: {what}"
     elif last_call:
-        head = "Last call for today's practice."
+        head = "This is the last reminder for today's practice."
     elif fired_count >= 3:
         head = "Today's practice still isn't recorded."
     else:
-        head = "Your questions are waiting."
+        head = "Today's questions are ready."
     if streak:
         tail = (f"Your {streak}-day streak ends at midnight unless you record today." if not last_call
                 else f"Record now to keep your {streak}-day streak. It takes {mins + 1} minutes.")
@@ -247,7 +249,7 @@ def prompt_start(ctx: Ctx, reason: str = "reminder", fired_count: int = 0, last_
                                   timeout_seconds=int(rem.get("dialog_timeout_minutes", 15)) * 60, icon=icon)
     except LockBusy:
         return "prompt-open"
-    log.info("prompt (%s) -> %s", reason, answer or "error")
+    log.info("prompt (%s) answered: %s", reason, answer or "error")
     if answer == "Start now":
         run_session(ctx)
     elif answer.startswith("Snooze"):
@@ -266,8 +268,7 @@ def run_session(ctx: Ctx, force: bool = False, max_tries: int = 2) -> Dict[str, 
         msg = "A practice session is already running."
         log.info(msg)
         return {"ok": False, "error": msg}
-    # Offered after the session lock is released: the old in-lock check always
-    # saw the lock as held, so the pronunciation prompt never appeared.
+    # Offered after the session lock is released, because the offer checks that the lock is free.
     if result.get("ok") and not result.get("already_recorded"):
         offer_pronunciation(ctx)
         # The answer key opens once the practice chain is over, so it never steals focus from a slide show.
@@ -294,7 +295,7 @@ def _run_session_locked(ctx: Ctx, force: bool, max_tries: int) -> Dict[str, Any]
     for attempt in range(1, max_tries + 1):
         log.info("Session attempt %d for %s", attempt, session["date"])
         result = recorder.record(session, ctx.cfg, ctx.paths)
-        log.info("record() -> %s", json.dumps(result))
+        log.info("record() returned %s", json.dumps(result))
         if result.get("ok"):
             break
         if result.get("error") == "cancelled":
@@ -366,7 +367,7 @@ def mark_recorded(ctx: Ctx, date: dt.date, video: Optional[str], offset: Optiona
     calendar_sync_safe(ctx)  # deletes today's "missed" event so its alerts never fire
     stats = streaks(ctx.history(), date)
     best = " \u00b7 new personal best!" if stats["current"] >= stats["best"] and stats["current"] > 1 else ""
-    macos.notify(f"Day {session['day_number']} done \u2014 {_fmt_streak(stats['current'])}{best}",
+    macos.notify(f"Day {session['day_number']} done \u00b7 {_fmt_streak(stats['current'])}{best}",
                  "Saved. Uploading privately to YouTube." if yt_enabled else "Saved.", sound="Hero")
     log.info("Marked %s recorded (%s); streak %s", date, video, stats["current"])
     return session
@@ -389,7 +390,7 @@ def ask_feedback(ctx: Ctx, date: dt.date) -> None:
 
 
 def complete_manually(ctx: Ctx, video: Optional[Path], no_video: bool = False, note: str = "") -> Dict[str, Any]:
-    """For sessions recorded outside the automation (manual QuickTime, phone, etc.)."""
+    """For sessions recorded outside the automation, such as in QuickTime by hand or on a phone."""
     session, _ = ensure_today(ctx)
     date = dt.date.fromisoformat(session["date"])
     if video is not None:
@@ -484,7 +485,7 @@ def upload_pending(ctx: Ctx, interactive: bool = False) -> List[str]:
                     status="uploaded", video_id=vid, url=url, uploaded_at=now().isoformat(timespec="seconds")))
                 macos.notify("Uploaded to YouTube (private)", url,
                              subtitle=f"Day {s.get('day_number')} \u00b7 {s['date']}")
-                out.append(f"{s['date']}: uploaded privately -> {url}")
+                out.append(f"{s['date']}: uploaded privately to {url}")
     except LockBusy:
         return ["An upload is already running."]
     return out
@@ -533,7 +534,7 @@ def calendar_sync(ctx: Ctx, clear: bool = False) -> List[str]:
                     notify_once(ctx, "gcal-auth", "Google Calendar needs you", str(exc))
                     out.append(f"{iso}: {exc}")
                     break
-                except Exception as exc:  # noqa: BLE001 - offline etc.: retried on the next tick
+                except Exception as exc:  # noqa: BLE001 - such as offline: retried on the next tick
                     log.warning("Google Calendar %s for %s failed: %s", want[iso], iso, exc)
                     out.append(f"{iso}: failed, will retry ({exc})")
                     continue

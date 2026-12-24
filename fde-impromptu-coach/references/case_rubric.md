@@ -67,7 +67,7 @@ follow-up challenged a claim.
 | Reality       | `eval_plan`        | `system_design` | Say how you will know it works before it touches a real user                    |
 | Reality       | `cost`             | `system_design` | State a cost per transaction or a running cost                                  |
 | Execution     | `milestone`        | `product`       | Scope the first decision-ready milestone inside the deadline                    |
-| Execution     | `value_math`       | `product`       | Say baseline, target and value against cost, and flag gaps                      |
+| Execution     | `value_math`       | `product`       | Say baseline, target and value against cost out loud, and name the gaps         |
 | Open loop     | `open_loop`        | `storytelling`  | End on a real choice for the listener                                           |
 | Follow-ups    | `answer_first`     | `leadership`    | Start every follow-up answer with the answer                                    |
 | Follow-ups    | `concede_hold`     | `leadership`    | Concede something true and hold what matters when challenged                    |

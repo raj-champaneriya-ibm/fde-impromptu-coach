@@ -272,7 +272,7 @@ class SkillRoutingFeature(unittest.TestCase):
         line = next(l for l in proc.stdout.splitlines() if "Claude Code skills" in l)
         # Then it reports legato as not found and the command that links it
         self.assertTrue(line.startswith("[!!]"), line)
-        self.assertIn(": legato -", line)
+        self.assertIn(": legato. To fix it", line)
         self.assertIn(f"bash {LINKER.resolve()}", line)
         self.assertNotEqual(proc.returncode, 0)
 
@@ -353,7 +353,7 @@ class SkillRoutingFeature(unittest.TestCase):
         copilot_line = next(l for l in proc.stdout.splitlines() if "GitHub Copilot skills" in l)
         self.assertTrue(claude_line.startswith("[ok]"), claude_line)
         self.assertTrue(copilot_line.startswith("[!!]"), copilot_line)
-        self.assertIn(": case -", copilot_line)
+        self.assertIn(": case. To fix it", copilot_line)
         self.assertIn(f"bash {LINKER.resolve()}", copilot_line)
         self.assertNotEqual(proc.returncode, 0)
         # And link_skills.sh --remove cleans up this clone's links from both folders

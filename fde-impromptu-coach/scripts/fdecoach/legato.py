@@ -9,11 +9,11 @@ the human-written text itself; nothing is generated:
   punctuation, merging very short groups and splitting long ones at a
   conjunction or preposition near the middle;
 * links: a word that ends in a consonant sound followed by one that starts
-  with a vowel sound, inside a breath group ("turn it off" -> "tur-ni-toff");
+  with a vowel sound, inside a breath group ("turn it off" becomes "tur-ni-toff");
 * chains for the linking drill: runs of linked words, longest first.
 
 The rules are spelling-based heuristics (silent h, "one", "use", silent final
-e and so on are handled); they are coaching cues, not phonetics.
+e and so on are handled). They are coaching cues, not phonetics.
 """
 from __future__ import annotations
 
@@ -95,17 +95,17 @@ def _simple_final(word: str) -> Optional[str]:
 
 
 def flow_respelling(chain: Sequence[str]) -> str:
-    """'turn it off' -> 'tur-ni-toff'. Only when every join is a simple
+    """'turn it off' becomes 'tur-ni-toff', but only when every join is a simple
     consonant and the shortened words stay readable (five letters or fewer,
     no silent -gh-), otherwise '' and the slide shows the joined phrase alone."""
     words = [_bare(w).replace("'", "") for w in chain]
     if any(len(w) > 5 or "gh" in w or w.endswith("ed") for w in words[:-1]):
-        return ""  # -ed may sound /t/ (vexed at -> vex-tat), so no spelling-based hint
+        return ""  # -ed may sound /t/ (vexed at becomes vex-tat), so no spelling-based hint
     pieces: List[str] = []
     carry = ""
     for i, w in enumerate(words):
         if carry and w.startswith(SILENT_H):
-            w = w[1:]                                   # an hour -> a-nour
+            w = w[1:]                                   # an hour becomes a-nour
         piece = carry + w
         if i < len(words) - 1:
             move = _simple_final(chain[i])
@@ -188,7 +188,7 @@ def links(text: str) -> List[int]:
 
 
 def chains(text: str) -> List[List[int]]:
-    """Runs of linked tokens, e.g. [[4, 5, 6], [10, 11]] for 'turn it off' ..."""
+    """Runs of linked tokens, such as [[4, 5, 6], [10, 11]] for 'turn it off' ..."""
     toks = tokens(text)
     found: List[List[int]] = []
     current: List[int] = []

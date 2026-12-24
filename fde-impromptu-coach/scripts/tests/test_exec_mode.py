@@ -10,6 +10,7 @@ longer has a scenario. Run from the skill folder:
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import re
 import shutil
@@ -27,7 +28,7 @@ from fdecoach.deck import build_deck, chapters, format_line, session_seconds  # 
 
 FEATURES = Path(__file__).resolve().parent / "features"
 SENIOR = ("exec", "account_leader")
-SHAPE = "Headline → So what → What I need → Offer detail"
+SHAPE = "Headline, So what, What I need, Offer detail"
 
 
 def scenarios(feature: str):
@@ -148,7 +149,7 @@ class ExecSlotsFeature(unittest.TestCase):
         self.assertIn('dur="25000"', exec_xml)
         self.assertIn('advTm="25000"', exec_xml)
         self.assertIn("Headline window", exec_xml)
-        # And the hint reads "Headline → So what → What I need → Offer detail"
+        # And the hint reads "Headline, So what, What I need, Offer detail"
         self.assertIn(SHAPE, exec_xml)
         # And a constraint that needs more time than the window is dropped
         timed = Q._finish(dict(bank_question("EXE-07"), constraint="Finish in 45 seconds, then stop and hold the silence."),
@@ -175,7 +176,7 @@ class ExecSlotsFeature(unittest.TestCase):
         # When the headline window ends
         reply_text, reply_notes = shown[2]  # intro, question, reply, closing
         # Then a reply slide shows that line for 10 seconds with no new question
-        self.assertIn("Thanks, that’s all I needed.", reply_text)
+        self.assertIn("Thanks, that's all I needed.", reply_text)
         self.assertNotIn("OF 1", reply_text)
         self.assertNotIn(q["text"], reply_text)
         with zipfile.ZipFile(pptx) as z:
@@ -245,7 +246,7 @@ class AnswerKeyFeature(unittest.TestCase):
         self.assertTrue(risky)
         # Then its card shows the reply and a model answer to it
         card = cards(Path(s["answer_key"]["path"]))[risky[0]]
-        self.assertIn("What’s the biggest risk?", card)
+        self.assertIn("What's the biggest risk?", html.unescape(card))
         self.assertIn("Without it by Friday, go-live moves a week.", card)
 
     def test_model_answers_stay_hidden_until_today_is_recorded(self):
@@ -273,13 +274,13 @@ class AnswerKeyFeature(unittest.TestCase):
         ok, errors = A.validate([long_answer], session, DEFAULTS, [1])
         # Then that answer is rejected with the reason
         self.assertEqual(ok, {})
-        self.assertIn("must be 20-70 words to fit the headline window", errors[0])
+        self.assertIn("must be 20 to 70 words to fit the headline window", errors[0])
         # And the card shows the exec shape to fill in instead
         self.h.run("session", now="2026-10-01T06:00:00", answers="About right",
                    extra={"FAKE_CLAUDE_ANSWERS": "long"})
         ak = self.session("2026-10-01")["answer_key"]
         self.assertEqual(ak["status"], "pending")
-        self.assertIn("20-70 words", ak["last_error"])
+        self.assertIn("20 to 70 words", ak["last_error"])
         page = cards(Path(ak["path"]))
         self.assertEqual(len(page), 5)
         self.assertTrue(all("Model answer pending" in c and 'class="moves fill"' in c for c in page))

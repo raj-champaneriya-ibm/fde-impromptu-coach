@@ -43,8 +43,8 @@ def _describe(s: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def ask_flow_feedback(ctx, date: dt.date) -> None:
-    """One tap tunes tomorrow's passage: Choppy -> shorter sentences, Smooth -> longer (the tap is
-    stored on the session; legato.flow_level reads it). Then an optional list flags the passage."""
+    """One tap sets the length of tomorrow's sentences: Choppy gives shorter ones, Smooth longer ones.
+    The tap is stored on the session, where legato.flow_level reads it. An optional list then flags the passage."""
     answer = macos.dialog("How did the flow feel today?", APP_NAME, FEEDBACK, "Mostly smooth", timeout_seconds=120)
     if answer not in FEEDBACK:
         return
@@ -68,16 +68,16 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
                    streak: int) -> Dict[str, Any]:
     yt = cfg.get("youtube", {})
     title = "Legato · Day {day} · {date}".format(day=session.get("day_number", "?"), date=session["date"])
-    lines = ["Daily legato practice (smooth, connected speech) — Forward Deployed Engineer.",
+    lines = ["Daily legato practice for a Forward Deployed Engineer: smooth, connected speech.",
              f"Streak {streak} day{'s' if streak != 1 else ''} · flow level {session.get('flow_level', 1)} of 3", ""]
     if marks:
         lines += [f"{m // 60}:{m % 60:02d} {label}" for m, label in marks]
         lines.append("")
-    lines += ["Passage", session.get("paragraph", ""), "— " + practice.passage_credit(session.get("passage")), "",
+    lines += ["Passage", session.get("paragraph", ""), "From " + practice.passage_credit(session.get("passage")), "",
               "Phrase map (‿ join, / breathe)", phrase_map(session.get("paragraph", "")), ""]
     if session.get("chains"):
         lines.append("Linking drill")
-        lines += [f"- {c['phrase']}" + (f" → {c['flow']}" if c.get("flow") else "") for c in session["chains"]]
+        lines += [f"- {c['phrase']}" + (f", said as {c['flow']}" if c.get("flow") else "") for c in session["chains"]]
         lines.append("")
     lines += ["Respond", session.get("response_prompt", "")]
     question = session_closing_question(session)
@@ -97,8 +97,8 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
 SPEC = practice.Practice(
     key="legato", title="Legato", cli="legato", state_attr="legato_state", file_stem="Legato",
     gcal_prefix=GCAL_PREFIX, gcal_runtime_key="gcal_legato_events", reminder_tag="[legato]",
-    event_summary="Legato practice not recorded yet — 5 minutes of connected speech",
-    ready_body="Five minutes of smooth, connected reading keeps the streak alive.",
+    event_summary="Legato practice not recorded yet. Five minutes of connected speech.",
+    ready_body="Five minutes of smooth, connected reading keeps your streak.",
     prompt_body="Audio only, about 5 minutes: breath, linking, three reads of a real book passage, "
                 "then a 45-second response.",
     generate=generate_content, session_fields=_session_fields, build_deck=build_deck,

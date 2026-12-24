@@ -29,20 +29,20 @@ log = logging.getLogger("fdecoach")
 HEADER = "LEGATO PRACTICE"
 NAMES = ["Breath & hum", "Linking drill", "Read 1 · phrase map", "Read 2 · intone", "Read 3 · speak it", "Respond"]
 WARMUP_LINES = [
-    "Exhale everything. Breathe in low: belly out, shoulders still.",
-    "Hum “mmm” on one breath for a slow count of eight.",
-    "Open the hum into “mah”, then glide: may – mee – my – moh – moo.",
+    "Exhale everything. Breathe in low, belly out, shoulders still.",
+    'Hum "mmm" on one breath for a slow count of eight.',
+    'Open the hum into "mah", then glide: may, mee, my, moh, moo.',
     "One breath, one unbroken sound. That is legato.",
 ]
 INTRO_LINES = [
     "Underlined words run together as one word.",
-    "Breathe only at  /  — a fuller breath at  //.",
+    "Breathe only at  /  and take a fuller breath at  //.",
     "Smooth is not fast. Keep the voice moving.",
 ]
 ROUNDS = [  # (label, cue, marked, intonation)
     ("Read 1 · phrase map", "One breath per phrase.", True, True),
     ("Read 2 · intone", "Chant it on one note. No gaps.", True, False),
-    ("Read 3 · speak it", "Natural voice. Keep the thread.", False, False),
+    ("Read 3 · speak it", "Natural voice. Keep the words joined.", False, False),
 ]
 
 LEGEND = "bold = stress · ‿ = link · ↗ rise · ↘ fall · / short pause · // long pause"
@@ -116,7 +116,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
     _text(s, MARGIN, 2.75, 8.0, 0.5, [(date.strftime("%A, %d %B %Y"), {"size": 24, "color": GRAY})])
     _text(s, MARGIN, 3.55, 8.2, 1.6, [(line, {"size": 21, "color": NAVY, "newline": True}) for line in INTRO_LINES],
           line_spacing=1.3)
-    _text(s, MARGIN, 5.3, 11.5, 0.4, [("Today’s passage:  ", {"size": 15, "bold": True, "color": BLUE}),
+    _text(s, MARGIN, 5.3, 11.5, 0.4, [("Today's passage:  ", {"size": 15, "bold": True, "color": BLUE}),
                                        (credit(session), {"size": 15, "color": GRAY})])
     px, pw = 9.25, SLIDE_W - MARGIN - 9.25
     _rect(s, px, 1.45, pw, 2.2, BLUE_TINT)
@@ -126,7 +126,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
     _text(s, px, 3.1, pw, 0.35, [(f"Flow level {session.get('flow_level', 1)} of 3", {"size": 13, "color": GRAY_LIGHT})],
           align=PP_ALIGN.CENTER)
     intro = slide_durations(cfg)[0]
-    effects = _timer(s, intro, label=f"Starting in {intro} seconds — sit tall, breathe low", ticks=False)
+    effects = _timer(s, intro, label=f"Starting in {intro} seconds. Sit tall and breathe low", ticks=False)
     set_transition(s, intro * 1000)
     set_auto_animations(s, effects)
     _notes(s, "Audio recording is running. Relax the jaw and shoulders; breathe in through the nose.")
@@ -141,23 +141,23 @@ def _warmup_slide(prs, cfg: Dict[str, Any], seconds: int) -> None:
         runs.append((f"{i}   ", {"size": 26, "bold": True, "color": BLUE, "newline": True, "space_before": 14}))
         runs.append((line, {"size": 26, "color": NAVY}))
     _text(s, MARGIN, 1.4, CONTENT_W, 3.9, runs, line_spacing=1.1)
-    _text(s, MARGIN, 5.45, CONTENT_W, 0.35, [("Twice through, unhurried.", {"size": 18, "color": GRAY})])
+    _text(s, MARGIN, 5.45, CONTENT_W, 0.35, [("Do it twice, slowly.", {"size": 18, "color": GRAY})])
     effects = _timer(s, seconds, label="Breath & hum", ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
-    _notes(s, "Legato rides on steady breath. Feel the hum buzz on the lips; keep that buzz when you speak.")
+    _notes(s, "Legato needs steady breath. Feel the hum buzz on your lips, and keep that buzz when you speak.")
 
 
 def _links_slide(prs, session: Dict[str, Any], seconds: int) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _background(s)
-    _label(s, "Linking drill · from today’s passage")
+    _label(s, "Linking drill · from today's passage")
     items = session.get("chains") or []
     runs: List[Tuple[str, Dict[str, Any]]] = []
     for i, c in enumerate(items[:6]):
         runs.append((c["phrase"], {"size": 30, "color": NAVY, "underline": True, "newline": True,
                                    "space_before": 12 if i else 0}))
-        runs.append(("     →  " + c["flow"] if c.get("flow") else "     →  say it as one word",
+        runs.append(("     say  " + c["flow"] if c.get("flow") else "     say it as one word",
                      {"size": 24 if c.get("flow") else 18, "bold": bool(c.get("flow")),
                       "color": BLUE if c.get("flow") else GRAY}))
     if not runs:
@@ -168,8 +168,8 @@ def _links_slide(prs, session: Dict[str, Any], seconds: int) -> None:
     effects = _timer(s, seconds, label="Linking drill", ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
-    _notes(s, "A word ending in a consonant hands that sound to the next word when it starts with a vowel: "
-              "turn it off becomes tur-ni-toff. No glottal stop, no gap.")
+    _notes(s, "When a word ends in a consonant and the next word starts with a vowel, say the consonant at the start "
+              "of the next word. For example, turn it off becomes tur-ni-toff. No glottal stop, no gap.")
 
 
 def _round_slide(prs, session: Dict[str, Any], seconds: int, label: str, cue: str, marked: bool,
@@ -186,7 +186,7 @@ def _round_slide(prs, session: Dict[str, Any], seconds: int, label: str, cue: st
           name="Passage")
     if intonation:
         _text(s, MARGIN, BAR_Y - 0.42, 7.0, 0.3, [(LEGEND, {"size": 12, "color": GRAY_LIGHT})], name="Legend")
-    _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [("— " + credit(session), {"size": 13, "color": GRAY})],
+    _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [("From " + credit(session), {"size": 13, "color": GRAY})],
           align=PP_ALIGN.RIGHT, name="Credit")
     effects = _timer(s, seconds, label=label, ticks=False)
     set_transition(s, seconds * 1000)
@@ -210,8 +210,8 @@ def _respond_slide(prs, session: Dict[str, Any], seconds: int) -> None:
     effects = _timer(s, seconds, ticks=True, cue=(cue_at, "Wrap up"))
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
-    _notes(s, "Impromptu: lead with your point, give one reason or example, land it before the bar runs out — "
-              "with the same joined, breath-paced voice you just used on the passage.")
+    _notes(s, "Impromptu: lead with your point, give one reason or example, and finish before the bar runs out. "
+              "Use the same joined, breath-paced voice you just used on the passage.")
 
 
 def _closing_slide(prs, session: Dict[str, Any]) -> None:
@@ -249,7 +249,7 @@ def build_deck(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[str, An
     _ensure_use_timings(prs)
     _spoiler_guard(prs)
     cp = prs.core_properties
-    cp.title = f"Legato Practice — Day {session['day_number']} ({session['date']})"
+    cp.title = f"Legato Practice, Day {session['day_number']} ({session['date']})"
     cp.author = "FDE Impromptu Coach"
     stem = f"{session['date']}_Legato"
     pptx_path = out_dir / f"{stem}.pptx"
@@ -346,7 +346,7 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
     dr.text((128, 400), date.strftime("%A, %d %B %Y"), font=get(56), fill=_GRAY)
     for i, line in enumerate(INTRO_LINES):
         dr.text((128, 520 + i * 70), line, font=get(44, True), fill=_NAVY)
-    dr.text((128, 800), "Today’s passage: " + credit(session), font=get(34), fill=_GRAY)
+    dr.text((128, 800), "Today's passage: " + credit(session), font=get(34), fill=_GRAY)
     save(img, 1, "intro")
 
     img, dr = slide()
@@ -357,14 +357,14 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
     save(img, 2, "warmup")
 
     img, dr = slide()
-    dr.text((128, 80), "LINKING DRILL · FROM TODAY’S PASSAGE", font=get(34, True), fill=_BLUE)
+    dr.text((128, 80), "LINKING DRILL · FROM TODAY'S PASSAGE", font=get(34, True), fill=_BLUE)
     y = 190
     for c in (session.get("chains") or [])[:6]:
         f = get(60, True)
         dr.text((128, y), c["phrase"], font=f, fill=_NAVY)
         w = dr.textlength(c["phrase"], font=f)
         dr.line((128, y + 72, 128 + w, y + 72), fill=_BLUE, width=4)
-        dr.text((128 + w + 40, y + 6), "→  " + (c.get("flow") or "say it as one word"),
+        dr.text((128 + w + 40, y + 6), "say  " + c["flow"] if c.get("flow") else "say it as one word",
                 font=get(48 if c.get("flow") else 36, bool(c.get("flow"))), fill=_BLUE if c.get("flow") else _GRAY)
         y += 128
     dr.text((128, 980), "Each one twice: slowly with the join, then at speed.", font=get(38), fill=_GRAY)
@@ -378,7 +378,7 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
         _draw_marked(dr, get, session["paragraph"], marked, (128, 200), (1664, 730), intonation)
         if intonation:
             _draw_mixed(dr, (128, 148), LEGEND, 30, _GRAY, get)
-        line = "— " + credit(session)
+        line = "From " + credit(session)
         dr.text((_W - 128 - dr.textlength(line, font=get(30)), 950), line, font=get(30), fill=_GRAY)
         dr.rectangle((128, 1000, _W - 128, 1020), fill=_SOFT)
         save(img, idx, f"read{idx - 3}")

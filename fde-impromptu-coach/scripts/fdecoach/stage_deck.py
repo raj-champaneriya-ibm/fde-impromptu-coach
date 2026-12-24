@@ -21,7 +21,7 @@ from .deck import (BAR_Y, BLUE, BLUE_TINT, CONTENT_W, GRAY, GRAY_LIGHT, MARGIN, 
 from .stage import TAKES, credit, segment_text, short_credit
 
 HEADER = "WEEKEND STAGE"
-RESET_LINES = ("Breathe out. Shake out your hands. Find the lens again.",)
+RESET_LINES = ("Breathe out. Shake out your hands. Look at the lens again.",)
 
 
 def _st(cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -153,7 +153,7 @@ def _take_c_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: in
     _text(s, MARGIN, 1.5, CONTENT_W, 3.0, [(twist, {"size": size, "color": NAVY})], anchor=MSO_ANCHOR.MIDDLE,
           line_spacing=1.05, name="Twist")
     _take_timer(s, seconds, cfg, TAKES[2])
-    _notes(s, "The twist is the point: adapt, don't restart.")
+    _notes(s, "Adapt to the twist. Don't restart.")
 
 
 def _closing_slide(prs, session: Dict[str, Any]) -> None:

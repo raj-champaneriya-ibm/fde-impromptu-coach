@@ -28,7 +28,7 @@ from fdecoach.deck import build_deck  # noqa: E402
 from fdecoach.state import History, Runtime  # noqa: E402
 
 SENIOR = ("exec", "account_leader")
-SHAPE = "Ask → Fear or passion → Fix → After → Verdict"
+SHAPE = "Ask, Fear or passion, Fix, After, Verdict"
 TURN_ON = "ennico_mode.enabled=true"
 
 
@@ -135,7 +135,7 @@ class EnnicoSlotsFeature(unittest.TestCase):
         pptx, _ = build_deck(session, {"current": 2, "best": 2, "total": 2}, cfg, self.tmp)
         with zipfile.ZipFile(pptx) as z:
             xml = z.read("ppt/slides/slide2.xml").decode()
-        # Then the slide shows "Ennico shape: Ask → Fear or passion → Fix → After → Verdict"
+        # Then the slide shows "Ennico shape: Ask, Fear or passion, Fix, After, Verdict"
         self.assertIn("Ennico shape:", xml)
         self.assertIn(SHAPE, xml)
         self.assertIn('advTm="60000"', xml)

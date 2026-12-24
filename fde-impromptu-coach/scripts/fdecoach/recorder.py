@@ -38,7 +38,7 @@ def wait_for_video(folder: Path, since: float, timeout: int) -> Optional[Path]:
 
 
 def _manual_save(folder: Path, since: float) -> Optional[Path]:
-    macos.notify("Save your recording", "Press \u2318S in QuickTime and save into Movies \u203a FDE-Impromptu")
+    macos.notify("Save your recording", "Press \u2318S in QuickTime and save into the FDE-Impromptu folder in Movies")
     macos.open_path(folder)
     macos.dialog(
         "Automatic saving didn't work this time.\n\nIn QuickTime: press \u2318S and save the recording into the "
@@ -48,7 +48,7 @@ def _manual_save(folder: Path, since: float) -> Optional[Path]:
 
 
 def _run_show(deck: Path, show: Path, cfg: Dict[str, Any], total: float, grace: int):
-    """Start the slide show and wait for it to run its course (or Esc).
+    """Start the slide show and wait until it ends or the learner presses Esc.
     Returns (ended_early, show_start_time)."""
     app = cfg.get("presentation_app", "Microsoft PowerPoint")
     started = macos.powerpoint_start_show(deck, app)
@@ -99,7 +99,7 @@ def record(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths, total: Op
         return result
 
     if mode == "auto" and not (macos.has_camera() and macos.has_microphone()):
-        result["error"] = ("no camera/microphone on this Mac - practise with the deck and mark the day "
+        result["error"] = ("no camera or microphone on this Mac. Practise with the deck and mark the day "
                            "(fde-coach complete --no-video), or make camera-less practice the default: "
                            "fde-coach config --set recording.mode=none")
         return result
@@ -114,7 +114,7 @@ def record(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths, total: Op
         macos.osascript('tell application "QuickTime Player"\nactivate\nnew movie recording\nend tell', timeout=30)
         answer = macos.dialog(
             "Guided mode\n\n1. In the QuickTime window, click the red record button.\n"
-            "2. Then click \u201cStart slides\u201d here.", "FDE Impromptu Coach",
+            "2. Then click 'Start slides' here.", "FDE Impromptu Coach",
             ["Not now", "Start slides"], "Start slides", timeout_seconds=600)
         if answer != "Start slides":
             result["error"] = "cancelled"

@@ -1,13 +1,15 @@
 # Regression baseline
 
-`baseline.json` was recorded on commit 798feed, before any passage-rotation fix, by:
+This command records `baseline.json`:
 
     python3 scripts/tests/test_passage_rotation.py record-baseline
 
-It holds 7 days of impromptu questions (all 12 categories, bank fallback, no Claude), legato and
-pronunciation content for 3 pinned passages each, and a digest of skill evals 1 to 8. The E9 scenarios
-compare against it. Re-record only when a change to those outputs is intended, and say so in CHANGELOG.md.
+The first recording was on commit 798feed, before any passage-rotation fix. The file holds 7 days of impromptu
+questions (all 12 categories, from the bank, without Claude), legato and pronunciation content for 3 pinned passages
+each, and a digest of skill evals 1 to 8. The regression scenarios in `passage_rotation.feature` compare against it.
+Record it again only when you mean to change those outputs, and say so in `CHANGELOG.md`.
 
-Re-recorded on `feat/question-bank-voice`: the question bank grew from 144 to 240, so the bank fallback
-picks different questions for the 7 days. Only `impromptu` changed; `pinned` and the evals digest are
-byte-identical to the 798feed recording.
+Two later changes recorded the impromptu part again. The passages and the evals digest still match the first recording.
+
+- `feat/question-bank-voice` added questions to the bank, so the bank picks different questions for the 7 days.
+- `docs/unslop` replaced the curly quotes in the bank with straight ones. The questions are the same.

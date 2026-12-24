@@ -17,12 +17,12 @@
       "great": "Curious, names the questions you would ask, reframes the symptom into the root problem, defines measurable success."
     },
     "pushback": {
-      "label": "Saying no & scope control",
+      "label": "Saying no and scope control",
       "description": "Declining or reshaping requests while protecting the relationship.",
       "great": "Acknowledge the need, name the trade-off plainly, offer a real alternative, keep the door open."
     },
     "crisis": {
-      "label": "Incidents & bad news",
+      "label": "Incidents and bad news",
       "description": "Outages, failures, slips and bad news delivered under pressure.",
       "great": "Own it early; facts, impact, what is being done, when they hear next. Calm pace, no blame."
     },
@@ -32,43 +32,43 @@
       "great": "Customer evidence, a framing that serves their goals too, and one specific ask."
     },
     "prioritization": {
-      "label": "Prioritization & trade-offs",
+      "label": "Prioritization and trade-offs",
       "description": "Choosing under constraint and explaining what you will not do.",
       "great": "Explicit criteria, a decisive choice, what gets dropped and how you will tell people."
     },
     "ownership": {
-      "label": "Ownership & failure",
+      "label": "Ownership and failure",
       "description": "Behavioral stories and moments of accountability.",
       "great": "Specific story (situation, action, result, lesson), owns their part without self-flagellation, shows the change made."
     },
     "trust_ethics": {
-      "label": "Trust, security & ethics",
+      "label": "Trust, security and ethics",
       "description": "Data, safety, honesty and policy lines with customers and colleagues.",
       "great": "A clear principled line, transparent reasoning, protects the customer and the company, offers a safe path forward."
     },
     "leadership": {
-      "label": "Leadership & vision",
+      "label": "Leadership and vision",
       "description": "Leading teams, mentoring, morale and a point of view on the FDE craft.",
       "great": "A clear stance, a concrete example, and words that would make a team want to follow."
     },
     "commercial": {
-      "label": "Commercial & negotiation",
+      "label": "Commercial and negotiation",
       "description": "Value, renewals, pricing pressure and expansion conversations.",
       "great": "Anchor on measured value, trade rather than concede, end with a concrete next step."
     },
     "ambiguity": {
-      "label": "Ambiguity & judgment calls",
+      "label": "Ambiguity and judgment calls",
       "description": "Unclear requirements, broken environments and decisions with incomplete information.",
       "great": "States assumptions, makes a call, says how they will validate it and when they will revisit."
     }
   },
   "frameworks": {
-    "roleplay": "Acknowledge → Reframe → Recommend → Next step",
-    "explain": "Headline → Analogy → Why it matters to them",
-    "opinion": "Point → Reason → Example → Point",
-    "story": "Situation → Action → Result → Lesson",
-    "pitch": "Problem → Solution → Proof → Ask",
-    "ennico": "Ask → Fear or passion → Fix → After → Verdict"
+    "roleplay": "Acknowledge, Reframe, Recommend, Next step",
+    "explain": "Headline, Analogy, Why it matters to them",
+    "opinion": "Point, Reason, Example, Point",
+    "story": "Situation, Action, Result, Lesson",
+    "pitch": "Problem, Solution, Proof, Ask",
+    "ennico": "Ask, Fear or passion, Fix, After, Verdict"
   },
   "constraints": [
     {
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "text": "Use exactly three points, and say “three” up front.",
+      "text": "Use exactly three points, and say \"three\" up front.",
       "formats": [
         "opinion",
         "explain",
@@ -232,21 +232,21 @@
       "exec_mode": false
     }
   },
-  "exec_shape": "Headline → So what → What I need → Offer detail",
+  "exec_shape": "Headline, So what, What I need, Offer detail",
   "exec_replies": {
     "thanks": {
       "seconds": 10,
       "lines": {
-        "exec": "Thanks, that’s all I needed.",
-        "account_leader": "Perfect. That’s all I needed."
+        "exec": "Thanks, that's all I needed.",
+        "account_leader": "Perfect. That's all I needed."
       },
-      "instruction": "Say “great” and stop. Hold the silence.",
+      "instruction": "Say \"great\" and stop. Hold the silence.",
       "check": "Did you stop?"
     },
     "risk": {
       "seconds": 20,
       "lines": {
-        "exec": "What’s the biggest risk?",
+        "exec": "What's the biggest risk?",
         "account_leader": "What could still go wrong with the customer?"
       },
       "instruction": "One level deeper: the single biggest risk and how you will handle it. Then stop.",
@@ -288,7 +288,7 @@
       "category": "exec_comm",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "The customer’s COO asks you in the elevator: “Is this AI project actually going to save us money, or is it a science experiment?” Answer her.",
+      "text": "The customer's COO asks you in the elevator: \"Is this AI project actually going to save us money, or is it a science experiment?\" Answer her.",
       "audience": "exec",
       "listener": "COO",
       "cares": "real savings and operational risk"
@@ -308,7 +308,7 @@
       "category": "exec_comm",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "You are presenting results to the customer’s leadership. The CFO interrupts on slide two: “Skip to the part where you tell me the ROI.” You don’t have a hard ROI number yet. Respond.",
+      "text": "You are presenting results to the customer's leadership. The CFO interrupts on slide two: \"Skip to the part where you tell me the ROI.\" You don't have a hard ROI number yet. Respond.",
       "audience": "exec",
       "listener": "CFO",
       "cares": "return on the money spent"
@@ -318,7 +318,7 @@
       "category": "exec_comm",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "Your executive sponsor asks you to present to their board next week and to “make it sound further along than it is.” Respond to the sponsor.",
+      "text": "Your executive sponsor asks you to present to their board next week and to \"make it sound further along than it is.\" Respond to the sponsor.",
       "audience": "exec",
       "listener": "Executive sponsor",
       "cares": "how the board will see the project"
@@ -338,7 +338,7 @@
       "category": "exec_comm",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Halfway through the quarterly review, the customer’s CEO says: “Honestly, my people don’t use this. Why should I renew?” Respond in the room.",
+      "text": "Halfway through the quarterly review, the customer's CEO says: \"Honestly, my people don't use this. Why should I renew?\" Respond in the room.",
       "audience": "exec",
       "listener": "CEO",
       "cares": "whether renewing is worth it"
@@ -358,7 +358,7 @@
       "category": "exec_comm",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "At an all-hands with 200 of the customer’s employees, someone asks: “Is this AI going to replace our jobs?” The executive who invited you turns to you. Answer.",
+      "text": "At an all-hands with 200 of the customer's employees, someone asks: \"Is this AI going to replace our jobs?\" The executive who invited you turns to you. Answer.",
       "audience": "business",
       "listener": "200 customer employees",
       "cares": "whether their jobs are safe"
@@ -368,7 +368,7 @@
       "category": "exec_comm",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "The customer’s CEO calls you directly, bypassing your leadership, and asks for your honest opinion on whether your company’s roadmap will meet their needs. You have real doubts. Respond.",
+      "text": "The customer's CEO calls you directly, bypassing your leadership, and asks for your honest opinion on whether your company's roadmap will meet their needs. You have real doubts. Respond.",
       "audience": "exec",
       "listener": "CEO",
       "cares": "an honest read on your roadmap"
@@ -378,7 +378,7 @@
       "category": "exec_comm",
       "difficulty": 2,
       "format": "explain",
-      "text": "Your account executive has two minutes before a call with the customer’s CIO and asks: “Where are we, really?” Brief him.",
+      "text": "Your account executive has two minutes before a call with the customer's CIO and asks: \"Where are we, really?\" Brief him.",
       "audience": "account_leader",
       "listener": "Account executive",
       "cares": "what to say to the CIO in two minutes"
@@ -418,7 +418,7 @@
       "category": "tech_translation",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A procurement lead asks why the integration will take six weeks when “it’s just connecting two systems.” Explain.",
+      "text": "A procurement lead asks why the integration will take six weeks when \"it's just connecting two systems.\" Explain.",
       "audience": "business",
       "listener": "Procurement lead",
       "cares": "why it costs six weeks"
@@ -438,7 +438,7 @@
       "category": "tech_translation",
       "difficulty": 3,
       "format": "explain",
-      "text": "The head of sales asks why the model can’t “just learn from our CRM overnight.” Explain retrieval, fine-tuning and prompting in plain language.",
+      "text": "The head of sales asks why the model can't \"just learn from our CRM overnight.\" Explain retrieval, fine-tuning and prompting in plain language.",
       "audience": "business",
       "listener": "Head of sales",
       "cares": "fast results from CRM data"
@@ -448,7 +448,7 @@
       "category": "tech_translation",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "An operations director says: “Your system is 94% accurate. That means it’s wrong 6% of the time. Why would I trust it?” Respond.",
+      "text": "An operations director says: \"Your system is 94% accurate. That means it's wrong 6% of the time. Why would I trust it?\" Respond.",
       "audience": "business",
       "listener": "Operations director",
       "cares": "the cost of the errors"
@@ -478,7 +478,7 @@
       "category": "tech_translation",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "Mid-demo, the customer’s most senior engineer says loudly: “This is just a wrapper around someone else’s model. What’s actually hard here?” The room goes quiet. Answer him.",
+      "text": "Mid-demo, the customer's most senior engineer says loudly: \"This is just a wrapper around someone else's model. What's actually hard here?\" The room goes quiet. Answer him.",
       "audience": "technical_peer",
       "listener": "Senior engineer",
       "cares": "what is technically hard"
@@ -498,7 +498,7 @@
       "category": "tech_translation",
       "difficulty": 3,
       "format": "explain",
-      "text": "Your account director asks why the customer’s accuracy dropped after the model update, because the customer will ask her tomorrow. Explain it so she can repeat it.",
+      "text": "Your account director asks why the customer's accuracy dropped after the model update, because the customer will ask her tomorrow. Explain it so she can repeat it.",
       "audience": "account_leader",
       "listener": "Account director",
       "cares": "a line she can repeat to the customer"
@@ -526,7 +526,7 @@
       "category": "discovery",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A customer says: “We want a chatbot.” Walk them toward the real problem they are trying to solve, out loud, in your own words.",
+      "text": "A customer says: \"We want a chatbot.\" Walk them toward the real problem they are trying to solve, out loud, in your own words.",
       "audience": "business",
       "listener": "Customer",
       "cares": "solving the problem behind the request"
@@ -536,7 +536,7 @@
       "category": "discovery",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "The executive sponsor gives you a vague goal: “Make our analysts more productive with AI.” Turn it into something measurable, speaking to the sponsor.",
+      "text": "The executive sponsor gives you a vague goal: \"Make our analysts more productive with AI.\" Turn it into something measurable, speaking to the sponsor.",
       "audience": "exec",
       "listener": "Executive sponsor",
       "cares": "a goal she can report on"
@@ -546,7 +546,7 @@
       "category": "discovery",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "The customer’s team lead insists the problem is the model. Your early data says the real problem is messy source data owned by another department. Tell her.",
+      "text": "The customer's team lead insists the problem is the model. Your early data says the real problem is messy source data owned by another department. Tell her.",
       "audience": "business",
       "listener": "Team lead",
       "cares": "fixing her team's results"
@@ -556,7 +556,7 @@
       "category": "discovery",
       "difficulty": 3,
       "format": "opinion",
-      "text": "The customer has defined success as “users like it.” Explain why that is risky and propose better success criteria.",
+      "text": "The customer has defined success as \"users like it.\" Explain why that is risky and propose better success criteria.",
       "audience": "business",
       "listener": "Customer project lead",
       "cares": "proving the project worked"
@@ -576,7 +576,7 @@
       "category": "discovery",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Three weeks into discovery, you realize the use case the customer bought the product for won’t deliver meaningful value. Tell the executive sponsor.",
+      "text": "Three weeks into discovery, you realize the use case the customer bought the product for won't deliver meaningful value. Tell the executive sponsor.",
       "audience": "exec",
       "listener": "Executive sponsor",
       "cares": "value from what they bought"
@@ -586,7 +586,7 @@
       "category": "discovery",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Frontline users tell you privately that the workflow leadership described doesn’t match how work actually gets done. Raise it with leadership without throwing the users under the bus.",
+      "text": "Frontline users tell you privately that the workflow leadership described doesn't match how work actually gets done. Raise it with leadership without throwing the users under the bus.",
       "audience": "exec",
       "listener": "Customer leadership",
       "cares": "whether the rollout will work"
@@ -596,7 +596,7 @@
       "category": "discovery",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "The customer’s VP says: “We don’t have time for discovery. Just build what we asked for.” You believe that will fail. Respond.",
+      "text": "The customer's VP says: \"We don't have time for discovery. Just build what we asked for.\" You believe that will fail. Respond.",
       "audience": "exec",
       "listener": "VP",
       "cares": "speed"
@@ -606,7 +606,7 @@
       "category": "discovery",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "At kickoff, the customer’s CIO and CISO openly disagree about whether the project should exist at all. They ask for your view. Respond.",
+      "text": "At kickoff, the customer's CIO and CISO openly disagree about whether the project should exist at all. They ask for your view. Respond.",
       "audience": "exec",
       "listener": "CIO and CISO",
       "cares": "whether the project should exist"
@@ -644,7 +644,7 @@
       "category": "pushback",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A customer asks for “just one more small feature” two days before go-live. Respond.",
+      "text": "A customer asks for \"just one more small feature\" two days before go-live. Respond.",
       "audience": "business",
       "listener": "Customer",
       "cares": "getting the feature in"
@@ -654,7 +654,7 @@
       "category": "pushback",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A customer engineer asks you to give his team admin access to your company’s internal tools “to move faster.” Decline and offer a path.",
+      "text": "A customer engineer asks you to give his team admin access to your company's internal tools \"to move faster.\" Decline and offer a path.",
       "audience": "technical_peer",
       "listener": "Customer engineer",
       "cares": "moving faster"
@@ -674,7 +674,7 @@
       "category": "pushback",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "Your own sales team promised a customer a capability the product doesn’t have. The customer brings it up with you. Respond to the customer.",
+      "text": "Your own sales team promised a customer a capability the product doesn't have. The customer brings it up with you. Respond to the customer.",
       "audience": "business",
       "listener": "Customer",
       "cares": "the capability they were promised"
@@ -704,7 +704,7 @@
       "category": "pushback",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your manager asks you to take on a third customer deployment. You’re already at capacity and quality is slipping. Respond to your manager.",
+      "text": "Your manager asks you to take on a third customer deployment. You're already at capacity and quality is slipping. Respond to your manager.",
       "audience": "business",
       "listener": "Your manager",
       "cares": "delivery across all accounts"
@@ -714,7 +714,7 @@
       "category": "pushback",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "In front of her team, the customer’s CEO says: “Your competitor said they could do this in half the time. Why can’t you?” You know their promise is unrealistic. Respond without trashing them.",
+      "text": "In front of her team, the customer's CEO says: \"Your competitor said they could do this in half the time. Why can't you?\" You know their promise is unrealistic. Respond without trashing them.",
       "audience": "exec",
       "listener": "CEO",
       "cares": "speed and value for money"
@@ -724,7 +724,7 @@
       "category": "pushback",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "A major customer asks you to disable a safety filter because it is “blocking legitimate work.” Some of their examples are valid; some are not. Respond.",
+      "text": "A major customer asks you to disable a safety filter because it is \"blocking legitimate work.\" Some of their examples are valid; some are not. Respond.",
       "audience": "business",
       "listener": "Customer",
       "cares": "unblocking legitimate work"
@@ -734,7 +734,7 @@
       "category": "pushback",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your account director asks you to promise the customer a custom integration by quarter end to close the renewal. It can’t be done well in that time. Respond to her.",
+      "text": "Your account director asks you to promise the customer a custom integration by quarter end to close the renewal. It can't be done well in that time. Respond to her.",
       "audience": "account_leader",
       "listener": "Account director",
       "cares": "closing the renewal this quarter"
@@ -762,7 +762,7 @@
       "category": "crisis",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A bug in your deployment sent incorrect summaries to 30 users this morning. Say, out loud, your first message to the customer’s project lead.",
+      "text": "A bug in your deployment sent incorrect summaries to 30 users this morning. Say, out loud, your first message to the customer's project lead.",
       "audience": "business",
       "listener": "Project lead",
       "cares": "what happened and what to tell users"
@@ -772,7 +772,7 @@
       "category": "crisis",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "The demo you’re giving to the customer’s leadership crashes in the first minute. Say what you say next.",
+      "text": "The demo you're giving to the customer's leadership crashes in the first minute. Say what you say next.",
       "audience": "exec",
       "listener": "Customer leadership",
       "cares": "whether the product is ready"
@@ -782,7 +782,7 @@
       "category": "crisis",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "An outage has blocked the customer’s support team for three hours during their busiest week. Their director calls you, angry. Respond.",
+      "text": "An outage has blocked the customer's support team for three hours during their busiest week. Their director calls you, angry. Respond.",
       "audience": "business",
       "listener": "Support director",
       "cares": "her team working again"
@@ -812,7 +812,7 @@
       "category": "crisis",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "The AI system gave one of the customer’s end users harmful advice, and a screenshot is circulating inside the customer. Their head of communications is on the phone. Respond.",
+      "text": "The AI system gave one of the customer's end users harmful advice, and a screenshot is circulating inside the customer. Their head of communications is on the phone. Respond.",
       "audience": "exec",
       "listener": "Head of communications",
       "cares": "containing the story"
@@ -822,7 +822,7 @@
       "category": "crisis",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "You’re on-site. The customer’s VP pulls you aside: “If this outage happens again, we’re done.” Your team doesn’t know the root cause yet. Respond.",
+      "text": "You're on-site. The customer's VP pulls you aside: \"If this outage happens again, we're done.\" Your team doesn't know the root cause yet. Respond.",
       "audience": "exec",
       "listener": "VP",
       "cares": "it never happening again"
@@ -832,7 +832,7 @@
       "category": "crisis",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "A critical incident was caused by a configuration change you made. In the post-mortem with the customer’s executives, the CTO asks: “Whose fault is this?” Answer.",
+      "text": "A critical incident was caused by a configuration change you made. In the post-mortem with the customer's executives, the CTO asks: \"Whose fault is this?\" Answer.",
       "audience": "exec",
       "listener": "CTO",
       "cares": "accountability and prevention"
@@ -842,7 +842,7 @@
       "category": "crisis",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "On a live incident call with 20 people, including the customer’s CIO, your own engineering lead contradicts what you just told the customer. Respond on the call.",
+      "text": "On a live incident call with 20 people, including the customer's CIO, your own engineering lead contradicts what you just told the customer. Respond on the call.",
       "audience": "exec",
       "listener": "CIO",
       "cares": "one consistent, true picture"
@@ -852,7 +852,7 @@
       "category": "crisis",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "A production incident hit the customer an hour before your account executive’s renewal call. He calls you: “What do I tell them?” Answer him.",
+      "text": "A production incident hit the customer an hour before your account executive's renewal call. He calls you: \"What do I tell them?\" Answer him.",
       "audience": "account_leader",
       "listener": "Account executive",
       "cares": "what to tell the customer in an hour"
@@ -862,7 +862,7 @@
       "category": "influence",
       "difficulty": 1,
       "format": "opinion",
-      "text": "How do you get engineers who don’t report to you to prioritize your customer’s problem?",
+      "text": "How do you get engineers who don't report to you to prioritize your customer's problem?",
       "audience": "interviewer",
       "listener": "Interviewer"
     },
@@ -890,7 +890,7 @@
       "category": "influence",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A research team built a model improvement, but they don’t see why your customer’s edge case matters. Convince them.",
+      "text": "A research team built a model improvement, but they don't see why your customer's edge case matters. Convince them.",
       "audience": "technical_peer",
       "listener": "Research team",
       "cares": "general improvements, not one-offs"
@@ -900,7 +900,7 @@
       "category": "influence",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "Your product manager says your customer’s request is “too niche.” You believe it signals a pattern across the market. Make the case.",
+      "text": "Your product manager says your customer's request is \"too niche.\" You believe it signals a pattern across the market. Make the case.",
       "audience": "technical_peer",
       "listener": "Product manager",
       "cares": "demand across the market"
@@ -950,7 +950,7 @@
       "category": "influence",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "In a leadership meeting, a senior executive dismisses field feedback as “anecdotes.” You have strong evidence. Respond without making it personal.",
+      "text": "In a leadership meeting, a senior executive dismisses field feedback as \"anecdotes.\" You have strong evidence. Respond without making it personal.",
       "audience": "exec",
       "listener": "Senior executive",
       "cares": "evidence, not anecdotes"
@@ -960,7 +960,7 @@
       "category": "influence",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "Your research team wants to feature your customer’s deployment as a public case study. The customer hasn’t agreed and is sensitive about it. Speak to the research lead.",
+      "text": "Your research team wants to feature your customer's deployment as a public case study. The customer hasn't agreed and is sensitive about it. Speak to the research lead.",
       "audience": "technical_peer",
       "listener": "Research lead",
       "cares": "showing their work publicly"
@@ -970,7 +970,7 @@
       "category": "influence",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "You want your account executive to bring the customer’s operations leader into the next meeting, because that is where the value is. Ask him.",
+      "text": "You want your account executive to bring the customer's operations leader into the next meeting, because that is where the value is. Ask him.",
       "audience": "account_leader",
       "listener": "Account executive",
       "cares": "the deal and who signs it"
@@ -998,7 +998,7 @@
       "category": "prioritization",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "You have two days before a demo and three unfinished features. Tell your customer contact which one you’re cutting and why.",
+      "text": "You have two days before a demo and three unfinished features. Tell your customer contact which one you're cutting and why.",
       "audience": "business",
       "listener": "Customer contact",
       "cares": "the demo landing"
@@ -1047,7 +1047,7 @@
       "category": "prioritization",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your biggest customer wants a feature that would pull your only other engineer off a smaller customer’s launch. Make the call and tell both parties.",
+      "text": "Your biggest customer wants a feature that would pull your only other engineer off a smaller customer's launch. Make the call and tell both parties.",
       "audience": "business",
       "listener": "Both customers",
       "cares": "their own launch"
@@ -1067,7 +1067,7 @@
       "category": "prioritization",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "Friday, 5 p.m.: a security patch, a customer go-live and a promised executive report all need you this weekend. Tell your manager what you will and won’t do.",
+      "text": "Friday, 5 p.m.: a security patch, a customer go-live and a promised executive report all need you this weekend. Tell your manager what you will and won't do.",
       "audience": "business",
       "listener": "Your manager",
       "cares": "what will slip and who hears it"
@@ -1077,7 +1077,7 @@
       "category": "prioritization",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "The customer’s executive says: “Everything on this list is priority one.” Push her to force-rank it, in the meeting.",
+      "text": "The customer's executive says: \"Everything on this list is priority one.\" Push her to force-rank it, in the meeting.",
       "audience": "exec",
       "listener": "Customer executive",
       "cares": "everything getting done"
@@ -1142,7 +1142,7 @@
       "category": "ownership",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "You shipped a feature customers aren’t using. Your manager asks what happened. Answer honestly.",
+      "text": "You shipped a feature customers aren't using. Your manager asks what happened. Answer honestly.",
       "audience": "business",
       "listener": "Your manager",
       "cares": "what happened and what you learned"
@@ -1171,7 +1171,7 @@
       "category": "ownership",
       "difficulty": 4,
       "format": "story",
-      "text": "Tell me about the hardest professional conversation you’ve had. What would you do differently?",
+      "text": "Tell me about the hardest professional conversation you've had. What would you do differently?",
       "audience": "interviewer",
       "listener": "Interviewer"
     },
@@ -1180,7 +1180,7 @@
       "category": "ownership",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "A junior engineer’s error hurt a customer, but you approved the change. With the junior engineer in the room, the customer’s executive asks who is accountable. Answer.",
+      "text": "A junior engineer's error hurt a customer, but you approved the change. With the junior engineer in the room, the customer's executive asks who is accountable. Answer.",
       "audience": "exec",
       "listener": "Customer executive",
       "cares": "who is accountable"
@@ -1200,7 +1200,7 @@
       "category": "ownership",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "You told the customer a feature would ship this month without checking with your account executive, and it won’t. Tell him before the customer does.",
+      "text": "You told the customer a feature would ship this month without checking with your account executive, and it won't. Tell him before the customer does.",
       "audience": "account_leader",
       "listener": "Account executive",
       "cares": "not being surprised in front of the customer"
@@ -1219,7 +1219,7 @@
       "category": "trust_ethics",
       "difficulty": 1,
       "format": "opinion",
-      "text": "When is it acceptable to tell a customer “I don’t know”?",
+      "text": "When is it acceptable to tell a customer \"I don't know\"?",
       "audience": "interviewer",
       "listener": "Interviewer"
     },
@@ -1228,7 +1228,7 @@
       "category": "trust_ethics",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A customer asks you to copy their production customer data into a quick test environment “just for today.” Respond.",
+      "text": "A customer asks you to copy their production customer data into a quick test environment \"just for today.\" Respond.",
       "audience": "business",
       "listener": "Customer",
       "cares": "testing quickly"
@@ -1238,7 +1238,7 @@
       "category": "trust_ethics",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "The customer asks whether your AI system is “unbiased.” Give an honest answer.",
+      "text": "The customer asks whether your AI system is \"unbiased.\" Give an honest answer.",
       "audience": "business",
       "listener": "Customer",
       "cares": "fair outcomes"
@@ -1268,7 +1268,7 @@
       "category": "trust_ethics",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "A customer engineer pastes production credentials into a chat with you “to save time.” Respond, and fix it.",
+      "text": "A customer engineer pastes production credentials into a chat with you \"to save time.\" Respond, and fix it.",
       "audience": "technical_peer",
       "listener": "Customer engineer",
       "cares": "saving time"
@@ -1278,7 +1278,7 @@
       "category": "trust_ethics",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your sales lead asks you to downplay a known product limitation in a customer’s security questionnaire. Respond to the sales lead.",
+      "text": "Your sales lead asks you to downplay a known product limitation in a customer's security questionnaire. Respond to the sales lead.",
       "audience": "account_leader",
       "listener": "Sales lead",
       "cares": "winning the deal"
@@ -1288,7 +1288,7 @@
       "category": "trust_ethics",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "A customer wants to use the system where a wrong answer could harm someone’s health, and is pushing to launch next week. Respond.",
+      "text": "A customer wants to use the system where a wrong answer could harm someone's health, and is pushing to launch next week. Respond.",
       "audience": "business",
       "listener": "Customer",
       "cares": "launching next week"
@@ -1298,7 +1298,7 @@
       "category": "trust_ethics",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "A customer executive offers a much bigger contract if you help them use the system in a way that likely violates your company’s usage policy. Respond.",
+      "text": "A customer executive offers a much bigger contract if you help them use the system in a way that likely violates your company's usage policy. Respond.",
       "audience": "exec",
       "listener": "Customer executive",
       "cares": "using the system their way"
@@ -1318,7 +1318,7 @@
       "category": "trust_ethics",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "Your account executive wants to show another customer’s results in a pitch, with the name removed but the details easy to recognise. Respond to him.",
+      "text": "Your account executive wants to show another customer's results in a pitch, with the name removed but the details easy to recognise. Respond to him.",
       "audience": "account_leader",
       "listener": "Account executive",
       "cares": "a pitch that wins"
@@ -1337,7 +1337,7 @@
       "category": "leadership",
       "difficulty": 1,
       "format": "story",
-      "text": "Describe the best leader you’ve worked with and what you learned from them.",
+      "text": "Describe the best leader you've worked with and what you learned from them.",
       "audience": "interviewer",
       "listener": "Interviewer"
     },
@@ -1383,7 +1383,7 @@
       "category": "leadership",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "A high-performing teammate is burning out but insists they’re fine. Talk to them.",
+      "text": "A high-performing teammate is burning out but insists they're fine. Talk to them.",
       "audience": "business",
       "listener": "Teammate",
       "cares": "being seen as fine"
@@ -1450,7 +1450,7 @@
       "category": "commercial",
       "difficulty": 1,
       "format": "opinion",
-      "text": "What is an engineer’s role in closing or expanding a deal?",
+      "text": "What is an engineer's role in closing or expanding a deal?",
       "audience": "interviewer",
       "listener": "Interviewer"
     },
@@ -1459,7 +1459,7 @@
       "category": "commercial",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "A customer asks for a discount because the pilot “took longer than expected.” Respond.",
+      "text": "A customer asks for a discount because the pilot \"took longer than expected.\" Respond.",
       "audience": "business",
       "listener": "Customer",
       "cares": "paying less"
@@ -1469,7 +1469,7 @@
       "category": "commercial",
       "difficulty": 2,
       "format": "pitch",
-      "text": "Your pilot saved one team 10 hours a week. Turn that into an expansion pitch for the customer’s operations leader.",
+      "text": "Your pilot saved one team 10 hours a week. Turn that into an expansion pitch for the customer's operations leader.",
       "audience": "exec",
       "listener": "Operations leader",
       "cares": "hours saved across her teams"
@@ -1479,7 +1479,7 @@
       "category": "commercial",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "The customer’s procurement lead says: “We like the product, but your competitor is 30% cheaper.” Respond.",
+      "text": "The customer's procurement lead says: \"We like the product, but your competitor is 30% cheaper.\" Respond.",
       "audience": "business",
       "listener": "Procurement lead",
       "cares": "price"
@@ -1519,7 +1519,7 @@
       "category": "commercial",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "A customer wants payment to depend on a metric you can’t fully control. Respond.",
+      "text": "A customer wants payment to depend on a metric you can't fully control. Respond.",
       "audience": "business",
       "listener": "Customer",
       "cares": "paying only for results"
@@ -1529,7 +1529,7 @@
       "category": "commercial",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "The customer’s CFO says: “Give me one number that proves this was worth it, or we cancel.” Respond.",
+      "text": "The customer's CFO says: \"Give me one number that proves this was worth it, or we cancel.\" Respond.",
       "audience": "exec",
       "listener": "CFO",
       "cares": "one number that proves value"
@@ -1539,10 +1539,10 @@
       "category": "commercial",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "In a negotiation, the customer’s executive says: “You need our logo more than we need your product.” Respond.",
+      "text": "In a negotiation, the customer's executive says: \"You need our logo more than we need your product.\" Respond.",
       "audience": "exec",
       "listener": "Customer executive",
-      "cares": "leverage in the deal"
+      "cares": "a stronger position in the deal"
     },
     {
       "id": "COM-12",
@@ -1577,7 +1577,7 @@
       "category": "ambiguity",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "You arrive on-site and the access, data and hardware you were promised aren’t ready. Tell your manager your plan for the week.",
+      "text": "You arrive on-site and the access, data and hardware you were promised aren't ready. Tell your manager your plan for the week.",
       "audience": "business",
       "listener": "Your manager",
       "cares": "the week not being wasted"
@@ -1587,7 +1587,7 @@
       "category": "ambiguity",
       "difficulty": 2,
       "format": "opinion",
-      "text": "The customer can’t agree on what success means. What do you do tomorrow morning?",
+      "text": "The customer can't agree on what success means. What do you do tomorrow morning?",
       "audience": "interviewer",
       "listener": "Interviewer"
     },
@@ -1596,7 +1596,7 @@
       "category": "ambiguity",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "The customer’s project lead and your own account executive give you conflicting instructions. Decide what you’ll do and tell both.",
+      "text": "The customer's project lead and your own account executive give you conflicting instructions. Decide what you'll do and tell both.",
       "audience": "account_leader",
       "listener": "Account executive and project lead",
       "cares": "one clear plan they can both live with"
@@ -1615,7 +1615,7 @@
       "category": "ambiguity",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "The customer’s data is far worse than expected and nobody owns cleaning it. Propose a path in the steering meeting.",
+      "text": "The customer's data is far worse than expected and nobody owns cleaning it. Propose a path in the steering meeting.",
       "audience": "exec",
       "listener": "Steering committee",
       "cares": "a path that keeps the project moving"
@@ -1665,7 +1665,7 @@
       "category": "ambiguity",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "Your account director, the customer’s sponsor and your engineering lead each define “done” differently, and the invoice depends on it. On a call with your account director, say what you will do.",
+      "text": "Your account director, the customer's sponsor and your engineering lead each define \"done\" differently, and the invoice depends on it. On a call with your account director, say what you will do.",
       "audience": "account_leader",
       "listener": "Account director",
       "cares": "getting the invoice paid"
@@ -1675,7 +1675,7 @@
       "category": "exec_comm",
       "difficulty": 1,
       "format": "explain",
-      "text": "A water utility’s chief executive has read your status report twice and still can’t find the news in it. Give him the same update again, headline first.",
+      "text": "A water utility's chief executive has read your status report twice and still can't find the news in it. Give him the same update again, headline first.",
       "audience": "exec",
       "listener": "Utility chief executive",
       "cares": "the one thing that changed this week"
@@ -1685,7 +1685,7 @@
       "category": "exec_comm",
       "difficulty": 2,
       "format": "opinion",
-      "text": "“Should the AI write our headlines or only check them?” The editor-in-chief of a regional paper says her section editors are split down the middle. Give her your answer.",
+      "text": "\"Should the AI write our headlines or only check them?\" The editor-in-chief of a regional paper says her section editors are split down the middle. Give her your answer.",
       "audience": "exec",
       "listener": "Editor-in-chief",
       "cares": "speed without a correction on the front page"
@@ -1695,7 +1695,7 @@
       "category": "exec_comm",
       "difficulty": 2,
       "format": "explain",
-      "text": "22 slides, four of them titled “Architecture (cont.)”: that is what a senior engineer on your team plans to show a hospital board on Friday. Explain to him which slide survives, and why.",
+      "text": "22 slides, four of them titled \"Architecture (cont.)\": that is what a senior engineer on your team plans to show a hospital board on Friday. Explain to him which slide survives, and why.",
       "audience": "technical_peer",
       "listener": "Your senior engineer",
       "cares": "not being picked apart by the board"
@@ -1715,7 +1715,7 @@
       "category": "exec_comm",
       "difficulty": 3,
       "format": "explain",
-      "text": "Your regional sales VP forwards a 46-message thread from a freight forwarder with one word: “Summary?” Buried in message 31 is a clause that could sink the contract. Give him the summary.",
+      "text": "Your regional sales VP forwards a 46-message thread from a freight forwarder with one word: \"Summary?\" Buried in message 31 is a clause that could sink the contract. Give him the summary.",
       "audience": "account_leader",
       "listener": "Regional sales VP",
       "cares": "whether the freight contract is in danger"
@@ -1725,7 +1725,7 @@
       "category": "exec_comm",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "The CIO of a hospital group asks you straight out whether its radiology team should buy a rival’s product instead of yours. For radiology, it may well be the better fit. Answer her.",
+      "text": "The CIO of a hospital group asks you straight out whether its radiology team should buy a rival's product instead of yours. For radiology, it may well be the better fit. Answer her.",
       "audience": "exec",
       "listener": "Hospital group CIO",
       "cares": "the right tool, not loyalty to a vendor"
@@ -1735,7 +1735,7 @@
       "category": "exec_comm",
       "difficulty": 4,
       "format": "pitch",
-      "text": "A trustee has told a university’s chancellor that your student-advice assistant is “a solution looking for a problem”. She faces him at Thursday’s board and asks you for her reply. Give it to her.",
+      "text": "A trustee has told a university's chancellor that your student-advice assistant is \"a solution looking for a problem\". She faces him at Thursday's board and asks you for her reply. Give it to her.",
       "audience": "exec",
       "listener": "University chancellor",
       "cares": "a reply that holds up at the board"
@@ -1745,7 +1745,7 @@
       "category": "exec_comm",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "In a mining company’s executive meeting, the CFO and the head of safety start arguing about your project in front of you. The chief executive turns to you and says, “Well?” Answer him.",
+      "text": "In a mining company's executive meeting, the CFO and the head of safety start arguing about your project in front of you. The chief executive turns to you and says, \"Well?\" Answer him.",
       "audience": "exec",
       "listener": "Mining company CEO",
       "cares": "a way forward both of them can accept"
@@ -1755,7 +1755,7 @@
       "category": "tech_translation",
       "difficulty": 1,
       "format": "explain",
-      "text": "A dairy cooperative’s herd manager asks, fairly, whether the “knowledge base” everyone keeps mentioning is just the binder by the milking shed. Explain it to him, starting from the binder.",
+      "text": "A dairy cooperative's herd manager asks, fairly, whether the \"knowledge base\" everyone keeps mentioning is just the binder by the milking shed. Explain it to him, starting from the binder.",
       "audience": "business",
       "listener": "Herd manager",
       "cares": "whether it beats the binder at 5 a.m."
@@ -1765,7 +1765,7 @@
       "category": "tech_translation",
       "difficulty": 2,
       "format": "explain",
-      "text": "A hotel’s head of housekeeping notices the assistant chats easily with guests in four languages, yet keeps getting the hotel’s own room codes wrong. Explain why to her.",
+      "text": "A hotel's head of housekeeping notices the assistant chats easily with guests in four languages, yet keeps getting the hotel's own room codes wrong. Explain why to her.",
       "audience": "business",
       "listener": "Head of housekeeping",
       "cares": "guests sent to the right room"
@@ -1775,7 +1775,7 @@
       "category": "tech_translation",
       "difficulty": 2,
       "format": "opinion",
-      "text": "“It’s clever enough, so let it query the bookings database directly.” An airline’s data engineer means it. Do you agree? Give him your view and your reason.",
+      "text": "\"It's clever enough, so let it query the bookings database directly.\" An airline's data engineer means it. Do you agree? Give him your view and your reason.",
       "audience": "technical_peer",
       "listener": "Airline data engineer",
       "cares": "fewer moving parts in his pipeline"
@@ -1785,7 +1785,7 @@
       "category": "tech_translation",
       "difficulty": 3,
       "format": "explain",
-      "text": "At a container port, the harbour master hears your berth-planning model is “probabilistic” and asks if that is a polite word for guessing. Explain it so he can repeat it to the shipping lines.",
+      "text": "At a container port, the harbour master hears your berth-planning model is \"probabilistic\" and asks if that is a polite word for guessing. Explain it so he can repeat it to the shipping lines.",
       "audience": "exec",
       "listener": "Harbour master",
       "cares": "a berth plan the shipping lines will trust"
@@ -1795,7 +1795,7 @@
       "category": "tech_translation",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "“It read a 300-page lease in four seconds, so it must have skimmed.” A senior paralegal at a law firm is sure of it. Tell her what really happened and what she must still check herself.",
+      "text": "\"It read a 300-page lease in four seconds, so it must have skimmed.\" A senior paralegal at a law firm is sure of it. Tell her what really happened and what she must still check herself.",
       "audience": "business",
       "listener": "Senior paralegal",
       "cares": "not missing a clause that costs a client"
@@ -1805,27 +1805,27 @@
       "category": "tech_translation",
       "difficulty": 4,
       "format": "pitch",
-      "text": "Your partner manager wants to tell a telecoms reseller that the assistant “never forgets a conversation”. It forgets on purpose, for privacy. Pitch him a way to sell the forgetting instead.",
+      "text": "Your partner manager wants to tell a telecoms reseller that the assistant \"never forgets a conversation\". It forgets on purpose, for privacy. Pitch him a way to sell the forgetting instead.",
       "audience": "account_leader",
       "listener": "Partner manager",
-      "cares": "a promise the reseller won’t regret"
+      "cares": "a promise the reseller won't regret"
     },
     {
       "id": "TEC-19",
       "category": "tech_translation",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "The chief medical officer of a clinic network asks why you need ten hours of her nurses’ time for testing when the vendor “already tested the model”. Answer her.",
+      "text": "The chief medical officer of a clinic network asks why you need ten hours of her nurses' time for testing when the vendor \"already tested the model\". Answer her.",
       "audience": "exec",
       "listener": "Chief medical officer",
-      "cares": "her nurses’ time and her patients’ safety"
+      "cares": "her nurses' time and her patients' safety"
     },
     {
       "id": "TEC-20",
       "category": "tech_translation",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "In front of her whole team, a stock exchange’s security engineer hands you the marker and asks you to explain how a prompt injection could get past your guardrails, and why you still sleep at night.",
+      "text": "In front of her whole team, a stock exchange's security engineer hands you the marker and asks you to explain how a prompt injection could get past your guardrails, and why you still sleep at night.",
       "audience": "technical_peer",
       "listener": "Security engineer",
       "cares": "an honest threat model, not a sales pitch"
@@ -1876,7 +1876,7 @@
       "category": "discovery",
       "difficulty": 3,
       "format": "explain",
-      "text": "An airline’s baggage manager blames lost bags on the scanners; the handlers blame tight transfer times at the hub. Explain to her the one-week test that would show who is right.",
+      "text": "An airline's baggage manager blames lost bags on the scanners; the handlers blame tight transfer times at the hub. Explain to her the one-week test that would show who is right.",
       "audience": "business",
       "listener": "Baggage manager",
       "cares": "fewer lost bags before the holidays"
@@ -1896,7 +1896,7 @@
       "category": "discovery",
       "difficulty": 4,
       "format": "opinion",
-      "text": "Twelve interviews at a national parks service, and your product manager says that’s plenty. You notice all twelve were with office staff and none with rangers. Is it enough? Argue your position to him.",
+      "text": "Twelve interviews at a national parks service, and your product manager says that's plenty. You notice all twelve were with office staff and none with rangers. Is it enough? Argue your position to him.",
       "audience": "technical_peer",
       "listener": "Your product manager",
       "cares": "starting the build without more delay"
@@ -1906,7 +1906,7 @@
       "category": "discovery",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "At a supermarket group’s quarterly review, its CIO mentions in passing that she has hired an in-house AI team. Your account director wants to pretend nobody heard. Tell her what you would ask the CIO, and why.",
+      "text": "At a supermarket group's quarterly review, its CIO mentions in passing that she has hired an in-house AI team. Your account director wants to pretend nobody heard. Tell her what you would ask the CIO, and why.",
       "audience": "account_leader",
       "listener": "Account director",
       "cares": "not unsettling a happy customer"
@@ -1937,7 +1937,7 @@
       "category": "pushback",
       "difficulty": 1,
       "format": "roleplay",
-      "text": "A school bursar asks whether the new assistant can also do the timetable, parents’ evening bookings and a leaving card for the head of maths. Say yes to one, no to two, and keep her smiling.",
+      "text": "A school bursar asks whether the new assistant can also do the timetable, parents' evening bookings and a leaving card for the head of maths. Say yes to one, no to two, and keep her smiling.",
       "audience": "business",
       "listener": "School bursar",
       "cares": "less paperwork before the end of term"
@@ -1947,7 +1947,7 @@
       "category": "pushback",
       "difficulty": 2,
       "format": "opinion",
-      "text": "A garden-centre chain wants a plant-care assistant by Friday. Is “yes, and here is what it will cost” always a better answer than a plain “no”? Take a side and defend it.",
+      "text": "A garden-centre chain wants a plant-care assistant by Friday. Is \"yes, and here is what it will cost\" always a better answer than a plain \"no\"? Take a side and defend it.",
       "audience": "interviewer",
       "listener": "Interviewer",
       "cares": "how you refuse and keep the relationship"
@@ -1957,7 +1957,7 @@
       "category": "pushback",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "“Oopsie! Our database is having a little nap.” A pensions provider’s lead developer wants every error message to sound that cheerful. Respond to him.",
+      "text": "\"Oopsie! Our database is having a little nap.\" A pensions provider's lead developer wants every error message to sound that cheerful. Respond to him.",
       "audience": "technical_peer",
       "listener": "Lead developer",
       "cares": "an app that feels friendly, not stiff"
@@ -1967,7 +1967,7 @@
       "category": "pushback",
       "difficulty": 3,
       "format": "explain",
-      "text": "A football club’s marketing lead wants the ticketing assistant to also write match reports and answer transfer rumours. The chairman already announced all three on the club podcast. Explain why it does one job first.",
+      "text": "A football club's marketing lead wants the ticketing assistant to also write match reports and answer transfer rumours. The chairman already announced all three on the club podcast. Explain why it does one job first.",
       "audience": "business",
       "listener": "Club marketing lead",
       "cares": "not embarrassing the chairman in public"
@@ -1987,7 +1987,7 @@
       "category": "pushback",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "The manager of a regional radio station wants your assistant answering listeners’ calls live on air during tomorrow’s storm coverage. Push back without killing his ambition.",
+      "text": "The manager of a regional radio station wants your assistant answering listeners' calls live on air during tomorrow's storm coverage. Push back without killing his ambition.",
       "audience": "exec",
       "listener": "Radio station manager",
       "cares": "being first with help for listeners"
@@ -1997,7 +1997,7 @@
       "category": "pushback",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your account manager has agreed that a hotel chain’s IT team can approve every prompt change, which would freeze your fixes for two weeks at a time. He signs on Friday. Push back to him.",
+      "text": "Your account manager has agreed that a hotel chain's IT team can approve every prompt change, which would freeze your fixes for two weeks at a time. He signs on Friday. Push back to him.",
       "audience": "account_leader",
       "listener": "Account manager",
       "cares": "closing the deal without a trap in it"
@@ -2028,7 +2028,7 @@
       "category": "crisis",
       "difficulty": 1,
       "format": "explain",
-      "text": "Explain to a new project coordinator at a construction firm what an incident “severity level” is, and why it decides who gets woken up at 3 a.m.",
+      "text": "Explain to a new project coordinator at a construction firm what an incident \"severity level\" is, and why it decides who gets woken up at 3 a.m.",
       "audience": "business",
       "listener": "Project coordinator",
       "cares": "knowing when to call, and whom"
@@ -2038,7 +2038,7 @@
       "category": "crisis",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "Since breakfast, a seaside hotel’s booking assistant has signed off every guest email “Warm regards, Template 4B”. The front-desk manager has noticed, and so have the guests. Respond to her.",
+      "text": "Since breakfast, a seaside hotel's booking assistant has signed off every guest email \"Warm regards, Template 4B\". The front-desk manager has noticed, and so have the guests. Respond to her.",
       "audience": "business",
       "listener": "Front-desk manager",
       "cares": "guests not laughing at the hotel"
@@ -2048,17 +2048,17 @@
       "category": "crisis",
       "difficulty": 2,
       "format": "pitch",
-      "text": "A water utility’s IT lead says her team is far too busy for a practice outage drill before the winter peak. Pitch her on running one anyway.",
+      "text": "A water utility's IT lead says her team is far too busy for a practice outage drill before the winter peak. Pitch her on running one anyway.",
       "audience": "technical_peer",
       "listener": "Utility IT lead",
-      "cares": "her team’s time in a busy quarter"
+      "cares": "her team's time in a busy quarter"
     },
     {
       "id": "CRI-16",
       "category": "crisis",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "The day before a ferry operator’s timetable change, the only engineer on your team who knows its integration resigns, effective immediately. Its project manager has already heard. Respond to her.",
+      "text": "The day before a ferry operator's timetable change, the only engineer on your team who knows its integration resigns, effective immediately. Its project manager has already heard. Respond to her.",
       "audience": "business",
       "listener": "Ferry project manager",
       "cares": "the timetable change going ahead safely"
@@ -2068,7 +2068,7 @@
       "category": "crisis",
       "difficulty": 3,
       "format": "opinion",
-      "text": "Forty minutes into an outage at a mobile network’s billing service, your two best engineers ask for ten more minutes to find the bug. A rollback would end it now. Decide, and tell them.",
+      "text": "Forty minutes into an outage at a mobile network's billing service, your two best engineers ask for ten more minutes to find the bug. A rollback would end it now. Decide, and tell them.",
       "audience": "technical_peer",
       "listener": "Your two engineers",
       "cares": "finding a bug they are close to"
@@ -2078,7 +2078,7 @@
       "category": "crisis",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "At 5 a.m., an airline’s COO calls: your crew-scheduling assistant rostered a first officer on a mandatory rest day, and the first flight can’t leave. Respond.",
+      "text": "At 5 a.m., an airline's COO calls: your crew-scheduling assistant rostered a first officer on a mandatory rest day, and the first flight can't leave. Respond.",
       "audience": "exec",
       "listener": "Airline COO",
       "cares": "the first flight out and the regulator"
@@ -2088,17 +2088,17 @@
       "category": "crisis",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Twenty minutes into a payments outage at an online grocer, your account director joins the engineers’ call and asks for an ETA every few minutes. Tell her how she will get what she needs.",
+      "text": "Twenty minutes into a payments outage at an online grocer, your account director joins the engineers' call and asks for an ETA every few minutes. Tell her how she will get what she needs.",
       "audience": "account_leader",
       "listener": "Account director",
-      "cares": "something solid to tell the grocer’s chief executive"
+      "cares": "something solid to tell the grocer's chief executive"
     },
     {
       "id": "CRI-20",
       "category": "crisis",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "An hour after a forklift collision at a bottling plant, a shift supervisor tells the plant director your scheduling assistant caused it by pushing pick rates up. Nobody knows yet whether that’s true. Answer the director.",
+      "text": "An hour after a forklift collision at a bottling plant, a shift supervisor tells the plant director your scheduling assistant caused it by pushing pick rates up. Nobody knows yet whether that's true. Answer the director.",
       "audience": "exec",
       "listener": "Plant director",
       "cares": "his people safe and the facts established"
@@ -2139,7 +2139,7 @@
       "category": "influence",
       "difficulty": 2,
       "format": "explain",
-      "text": "Your sales director wants to email a shipping line’s CEO because its IT director keeps stalling. Explain to her why going around him will backfire, and what you’ll do instead.",
+      "text": "Your sales director wants to email a shipping line's CEO because its IT director keeps stalling. Explain to her why going around him will backfire, and what you'll do instead.",
       "audience": "account_leader",
       "listener": "Sales director",
       "cares": "unsticking the deal this quarter"
@@ -2152,14 +2152,14 @@
       "text": "A data scientist at an energy retailer keeps rerunning your evaluation with her own metric and posting worse numbers to the project channel. Pitch her on owning the evaluation with you.",
       "audience": "technical_peer",
       "listener": "Customer data scientist",
-      "cares": "being right about the model’s quality"
+      "cares": "being right about the model's quality"
     },
     {
       "id": "INF-17",
       "category": "influence",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "A construction firm’s managing director likes your project but won’t sponsor it, because “IT projects are the CIO’s problem”. Persuade him it is his.",
+      "text": "A construction firm's managing director likes your project but won't sponsor it, because \"IT projects are the CIO's problem\". Persuade him it is his.",
       "audience": "exec",
       "listener": "Managing director",
       "cares": "not owning a project that might fail"
@@ -2169,7 +2169,7 @@
       "category": "influence",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "On a gas network’s project, the customer engineer who built most of the integration refuses to present it at Thursday’s steering meeting. You think her leadership needs to hear it from her. Persuade her.",
+      "text": "On a gas network's project, the customer engineer who built most of the integration refuses to present it at Thursday's steering meeting. You think her leadership needs to hear it from her. Persuade her.",
       "audience": "technical_peer",
       "listener": "Customer engineer",
       "cares": "staying out of the spotlight"
@@ -2179,7 +2179,7 @@
       "category": "influence",
       "difficulty": 4,
       "format": "pitch",
-      "text": "An airport operator’s chief executive wants IT to choose the next use case. Pitch her on letting the baggage and security teams choose it instead.",
+      "text": "An airport operator's chief executive wants IT to choose the next use case. Pitch her on letting the baggage and security teams choose it instead.",
       "audience": "exec",
       "listener": "Airport chief executive",
       "cares": "a second project that clearly pays off"
@@ -2189,7 +2189,7 @@
       "category": "influence",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "Your bid to a city’s library service scored second because the panel misread one criterion. You have a few minutes with the panel chair before the final vote. Change her mind without sounding like a sore loser.",
+      "text": "Your bid to a city's library service scored second because the panel misread one criterion. You have a few minutes with the panel chair before the final vote. Change her mind without sounding like a sore loser.",
       "audience": "business",
       "listener": "Panel chair",
       "cares": "a fair process nobody can challenge"
@@ -2242,7 +2242,7 @@
       "category": "prioritization",
       "difficulty": 2,
       "format": "pitch",
-      "text": "Every Monday you spend a full day on a 30-page report for a bank’s steering group, and you suspect nobody reads past page two. Propose to the sponsor what to drop.",
+      "text": "Every Monday you spend a full day on a 30-page report for a bank's steering group, and you suspect nobody reads past page two. Propose to the sponsor what to drop.",
       "audience": "exec",
       "listener": "Programme sponsor",
       "cares": "staying informed without the paperwork"
@@ -2252,7 +2252,7 @@
       "category": "prioritization",
       "difficulty": 2,
       "format": "explain",
-      "text": "Explain why every plan you write for a customer comes with a “not now” list, and how you decide what goes on it.",
+      "text": "Explain why every plan you write for a customer comes with a \"not now\" list, and how you decide what goes on it.",
       "audience": "interviewer",
       "listener": "Interviewer",
       "cares": "whether you can say no on paper"
@@ -2272,7 +2272,7 @@
       "category": "prioritization",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "A water utility’s steering committee has spent its whole meeting on the chat widget’s colour and none on how long customer data is kept. The meeting is nearly over. Steer them back.",
+      "text": "A water utility's steering committee has spent its whole meeting on the chat widget's colour and none on how long customer data is kept. The meeting is nearly over. Steer them back.",
       "audience": "exec",
       "listener": "Steering committee",
       "cares": "a decision they can sign off today"
@@ -2282,17 +2282,17 @@
       "category": "prioritization",
       "difficulty": 4,
       "format": "pitch",
-      "text": "A reseller that serves estate agents wants its own branding on the assistant, and its CEO has twice asked for the logo to be “more purple”. Your partner manager wants that before your security fixes. Pitch him the order you’d work in.",
+      "text": "A reseller that serves estate agents wants its own branding on the assistant, and its CEO has twice asked for the logo to be \"more purple\". Your partner manager wants that before your security fixes. Pitch him the order you'd work in.",
       "audience": "account_leader",
       "listener": "Partner manager",
-      "cares": "keeping the reseller’s boss happy this month"
+      "cares": "keeping the reseller's boss happy this month"
     },
     {
       "id": "PRI-19",
       "category": "prioritization",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "A hotel chain’s COO wants your 40 open issues ranked by how loudly each general manager complains. Propose a better way to rank them, and tell him why.",
+      "text": "A hotel chain's COO wants your 40 open issues ranked by how loudly each general manager complains. Propose a better way to rank them, and tell him why.",
       "audience": "exec",
       "listener": "Hotel chain COO",
       "cares": "fewer angry calls from his managers"
@@ -2302,7 +2302,7 @@
       "category": "prioritization",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "At a university’s finance committee, the vice-chancellor asks you to name one project to cancel to fund the AI programme. Two of those projects’ owners are at the table. Answer her.",
+      "text": "At a university's finance committee, the vice-chancellor asks you to name one project to cancel to fund the AI programme. Two of those projects' owners are at the table. Answer her.",
       "audience": "exec",
       "listener": "Vice-chancellor",
       "cares": "funding the programme without a public fight"
@@ -2316,14 +2316,14 @@
       "audience": "business",
       "listener": "Finance operations manager",
       "cares": "a month-end close without overtime",
-      "coach_note": "Ask how the last month-end went, tie the wait to a cleaner close, offer something she gets this week, and land one sentence that makes waiting the smart move."
+      "coach_note": "Ask how the last month-end went, tie the wait to a cleaner close, offer something she gets this week, and end on one sentence that makes waiting the better choice."
     },
     {
       "id": "OWN-13",
       "category": "ownership",
       "difficulty": 1,
       "format": "explain",
-      "text": "A port’s customs integration is failing, and the fix belongs to another team at your company. Explain what owning the problem means for you today.",
+      "text": "A port's customs integration is failing, and the fix belongs to another team at your company. Explain what owning the problem means for you today.",
       "audience": "interviewer",
       "listener": "Interviewer",
       "cares": "whether you hide behind other teams"
@@ -2333,10 +2333,10 @@
       "category": "ownership",
       "difficulty": 2,
       "format": "explain",
-      "text": "“temp_final_v2_REAL” is the name of a production table you created at a regional insurer, and a junior developer there asks what it means. Explain the name, own it, and say what happens next.",
+      "text": "\"temp_final_v2_REAL\" is the name of a production table you created at a regional insurer, and a junior developer there asks what it means. Explain the name, own it, and say what happens next.",
       "audience": "technical_peer",
       "listener": "Junior developer",
-      "cares": "not inheriting a mess he can’t explain"
+      "cares": "not inheriting a mess he can't explain"
     },
     {
       "id": "OWN-15",
@@ -2346,14 +2346,14 @@
       "text": "Tell me about a promise someone else made on your behalf that you chose to keep anyway. What did it cost you, and why did you keep it?",
       "audience": "interviewer",
       "listener": "Interviewer",
-      "cares": "whether you own outcomes you didn’t choose"
+      "cares": "whether you own outcomes you didn't choose"
     },
     {
       "id": "OWN-16",
       "category": "ownership",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "Your account director forwarded your internal notes to a pharmacy chain by mistake. In them, you called their data “a swamp with a login page”. Own your part and tell her how you’ll repair it.",
+      "text": "Your account director forwarded your internal notes to a pharmacy chain by mistake. In them, you called their data \"a swamp with a login page\". Own your part and tell her how you'll repair it.",
       "audience": "account_leader",
       "listener": "Account director",
       "cares": "the relationship surviving one bad email"
@@ -2373,7 +2373,7 @@
       "category": "ownership",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "By month two you knew your estimate for a tax agency’s project was four months short, and you hoped to catch up. You didn’t. Tell the agency’s director.",
+      "text": "By month two you knew your estimate for a tax agency's project was four months short, and you hoped to catch up. You didn't. Tell the agency's director.",
       "audience": "exec",
       "listener": "Agency director",
       "cares": "what he can tell the minister"
@@ -2383,7 +2383,7 @@
       "category": "ownership",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "The open-source library you chose for a ski resort’s integration has just been abandoned by its maintainer, and the resort’s engineers will be left holding it. Their tech lead asks what you will do about it.",
+      "text": "The open-source library you chose for a ski resort's integration has just been abandoned by its maintainer, and the resort's engineers will be left holding it. Their tech lead asks what you will do about it.",
       "audience": "technical_peer",
       "listener": "Resort tech lead",
       "cares": "not inheriting code nobody maintains"
@@ -2393,7 +2393,7 @@
       "category": "ownership",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "At a hospital’s quarterly review, the CEO credits your system for a 20% drop in waiting times. This morning you learned the drop came from a staffing change. Respond in the room.",
+      "text": "At a hospital's quarterly review, the CEO credits your system for a 20% drop in waiting times. This morning you learned the drop came from a staffing change. Respond in the room.",
       "audience": "exec",
       "listener": "Hospital CEO",
       "cares": "a result he can repeat to the board"
@@ -2414,7 +2414,7 @@
       "category": "trust_ethics",
       "difficulty": 1,
       "format": "opinion",
-      "text": "A car-rental firm offers you its drivers’ location history “in case it helps”. When should you refuse data a customer is happy to share? Give your rule.",
+      "text": "A car-rental firm offers you its drivers' location history \"in case it helps\". When should you refuse data a customer is happy to share? Give your rule.",
       "audience": "interviewer",
       "listener": "Interviewer",
       "cares": "your judgment when nobody is checking"
@@ -2424,17 +2424,17 @@
       "category": "trust_ethics",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "Twenty five-star reviews “in the authentic voice of happy guests”: that is what a hotel’s revenue manager wants the assistant to write. Respond to her.",
+      "text": "Twenty five-star reviews \"in the authentic voice of happy guests\": that is what a hotel's revenue manager wants the assistant to write. Respond to her.",
       "audience": "business",
       "listener": "Revenue manager",
-      "cares": "the hotel’s rating before summer"
+      "cares": "the hotel's rating before summer"
     },
     {
       "id": "TRU-15",
       "category": "trust_ethics",
       "difficulty": 2,
       "format": "explain",
-      "text": "Explain to a law firm’s first-year associates why “the AI said so” will never satisfy a judge, and what they must do before citing anything it gives them.",
+      "text": "Explain to a law firm's first-year associates why \"the AI said so\" will never satisfy a judge, and what they must do before citing anything it gives them.",
       "audience": "business",
       "listener": "First-year associates",
       "cares": "not being embarrassed in court"
@@ -2444,7 +2444,7 @@
       "category": "trust_ethics",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "“For quality and training purposes”: a bank’s data engineer says that line in the call-recording consent lets him train on the recordings. Respond to him.",
+      "text": "\"For quality and training purposes\": a bank's data engineer says that line in the call-recording consent lets him train on the recordings. Respond to him.",
       "audience": "technical_peer",
       "listener": "Bank data engineer",
       "cares": "using data the bank already holds"
@@ -2464,7 +2464,7 @@
       "category": "trust_ethics",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your sales director wants the assistant to slow down quietly once a dental chain goes over its plan’s limit, so they “discover” they need the bigger plan. Respond to her.",
+      "text": "Your sales director wants the assistant to slow down quietly once a dental chain goes over its plan's limit, so they \"discover\" they need the bigger plan. Respond to her.",
       "audience": "account_leader",
       "listener": "Sales director",
       "cares": "upgrades without a hard sell"
@@ -2484,7 +2484,7 @@
       "category": "trust_ethics",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "An engineer at a benefits agency tells you privately that the eligibility rules in your system were tightened on a manager’s say-so, with no policy change behind it. Respond to her.",
+      "text": "An engineer at a benefits agency tells you privately that the eligibility rules in your system were tightened on a manager's say-so, with no policy change behind it. Respond to her.",
       "audience": "technical_peer",
       "listener": "Agency engineer",
       "cares": "doing right without losing her job"
@@ -2515,7 +2515,7 @@
       "category": "leadership",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "900 lines of code: that is what your newest engineer on a mining company’s deployment wrote to avoid asking a colleague one question. Coach him without making him feel small.",
+      "text": "900 lines of code: that is what your newest engineer on a mining company's deployment wrote to avoid asking a colleague one question. Coach him without making him feel small.",
       "audience": "technical_peer",
       "listener": "Your newest engineer",
       "cares": "looking capable in his first month"
@@ -2525,7 +2525,7 @@
       "category": "leadership",
       "difficulty": 2,
       "format": "explain",
-      "text": "Explain to a hotel’s night staff why their complaints, not the managers’ wish list, will decide what you fix first in the new assistant.",
+      "text": "Explain to a hotel's night staff why their complaints, not the managers' wish list, will decide what you fix first in the new assistant.",
       "audience": "business",
       "listener": "Hotel night staff",
       "cares": "whether anyone listens to the night shift"
@@ -2545,7 +2545,7 @@
       "category": "leadership",
       "difficulty": 3,
       "format": "opinion",
-      "text": "A power company’s call-centre director is furious with your team. Should you shield your engineers from her anger, or let them hear it first-hand? Take a side and defend it.",
+      "text": "A power company's call-centre director is furious with your team. Should you shield your engineers from her anger, or let them hear it first-hand? Take a side and defend it.",
       "audience": "interviewer",
       "listener": "Interviewer",
       "cares": "how you protect and grow a team"
@@ -2565,7 +2565,7 @@
       "category": "leadership",
       "difficulty": 4,
       "format": "opinion",
-      "text": "A newspaper’s publisher asks what her newsroom should look like in three years because of AI, and her reporters are listening. Give her your answer.",
+      "text": "A newspaper's publisher asks what her newsroom should look like in three years because of AI, and her reporters are listening. Give her your answer.",
       "audience": "exec",
       "listener": "Newspaper publisher",
       "cares": "a future her reporters can believe in"
@@ -2596,17 +2596,17 @@
       "category": "commercial",
       "difficulty": 1,
       "format": "explain",
-      "text": "A rowing club’s volunteer treasurer asks why the cheapest plan might cost the club more by next spring. Explain it to her.",
+      "text": "A rowing club's volunteer treasurer asks why the cheapest plan might cost the club more by next spring. Explain it to her.",
       "audience": "business",
       "listener": "Club treasurer",
-      "cares": "every penny of members’ fees"
+      "cares": "every penny of members' fees"
     },
     {
       "id": "COM-14",
       "category": "commercial",
       "difficulty": 2,
       "format": "pitch",
-      "text": "A university’s head of admissions asks what she could stop doing if she bought your product. You noticed her team retypes every application into a second system “because we always have”. Pitch her.",
+      "text": "A university's head of admissions asks what she could stop doing if she bought your product. You noticed her team retypes every application into a second system \"because we always have\". Pitch her.",
       "audience": "business",
       "listener": "Head of admissions",
       "cares": "time back in the busiest season"
@@ -2626,7 +2626,7 @@
       "category": "commercial",
       "difficulty": 3,
       "format": "roleplay",
-      "text": "A hospital pharmacy manager wants to keep the assistant, but her finance team asks why she shouldn’t hire one more technician instead. Help her make the case she will take upstairs.",
+      "text": "A hospital pharmacy manager wants to keep the assistant, but her finance team asks why she shouldn't hire one more technician instead. Help her make the case she will take upstairs.",
       "audience": "business",
       "listener": "Pharmacy manager",
       "cares": "keeping the assistant without losing a hire"
@@ -2639,14 +2639,14 @@
       "text": "Your account lead wants to bill a construction firm for the week your team spent fixing your own bug. Tell him what you would do instead.",
       "audience": "account_leader",
       "listener": "Account lead",
-      "cares": "hitting the quarter’s billing target"
+      "cares": "hitting the quarter's billing target"
     },
     {
       "id": "COM-18",
       "category": "commercial",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "Your team overran a museum’s fixed-price project by 30%. Its director now wants the next phase on a fixed price too. Tell her how you would price it.",
+      "text": "Your team overran a museum's fixed-price project by 30%. Its director now wants the next phase on a fixed price too. Tell her how you would price it.",
       "audience": "exec",
       "listener": "Museum director",
       "cares": "a budget her trustees will approve"
@@ -2666,7 +2666,7 @@
       "category": "commercial",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "On the quarterly call, a media group’s CFO says you billed for three months of features her team couldn’t even log into. She asks what you are refunding. Answer her.",
+      "text": "On the quarterly call, a media group's CFO says you billed for three months of features her team couldn't even log into. She asks what you are refunding. Answer her.",
       "audience": "exec",
       "listener": "Media group CFO",
       "cares": "money back and an honest explanation"
@@ -2697,7 +2697,7 @@
       "category": "ambiguity",
       "difficulty": 2,
       "format": "roleplay",
-      "text": "“Make it more intuitive.” That is the whole requirement from a council planning officer. Call her and find out what she actually means.",
+      "text": "\"Make it more intuitive.\" That is the whole requirement from a council planning officer. Call her and find out what she actually means.",
       "audience": "business",
       "listener": "Planning officer",
       "cares": "fewer confused calls from applicants"
@@ -2707,7 +2707,7 @@
       "category": "ambiguity",
       "difficulty": 2,
       "format": "explain",
-      "text": "A music festival’s site rules change every day as the event gets closer, and your engineer wants to wait until they settle. Explain how you would build so the changes don’t hurt.",
+      "text": "A music festival's site rules change every day as the event gets closer, and your engineer wants to wait until they settle. Explain how you would build so the changes don't hurt.",
       "audience": "technical_peer",
       "listener": "Your engineer",
       "cares": "not rebuilding the same thing every day"
@@ -2717,7 +2717,7 @@
       "category": "ambiguity",
       "difficulty": 3,
       "format": "opinion",
-      "text": "A shipping line’s chief executive asks whether to wait six months for the next generation of AI models before starting anything. Nobody knows what they will do. Advise her.",
+      "text": "A shipping line's chief executive asks whether to wait six months for the next generation of AI models before starting anything. Nobody knows what they will do. Advise her.",
       "audience": "exec",
       "listener": "Shipping line CEO",
       "cares": "not paying twice for the same project"
@@ -2727,7 +2727,7 @@
       "category": "ambiguity",
       "difficulty": 3,
       "format": "story",
-      "text": "Tell me about a time a customer’s request had two reasonable readings and you built the wrong one. What do you do differently now?",
+      "text": "Tell me about a time a customer's request had two reasonable readings and you built the wrong one. What do you do differently now?",
       "audience": "interviewer",
       "listener": "Interviewer",
       "cares": "how you test an assumption early"
@@ -2737,7 +2737,7 @@
       "category": "ambiguity",
       "difficulty": 4,
       "format": "roleplay",
-      "text": "A rail operator’s tender has one requirement nobody on your side can interpret, and the question window closed yesterday. Your bid director asks whether you should bid. Answer her.",
+      "text": "A rail operator's tender has one requirement nobody on your side can interpret, and the question window closed yesterday. Your bid director asks whether you should bid. Answer her.",
       "audience": "account_leader",
       "listener": "Bid director",
       "cares": "a winnable bid, not a costly gamble"
@@ -2747,7 +2747,7 @@
       "category": "ambiguity",
       "difficulty": 4,
       "format": "explain",
-      "text": "Mid-integration at a veterinary lab, you find an undocumented field that seems to flag urgent samples. Nobody on site knows, and the lab manager is away until Monday. Explain to your engineer what you’ll do.",
+      "text": "Mid-integration at a veterinary lab, you find an undocumented field that seems to flag urgent samples. Nobody on site knows, and the lab manager is away until Monday. Explain to your engineer what you'll do.",
       "audience": "technical_peer",
       "listener": "Your integration engineer",
       "cares": "not shipping on a guess"
@@ -2757,7 +2757,7 @@
       "category": "ambiguity",
       "difficulty": 5,
       "format": "roleplay",
-      "text": "One undefined word in a draft aviation rule could ban half of what you’ve built for an airline, or none of it. Its chief digital officer wants to know today whether to pause. Answer him.",
+      "text": "One undefined word in a draft aviation rule could ban half of what you've built for an airline, or none of it. Its chief digital officer wants to know today whether to pause. Answer him.",
       "audience": "exec",
       "listener": "Chief digital officer",
       "cares": "not wasting a quarter or breaking a rule"

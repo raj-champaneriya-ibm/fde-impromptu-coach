@@ -1,4 +1,4 @@
-"""Case Drill export for the job-hunt tracker: CSV on stdout, in exactly the tracker's columns.
+"""Case Drill export for a job tracker: CSV on stdout, in exactly the tracker's columns.
 
 `questions` (the Questions tab): every case prompt, follow-up and interruption asked since a date,
 merged when the same question came back (a Saturday redo), with the learner's rating, when to drill

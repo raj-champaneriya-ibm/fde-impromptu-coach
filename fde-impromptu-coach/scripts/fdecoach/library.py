@@ -52,7 +52,7 @@ def normalize(text: str, gutenberg: bool = False) -> str:
         text = re.sub(r"_([^_]+)_", r"\1", text)
         text = re.sub(r"=([^=\s][^=]*)=", r"\1", text)
         text = text.replace("--", "—")
-        m = re.match(r"^([A-Z][A-Z']+)(\s+[a-z])", text)  # drop cap: "MAN'S mind" -> "Man's mind"
+        m = re.match(r"^([A-Z][A-Z']+)(\s+[a-z])", text)  # drop cap: "MAN'S mind" becomes "Man's mind"
         if m:
             text = m.group(1).capitalize() + text[len(m.group(1)):]
     return re.sub(r"\s+", " ", text).strip()
@@ -135,7 +135,7 @@ def closing_question(passage: Optional[Dict[str, Any]], paragraph: str = "") -> 
         return "Which concrete point from today's paragraph stays with you, and what will you do differently on your next call?"
     if actionable:
         return f"Which point {source} stays with you, and what will you do differently today because of it?"
-    return f"Which concrete detail {source} stays clearest in your memory right now, and why did it land?"
+    return f"Which concrete detail {source} stays clearest in your memory right now, and why?"
 
 
 def session_closing_question(session: Dict[str, Any]) -> str:
@@ -440,7 +440,7 @@ def candidates(paragraphs: Sequence[str], gutenberg: bool, min_words: int = MIN_
 
 
 def spread(items: Sequence[str], n: int) -> List[str]:
-    """n items evenly spread through the book (not just the first chapter)."""
+    """n items spread evenly through the whole book."""
     if len(items) <= n:
         return list(items)
     step = len(items) / n

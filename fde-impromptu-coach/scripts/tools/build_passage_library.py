@@ -212,7 +212,7 @@ def main() -> int:
         print("PROBLEM:", prob, file=sys.stderr)
     if args.mode == "review":
         for e in lib["passages"]:
-            print(f"--- {e['id']}  ({e['words']}w, L{e['level']})  {e['author']}, {e['work']} — {e['section']}")
+            print(f"--- {e['id']}  ({e['words']}w, L{e['level']})  {e['author']}, {e['work']}, {e['section']}")
             print(e["text"], "\n")
         return 1 if problems else 0
     target = ASSETS / "passages.json"
@@ -225,7 +225,7 @@ def main() -> int:
     if problems:
         return 1
     target.write_text(json.dumps(lib, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {len(lib['passages'])} passages -> {target}")
+    print(f"wrote {len(lib['passages'])} passages to {target}")
     return 0
 
 

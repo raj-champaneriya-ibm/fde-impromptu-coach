@@ -463,7 +463,7 @@ class CaseClassicsFeature(unittest.TestCase):
         self.assertIn("# The learner's positioning line", prompt)
         self.assertIn(line, prompt)
         self.assertIn("Positioning line", page)
-        self.assertIn("strays from it", page)
+        self.assertIn("does not match it", page)
 
     # ------------------------------------------------------------------ export, privacy, recitation
 

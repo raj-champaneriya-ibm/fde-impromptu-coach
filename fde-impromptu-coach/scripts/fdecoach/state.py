@@ -123,7 +123,7 @@ def lock_is_held(paths: Paths, name: str) -> bool:
 def period_start(date: dt.date, cadence: str = "daily") -> dt.date:
     """The date a session is filed under. Daily practices: the day itself. Weekly practices
     (Weekend Stage): the Saturday of that Monday-to-Sunday week, so a Sunday catch-up or a
-    midweek take lands on the same weekend as Saturday."""
+    midweek take counts for the same weekend as Saturday."""
     if cadence == "weekly":
         return date + dt.timedelta(days=5 - date.weekday())
     return date
@@ -200,7 +200,7 @@ class History:
 
 def streaks(history: History, on: Optional[dt.date] = None) -> Dict[str, Any]:
     """current: consecutive recorded days ending today, or ending yesterday if today
-    is not recorded yet (the streak is still alive until midnight). A weekly history
+    is not recorded yet (the streak still counts until midnight). A weekly history
     counts weekends instead (weekly_streaks)."""
     on = on or today()
     if getattr(history, "cadence", "daily") == "weekly":

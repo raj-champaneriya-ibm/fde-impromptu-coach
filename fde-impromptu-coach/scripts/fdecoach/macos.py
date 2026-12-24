@@ -66,7 +66,7 @@ def dialog(message: str, title: str, buttons: Sequence[str], default: str,
         answers = [a for a in os.environ.get("FDE_COACH_DRYRUN_ANSWERS", "").split(",") if a]
         answer = answers.pop(0) if answers else GAVE_UP
         os.environ["FDE_COACH_DRYRUN_ANSWERS"] = ",".join(answers)
-        log.info("[dry-run] dialog %r -> %s", message[:80], answer)
+        log.info("[dry-run] dialog %r answered: %s", message[:80], answer)
         return answer
     btns = ", ".join(q(b) for b in buttons)
     script = f"""
@@ -131,7 +131,7 @@ def app_exists(name: str) -> bool:
 
 
 def video_duration_seconds(path: Path) -> Optional[float]:
-    """Spotlight metadata; None when unknown (e.g. not indexed yet)."""
+    """Duration from Spotlight metadata. None when unknown, for example when the file is not indexed yet."""
     if dry_run() or not is_macos() or not shutil.which("mdls"):
         return None
     try:
@@ -273,8 +273,8 @@ def _recover_composition(dest: Path, since: float, inner_names: Sequence[str] = 
 
 def _finish_sidecar(dest: Path, inner_names: Sequence[str] = ("Movie Recording.mov",),
                     min_bytes: int = 1_000_000) -> bool:
-    """macOS 26+ QuickTime rewrites the save target to '<dest>.qtpxcomposition' —
-    either a flat media file (rename it) or a bundle (extract the recording).
+    """QuickTime on macOS 26 and later rewrites the save target to '<dest>.qtpxcomposition'.
+    It is either a flat media file (rename it) or a bundle (extract the recording).
     Returns True when dest holds a file larger than min_bytes."""
     side = dest.with_name(dest.name + ".qtpxcomposition")
     if dest.exists() and dest.stat().st_size > min_bytes:
@@ -294,7 +294,7 @@ def _finish_sidecar(dest: Path, inner_names: Sequence[str] = ("Movie Recording.m
 
 def _sidecar_with_retry(dest: Path, inner_names: Sequence[str], min_bytes: int, tries: int = 8) -> bool:
     """macOS 26 writes the '<dest>.qtpxcomposition' sidecar asynchronously after the
-    save command returns ok — poll briefly before giving up."""
+    save command returns ok, so poll briefly before giving up."""
     for _ in range(tries):
         if _finish_sidecar(dest, inner_names, min_bytes):
             return True
@@ -310,7 +310,7 @@ def _stop_and_save(dest: Path, since: float, inner_names: Sequence[str], export_
         dest.parent.mkdir(parents=True, exist_ok=True)
         with open(dest, "wb") as fh:
             fh.write(b"\0" * dry_bytes)
-        log.info("[dry-run] QuickTime stop + save -> %s", dest)
+        log.info("[dry-run] QuickTime stop and save to %s", dest)
         return True, "dry-run"
     osascript("""
 tell application "QuickTime Player"
@@ -441,7 +441,7 @@ def has_camera() -> bool:
         out = subprocess.run(["system_profiler", "SPCameraDataType"], capture_output=True,
                              text=True, timeout=60).stdout
     except Exception:  # noqa: BLE001
-        return True  # assume present; QuickTime will surface the real error
+        return True  # assume it is there; QuickTime reports the real error
     return "Camera" in out
 
 
@@ -511,7 +511,7 @@ def choose_from_list(message: str, title: str, items: Sequence[str],
         answers = [a for a in os.environ.get("FDE_COACH_DRYRUN_ANSWERS", "").split(",") if a]
         answer = answers.pop(0) if answers else ""
         os.environ["FDE_COACH_DRYRUN_ANSWERS"] = ",".join(answers)
-        log.info("[dry-run] choose %r -> %s", message[:60], answer)
+        log.info("[dry-run] choose %r answered: %s", message[:60], answer)
         return [w for w in answer.split("+") if w]
     items_xml = ", ".join(q(i) for i in items)
     default_part = ""
