@@ -16,7 +16,8 @@ set -uo pipefail
 MODE="${1:-link}"
 case "$MODE" in link|--check|--remove) ;; *) echo "Usage: bash link_skills.sh [--check|--remove]" >&2; exit 2 ;; esac
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+# cd -P: run through a linked skill folder, ".." must still mean this clone
+REPO="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 TARGETS=""
 target_count=0

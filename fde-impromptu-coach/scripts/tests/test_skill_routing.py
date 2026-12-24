@@ -249,6 +249,15 @@ class SkillRoutingFeature(unittest.TestCase):
         # Then this clone's links are gone and the other clone's link stays
         self.assertEqual(links(self.skills), {"fde-learn": str(other)})
 
+    def test_uninstall_works_through_a_linked_skill_folder(self):
+        # Given every skill is linked
+        link(self.skills)
+        # When link_skills.sh --remove runs from the linked fde-impromptu-coach folder
+        run = link(self.skills, "--remove", repo_linker=self.skills / "fde-impromptu-coach" / "link_skills.sh")
+        # Then every link is gone
+        self.assertEqual(run.returncode, 0, run.stdout)
+        self.assertEqual(links(self.skills), {})
+
     def test_the_doctor_says_when_a_skill_is_not_linked(self):
         # Given every skill except legato is linked
         link(self.skills)

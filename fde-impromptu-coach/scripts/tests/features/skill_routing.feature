@@ -69,6 +69,11 @@ Feature: Every practice is one command away in GitHub Copilot and Claude Code
     When link_skills.sh --remove runs
     Then this clone's links are gone and the other clone's link stays
 
+  Scenario: Uninstall works through a linked skill folder
+    Given every skill is linked
+    When link_skills.sh --remove runs from the linked fde-impromptu-coach folder
+    Then every link is gone
+
   Scenario: The doctor says when a skill is not linked
     Given every skill except legato is linked
     When fde-coach doctor runs
