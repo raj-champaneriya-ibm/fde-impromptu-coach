@@ -318,8 +318,11 @@ def render_diagram(session: Dict[str, Any]) -> str:
     carry_html = f"<b>CARRY TODAY:</b> {_e(fix)}"
     if focus:
         carry_html += f"<br><b>WEEK FOCUS:</b> {_e(focus)}"
-    vertex("carry", 740, 18, 468, 58, carry_html,
-           base + "fontSize=12;fontColor=#111111;fillColor=#FAFAFA;strokeColor=#111111;strokeWidth=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;")
+    # Four lines fit at 12 px. A 25-word fix with a week focus needs five, which fit at 11 px.
+    carry_lines = sum(math.ceil(len(line) / 69) for line in (f"CARRY TODAY: {fix}", f"WEEK FOCUS: {focus}" if focus else ""))
+    vertex("carry", 740, 10, 468, 80, carry_html,
+           base + f"fontSize={12 if carry_lines <= 4 else 11};fontColor=#111111;fillColor=#FAFAFA;strokeColor=#111111;"
+           "strokeWidth=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;")
 
     # Lane 1 (x=32..336): Data reality & domain metrics
     vertex("lane_data", 32, 94, 304, 20, "1 · DATA REALITY &amp; GAPS", hdr_style)

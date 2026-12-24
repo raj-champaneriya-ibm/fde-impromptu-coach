@@ -326,6 +326,21 @@ class CaseFeature(unittest.TestCase):
             self.assertNotIn(html.escape(q["text"], quote=True), page)
         self.assertNotIn("Why should I believe", page)
 
+    def test_the_problem_map_fits_a_long_fix_and_the_weeks_focus(self):
+        from fdecoach import case_card, case_review
+        bc = case.cases()[0]
+        # Given a carried fix of 25 words and any of the six week focuses
+        fix = ("Say your recommendation and its number in the first sentence, before any background, "
+               "then name the one decision that you need from this listener today.")
+        self.assertEqual(len(fix.split()), 25)
+        for focus in case_review.FOCUS.values():
+            sample = {"date": MON, "day_number": 1, "phase": 1, "story_seconds": 360, "domain": bc["domain"],
+                      "domain_label": case.domain_label(bc["domain"]), "case": bc, "carry_fix": fix, "focus": focus}
+            # When the problem map is drawn
+            xml = case_card.render_diagram(sample)
+            # Then every box holds its text
+            self.assertEqual(case_card.inspect_diagram_xml(xml, sample), [], focus)
+
     def test_a_draw_io_problem_map_opens_the_problem_space_without_giving_away_the_answer(self):
         from fdecoach import case_card
         # Given today's case

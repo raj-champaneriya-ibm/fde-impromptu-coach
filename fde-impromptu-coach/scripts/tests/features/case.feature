@@ -61,6 +61,11 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     And it never shows a follow-up, the interruption or a model answer
     And in phase 3 no problem map is written until the cold case is recorded
 
+  Scenario: The problem map fits a long fix and the week's focus
+    Given a carried fix of 25 words and any of the six week focuses
+    When the problem map is drawn
+    Then every box holds its text
+
   Scenario: A weekend never breaks the weekday streak
     Given the learner recorded Monday to Friday
     When case status runs on the next Monday
