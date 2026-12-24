@@ -6,7 +6,7 @@ description: "Release history for FDE Impromptu Coach"
 
 Each heading has the date of the change. Version numbers stopped at v9, so later changes have a date only.
 
-## Unreleased
+## 2026-12-24: plain text, 168 more passages and safer state files
 
 This change applies the Unslop rules to the repo's own text. It also brings in pull request #8 from 2026-11-05, which
 was merged into another branch and never reached `main`.
