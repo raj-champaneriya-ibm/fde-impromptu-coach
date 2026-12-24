@@ -13,6 +13,8 @@ was merged into another branch and never reached `main`.
 
 **Added**
 
+- **How it is built.** The README explains what Claude writes and what the code checks, how the passages are copied,
+  and how the tests, the evals and the state files work.
 - **A code map for agents.** `AGENTS.md` has *Where to find X*, which names every module by its job, and *Runtime
   prompts*, which lists the `references/` files that Claude gets. It also has checklists for adding a skill and a
   practice.

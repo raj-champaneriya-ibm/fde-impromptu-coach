@@ -233,6 +233,76 @@ Models run locally on Ollama. From project 3, each project may also use one clou
 fde-coach learn init --repo ~/Code/continuous-learning
 ```
 
+## How it is built
+
+The coach is one Python command line tool, `fde-coach`, and a set of Agent Skills. launchd runs the tool on a schedule.
+A skill turns what you say into one of its commands, so an agent never builds a deck or edits a state file by itself.
+
+### Claude writes, and code checks every item
+
+The tool runs Claude Code in the background (`claude -p`) and gets JSON back. Code plans what to ask for, such as the
+category, the level and the listener of each question. Then it checks every item and picks what reaches a slide.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+flowchart LR
+  plan["Code plans<br/>each slot"] --> claude["Claude writes it from<br/>the rubric, the plan<br/>and your history"]
+  claude --> check{"Code<br/>checks it"}
+  check -->|passes| deck["Slide<br/>deck"]
+  check -->|fails once:<br/>back with the reasons| claude
+  check -->|fails twice,<br/>or no network| bank["Built-in<br/>bank"] --> deck
+```
+
+| Claude writes | Code checks | Without Claude |
+|---|---|---|
+| The daily questions | The length, the listener and the format. No question may resemble a past one or one in the bank. | A bank of 253 questions fills the slots. |
+| The exec answer key | The order of the parts, with the headline first and the offer last. The word count fits the headline window. | The page opens with the questions, and a job every 15 minutes tries again. |
+| The daily case | Every field and its length, the order of the three follow-ups and a number in the situation. No real company and no repeat. | A bank of 46 cases. |
+| The case scores | Six scores from 1 to 5, each with a quote that is really in your transcript. | You still score yourself. |
+
+Code alone computes the streak, words per minute, fillers, time to headline, breath marks, linking phrases and the
+choice of the next passage. The rubrics are plain files in `fde-impromptu-coach/references/`, so a change to what
+Claude writes is a change you can review.
+
+### Passages come word for word from books
+
+[`build_passage_library.py`](fde-impromptu-coach/scripts/tools/build_passage_library.py) cuts each passage from its
+book by position. Its `verify` command downloads the books again and compares every passage. Both practices share one
+reading history. An unread passage comes first, and your feedback keeps a passage away or sends it to the back of the
+queue.
+
+### Tests and evals
+
+- **A change starts as a scenario.** The Given, When, Then files are in
+  [`features/`](fde-impromptu-coach/scripts/tests/features). Each scenario has one test with the same name, and another
+  test fails when a scenario or a test has no partner.
+- **The tests run without a Mac, Claude or an account.** Every command runs in a temporary home. Stand-ins answer for
+  Claude and for the transcriber, and nothing reaches launchd, QuickTime, Google or YouTube.
+- **Evals simulate more than a year of practice.** They run both reading practices day by day and count early repeats,
+  passages that never get a turn and feedback that was ignored. Each checker is tested on a selector that is known to be
+  wrong, so a checker that misses the fault fails too.
+- **Skills and docs are tested like code.** Every command that a skill names goes through the real argument parser. The
+  code map and the sizes in these docs are compared with the code and the data.
+
+```bash
+make test                                 # the whole suite
+make test-one T=passage_rotation          # one module
+make sandbox ARGS='case status --json'    # one command in a temporary home
+```
+
+### State, surprise and privacy
+
+- **State is JSON on your disk.** The coach writes a new file and then swaps it in, and locks keep the scheduled job and
+  your own command apart. It tries a failed read up to four times. It sets a damaged file aside with the date and
+  notifies you.
+- **Today's content stays hidden in code.** Status and history hide the questions, passages and follow-ups until you
+  record, and `fde-coach answers` refuses to open before that.
+- **Names stay on your Mac.** The names in `case.private_names` are removed before Claude sees a transcript. Videos
+  upload as private.
+
+[`AGENTS.md`](AGENTS.md) maps every module. The design notes and rubrics are in
+[`references/`](fde-impromptu-coach/references), and the [changelog](CHANGELOG.md) says what changed and why.
+
 ## What it uses
 
 - macOS only.
