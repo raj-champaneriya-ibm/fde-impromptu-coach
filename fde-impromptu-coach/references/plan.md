@@ -36,7 +36,7 @@ a private video. Reminders protect the streak.
 | 8 | Unverified YouTube API projects can upload only private videos | It could look like a limitation | Private is the requirement, so the project needs no audit |
 | 9 | Writing to ~/Documents or ~/Desktop from launchd triggers privacy blocks, and QuickTime is sandboxed | Saves would fail | Data is in `~/FDE-Impromptu` and videos are in `~/Movies/FDE-Impromptu`, where QuickTime can write |
 | 10 | "Harder every day" needs a definition | Questions would stop getting harder | Levels 1 to 5 rise every N completed sessions. The five questions of a day sit at L, L, L+1, L+1 and L+2. Constraint twists start at level 3, and framework hints disappear after level 2. One tap after a session ("too easy" or "too hard") shifts the level |
-| 11 | A missed recording is noticed only at night | The streak would be lost | Dialogs appear at set times with a sound. An Apple Reminders item syncs to the iPhone. The learner can snooze, and the final dialog says "last call" |
+| 11 | A missed recording is noticed only at night | The streak would be lost | Dialogs appear at set times with a sound. An Apple Reminders item syncs to the iPhone. The learner can snooze, and the final dialog says that it is the last reminder |
 | 12 | Saving a QuickTime recording with AppleScript fails on some macOS versions | A recording could be lost | The coach tries to save, then to export at 1080p, then at 720p, and checks the file size and duration. If all fail, it tells the learner to press ⌘S and finishes when the file appears in the folder |
 | 13 | A reminder and a manual start could start two sessions at once | The day would be recorded twice | File locks cover generation, prompts and sessions |
 
@@ -151,8 +151,8 @@ an offer to go into detail. After each session the learner also wanted model ans
 
 - **v2.** The suite had 32 tests and also ran on Python 3.9. It covered novelty, bank integrity, streak and level maths,
   a 24-day run without repeats, parsing of Claude's output and every way Claude can fail. It covered the full daily flow
-  from build to upload, reminders, snooze, last call and quiet hours, a missed 05:30 run, replacing questions, building
-  from hand-written questions, manual completion, the launchd plists and the YouTube metadata. The real
+  from build to upload, reminders, snooze, the last reminder and quiet hours, a missed 05:30 run, replacing questions,
+  building from hand-written questions, manual completion, the launchd plists and the YouTube metadata. The real
   `googleapiclient` upload request (private, resumable, retry on 503) and the Google Calendar requests (insert, 409
   restore, delete) ran offline.
 - **v2 deck and scripts.** The deck passed OOXML schema validation and was rendered and inspected. The timing XML had the

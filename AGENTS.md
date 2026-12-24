@@ -100,7 +100,8 @@ redo and a Sunday review at 10:00. Each skill's `SKILL.md` has its full table. F
 10. **Case Drill keeps follow-ups hidden and companies fictional.** The three follow-ups, the interruption and the
     opener stay hidden until the day is recorded. In phase 3 the whole brief stays hidden too. The learner scores blind
     before seeing the coach's scores. Cases name fictional companies only. Friday story briefs and
-    `case.private_names` live in local config, never in the repo. Transcription is local and audio never leaves the Mac.
+    `case.private_names` stay in local config, never in the repo. The Mac makes the transcript, so no transcription
+    service gets the audio.
 11. **Draw.io diagrams use a light theme and black ink.** Every `.drawio` diagram in this repo or generated for
     practice sets `background="#FFFFFF"`, `grid="0"` and `page="0"`. Its ink is `#111111` or `#555555` on `#FFFFFF` or
     `#FAFAFA`. Look at the rendered diagram and fix spacing, text fit and edge routing before you show it to the

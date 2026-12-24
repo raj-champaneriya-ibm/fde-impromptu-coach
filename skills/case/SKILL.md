@@ -22,10 +22,11 @@ prepare, 12 on camera and 10 on the scorecard.
    slide. Then comes the story, which lasts six minutes in phase 1 and has an interruption from phase 2. Three
    follow-ups of 75 seconds each appear only on their slides. The learner then asks the listener one question back. The
    recording stops and saves by itself, and the video uploads as private.
-3. **Read the scorecard for about 10 minutes.** The Mac makes a local transcript, and the audio never leaves it. The
-   scorecard shows delivery metrics. The learner enters six blind scores, and one for the opener. Only then do they see
-   the coach's scores with evidence, one fix for tomorrow and a top-1% model answer. The opener is scored beside the
-   case and never counts in the six dimensions. The rubric is `fde-impromptu-coach/references/case_rubric.md`.
+3. **Read the scorecard for about 10 minutes.** The Mac makes a local transcript, so no transcription service gets the
+   audio. The scorecard shows delivery metrics. The learner enters six blind scores, and one for the opener. Only then
+   do they see the coach's scores with evidence, one fix for tomorrow and a top-1% model answer. The opener is scored
+   beside the case and never counts in the six dimensions. The rubric is
+   `fde-impromptu-coach/references/case_rubric.md`.
 4. **Use the weekend.** Saturday at 10:00 offers a redo of the week's weakest case with three new follow-ups. It is a
    bonus and never required. Sunday at 10:00 opens the review page, with no camera. The page has 8-week trends, the
    recurring weak spot, the gap between the learner's scores and the coach's, the week's best story and next week's
@@ -71,7 +72,7 @@ or the agent loaded this skill from the conversation, use the learner's own word
 | `phase`, "can I move up?", "what's missing?" | `fde-coach case phase` | What is met and what is missing. Run `fde-coach case phase --set <1-3>` only if they ask for it. |
 | "keep this story", "promote 2026-11-11" | `fde-coach case promote <YYYY-MM-DD>` | The story is in the local library, never in the repo, tagged with the classics it answers. |
 | `classic <n>`, "practise tell me about yourself", "make today's opener why should we hire you" | `fde-coach case generate --classic <n>`. The numbers are 1 about you, 2 strengths and weaknesses, 3 why here, 4 five years, 5 why hire you, 8 why leaving, 9 stress and pressure. On a Friday, 6 or 7 reframes the story. | The case stays and only the opener changes. Its wording stays hidden until its slide. Add `--replace` for a new case too. |
-| "my positioning line is ...", "save my positioning line" | `fde-coach config --set 'case.positioning=...'` | The line stays in local config. The coach checks classics 1, 4, 5 and 8 against it. |
+| "my positioning line is ...", "save my positioning line" | `fde-coach config --set 'case.positioning=...'` | The line is saved in local config. The scorecard prompt sends it to Claude, which checks classics 1, 4, 5 and 8 against it. |
 | "story coverage", "which questions have no story?", "my weakness evidence" | `fde-coach case growth --json` | The interview classics section has the opener measures, the story coverage and the self-evidence. Briefs never appear. |
 | "no openers this week", "openers on Mon and Wed only" | `fde-coach config --set case.opener.enabled=false` or `fde-coach config --set 'case.opener.days=["Mon","Wed"]'` | Friday's story framing and its question back stay. |
 | `export`, "export to my tracker", "my Questions tab" | `fde-coach case export --since <YYYY-MM-DD> --out ~/FDE-Impromptu/case/questions.csv`. For the Stories tab, `fde-coach case export --since <YYYY-MM-DD> --stories --out ~/FDE-Impromptu/case/stories.csv`. | The file's path, in the tracker's columns. Do not print or read the CSV here, because Friday story briefs stay out of the chat. |
@@ -114,6 +115,6 @@ or the agent loaded this skill from the conversation, use the learner's own word
     learner scores or skips the self-score.
 11. **Real interview stages and notes stay local.** Do not send them to an external model, and do not put them in chat,
     HTML reports or public files.
-12. **The interview classics are about the learner's real career.** `case.positioning` stays in local config. The
-    coach flags and removes the names in `case.private_names`, as it does for Friday stories. The story coverage shows
-    the coach's labels and scores, never a brief.
+12. **The interview classics are about the learner's real career.** `case.positioning` is in local config, never in the
+    repo, and the scorecard prompt sends it to Claude. The coach flags and removes the names in `case.private_names`, as
+    it does for Friday stories. The story coverage shows the coach's labels and scores, never a brief.

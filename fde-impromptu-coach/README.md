@@ -268,8 +268,8 @@ deck has 8 slides, and the middle six are the practice:
    words underlined.
 4. **Read 2, intone, 60 seconds.** Chant the same text on one note, so you can hear every gap.
 5. **Read 3, speak it, 60 seconds.** Read the clean text in a natural voice.
-6. **Respond, 45 seconds.** Answer the author without preparation. One prompt is "Agree or disagree: one reason, one
-   example". Another is "Retell it to a colleague".
+6. **Respond, 45 seconds.** Answer the author without preparation. One prompt is "Agree or disagree with
+   the author. One reason, one example." Another is "Retell the passage to a colleague who has not read it."
 
 After the session, click **Choppy**, **Mostly smooth** or **Smooth**. Your *flow level* runs from 1 to 3, and higher
 levels have longer sentences. *Choppy* steps it down and *Smooth* steps it up. Seven calm sessions at a level also step
@@ -360,7 +360,7 @@ Four things leave your Mac:
 - **Prompts to Claude through your Claude Code login.** They ask for questions, answer keys, cases, scorecards and word
   notes. The Case Drill scorecard prompt includes the transcript of your recording, your positioning line and
   `learner_context`, with the names in `case.private_names` removed. On a Friday that transcript is your own story. The
-  Friday story brief and your audio are never sent.
+  prompts never include the Friday story brief or your audio.
 - **Private videos** to your own YouTube channel.
 - **Calendar events** to your own Google Calendar.
 - **FDE Learn topics** to your public GitHub repo, once you set up that track.

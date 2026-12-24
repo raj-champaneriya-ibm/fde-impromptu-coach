@@ -42,7 +42,7 @@ the Google set-up, every setting and uninstalling.
 
 ## Use it
 
-1. At 05:30 a deck with five new questions opens and asks if you want to start.
+1. At 05:30 a deck with five new questions opens, and a dialog asks if you want to start.
 2. Click **Start now**. QuickTime records you while the slides run. The recording stops and saves by itself.
 3. The video uploads to YouTube as a private video with chapter marks.
 4. Pronunciation and legato follow if you accept them. Then the exec answer key opens in your browser.
@@ -119,9 +119,9 @@ about 12.
    from the listener and is about money or risk. The second comes from a technical skeptic and is about evals, failure
    modes or cost. The third is about people or the domain. Then you ask the listener one question back.
 3. **You score yourself before you see the coach's scores.** The coach transcribes the recording on your Mac with
-   mlx-whisper or whisper.cpp, and the audio never leaves the Mac. The scorecard shows your six scores, the coach's
-   six scores with a quote from your transcript for each, your words per minute, fillers and time to headline, one fix
-   for tomorrow and a model answer.
+   mlx-whisper or whisper.cpp, so no transcription service gets the audio. The scorecard shows your six scores, the
+   coach's six scores with a quote from your transcript for each, your words per minute, fillers and time to headline,
+   one fix for tomorrow and a model answer.
 
 On Friday you tell a real story of your own, anonymized, from your local config. Saturday offers the week's weakest
 case again with three new follow-ups. Sunday opens a review page with 8-week trends and one focus for next week.
@@ -145,9 +145,9 @@ fde-coach case export --since 2026-11-01 --out questions.csv    # CSV for a job 
 
 ### Interview classics
 
-Ten questions come up in most interviews: tell us about yourself, strengths and weaknesses, why here, five years from
-now, why you, a challenge, your best achievement, why you are leaving, stress, and "any questions for us?". A script
-for each one fails when the wording changes. Case Drill practises the material that every answer draws on: a
+Case Drill also practises ten common interview questions: tell us about yourself, strengths and weaknesses, why here,
+five years from now, why you, a challenge, your best achievement, why you are leaving, stress, and "any questions for
+us?". A memorized script fails when the wording changes. You practise the material that every answer draws on: a
 one-sentence positioning line, stories with numbers, evidence of how you improve, and a reason for the company.
 
 - **One classic opens the case from Monday to Thursday.** It stays hidden until its slide. You have 90 seconds with a
@@ -160,7 +160,7 @@ one-sentence positioning line, stories with numbers, evidence of how you improve
   compares a strengths or stress answer with your practice data and tells you when you repeat last time's answer.
 
 ```bash
-fde-coach config --set 'case.positioning=I turn messy legacy rules into working AI systems.'  # stays on your Mac
+fde-coach config --set 'case.positioning=I turn messy legacy rules into working AI systems.'  # saved on your Mac
 fde-coach case generate --classic 5                    # today's opener becomes "Why should we hire you?"
 fde-coach case score --self 3,4,2,3,3,4 --opener 3 --fix "Headline first"
 fde-coach case growth                                  # story coverage and the rotation
@@ -201,8 +201,8 @@ Legato trains speech without gaps between words. It starts with breathing and hu
 passage ("turn it off" becomes "tur-ni-toff"). You read the passage three times with breath marks, then answer the
 author for 45 seconds.
 
-The library has 56 passages from 34 public-domain works, including Thoreau, Twain, Tagore and Franklin. You can add
-any free book from Project Gutenberg:
+The library has 56 passages from 34 public-domain works, including Thoreau, Twain, Tagore and Franklin. Pronunciation
+and legato together read two a day, so they use all 56 in 28 days. You can add any free book from Project Gutenberg:
 
 ```bash
 fde-coach library import-gutenberg 2680               # the number in gutenberg.org/ebooks/2680
@@ -214,7 +214,7 @@ fde-coach library import-gutenberg 2680               # the number in gutenberg.
 learning repo, and at 06:00 Google Calendar shows the whole task. You learn it, build it as a notebook, code or an
 Excalidraw diagram, and explain it in a YouTube video of five minutes or less. Then you ship it with
 `fde-coach learn done --video <link>`. A topic gets one to three mornings, depending on its size. Each project ends
-with an article on rajc.work.
+with an article on your own site (`learn.article_site`).
 
 The track has 53 topics in six projects:
 

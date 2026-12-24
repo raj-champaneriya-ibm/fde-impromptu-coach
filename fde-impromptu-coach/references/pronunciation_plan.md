@@ -56,8 +56,8 @@ try again, as the impromptu recorder does. The paragraph text is 28 to 32 pt.
 - `gcal.py` lets `event_id` and `build_event` take a prefix and a title. Pronunciation events use ids such as
   `fdepron20260929`, because Google allows only a to v and 0 to 9. They have their own runtime key.
 - `youtube.py` gets an `add_to_playlist` helper. The scopes were already granted.
-- `app.py` asks "Pronunciation practice next? (5 min)" after the impromptu session is marked recorded. `status()` reports
-  both streaks. The 05:45 agent asks only when the session lock is free.
+- `app.py` asks "Pronunciation practice next?" after the impromptu session is marked recorded. `status()` reports both
+  streaks. The 05:45 agent asks only when the session lock is free.
 - `fde_coach.py` gets `pronounce session`, `generate`, `status`, `history`, `daily` and `words` (`--add`, `--remove`).
   The doctor checks QuickTime audio recording and FFmpeg.
 

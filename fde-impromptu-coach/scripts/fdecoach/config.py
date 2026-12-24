@@ -241,7 +241,7 @@ DEFAULTS: Dict[str, Any] = {
         # Interview classics (assets/opener_bank.json): one hidden classic opens the case on these days,
         # before the story; seconds by phase 1, 2, 3. Friday's story and question back answer 6, 7 and 10.
         "opener": {"enabled": True, "days": ["Mon", "Tue", "Wed", "Thu"], "seconds": [90, 75, 60]},
-        "positioning": "",                  # your one-sentence positioning line (local only); classics 1, 4, 5, 8 check it
+        "positioning": "",                  # your one-sentence positioning line; Claude checks classics 1, 4, 5 and 8 against it
     },
     # Local speech-to-text for Case Drill, so no transcription service gets the audio.
     "transcription": {

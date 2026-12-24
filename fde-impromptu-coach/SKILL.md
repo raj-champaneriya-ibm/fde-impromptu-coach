@@ -202,11 +202,12 @@ The rubric and design are in `references/ennico_design.md`.
   `scripts/tools/build_passage_library.py verify` downloads the source editions again and checks that every built-in
   passage is verbatim.
 - **Both practices share one reading history** (`library.choose`). A passage read in pronunciation counts as read in
-  legato, and the other way round. Passages the learner has never read come first. After that, a passage waits 30 days from its
-  last read in either practice and 60 sessions of the same practice. Each practice serves every passage equally often,
-  and a replaced passage never comes straight back. The list after a session, or `passage --flag`, flags a passage.
-  *Read it recently* keeps it away for 120 days and *Not useful* for a year. *Too easy* and *Too hard* send it to the
-  back of the queue. Each session records its `selection.tier`.
+  legato, and the other way round. Passages the learner has never read come first. After that, a passage waits 30 days
+  from its last read in either practice and 60 sessions of the same practice, as long as another passage is left. Two
+  reads a day use all 56 in 28 days, so a daily learner sees repeats sooner unless they import more. Each practice
+  serves every passage equally often, and a replaced passage never comes straight back. The list after a session, or
+  `passage --flag`, flags a passage. *Read it recently* keeps it away for 120 days and *Not useful* for a year. *Too
+  easy* and *Too hard* send it to the back of the queue. Each session records its `selection.tier`.
 - **Legato** picks the passage nearest the learner's flow level. The level starts at 1. *Choppy* steps it down and
   *Smooth* steps it up. It also rises after 7 sessions at a level, and never rises while a *Choppy* is among the last
   3 taps. The 45-second response prompt comes from 42 in `assets/legato_prompts.json`, and none repeats within 14
@@ -234,7 +235,7 @@ The rubric and design are in `references/ennico_design.md`.
    pronunciation when it ends, and pronunciation offers legato, so one **Start now** can run all three. The exec answer
    key opens in the browser after the last one.
 4. **Every 15 minutes.** The reminder agent catches up a 05:30 run that the Mac slept through. It shows reminders at the
-   configured times until the day is recorded, with a last call at 22:00 and none after 22:45. It keeps every
+   configured times until the day is recorded, with a last reminder at 22:00 and none after 22:45. It keeps every
    practice's calendar events up to date, retries failed uploads and fills in answer keys that Claude could not write
    earlier. Google Calendar alerts at 07:30, 12:30, 18:00 and 21:30, plus one email, reach the phone, the browser or
    the inbox on unrecorded days only, even when the Mac is closed.

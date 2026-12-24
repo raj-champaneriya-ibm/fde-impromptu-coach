@@ -249,7 +249,7 @@ hidden until then, or until `--skip-self`.
 
 * **Transcription runs on the Mac** (`fdecoach/transcribe.py`). It tries mlx-whisper first, then whisper.cpp
   (`transcription.engine`), and returns word timestamps. The initial prompt contains fillers, so "um" and "uh" stay in the
-  transcript. Audio never leaves the Mac. Without a transcriber, the learner still scores themselves, and
+  transcript. No transcription service gets the audio. Without a transcriber, the learner still scores themselves, and
   `fde-coach doctor` says how to install one.
 * **Code computes the delivery metrics** from the word timestamps and the deck's speaking windows: words per minute,
   fillers per minute, time to headline, longest pause and seconds per follow-up answer. The headline is the first sentence
@@ -296,7 +296,8 @@ Last drilled. `--stories` prints the Friday stories for the Stories tab.
   `question_back_seconds`, `wrap_up_cue_seconds` and `min_video_seconds`.
 - **Pages.** `open_card_when_ready` and `open_diagram_when_ready`.
 - **Progress.** `min_weeks_per_phase`.
-- **The learner's own material, local only.** `stories`, `target_roles`, `private_names` and `positioning` (one sentence).
+- **The learner's own material, never in the repo.** `stories`, `target_roles`, `private_names` and `positioning` (one
+  sentence).
 - **Openers.** `opener.enabled` (true), `opener.days` (`["Mon","Tue","Wed","Thu"]`) and `opener.seconds` (`[90, 75, 60]`,
   one per phase).
 - **Other sections.** `transcription.*` and `youtube.case_playlist_id`.
@@ -495,8 +496,8 @@ probe cards, with wordings, the shape of a top answer, the trap and the assets e
 * **Export.** Each opener is one Questions row in `Motivation & fit`, merged by classic across wordings, with the coach's
   model answer headline first. The Stories tab's `Best for` adds the classics that a story answers.
 * **Privacy.** Openers are about the learner's real career. The coach flags the names in `case.private_names` and removes
-  them before Claude sees a transcript. `case.positioning` stays in local config. The coverage table has labels and scores
-  only.
+  them before Claude sees a transcript. The scorecard prompt also sends `case.positioning`, without those names. The
+  coverage table has labels and scores only.
 
 ## Files
 
