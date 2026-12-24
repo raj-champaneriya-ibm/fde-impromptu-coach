@@ -1,6 +1,6 @@
 ---
 # Hugo front matter for rajc.work. If your other posts use different fields, copy theirs.
-# Save the finished post where your other posts live, e.g. content/blog/<year>/<month>/<slug>/index.md
+# Save the finished post where your other posts live, for example content/blog/<year>/<month>/<slug>/index.md
 title: "A Production-Shaped Agent"
 date: 2026-01-01T06:00:00+05:30   # change to the day you publish
 draft: true                       # false when it is ready
@@ -19,7 +19,7 @@ tags: ["fde", "mcp", "agents", "cedar", "human-in-the-loop"]
 
 …
 
-## My loop vs. a managed runtime: the parity table
+## My loop and a managed runtime: the parity table
 
 …
 

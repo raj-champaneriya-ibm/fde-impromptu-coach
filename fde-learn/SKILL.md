@@ -48,10 +48,11 @@ the PATH. If it is missing, the coach is not installed. See its README.
    GitHub folder and the coach's repo. The live article on rajc.work finishes a project.
 7. **Public repo safety.** Never publish API keys, employer code or data, or real customer data. Acme Fibre is
    fictional on purpose. `done` refuses to publish anything that looks like a secret. Never get around that.
-8. **Keep it cheap.** Use local Ollama models only. The one exception is project 6's final run with a stronger model. A
-   free, bigger local model is fine. A paid API is allowed only after they have set a hard monthly spending cap,
-   written the cost estimate and done the free dry run. The notebook enforces that order. Keys live in `.env`, never in
-   a notebook. Never suggest paid courses.
+8. **Keep it cheap.** Use local Ollama models by default. A free, bigger local model is fine. From project 3, each
+   project may have one paid cloud budget, for a cloud evaluator, a managed runtime or the frontier run (project 4,
+   step 7). They spend only after they have set a hard monthly spending cap and written an estimate under a fifth of it.
+   The frontier run also needs the free dry run in its notebook first. Keys live in `.env`, never in a notebook. Never
+   suggest paid courses.
 9. **Unslop before presenting.** Run the pass in `fde-impromptu-coach/references/unslop.md`, also installed at
    `~/FDE-Impromptu/src/references/unslop.md`, on any text you write for the learner before you show it. That covers
    topic summaries, hints, maths explanations and article coaching notes. Scan for each numbered pattern, rewrite the

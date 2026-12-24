@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "data" / "audit" / "approvals.jsonl"
 
 app = FastAPI()
-PENDING: Dict[str, Dict] = {}      # approval id -> the refund the agent asked for
-DECIDED: Dict[str, Dict] = {}      # approval id -> the decision (makes Approve idempotent)
+PENDING: Dict[str, Dict] = {}      # the refund the agent asked for, by approval id
+DECIDED: Dict[str, Dict] = {}      # the decision, by approval id (makes Approve idempotent)
 
 
 @app.get("/run/{case_id}")

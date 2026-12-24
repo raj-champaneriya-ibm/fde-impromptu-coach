@@ -55,7 +55,7 @@ def sha(path: Path) -> str:
 
 
 def provenance(model_id: str, prompt: str) -> Dict[str, str]:
-    """What every run file must record, so a number can always be traced back to what produced it."""
+    """What every run file must record, so that you can trace a number back to the run that produced it."""
     # TODO: {"model_id": model_id, "prompt_sha": sha256 of the prompt text (first 12 characters),
     #        "grader_sha": sha(ROOT / "lab" / "evals.py"), "dataset_sha": sha(ROOT / "data" / "acme" / "cases.jsonl")}
     raise NotImplementedError

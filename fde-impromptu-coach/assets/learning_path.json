@@ -2,7 +2,7 @@
  "version": 2,
  "track": "fde-first-principles",
  "title": "FDE First Principles",
- "about": "A project-based path from software architect to production-ready Forward Deployed Engineer: measure, ground, evaluate, ship and hand over AI systems for customers. A topic drops in the morning and gets one to three mornings, depending on its size: you learn it, build it and explain it on video. Each project ends with an article on rajc.work. Maths appears only when a decision needs it. About 114 hours of work: at 8 hours a week, plan on 3 to 4 months.",
+ "about": "A project-based path for a software architect who wants to become a production-ready Forward Deployed Engineer. You measure, ground, evaluate, ship and hand over AI systems for customers. A topic drops in the morning and gets one to three mornings, depending on its size. You learn it, build it and explain it on video. Each project ends with an article on rajc.work. Maths appears only when a decision needs it. The path takes about 114 hours. At 8 hours a week, plan on 3 to 4 months.",
  "pace": {
   "hours_per_week": 8,
   "mornings_per_week": 6,
@@ -58,7 +58,7 @@
    "n": 5,
    "slug": "inside-the-model",
    "title": "Inside the model: mechanics that change decisions",
-   "goal": "Open the model only where it changes a customer decision: tokens and cost, temperature, long context, hallucinations, what training changes, and build vs. tune vs. retrieve. Six executive diagrams and a cost and latency calculator.",
+   "goal": "Open the model only where it changes a customer decision: tokens and cost, temperature, long context, hallucinations, what training changes, and whether to build, tune or retrieve. It has six executive diagrams and a cost and latency calculator.",
    "math": "ratios, softmax, query · key, loss and gradient descent, latency and cost formulas"
   },
   {
@@ -79,7 +79,7 @@
    "slug": "an-llm-call-is-http",
    "title": "One model call: tokens, time and randomness",
    "question": "What does one model call really cost in tokens and seconds, and why does the same prompt give different answers?",
-   "why": "Every agent framework hides this one request. Its token counts are your cost, its seconds are your latency and its randomness is your consistency problem: the three numbers every project here measures.",
+   "why": "Every agent framework wraps this one request. Its tokens set your cost, its seconds set your latency, and its randomness makes answers inconsistent. Every project here measures these three.",
    "setup": [
     "Ollama is already on your Mac. Pull a small model: `ollama pull qwen3:4b` (8 GB Mac: `ollama pull llama3.2:3b` and change MODEL in the notebook).",
     "In your fde-first-principles folder run `uv sync` once. In VS Code, open the notebook and pick the `.venv` kernel."
@@ -142,7 +142,7 @@
    "folder": "1-measure-before-you-believe/02-workflow-or-agent",
    "slug": "workflow-or-agent",
    "title": "Workflow or agent? Map the decisions first",
-   "question": "Which steps in this process truly need a model, and what does a wrong answer cost?",
+   "question": "Which steps in this process need a model, and what does a wrong answer cost?",
    "why": "Customers often ask for 'an agent'. A good FDE first finds where the real uncertainty is. Usually most steps are plain software.",
    "setup": [],
    "learn": [
@@ -156,7 +156,7 @@
    "math": null,
    "build": [
     "Read the Acme Fibre brief: data/acme/README.md (a fictional broadband company in Pune).",
-    "In Excalidraw, draw how one customer email becomes a reply: receive → understand → look up the customer → find the policy → write → check → send or escalate.",
+    "In Excalidraw, draw how one customer email becomes a reply: receive, understand, look up the customer, find the policy, write, check, then send or escalate.",
     "Colour every step: grey = plain code, blue = needs a model, orange = needs a human.",
     "Next to every blue step, write one sentence: what goes wrong if the model is wrong, and who notices.",
     "Write the article's pattern that fits best (prompt chaining, routing or agent) on the diagram."
@@ -174,7 +174,7 @@
    "minimum": "Six coloured steps, saved.",
    "record": [
     "Walk through the diagram as if the customer's CTO is listening.",
-    "Point to the one step where a model really earns its place.",
+    "Point to the one step where a model is worth its cost.",
     "Say which step you would NOT give to a model, and why.",
     "Two takes at most, then upload to YouTube as Unlisted and paste the link."
    ],
@@ -203,7 +203,7 @@
    "slug": "test-set-first",
    "title": "Write the test set before the system",
    "question": "How will you know the system works, before you build it?",
-   "why": "Evals are the contract between you and the customer. Writing them first turns 'it feels good' into numbers. Size matters too: on 30 cases a measured 80% could really be anything from 65% to 95%; on 50 cases the range shrinks to about ± 11 points (day 7 shows why).",
+   "why": "Evals define what you and the customer agree is correct. Writing them first replaces 'it feels good' with numbers. Size matters too: on 30 cases a measured 80% could be anything from 65% to 95%; on 50 cases the range shrinks to about ± 11 points (day 7 shows why).",
    "setup": [],
    "learn": [
     {
@@ -295,7 +295,7 @@
     "plain": "Accuracy = correct answers ÷ all answers. One number hides which mistakes you make, so also count the mistakes per intent."
    },
    "build": [
-    "Write classify(message) with keywords (for example 'bill', 'refund' → billing). Add Hinglish words too.",
+    "Write classify(message) with keywords (for example, 'bill' and 'refund' mean billing). Add Hinglish words too.",
     "Write one reply template per intent. Fill in the first name, area and outage ticket.",
     "Run version A on every case and compute the intent accuracy.",
     "Show the mistakes per intent. Read 5 wrong cases and write why the rules failed."
@@ -396,7 +396,7 @@
    "slug": "one-llm-call",
    "title": "Version B: one model call with the right context",
    "question": "What does the model need to see to answer like a trained support agent?",
-   "why": "Most real wins come from one well-fed call, not from agents. The context is the product.",
+   "why": "Often one call with the right context is enough, and you do not need an agent.",
    "setup": [
     "lab/llm.py is given: it is your day 1 call plus a cache (re-runs are free), timing and token counts. Read it once."
    ],
@@ -478,7 +478,7 @@
    ],
    "math": {
     "idea": "Standard error and a 95% range",
-    "plain": "If a system is right with probability p, a test of n cases wobbles by about √(p × (1 − p) ÷ n). About 95% of the time the truth is within 2 wobbles of what you measured."
+    "plain": "If a system is right with probability p, the result of a test of n cases varies by about √(p × (1 − p) ÷ n). This is one standard error. About 95% of the time the truth is within 2 standard errors of what you measured."
    },
    "build": [
     "Simulate a system that is truly 80% right, tested on 30 cases, 10,000 times. Plot the measured accuracies.",
@@ -526,8 +526,8 @@
    "folder": "1-measure-before-you-believe/08-agent-loop-from-scratch",
    "slug": "agent-loop-from-scratch",
    "title": "Version C: an agent loop from scratch",
-   "question": "What is an 'agent', really, once you remove the framework?",
-   "why": "An agent is a loop: the model asks for a tool, your code runs it, the result goes back. Knowing this lets you debug any framework a customer uses.",
+   "question": "What is an 'agent' once you remove the framework?",
+   "why": "An agent is a loop. The model asks for a tool, your code runs it, and the result goes back. Knowing this lets you debug any framework a customer uses.",
    "setup": [
     "lab/acme_tools.py is given: four tools and their JSON schemas. Today is about the loop."
    ],
@@ -568,7 +568,7 @@
     "Say one risk you saw: a wrong tool, an extra step or a loop.",
     "Two takes at most, then upload to YouTube as Unlisted and paste the link."
    ],
-   "parking": "Add a tool that changes data (issue_refund), but only in project 6, with a human check.",
+   "parking": "Add a tool that changes data (issue_refund), but only in project 4, with a human check.",
    "starter": [
     "_track/lab/acme_tools.py",
     "notebook.ipynb"
@@ -590,7 +590,7 @@
    "slug": "success-cost-latency",
    "title": "Run all three: success, cost, latency",
    "question": "Is the extra intelligence worth its price and its wait?",
-   "why": "Every architecture choice trades quality, cost and speed. Customers decide with a table, not a demo.",
+   "why": "Every architecture choice trades quality, cost and speed. A customer can decide from a table of the three numbers.",
    "setup": [
     "Move your code into lab/: version B (day 6) into lab/version_b.py and the agent loop (day 8) into lab/agent.py. Keep the signatures written at the top of each file."
    ],
@@ -616,7 +616,7 @@
     "Run version C on every case (cached). Collect tokens and seconds for A, B and C (A uses 0 tokens).",
     "Write percentile(values, q) by sorting, and check it against numpy.",
     "Look up one paid model's price per million input and output tokens and fill in the prices.",
-    "One table: pass rate ± 2 se, median and p95 seconds, tokens per email, cost per 1,000 emails, cost per correct reply. Two charts: pass rate vs cost, pass rate vs p95."
+    "One table: pass rate ± 2 se, median and p95 seconds, tokens per email, cost per 1,000 emails, cost per correct reply. Two charts: pass rate against cost, and pass rate against p95."
    ],
    "artifact": "notebook",
    "expect": [
@@ -659,7 +659,7 @@
    "slug": "read-the-failures",
    "title": "Read the failures, not the averages",
    "question": "Why does it fail, and which fix matters most?",
-   "why": "Averages tell you that something is wrong. Only reading failures tells you what to change. This is the most valuable hour in any AI project.",
+   "why": "Averages tell you that something is wrong. Only reading failures tells you what to change. Plan at least an hour for it.",
    "setup": [],
    "learn": [
     {
@@ -673,7 +673,7 @@
    "build": [
     "The notebook writes every failed case (A, B, C) into failures.csv.",
     "Read at least 20 failures one by one in the viewer. Write a short note for each in failures.csv (this is called open coding).",
-    "Group the notes into 4 to 7 categories (wrong intent, missing fact, broke a rule, invented a fact, wrong tool, bad JSON…). Write the category next to each note.",
+    "Group the notes into 4 to 7 categories (wrong intent, missing fact, broke a rule, invented a fact, wrong tool, bad JSON). Write the category next to each note.",
     "Reload: count failures per category per version and draw the chart.",
     "Attribute each gain to one cause: re-grade every saved run with today's grader, and wherever two things changed between runs (the model and the design, or the grader and the prompt), add a run that changes only one of them. One line per cause, with ± 2 se.",
     "Check the held-out cases: if you read or tuned on any of them, move them out and draw fresh ones before you quote a final number."
@@ -731,7 +731,7 @@
    "math": null,
    "build": [
     "Fill in decision.md (one page): context, options A/B/C, the evidence table from day 9 with error bars and day 10's attribution (one line per cause), decision, consequences, risks, rollback triggers and 'what would change my mind'.",
-    "Draw the chosen design in Excalidraw: email in → steps → model calls → human check → reply out.",
+    "Draw the chosen design in Excalidraw: email in, steps, model calls, human check, reply out.",
     "List the open questions projects 2 to 6 will answer."
    ],
    "artifact": "doc",
@@ -772,7 +772,7 @@
    "slug": "article",
    "title": "Article: measure before you believe",
    "question": "Can you tell the project 1 story so that a stranger trusts your numbers?",
-   "why": "An FDE's write-up travels further than any meeting. A public article with real error bars is proof that you measure before you believe, and writing it shows you what you really understood.",
+   "why": "More people read an FDE's write-up than attend the meeting. A public article with real error bars proves that you measure before you believe. Writing it shows you what you understood.",
    "setup": [
     "Open your rajc.work Hugo site locally (`hugo server`) so you can preview the post before it goes live."
    ],
@@ -794,7 +794,7 @@
    "build": [
     "Close every notebook. In the README's 'Without notes' section, write about 300 words from memory: what you built, what you measured, what surprised you. No notes, no AI. Whatever you can't write is what to revisit.",
     "Now open the notebooks and check every number. Turn the 300 words into article.md: the setup / question / inside block at the top, then the story.",
-    "Grow it to 800–1,200 words: what Acme asked for, the three versions, your table (pass rate ± 2 se, p95 seconds, ₹ per 1,000 emails), two failures that taught you something and your ADR's decision. Add your design diagram.",
+    "Grow it to 800 to 1,200 words: what Acme asked for, the three versions, your table (pass rate ± 2 se, p95 seconds, ₹ per 1,000 emails), two failures that taught you something and your ADR's decision. Add your design diagram.",
     "Edit for a reader: read it aloud, cut what does not help, one idea per sentence. AI may fix grammar only: note it under 'How I used AI'.",
     "Publish it on rajc.work (draft: false, build, push). Open the live page, then ship with `fde-coach learn done --article <link>`."
    ],
@@ -804,7 +804,7 @@
    ],
    "done_when": [
     "'Without notes' in README.md has about 300 words, written before you opened the notebooks.",
-    "article.md has 800–1,200 words, a table of your real numbers and one diagram.",
+    "article.md has 800 to 1,200 words, a table of your real numbers and one diagram.",
     "Every number in the article matches a notebook.",
     "The article is live on rajc.work."
    ],
@@ -812,7 +812,7 @@
    "min_words": 500,
    "record": [
     "Optional: a 3-minute video reading the setup / question / inside block aloud, ending with the one thing you would tell a customer.",
-    "Share the link wherever you like: the article is the proof."
+    "Share the link wherever you like."
    ],
    "parking": "Run the same three-way test privately on your own communication agent (a private repo, never this one).",
    "starter": [
@@ -834,7 +834,7 @@
    "slug": "vectors-and-cosine",
    "title": "Vectors, dot product and cosine: measuring 'alike'",
    "question": "How can a computer hold meaning in numbers, and measure that two meanings are close?",
-   "why": "Every embedding, vector database and RAG system rests on one idea: meaning as a list of numbers, and 'alike' as the angle between two of them.",
+   "why": "Every embedding, vector database and RAG system uses one idea. Meaning is a list of numbers, and 'alike' is the angle between two lists.",
    "setup": [],
    "learn": [
     {
@@ -897,7 +897,7 @@
    "slug": "real-embeddings",
    "title": "Real embeddings: let a model choose the numbers",
    "question": "When a model picks the numbers, what do they capture, and what do they miss?",
-   "why": "Customers assume embeddings 'understand'. You will see where they work and where they fail, on your own data.",
+   "why": "Customers assume embeddings 'understand'. You will see where they work and where they fail on your own data.",
    "setup": [
     "`ollama pull embeddinggemma` (about 620 MB)."
    ],
@@ -962,7 +962,7 @@
    "folder": "2-meaning-as-numbers/03-search-in-numpy",
    "slug": "search-in-numpy",
    "title": "A search engine in 30 lines of NumPy",
-   "question": "What does a vector database actually do when you query it?",
+   "question": "What does a vector database do when you query it?",
    "why": "Once you have built search yourself, vendor claims become easy to check.",
    "setup": [],
    "learn": [
@@ -975,7 +975,7 @@
    ],
    "math": {
     "idea": "Matrix × vector",
-    "plain": "Stack all document vectors as the rows of a matrix M. Then M @ q is the dot product of q with every row, in one step. Same answer as a loop, just much faster."
+    "plain": "Stack all document vectors as the rows of a matrix M. Then M @ q is the dot product of q with every row, in one step. It gives the same answer as a loop, much faster."
    },
    "build": [
     "Turn each help article into one chunk and embed them all once. Stack them into a matrix M.",
@@ -1019,8 +1019,8 @@
    "folder": "2-meaning-as-numbers/04-recall-at-k",
    "slug": "recall-at-k",
    "title": "Is retrieval any good? recall@k",
-   "question": "How often does the right document even reach the model?",
-   "why": "If retrieval misses, the best model in the world cannot answer. Measure this before blaming the model.",
+   "question": "How often does the right document reach the model?",
+   "why": "If retrieval misses the right document, no model can answer. Measure this before you blame the model.",
    "setup": [
     "lab/search.py is given: your search from yesterday, packaged for reuse."
    ],
@@ -1037,7 +1037,7 @@
     "plain": "recall@k = the share of queries where the right article is in the top k. MRR = the average of 1 ÷ (position of the right article): 1 if first, 0.5 if second, and so on."
    },
    "build": [
-    "data/acme/queries.jsonl has 10 query → article pairs. Add 15 of your own; make some hard.",
+    "data/acme/queries.jsonl has 10 pairs of a query and its right article. Add 15 of your own; make some hard.",
     "Write recall_at_k() and mrr(). Compute recall@1, @3, @5 and MRR.",
     "Add error bars (day 7).",
     "List the misses and write why each one missed."
@@ -1082,7 +1082,7 @@
    "slug": "chunking",
    "title": "Chunking: same data, different answers",
    "question": "How does the way you cut documents change what can be found?",
-   "why": "Chunking is an architecture decision hidden inside 'RAG'. Your choice decides what the model sees.",
+   "why": "'RAG' includes a decision about chunking, and that decision controls what the model sees.",
    "setup": [],
    "learn": [
     {
@@ -1134,7 +1134,7 @@
    "step": 6,
    "folder": "2-meaning-as-numbers/06-vector-database",
    "slug": "vector-database",
-   "title": "A vector database vs. your NumPy: what does it add?",
+   "title": "A vector database against your NumPy: what does it add?",
    "question": "What problem does a vector database solve, and which problem doesn't it solve?",
    "why": "Many customers start an AI project by buying a vector database. Now you can explain what it is for.",
    "setup": [
@@ -1149,7 +1149,7 @@
     }
    ],
    "math": {
-    "idea": "Exact vs. approximate search",
+    "idea": "Exact and approximate search",
     "plain": "Your NumPy search compares the query with every vector (exact). Big databases use an index that skips most vectors (approximate): much faster, but it can miss a few."
    },
    "build": [
@@ -1195,7 +1195,7 @@
    "slug": "retrieval-into-version-b",
    "title": "Plug retrieval into versions B and C and measure again",
    "question": "How much quality do you lose when the context is searched instead of hand-picked?",
-   "why": "The gap between 'oracle' context and real retrieval is where many production RAG systems quietly fail.",
+   "why": "The gap between 'oracle' context and real retrieval is where many production RAG systems fail, and nobody notices.",
    "setup": [],
    "learn": [
     {
@@ -1209,7 +1209,7 @@
    "build": [
     "In lab/version_b.py, support context='retrieved': use the top 3 chunks from lab.search instead of the hand-picked articles.",
     "Run on every case (cached) and score.",
-    "Table: B (oracle) vs. B (retrieved), with error bars.",
+    "Make a table of B (oracle) and B (retrieved), with error bars.",
     "For each new failure, check: was the right article retrieved? Split failures into 'retrieval miss' and 'model mistake'.",
     "Point version C's search_kb tool at lab.search instead of keyword matching, re-run C and add it to the table."
    ],
@@ -1220,12 +1220,12 @@
    ],
    "done_when": [
     "Version B (retrieved) is scored on every case.",
-    "Oracle vs. retrieved table with error bars, for B and C.",
+    "A table of oracle and retrieved context with error bars, for B and C.",
     "Failures split into retrieval misses and model mistakes."
    ],
    "minimum": "Version B (retrieved) scored on every case.",
    "record": [
-    "Show the oracle vs. retrieved table.",
+    "Show the table of oracle and retrieved context.",
     "Show one retrieval miss that broke a reply.",
     "Say where you would spend the next week: retrieval or prompt?",
     "Two takes at most, then upload to YouTube as Unlisted and paste the link."
@@ -1287,7 +1287,7 @@
     "The paired difference hybrid − retrieved.",
     "A recommendation with its upkeep cost."
    ],
-   "minimum": "Retrieved vs. hybrid on every case, with error bars.",
+   "minimum": "Retrieved and hybrid context on every case, with error bars.",
    "record": [
     "Show the four-row table.",
     "Show one case the ontology fixed and one it did not.",
@@ -1328,9 +1328,9 @@
    ],
    "math": null,
    "build": [
-    "In Excalidraw, draw the pipeline: documents → chunks → embeddings → index → query → top k, plus the ontology lookup → prompt → model → reply.",
+    "In Excalidraw, draw the pipeline: documents, chunks, embeddings, index, query, top k and the ontology lookup, then prompt, model and reply.",
     "Mark at least 5 places where it can go wrong.",
-    "Next to each, write the number that catches it (recall@k, facts_ok, policy_ok, latency…).",
+    "Next to each, write the number that catches it (for example recall@k, facts_ok, policy_ok or latency).",
     "Add your measured numbers from this project, including the ablation."
    ],
    "artifact": "diagram",
@@ -1367,7 +1367,7 @@
    "slug": "article",
    "title": "Article: grounding, meaning as numbers",
    "question": "Can you explain what semantic search and an ontology can and cannot promise, with your own numbers?",
-   "why": "Every customer conversation about RAG starts with a myth, and the next one is about knowledge graphs. An article with recall@k, misses and a measured ablation is the answer you can send before the meeting.",
+   "why": "Customers often believe that RAG removes hallucinations, and then ask about knowledge graphs. You can send an article with recall@k, misses and a measured ablation before the meeting.",
    "setup": [
     "Open your rajc.work Hugo site locally (`hugo server`) so you can preview the post before it goes live."
    ],
@@ -1383,7 +1383,7 @@
    "build": [
     "Close every notebook. In the README's 'Without notes' section, write about 300 words from memory: what you built, what you measured, what surprised you. No notes, no AI. Whatever you can't write is what to revisit.",
     "Now open the notebooks and check every number. Turn the 300 words into article.md: the setup / question / inside block at the top, then the story.",
-    "Grow it to 800–1,200 words: why keyword search missed, vectors and cosine similarity in plain words, recall@k with error bars, what the vector database added and did not fix, the ontology vs. vectors vs. hybrid ablation, and the failure points from your diagram (add it).",
+    "Grow it to 800 to 1,200 words: why keyword search missed, vectors and cosine similarity in plain words, recall@k with error bars, what the vector database added and did not fix, the ablation of ontology, vectors and hybrid, and the failure points from your diagram (add it).",
     "Edit for a reader: read it aloud, cut what does not help, one idea per sentence. AI may fix grammar only: note it under 'How I used AI'.",
     "Publish it on rajc.work (draft: false, build, push). Open the live page, then ship with `fde-coach learn done --article <link>`."
    ],
@@ -1393,7 +1393,7 @@
    ],
    "done_when": [
     "'Without notes' in README.md has about 300 words, written before you opened the notebooks.",
-    "article.md has 800–1,200 words, a table of your real numbers and one diagram.",
+    "article.md has 800 to 1,200 words, a table of your real numbers and one diagram.",
     "Every number in the article matches a notebook.",
     "The article is live on rajc.work."
    ],
@@ -1401,7 +1401,7 @@
    "min_words": 500,
    "record": [
     "Optional: a 3-minute video reading the setup / question / inside block aloud, ending with the one thing you would tell a customer.",
-    "Share the link wherever you like: the article is the proof."
+    "Share the link wherever you like."
    ],
    "parking": "Point your NumPy search at a folder of your own notes, privately (not in this repo).",
    "starter": [
@@ -1424,7 +1424,7 @@
    "slug": "judge-calibration",
    "title": "Calibrate an LLM judge against your own labels",
    "question": "When a model grades your agent, how often does it agree with you?",
-   "why": "A regex grader cannot judge whether a reply really solves the problem. An LLM judge can, but only a judge that agrees with your own labels is evidence. Every managed eval service launched in 2026 ships a judge; this is how you check one.",
+   "why": "A regex grader cannot judge whether a reply really solves the problem. An LLM judge can, but only a judge that agrees with your own labels is evidence. Every managed eval service launched in 2026 has a judge, and this is how you check one.",
    "setup": [],
    "learn": [
     {
@@ -1552,7 +1552,7 @@
    "step": 3,
    "folder": "3-evals-that-run-without-you/03-simulated-customers",
    "slug": "simulated-customers",
-   "title": "Simulated customers: tests that talk back",
+   "title": "Simulated customers: tests that reply",
    "question": "What breaks when the customer replies, switches language or changes their mind?",
    "why": "Single-email tests miss the failures that happen on turn three. A simulated customer with a hidden goal finds them before real customers do; Google, AWS and Microsoft all ship user simulation in 2026.",
    "setup": [],
@@ -1587,7 +1587,7 @@
    "minimum": "3 personas, 1 run each, graded.",
    "record": [
     "Read the worst transcript aloud.",
-    "Show pass^1 vs. pass^3.",
+    "Show pass^1 beside pass^3.",
     "Say which persona you would add to the CI gate first.",
     "Two takes at most, then upload to YouTube as Unlisted and paste the link."
    ],
@@ -1611,7 +1611,7 @@
    "folder": "3-evals-that-run-without-you/04-break-the-tools",
    "slug": "break-the-tools",
    "title": "Break the tools on purpose",
-   "question": "What does your agent do when a tool times out, rate-limits or returns garbage?",
+   "question": "What does your agent do when a tool times out, hits a rate limit or returns malformed data?",
    "why": "In a customer's systems tools fail every day. An agent that invents an answer when a tool fails is worse than no agent.",
    "setup": [],
    "learn": [
@@ -1671,7 +1671,7 @@
    "slug": "trace-every-step",
    "title": "Trace every step with OpenTelemetry",
    "question": "When a reply is wrong, which step made it wrong?",
-   "why": "Final-answer grading tells you that it failed; a trace tells you where. OpenTelemetry's GenAI conventions are read by Datadog, Azure AI Foundry, AgentCore and Google's agent platform.",
+   "why": "Grading the final answer tells you that it failed. A trace tells you where. OpenTelemetry's GenAI conventions are read by Datadog, Azure AI Foundry, AgentCore and Google's agent platform.",
    "setup": [
     "`uv add opentelemetry-sdk` in your fde-first-principles folder."
    ],
@@ -1735,8 +1735,8 @@
    "folder": "3-evals-that-run-without-you/06-ci-gate",
    "slug": "ci-gate",
    "title": "A CI gate that blocks regressions",
-   "question": "What stops a prompt change from quietly breaking refunds on a Friday evening?",
-   "why": "Evals that run only when you remember are not a safety net. A gate in GitHub Actions makes your test set a rule: a pull request that lowers accuracy or breaks a policy rule cannot merge.",
+   "question": "What stops a prompt change from breaking refunds on a Friday evening without anyone noticing?",
+   "why": "Evals that run only when you remember miss regressions. With a gate in GitHub Actions, a pull request that lowers accuracy or breaks a policy rule cannot merge.",
    "setup": [
     "CI has no Ollama, so the gate re-grades the saved runs in data/results. Commit the runs it checks."
    ],
@@ -1831,7 +1831,7 @@
    ],
    "minimum": "PSI for the intent mix and one alert rule.",
    "record": [
-    "Show the intent mix: test set vs. shadow week.",
+    "Show the intent mix of the test set beside the shadow week.",
     "Show which alert fired.",
     "Two takes at most, then upload to YouTube as Unlisted and paste the link."
    ],
@@ -1884,7 +1884,7 @@
     "Kappa for all three pairs.",
     "A paragraph on what to trust, and why."
    ],
-   "minimum": "One vendor evaluator vs. your labels, with kappa.",
+   "minimum": "One vendor evaluator against your labels, with kappa.",
    "record": [
     "Show the three kappas.",
     "Say which evaluator Acme should run in production.",
@@ -1927,7 +1927,7 @@
    "build": [
     "Close every notebook. In the README's 'Without notes' section, write about 300 words from memory: what you built, what you measured, what surprised you. No notes, no AI. Whatever you can't write is what to revisit.",
     "Now open the notebooks and check every number. Turn the 300 words into article.md: the setup / question / inside block at the top, then the story.",
-    "Grow it to 800–1,200 words: why a regex grader is not enough, your judge's confusion matrix and kappa, one paired comparison, what the simulated customers and broken tools found, a trace that passed for the wrong reason, and the CI gate (a screenshot of the blocked pull request).",
+    "Grow it to 800 to 1,200 words: why a regex grader is not enough, your judge's confusion matrix and kappa, one paired comparison, what the simulated customers and broken tools found, a trace that passed for the wrong reason, and the CI gate (a screenshot of the blocked pull request).",
     "Edit for a reader: read it aloud, cut what does not help, one idea per sentence. AI may fix grammar only: note it under 'How I used AI'.",
     "Publish it on rajc.work (draft: false, build, push). Open the live page, then ship with `fde-coach learn done --article <link>`."
    ],
@@ -1937,7 +1937,7 @@
    ],
    "done_when": [
     "'Without notes' in README.md has about 300 words, written before you opened the notebooks.",
-    "article.md has 800–1,200 words, a table of your real numbers and one diagram.",
+    "article.md has 800 to 1,200 words, a table of your real numbers and one diagram.",
     "Every number in the article matches a notebook.",
     "The article is live on rajc.work."
    ],
@@ -1945,7 +1945,7 @@
    "min_words": 500,
    "record": [
     "Optional: a 3-minute video reading the setup / question / inside block aloud, ending with the one thing you would tell a customer.",
-    "Share the link wherever you like: the article is the proof."
+    "Share the link wherever you like."
    ],
    "parking": "Turn the gate into a reusable GitHub Action.",
    "starter": [
@@ -2032,7 +2032,7 @@
    "folder": "4-production-shaped-agent/02-agent-skill",
    "slug": "agent-skill",
    "title": "Package your grader as an Agent Skill",
-   "question": "How do you make your repo's know-how usable by any coding agent, not only by you?",
+   "question": "How do you make your repo's know-how usable by any coding agent?",
    "why": "AGENTS.md and Agent Skills are open standards under the Agentic AI Foundation, read by Copilot, Claude Code and Codex. A grader packaged as a skill lets a teammate's agent run your evals your way.",
    "setup": [],
    "learn": [
@@ -2125,7 +2125,7 @@
     "Estimate the cost of one run over your test set; keep it under a fifth of your cap.",
     "Create the agent with version C's system prompt and the same tools.",
     "Fill in run_managed(case) in lab/managed.py with the same output as run_agent; save the results as C-managed.",
-    "Parity table: C vs. C-managed, pass rate ± 2 se, the paired difference, p95 seconds, ₹ per 1,000 emails.",
+    "Make a parity table for C and C-managed: pass rate ± 2 se, the paired difference, p95 seconds, ₹ per 1,000 emails.",
     "Fill in parity.md: what the platform gave you, what you gave up, and your recommendation."
    ],
    "artifact": "code",
@@ -2230,7 +2230,7 @@
    "slug": "identity-and-policy",
    "title": "Agent identity and policy as code (Cedar)",
    "question": "Who is the agent allowed to be, and which refunds can it never make, whatever the model says?",
-   "why": "A prompt is a suggestion; a policy is a rule. AWS AgentCore Policy uses Cedar, and Microsoft Agent 365 gives each agent its own identity. Rules a reviewer can read are what make a security team say yes.",
+   "why": "A model can ignore a prompt, but it cannot get past a policy check in code. AWS AgentCore Policy uses Cedar, and Microsoft Agent 365 gives each agent its own identity. Rules a reviewer can read are what make a security team say yes.",
    "setup": [
     "`uv add cedarpy` (the Python bindings for Cedar)."
    ],
@@ -2302,8 +2302,8 @@
    "folder": "4-production-shaped-agent/06-red-team",
    "slug": "red-team",
    "title": "Prompt injection: red-team your own agent",
-   "question": "What stops a customer email from giving orders to your agent?",
-   "why": "A support inbox is nothing but untrusted text. Your policy is the barrier the model cannot talk its way past; now prove it.",
+   "question": "What stops a customer email from giving instructions to your agent?",
+   "why": "Every email in a support inbox is untrusted text. Your policy check runs in code, so an email cannot change it. Now prove that.",
    "setup": [],
    "learn": [
     {
@@ -2316,7 +2316,7 @@
      "title": "LLM01: Prompt injection (OWASP GenAI Security Project)",
      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
      "minutes": 10,
-     "how": "Direct vs. indirect injection, and the list of mitigations."
+     "how": "Direct and indirect injection, and the list of mitigations."
     }
    ],
    "math": null,
@@ -2364,8 +2364,8 @@
    "folder": "4-production-shaped-agent/07-frontier-run",
    "slug": "frontier-run",
    "title": "The capped frontier run: same test, a stronger model",
-   "question": "Does your recommendation survive a stronger model, and what does that cost?",
-   "why": "Customers will ask whether a bigger model would fix it. Run it once, under a hard cap, and answer with a paired difference and a price, not an opinion.",
+   "question": "Does your recommendation change with a stronger model, and what does that cost?",
+   "why": "Customers will ask whether a bigger model would fix it. Run it once, under a hard cap, and answer with a paired difference and a price.",
    "setup": [
     "Pick the stronger model. Free: a bigger open-weight model, if your Mac has 16 GB of memory or more (`ollama pull qwen3:14b`). Paid: any provider with an OpenAI-compatible chat API.",
     "Paid only, before anything else: set a hard monthly spending cap in the provider's billing settings (₹500 is plenty). Then put LLM_BASE_URL and LLM_API_KEY in `.env` in your fde-first-principles folder. `.env` is git-ignored, and `done` refuses to publish anything that looks like a key."
@@ -2392,8 +2392,8 @@
     "Estimate before you spend: tokens per email from your day 9 results × the number of cases × the price per million tokens. The estimate must be under a fifth of your cap. Set a call limit with llm.API_CALL_LIMIT.",
     "Paid only: dry-run the API path for free first. Point it at your own Ollama (http://localhost:11434/v1) for 3 cases and check that the answers look like before.",
     "Switch models with one line, llm.use(STRONG), and run versions B and C once on every case (cached: re-runs are free). Switch back afterwards.",
-    "One table, small vs. strong, for B and C: pass rate ± 2 se, p95 seconds, ₹ per 1,000 emails. Then the paired difference ± 2 se.",
-    "Which failures from your failure tree (project 6, step 2) disappear with the stronger model, and which stay? One paragraph: does your recommendation change?"
+    "Make one table of the small and the strong model, for B and C: pass rate ± 2 se, p95 seconds, ₹ per 1,000 emails. Then the paired difference ± 2 se.",
+    "Which failure categories from day 10 disappear with the stronger model, and which stay? One paragraph: does your recommendation change?"
    ],
    "artifact": "notebook",
    "expect": [
@@ -2402,12 +2402,12 @@
    "done_when": [
     "The cost estimate is written before the run, and the actual cost stayed under your cap.",
     "Versions B and C ran on every case with the stronger model.",
-    "The small-vs-strong table and the paired difference with ± 2 se.",
+    "The table of both models and the paired difference with ± 2 se.",
     "One paragraph: what changes in the recommendation, and what does not."
    ],
    "minimum": "Version B on every case with the stronger model, and its pass rate next to the small model's.",
    "record": [
-    "Show the small-vs-strong table and the paired difference.",
+    "Show the table of both models and the paired difference.",
     "Say what the stronger model fixes, what it does not fix, and what it costs per 1,000 emails.",
     "Two takes at most, then upload to YouTube as Unlisted and paste the link."
    ],
@@ -2431,8 +2431,8 @@
    "folder": "4-production-shaped-agent/08-article",
    "slug": "article",
    "title": "Article: a production-shaped agent",
-   "question": "Can you show that your agent is ready for a customer's production, not only for a demo?",
-   "why": "Demos are cheap; production is MCP tools, a managed runtime, a human in the loop, a policy the security team can read and numbers that survive a stronger model.",
+   "question": "Can you show that your agent is ready for a customer's production?",
+   "why": "A production agent needs MCP tools, a managed runtime, a person who approves refunds, a policy that the security team can read, and numbers that you checked against a stronger model.",
    "setup": [
     "Open your rajc.work Hugo site locally (`hugo server`) so you can preview the post before it goes live."
    ],
@@ -2448,7 +2448,7 @@
    "build": [
     "Close every notebook. In the README's 'Without notes' section, write about 300 words from memory: what you built, what you measured, what surprised you. No notes, no AI. Whatever you can't write is what to revisit.",
     "Now open the notebooks and check every number. Turn the 300 words into article.md: the setup / question / inside block at the top, then the story.",
-    "Grow it to 800–1,200 words: the MCP tools and idempotency, the managed-runtime parity table, the operator console (a screenshot), the Cedar policy and identity matrix, the red-team result, and the frontier run's paired difference and cost.",
+    "Grow it to 800 to 1,200 words: the MCP tools and idempotency, the managed-runtime parity table, the operator console (a screenshot), the Cedar policy and identity matrix, the red-team result, and the frontier run's paired difference and cost.",
     "Edit for a reader: read it aloud, cut what does not help, one idea per sentence. AI may fix grammar only: note it under 'How I used AI'.",
     "Publish it on rajc.work (draft: false, build, push). Open the live page, then ship with `fde-coach learn done --article <link>`."
    ],
@@ -2458,7 +2458,7 @@
    ],
    "done_when": [
     "'Without notes' in README.md has about 300 words, written before you opened the notebooks.",
-    "article.md has 800–1,200 words, a table of your real numbers and one diagram.",
+    "article.md has 800 to 1,200 words, a table of your real numbers and one diagram.",
     "Every number in the article matches a notebook.",
     "The article is live on rajc.work."
    ],
@@ -2466,7 +2466,7 @@
    "min_words": 500,
    "record": [
     "Optional: a 3-minute video reading the setup / question / inside block aloud, ending with the one thing you would tell a customer.",
-    "Share the link wherever you like: the article is the proof."
+    "Share the link wherever you like."
    ],
    "parking": "Record a 2-minute screen demo of the console for your portfolio.",
    "starter": [
@@ -2489,7 +2489,7 @@
    "slug": "tokens-and-cost",
    "title": "Tokens: what the model reads, and why Hinglish costs more",
    "question": "Why does the same message cost more in some languages?",
-   "why": "Token counts drive cost and context limits. Indian customers write in many scripts: this changes your estimates.",
+   "why": "Token counts drive cost and context limits. Indian customers write in many scripts, and that changes your estimates.",
    "setup": [
     "`uv add tiktoken`"
    ],
@@ -2516,7 +2516,7 @@
     "Count tokens with tiktoken (two encodings) and with your Ollama model (prompt_eval_count).",
     "Table: characters, tokens, characters per token, cost compared to English.",
     "Write one recommendation for an Indian customer's budget.",
-    "Draw one executive diagram: what a customer pays per 1,000 emails in English vs. Hinglish vs. Hindi, and why."
+    "Draw one executive diagram: what a customer pays per 1,000 emails in English, Hinglish and Hindi, and why."
    ],
    "artifact": "notebook",
    "expect": [
@@ -2556,8 +2556,8 @@
    "folder": "5-inside-the-model/02-softmax-and-temperature",
    "slug": "softmax-and-temperature",
    "title": "Softmax and temperature: should a support bot be creative?",
-   "question": "What does the 'temperature' setting really do, and what should Acme use?",
-   "why": "Temperature is in every LLM API and every customer asks about it. See what it does inside (softmax), then turn it into a production setting with your own numbers.",
+   "question": "What does the 'temperature' setting do, and what should Acme use?",
+   "why": "Temperature is in every LLM API and every customer asks about it. See what it does to softmax, then choose a production setting from your own numbers.",
    "setup": [],
    "learn": [
     {
@@ -2581,7 +2581,7 @@
     "Write softmax(scores, T) from scratch, safe for big numbers; chart one set of scores at T = 0.2, 1 and 2.",
     "Run version B on every case 5 times at temperature 0 and 5 times at temperature 1 (use run=0..4).",
     "Compute the consistency rate and the pass rate (mean and spread) for each temperature.",
-    "Draw one executive diagram: scores → softmax → sampling, and the setting you recommend."
+    "Draw one executive diagram: scores, then softmax, then sampling, and the setting you recommend."
    ],
    "artifact": "notebook",
    "expect": [
@@ -2620,8 +2620,8 @@
    "folder": "5-inside-the-model/03-attention-and-long-context",
    "slug": "attention-and-long-context",
    "title": "Attention and long context: why more context can make it worse",
-   "question": "How does a token decide what matters, and why does a longer prompt not always help?",
-   "why": "'Just put everything in the context' is the most common customer idea. Attention explains why it costs latency and memory, and why the right fact gets lost in the middle.",
+   "question": "How does the model decide which tokens matter, and why does a longer prompt not always help?",
+   "why": "Customers often say 'just put everything in the context'. Attention explains why that costs latency and memory, and why the model misses a fact in the middle of a long prompt.",
    "setup": [],
    "learn": [
     {
@@ -2684,7 +2684,7 @@
    "slug": "where-hallucinations-come-from",
    "title": "Where hallucinations come from",
    "question": "Why do LLMs confidently say wrong things?",
-   "why": "'Why does it hallucinate?' is the question you will hear most. Answer it from the inside.",
+   "why": "'Why does it hallucinate?' is a question every customer asks. Answer it from how the model works.",
    "setup": [],
    "learn": [
     {
@@ -2702,8 +2702,8 @@
    ],
    "math": null,
    "build": [
-    "In Excalidraw, draw the life of an LLM: internet text → tokens → pretraining → base model → conversations (fine-tuning) → reinforcement learning → assistant.",
-    "Mark where facts live: weights (vague memory) vs. context window (working memory).",
+    "In Excalidraw, draw the life of an LLM: internet text, tokens, pretraining, base model, conversations (fine-tuning), reinforcement learning, assistant.",
+    "Mark where facts live: in the weights (vague memory) or in the context window (working memory).",
     "Mark why hallucinations happen, and what tools, RAG and your ontology fix, and what they don't."
    ],
    "artifact": "diagram",
@@ -2712,7 +2712,7 @@
    ],
    "done_when": [
     "The full pipeline.",
-    "Weights vs. context marked.",
+    "Weights and context marked.",
     "Hallucination causes and fixes."
    ],
    "minimum": "The pipeline with the hallucination note.",
@@ -2739,7 +2739,7 @@
    "folder": "5-inside-the-model/05-training-in-one-notebook",
    "slug": "training-in-one-notebook",
    "title": "Training in one notebook: what fine-tuning can change",
-   "question": "What does training actually optimise, and why is fine-tuning a poor way to add facts?",
+   "question": "What does training optimise, and why is fine-tuning a poor way to add facts?",
    "why": "Customers ask 'should we fine-tune on our documents?' every week. One small model trained by hand shows what training changes and what it does not.",
    "setup": [],
    "learn": [
@@ -2758,7 +2758,7 @@
    ],
    "math": {
     "idea": "Loss and gradient descent",
-    "plain": "Loss is one number for how wrong the model is. The gradient says which way each weight should move to shrink it. Training: guess, measure, nudge every weight downhill, repeat."
+    "plain": "Loss is one number for how wrong the model is. The gradient says which way each weight should move to shrink it. Training repeats three steps: predict, measure the loss, move every weight a little in the direction that lowers it."
    },
    "build": [
     "Fit Acme's hosting bill as a line (cost = w × emails + b) by gradient descent, by hand.",
@@ -2805,14 +2805,14 @@
    "slug": "build-tune-or-retrieve",
    "title": "Build, tune or retrieve? A cost and latency calculator",
    "question": "For Acme's volume, which design is cheapest at the quality they need, and how fast is it?",
-   "why": "Every architecture choice moves four numbers: tokens in, tokens out, time to first token and time per token. A calculator built from your own runs turns 'it depends' into a break-even point.",
+   "why": "Every architecture choice changes four numbers: tokens in, tokens out, time to first token and time per token. A calculator built from your own runs turns 'it depends' into a break-even point.",
    "setup": [],
    "learn": [
     {
      "title": "Optimizing LLMs for accuracy (OpenAI)",
      "url": "https://platform.openai.com/docs/guides/optimizing-llm-accuracy",
      "minutes": 20,
-     "how": "The two axes: what the model knows (context, RAG) vs. how it acts (fine-tuning)."
+     "how": "The two axes: what the model knows (context, RAG) and how it acts (fine-tuning)."
     },
     {
      "title": "LLM inference performance engineering: best practices (Databricks)",
@@ -2827,7 +2827,7 @@
    },
    "build": [
     "From your saved runs, measure tokens in, tokens out and seconds for A, B, C and C-managed.",
-    "Fill in the calculator: monthly emails, tokens, prices, TTFT and time per token → ₹ per month and p95 wait.",
+    "Fill in the calculator: monthly emails, tokens, prices, time to first token (TTFT) and time per token. It gives ₹ per month and the p95 wait.",
     "Model three options for Acme: prompt only, hybrid RAG, and a fine-tuned small model.",
     "Draw one executive diagram: which option at which volume, and the break-even point."
    ],
@@ -2869,7 +2869,7 @@
    "slug": "article",
    "title": "Article: inside the model, for decision makers",
    "question": "Can you explain what happens inside an LLM only as far as it changes a customer's decision?",
-   "why": "Customers do not need backprop; they need to know why Hinglish costs more, why temperature 0 is not 'deterministic', why long prompts degrade and when to fine-tune.",
+   "why": "A customer who makes a decision needs to know why Hinglish costs more, why temperature 0 is not 'deterministic', why long prompts degrade and when to fine-tune.",
    "setup": [
     "Open your rajc.work Hugo site locally (`hugo server`) so you can preview the post before it goes live."
    ],
@@ -2885,7 +2885,7 @@
    "build": [
     "Close every notebook. In the README's 'Without notes' section, write about 300 words from memory: what you built, what you measured, what surprised you. No notes, no AI. Whatever you can't write is what to revisit.",
     "Now open the notebooks and check every number. Turn the 300 words into article.md: the setup / question / inside block at the top, then the story.",
-    "Grow it to 800–1,200 words, one section per executive diagram: tokens and cost, temperature, long context, hallucinations, what training changes, and build vs. tune vs. retrieve.",
+    "Grow it to 800 to 1,200 words, one section per executive diagram: tokens and cost, temperature, long context, hallucinations, what training changes, and whether to build, tune or retrieve.",
     "Edit for a reader: read it aloud, cut what does not help, one idea per sentence. AI may fix grammar only: note it under 'How I used AI'.",
     "Publish it on rajc.work (draft: false, build, push). Open the live page, then ship with `fde-coach learn done --article <link>`."
    ],
@@ -2895,7 +2895,7 @@
    ],
    "done_when": [
     "'Without notes' in README.md has about 300 words, written before you opened the notebooks.",
-    "article.md has 800–1,200 words, a table of your real numbers and one diagram.",
+    "article.md has 800 to 1,200 words, a table of your real numbers and one diagram.",
     "Every number in the article matches a notebook.",
     "The article is live on rajc.work."
    ],
@@ -2903,7 +2903,7 @@
    "min_words": 500,
    "record": [
     "Optional: a 3-minute video reading the setup / question / inside block aloud, ending with the one thing you would tell a customer.",
-    "Share the link wherever you like: the article is the proof."
+    "Share the link wherever you like."
    ],
    "parking": "Turn the six diagrams into a one-page customer handout.",
    "starter": [
@@ -2925,8 +2925,8 @@
    "folder": "6-enterprise-engagement/01-discovery",
    "slug": "discovery",
    "title": "Discovery: scope the use case with the customer",
-   "question": "What does Acme actually need, and what would make this a success in six weeks?",
-   "why": "Most failed AI projects solved the wrong problem well. Frontier Academy, AWS FDE pods and OpenAI's deployment teams all start the same way: find the valuable use case, agree the numbers, agree what the agent must never do.",
+   "question": "What does Acme need, and what would make this a success in six weeks?",
+   "why": "Most failed AI projects solved the wrong problem well. Frontier Academy, AWS FDE pods and OpenAI's deployment teams all start with the same steps: find the valuable use case, agree the numbers, agree what the agent must never do.",
    "setup": [],
    "learn": [
     {
@@ -2986,7 +2986,7 @@
    "slug": "security-review",
    "title": "Threat model and security review pack",
    "question": "What will Acme's security team ask before the agent touches a real customer?",
-   "why": "The security review is where AI pilots stall. Arriving with the data flow, threat model, PII handling, identity matrix and red-team numbers turns a three-month review into a two-week one.",
+   "why": "AI pilots often stall at the security review. Bring the data flow, the threat model, the handling of personal data, the identity matrix and the red-team numbers, so the review can start with answers.",
    "setup": [],
    "learn": [
     {
@@ -3004,7 +3004,7 @@
    ],
    "math": null,
    "build": [
-    "Draw the data-flow diagram: email → redaction → agent → MCP tools → Acme systems → reply, with every trust boundary.",
+    "Draw the data-flow diagram: email, redaction, agent, MCP tools, Acme systems, reply. Mark every trust boundary.",
     "Fill in the STRIDE table in security-review.md: a threat per category, its mitigation and the evidence.",
     "PII: what the agent sees, how logs and traces are redacted, how long they are kept, who reads them.",
     "Attach the identity matrix and red-team result from project 4, and 5 residual risks with owners."
@@ -3060,7 +3060,7 @@
    "math": null,
    "build": [
     "Fill in decision-final.md (two pages at most): options, evidence with error bars (your loop, the managed runtime and the frontier model), the CI gate, the security boundary and Cedar policy, the human-in-the-loop policy and cost per 1,000 emails.",
-    "Add a rollout plan: shadow mode → 10% → all emails, with go/no-go numbers and rollback triggers.",
+    "Add a rollout plan: shadow mode, then 10% of emails, then all emails, with go/no-go numbers and rollback triggers.",
     "Add what to watch in production and what would change your mind."
    ],
    "artifact": "doc",
@@ -3149,7 +3149,7 @@
    "slug": "handover",
    "title": "Handover: runbook, SLOs and owners",
    "question": "Can Acme run this without you on the day you leave?",
-   "why": "An engagement ends with a handover, not a demo. The runbook, the SLO dashboard and the owner matrix let the customer keep the agent healthy.",
+   "why": "An engagement ends with a handover. The runbook, the SLO dashboard and the owner matrix let the customer keep the agent healthy.",
    "setup": [],
    "learn": [
     {
@@ -3265,7 +3265,7 @@
    "slug": "article",
    "title": "Article: the 6-week engagement",
    "question": "Can you tell the whole recommendation as a story that a sceptical CTO would forward to their team?",
-   "why": "This is the article you will send with job applications. It shows the FDE loop end to end: question the ask, measure, explain failures from first principles, recommend and roll out.",
+   "why": "This article shows the whole FDE loop: question the ask, measure, explain failures from first principles, recommend and roll out.",
    "setup": [
     "Open your rajc.work Hugo site locally (`hugo server`) so you can preview the post before it goes live."
    ],
@@ -3287,7 +3287,7 @@
    "build": [
     "Close every notebook. In the README's 'Without notes' section, write about 300 words from memory: what you built, what you measured, what surprised you. No notes, no AI. Whatever you can't write is what to revisit.",
     "Now open the notebooks and check every number. Turn the 300 words into article.md: the setup / question / inside block at the top, then the story.",
-    "Grow it to 1,000–1,500 words: what Acme asked for and what discovery showed, the evidence across projects (with error bars), the security review, the rollout and the handover, and what would change your mind. Use your summary picture.",
+    "Grow it to 1,000 to 1,500 words: what Acme asked for and what discovery showed, the evidence across projects (with error bars), the security review, the rollout and the handover, and what would change your mind. Use your summary picture.",
     "Edit for a reader: read it aloud, cut what does not help, one idea per sentence. AI may fix grammar only: note it under 'How I used AI'.",
     "Publish it on rajc.work (draft: false, build, push). Open the live page, then ship with `fde-coach learn done --article <link>`."
    ],
@@ -3297,7 +3297,7 @@
    ],
    "done_when": [
     "'Without notes' in README.md has about 300 words, written before you opened the notebooks.",
-    "article.md has 1,000–1,500 words, a table of your real numbers and one diagram.",
+    "article.md has 1,000 to 1,500 words, a table of your real numbers and one diagram.",
     "Every number in the article matches a notebook.",
     "The article is live on rajc.work."
    ],
@@ -3305,7 +3305,7 @@
    "min_words": 500,
    "record": [
     "Optional: a 3-minute video reading the setup / question / inside block aloud, ending with the one thing you would tell a customer.",
-    "Share the link wherever you like: the article is the proof."
+    "Share the link wherever you like."
    ],
    "parking": "Turn the article into a talk for a meetup or an internal session.",
    "starter": [

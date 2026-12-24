@@ -1,14 +1,13 @@
 """YouTube details for the learning track's videos: title, description and thumbnail.
 
-You upload each topic's video yourself (the coach's own uploads are locked to private), so the coach
-prepares the details and, when you ship with the link, sets them on your video:
+You upload each topic's video yourself, because YouTube keeps the coach's own uploads private. The
+coach prepares the details and sets them on your video when you ship with the link:
 
-* **title**: "Day 7 · Why 30 test cases can lie: error bars | FDE First Principles";
-* **description**: built from what the video says (your three "In my words" answers are its outline),
-  plus what surprised you, the maths, the free resources, your notebook on GitHub, the previous video,
-  and the open-source coach that runs the series;
-* **thumbnail**: the impromptu title card's minimalist blue look (white, navy, one blue accent, a
-  streak card) with the topic title and a track progress bar.
+* title, for example "Day 7 · Why 30 test cases can lie: error bars | FDE First Principles"
+* description, built from your three "In my words" answers, what surprised you, the maths, the free
+  resources, your notebook on GitHub, the previous video and a link to this coach
+* thumbnail, in the style of the impromptu title card (white, navy, one blue accent, a streak card)
+  with the topic title and a track progress bar
 
 The files land in the topic folder's `video/` (thumbnail.png and youtube.md, ready to paste) and are
 committed with the topic, so the GitHub journal shows the same card.
@@ -25,8 +24,8 @@ VIDEO_DIR = "video"
 THUMBNAIL = "thumbnail.png"
 DETAILS = "youtube.md"
 TITLE_TEMPLATE = "Day {day} · {title} | FDE First Principles"
-ABOUT = ("A public learning log: a software architect learning AI from first principles for the Forward Deployed "
-         "Engineer role. One topic at a time, built from scratch and explained in plain words.")
+ABOUT = ("This is the public learning log of a software architect who is learning AI from first principles for the "
+         "Forward Deployed Engineer role. Each video explains one topic in plain words, after building it from scratch.")
 TAGS = ["FDE First Principles", "first principles", "AI engineering", "forward deployed engineer",
         "machine learning", "LLM", "learning in public"]
 HASHTAGS = "#FirstPrinciples #AIEngineering #ForwardDeployedEngineer"
@@ -82,7 +81,7 @@ def video_title(t: Dict[str, Any], cfg: Dict[str, Any]) -> str:
 def description(t: Dict[str, Any], cfg: Dict[str, Any], readme_text: str, *, n_topics: int,
                 project: Dict[str, Any], n_projects: int, folder_link: str = "", track_link: str = "",
                 article: str = "", previous: Optional[Dict[str, str]] = None) -> str:
-    """The YouTube description: a hook, what the video says (in the learner's words), how to learn it,
+    """The YouTube description: the question, what the video says in the learner's words, how to learn it,
     where the work is, and the series links."""
     sec = _section(cfg)
     site = str(sec.get("article_site") or "rajc.work").strip()
@@ -96,7 +95,7 @@ def description(t: Dict[str, Any], cfg: Dict[str, Any], readme_text: str, *, n_t
             (("beginner", "For a beginner"), ("engineer", "For an engineer"), ("customer", "For a customer"))]
     if any(text for _, text in said):
         lines.append("In this video")
-        lines += [f"▸ {label}: {text}" for label, text in said if text]
+        lines += [f"• {label}: {text}" for label, text in said if text]
         lines.append("")
     else:
         lines += [f"Why it matters for an FDE: {t['why']}", ""]
@@ -117,8 +116,8 @@ def description(t: Dict[str, Any], cfg: Dict[str, Any], readme_text: str, *, n_t
     if previous and previous.get("url"):
         lines += [f"Previous: Day {previous['day']} · {previous['title']}: {previous['url']}", ""]
     lines += ["How this series runs",
-              "Every topic drops on a schedule with a deadline, a calendar event and this video as its finish line; "
-              "each project ends with an article. The coach that runs it is open source: FDE Impromptu Coach, "
+              "Every topic drops on a schedule, with a deadline and a calendar event, and ends with a video. Each "
+              "project ends with an article. The coach that runs the series is open source: FDE Impromptu Coach, "
               f"{COACH_REPO}",
               f"Articles: https://{site}", "", HASHTAGS]
     return _clean("\n".join(lines), 4900)
@@ -214,11 +213,11 @@ def render_thumbnail(t: Dict[str, Any], out_png: Path, *, project: Dict[str, Any
 # --------------------------------------------------------------------------- the files in the topic folder
 
 def details_markdown(t: Dict[str, Any], meta: Dict[str, Any], thumbnail: Optional[Path]) -> str:
-    thumb = (f"![Thumbnail]({THUMBNAIL})\n\nUpload `{THUMBNAIL}` as the custom thumbnail (YouTube Studio → "
-             "Details → Thumbnail)." if thumbnail else "_No thumbnail: Pillow is not installed._")
+    thumb = (f"![Thumbnail]({THUMBNAIL})\n\nUpload `{THUMBNAIL}` as the custom thumbnail. In YouTube Studio, open "
+             "Details, then Thumbnail." if thumbnail else "_No thumbnail: Pillow is not installed._")
     return (f"# YouTube details · Day {t['day']}\n\n"
             "The coach sets these on your video when you ship with `fde-coach learn done --video <link>` "
-            "(YouTube connected with `fde-coach youtube-auth`). Not connected? Paste them in YouTube Studio.\n\n"
+            "and YouTube is connected (`fde-coach youtube-auth`). If it is not connected, paste them in YouTube Studio.\n\n"
             f"## Title\n\n```\n{meta['title']}\n```\n\n"
             f"## Description\n\n```\n{meta['description']}\n```\n\n"
             f"## Tags\n\n```\n{', '.join(meta['tags'])}\n```\n\n"

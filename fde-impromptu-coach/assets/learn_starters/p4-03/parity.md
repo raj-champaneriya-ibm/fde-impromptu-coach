@@ -1,4 +1,4 @@
-# Parity: hand-built loop vs. managed runtime
+# Parity: hand-built loop and managed runtime
 
 **Platform:** … · **Model:** … · **Date:** …
 
@@ -9,7 +9,7 @@
 
 **Paired difference (managed − mine):** … ± …
 
-## What the platform gave me for free
+## What the platform did that I did not have to build
 
 …
 

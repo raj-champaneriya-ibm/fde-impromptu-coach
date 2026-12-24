@@ -3,7 +3,7 @@
 **Status:** Proposed · **Date:** … · **Author:** … · **Replaces:** ADR-001 (project 1)
 
 ## 1. Context
-What Acme asked for, what they actually need, volumes, constraints (cost, Hinglish, policy, privacy).
+What Acme asked for, what they need, their volumes and their constraints (cost, Hinglish, policy, privacy).
 
 ## 2. Options considered
 | Option | Pass rate (± 2 se) | p95 s | ₹ per 1,000 emails | Main failure |

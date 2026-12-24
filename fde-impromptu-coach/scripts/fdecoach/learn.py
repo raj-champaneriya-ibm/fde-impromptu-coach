@@ -5,14 +5,17 @@ A topic drops in the morning (default 05:50) into your public learning repo
 its time estimate needs (one to three). You learn, build and record it, then ship
 it with `fde-coach learn done --video <YouTube link>` before its deadline. Each
 project ends with an article on your site, shipped with `--article <link>`.
-The repo itself is the memory: .learn/ (progress.json, TODAY.md, later.md), one folder per topic
-with your notebook / diagram / article and a journal README, all committed and pushed.
+The repo stores the whole track: .learn/ (progress.json, TODAY.md, later.md) and one folder
+per topic with your notebook, diagram or article and a journal README, all committed and pushed.
 
-Google Calendar gets a 06:00 event with the whole task every morning, plus a
-"not shipped yet" event on the topic's last evening that is deleted as soon as you
-ship. Rules: one topic, no menus; a missed topic comes back at minimum scope (you
-never skip ahead); partial work can ship, labelled partial (an article cannot:
-it is the project's finish line). Finished early? `fde-coach learn next`.
+Google Calendar gets a 06:00 event with the whole task every morning, and a "not shipped yet"
+event on the topic's last evening. The coach deletes that event when you ship.
+
+The rules:
+* There is one topic at a time, and the coach chooses it.
+* A missed topic comes back at minimum scope. You never skip ahead.
+* Partial work can ship, labelled partial. An article cannot, because it completes the project.
+* If you finish early, `fde-coach learn next` starts the next topic.
 """
 from __future__ import annotations
 
@@ -38,7 +41,6 @@ log = logging.getLogger("fdecoach")
 PATH_FILE = ASSETS_DIR / "learning_path.json"
 STARTERS = ASSETS_DIR / "learn_starters"
 SHIPPED = ("shipped", "late", "partial")
-ICON = {"shipped": "✅", "late": "🕒", "partial": "🟡", "missed": "❌", "open": "⏳"}
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 YOUTUBE = re.compile(r"^https://(www\.|m\.)?(youtube\.com/(watch\?v=|shorts/|live/)|youtu\.be/)([\w-]{6,})")
 SECRETS = [
@@ -359,15 +361,15 @@ def task_markdown(t: Dict[str, Any], attempt: int = 1) -> str:
     lines += ["", f"### 2 · {build} (about {minutes(t, 'build', 40)} minutes)",
               *[f"{i}. {s}" for i, s in enumerate(t["build"], 1)]]
     if "notebook.ipynb" in t.get("starter", []):
-        lines += ["", "Your starter notebook is `notebook.ipynb` in this folder: fill in the **TODO** cells and run the "
-                      "✅ self-check at the end."]
+        lines += ["", "Your starter notebook is `notebook.ipynb` in this folder. Fill in the **TODO** cells and run the "
+                      "self-check at the end."]
     if is_article(t):
-        lines += ["", "Your starter is `article.md` in this folder: Hugo front matter plus a skeleton. Copy it into "
-                      "your site when it is ready."]
+        lines += ["", "Your starter is `article.md` in this folder, with Hugo front matter and the headings. Copy it "
+                      "into your site when it is ready."]
     record = "3 · Record (optional for an article)" if is_article(t) else "3 · Record (5 minutes or less)"
     lines += ["", "### Done when", *[f"- [ ] {s}" for s in t["done_when"]],
               "", f"### {record}", *[f"- {s}" for s in t["record"]],
-              "", f"_Tempted to do more? Park it in `later.md`: {t['parking']}_",
+              "", f"_If you want to do more, note it in `later.md`: {t['parking']}_",
               "", f"<sub>Project {p['n']} · {p['title']}: {p['goal']}</sub>"]
     return "\n".join(lines)
 
@@ -384,8 +386,8 @@ def topic_readme(t: Dict[str, Any], dropped_on: dt.date, deadline: dt.datetime, 
 {task_markdown(t, attempt)}
 
 {WORDS_HEADING}
-<!-- Fill these in before you ship (plain, simple English is perfect). Claude can help you turn what you said
-     in your video into text, but keep your own words. -->
+<!-- Fill these in before you ship, in plain English. Claude can help you turn what you said in your video into
+     text. Keep your own words. -->
 **For a beginner:** {PLACEHOLDER}
 
 **For an engineer:** {PLACEHOLDER}
@@ -415,8 +417,8 @@ def article_readme(t: Dict[str, Any], dropped_on: dt.date, deadline: dt.datetime
 {task_markdown(t, attempt)}
 
 {NO_NOTES_HEADING}
-<!-- Step 1, before you open any notebook: about 300 words from memory. What you built, what you measured,
-     what surprised you. No notes, no AI. Whatever you can't write is what to revisit. -->
+<!-- Step 1, before you open any notebook: write about 300 words from memory, without notes or AI. Say what you
+     built, what you measured and what surprised you. If you cannot write a part, revisit that part. -->
 {PLACEHOLDER}
 
 ## How I used AI
@@ -436,7 +438,7 @@ _Optional for an article._
 
 def status_block(t: Dict[str, Any], status: str, attempt: int, dropped_on: dt.date, deadline: dt.datetime,
                  shipped_at: str = "", morning: Tuple[int, int] = (1, 1)) -> str:
-    head = f"**Status:** {ICON.get(status, '')} {status}"
+    head = f"**Status:** {status}"
     if status == "open" and morning[1] > 1:
         head += f" · {_morning_label(*morning)}"
     if attempt > 1:
@@ -468,7 +470,7 @@ def video_block(url: str, thumb: str = "") -> str:
 
 
 def article_block(url: str) -> str:
-    return f"📝 **Published:** [{url}]({url})" if url else "_Not published yet._"
+    return f"**Published:** [{url}]({url})" if url else "_Not published yet._"
 
 
 def article_url_problem(url: str, cfg: Dict[str, Any]) -> str:
@@ -510,17 +512,19 @@ def section_text(readme_text: str, heading: str) -> str:
 
 TRACK_README = """# FDE First Principles
 
-A public learning log. A topic drops in the morning at 06:00 (IST) and gets one to three mornings, depending on
-its size. I learn it, build it (a notebook, code or an Excalidraw diagram) and explain it on video. Each project
-ends with an article on my site. The goal: build and ship AI systems the way a Forward Deployed Engineer needs
-to: measure before believing, ground agents in the customer's context, make the evals run without me, ship a
-production-shaped agent, know what inside the model changes a decision, and hand it over.
+This is my public learning log. A topic drops in the morning and gets one to three mornings, depending on its
+size. I learn it, build it (a notebook, code or an Excalidraw diagram) and explain it on video. Each project ends
+with an article on my site.
 
-Six projects, {n} topics: {projects}.
+I want to build and ship AI systems the way a Forward Deployed Engineer does. So I measure before I believe a claim,
+ground agents in the customer's context, make the evals run without me, ship a production-shaped agent, learn what
+inside the model changes a decision, and hand the work over.
 
-Maths shows up only on the day a project needs it. Most work runs on my own Mac (Ollama) for free; from project 3
-each project may use one capped cloud budget (a managed runtime, a cloud evaluator, a frontier model run). The
-drops, deadlines and this table are managed by [fde-coach learn](https://github.com/rajchampaneriya/fde-impromptu-coach).
+The track has {n} topics in {p} projects: {projects}.
+
+Maths appears only on the day a project needs it. Most work runs for free on my own Mac with Ollama. From project 3,
+each project may use one capped cloud budget for a managed runtime, a cloud evaluator or a frontier model run.
+[fde-coach learn](https://github.com/rajchampaneriya/fde-impromptu-coach) manages the drops, the deadlines and this table.
 
 ## Progress
 <!-- learn:progress -->
@@ -557,8 +561,8 @@ dependencies = [
 
 LATER = """# Later
 
-Ideas that are good, but not for today. Parking them here keeps each day small and shippable.
-Revisit this list at the end of each project.
+Write down good ideas that are not for today, so that each day stays small enough to ship.
+Read this list again at the end of each project.
 
 """
 
@@ -568,7 +572,7 @@ def ensure_track_files(cfg: Dict[str, Any]) -> List[Path]:
     track.mkdir(parents=True, exist_ok=True)
     projects = ", ".join(f"{p['n']}. {p['title']}" for p in curriculum()["projects"])
     files = {
-        "README.md": TRACK_README.format(n=len(topics()), projects=projects),
+        "README.md": TRACK_README.format(n=len(topics()), p=len(curriculum()["projects"]), projects=projects),
         ".gitignore": GITIGNORE,
         "pyproject.toml": PYPROJECT,
     }
@@ -639,19 +643,19 @@ def write_today(cfg: Dict[str, Any], progress: Dict[str, Any], note: str = "") -
         if cur.get("shipped_at"):
             nxt = next_topic(t["id"])
             nxt_day = next_drop_day(cur, cfg)
-            body = (f"# Today: shipped {ICON[cur.get('status', 'shipped')]}\n\nDay {t['day']} · "
+            body = (f"# Today: shipped\n\nDay {t['day']} · "
                     f"[{t['title']}](../{t['folder']}/README.md) is {cur.get('status', 'shipped')}.\n\n"
                     + (f"Next: **Day {nxt['day']} · {nxt['title']}** drops {DAYS[nxt_day.weekday()]} "
-                       f"{nxt_day.isoformat()} at {drop_time(cfg)}. Time left today? `fde-coach learn next` "
-                       f"starts it now." if nxt else "That was the last topic. 🎉"))
+                       f"{nxt_day.isoformat()} at {drop_time(cfg)}. If you have time left today, "
+                       f"`fde-coach learn next` starts it now." if nxt else "That was the last topic."))
         else:
             today = learning_date(now(), cfg)
             k, n = morning_of(cur, max(today, dt.date.fromisoformat(cur["dropped_on"])), cfg)
             label = f" · **{_morning_label(k, n)}**" if n > 1 else ""
-            partial = ("An article ships only when it is live (it is the project's finish line)." if is_article(t)
+            partial = ("An article ships only when it is live, because it completes the project." if is_article(t)
                        else "Partial work can ship too (`--partial`).\n\nUpload the video as Unlisted with any "
-                            "title: when you ship, the coach sets its title, description and blue title-card "
-                            "thumbnail on YouTube. Want them while you upload? `fde-coach learn video`.")
+                            "title. When you ship, the coach sets its title, description and thumbnail on YouTube. "
+                            "To see them while you upload, run `fde-coach learn video`.")
             body = (f"# Today · Day {t['day']} of {len(topics())}: {t['title']}\n\n"
                     f"**Ship by {_fmt(deadline)}**{label} · folder: [{t['folder']}](../{t['folder']}/README.md)\n\n"
                     + task_markdown(t, int(cur.get("attempt", 1))) +
@@ -672,11 +676,11 @@ def write_track_readme(cfg: Dict[str, Any], progress: Dict[str, Any]) -> Path:
         entries.append(dict(cur, status="open"))
     for e in entries:
         t = topic(e["topic_id"])
-        proof = " ".join(([f"[📝]({e['article']})"] if e.get("article") else [])
-                         + ([f"[▶]({e['video']})"] if e.get("video") else []))
+        proof = " ".join(([f"[article]({e['article']})"] if e.get("article") else [])
+                         + ([f"[video]({e['video']})"] if e.get("video") else []))
         attempt = f" (attempt {e['attempt']})" if int(e.get("attempt", 1)) > 1 else ""
         rows.append(f"| {t['day']} | {e['dropped_on']} | [{t['title']}]({t['folder']}/README.md){attempt} | {proof} | "
-                    f"{ICON.get(e['status'], '')} {e['status']} |")
+                    f"{e['status']} |")
     shipped = sum(1 for e in progress.get("log", []) if e.get("status") in SHIPPED)
     rows.append("")
     rows.append(f"**{shipped} of {len(topics())} topics shipped.**")
@@ -694,7 +698,7 @@ def init(ctx, repo: Path, start: str = "tomorrow", track: str = "") -> List[str]
     repo = repo.expanduser().resolve()
     code, out = _git(repo, "rev-parse", "--show-toplevel")
     if code != 0:
-        raise LearnError(f"{repo} is not a git repository. Clone yours first, e.g.\n"
+        raise LearnError(f"{repo} is not a git repository. Clone yours first, for example:\n"
                          f"  git clone https://github.com/<you>/continuous-learning ~/Code/continuous-learning")
     protected = [Path.home() / d for d in ("Documents", "Desktop", "Downloads")]
     if any(str(repo).startswith(str(p)) for p in protected):
@@ -775,15 +779,15 @@ def drop(ctx, scheduled: bool = False, early: bool = False) -> Dict[str, Any]:
             if progress.get("resume_topic") and not cur:
                 cur = {"topic_id": progress.pop("resume_topic"), "dropped_on": "", "attempt": 0, "resume": True}
         if is_rest_day(today, cfg) and not early:
-            note = "# Today: rest day 🌿\n\nNo new topic today."
+            note = "# Today: rest day\n\nThere is no new topic today."
             if cur and not cur.get("shipped_at") and not cur.get("resume"):
                 t = topic(cur["topic_id"])
                 if _still_open(cur, t_now):
                     note += (f" Your open topic, Day {t['day']} · {t['title']}, is due "
-                             f"{_fmt(dt.datetime.fromisoformat(cur['deadline']))}: no rush today.")
+                             f"{_fmt(dt.datetime.fromisoformat(cur['deadline']))}, so it can wait today.")
                 else:
-                    note += (f" Your open topic, Day {t['day']} · {t['title']}, is past its deadline: ship it today "
-                             f"if you like (`fde-coach learn done`), otherwise it returns tomorrow at minimum scope.")
+                    note += (f" Your open topic, Day {t['day']} · {t['title']}, is past its deadline. Ship it today "
+                             f"(`fde-coach learn done`), or it returns tomorrow at minimum scope.")
             paths = [write_today(cfg, progress, note)]
             commit(cfg, paths, f"learn: rest day {today.isoformat()}")
             push(ctx)
@@ -824,7 +828,7 @@ def drop(ctx, scheduled: bool = False, early: bool = False) -> Dict[str, Any]:
                 nxt, attempt = topic(cur["topic_id"]), int(cur.get("attempt", 1)) + 1
             if nxt is None:
                 progress["current"] = cur
-                note = "# Track complete 🎉\n\nAll topics are shipped. Start your next track whenever you are ready."
+                note = f"# Track complete\n\nYou finished all {len(topics())} topics."
                 paths = [save_progress(cfg, progress), write_today(cfg, progress, note),
                          write_track_readme(cfg, progress)]
                 commit(cfg, paths, "learn: track complete")
@@ -846,7 +850,7 @@ def drop(ctx, scheduled: bool = False, early: bool = False) -> Dict[str, Any]:
                       "folder": str(track_dir(cfg) / nxt["folder"]), "push": pushed}
     calendar_sync_safe(ctx)
     when = f"Ship by {_fmt(deadline)}" + (f" ({result['mornings']} mornings)" if result["mornings"] > 1 else "")
-    macos.notify(f"📘 {label}", f"{when}. Ask Claude: what's today's topic?", subtitle=nxt["question"][:90])
+    macos.notify(label, f"{when}. Ask Claude: what's today's topic?", subtitle=nxt["question"][:90])
     log.info("learn: %s %s (%s)", "continuing" if result.get("continuing") else "dropped", nxt["id"], pushed)
     return result
 
@@ -873,19 +877,19 @@ def missing_items(cfg: Dict[str, Any], cur: Dict[str, Any], video: str, article:
         key = pattern if pattern.startswith("/") else pattern
         starter_hash = (cur.get("starter_hashes") or {}).get(key)
         if starter_hash and all(_hash(m) == starter_hash for m in found):
-            missing.append(f"{pattern} is still the untouched starter: do the TODOs first")
+            missing.append(f"{pattern} is still the untouched starter. Do the TODOs first")
     readme = folder / "README.md"
     readme_text = readme.read_text(encoding="utf-8") if readme.exists() else ""
     if is_article(t):
         notes = count_words(section_text(readme_text, NO_NOTES_HEADING))
         if notes < NO_NOTES_MIN_WORDS:
-            missing.append(f"README.md → 'Without notes': about 300 words from memory ({notes} so far, "
-                           f"{NO_NOTES_MIN_WORDS} at least)")
+            missing.append(f"'Without notes' in README.md: write about 300 words from memory ({notes} so far, "
+                           f"at least {NO_NOTES_MIN_WORDS})")
         draft = folder / "article.md"
         if draft.exists():
             words, floor = count_words(article_body(draft.read_text(encoding="utf-8"))), int(t.get("min_words", 500))
             if words < floor:
-                missing.append(f"article.md has {words} words: the minimum is {floor}")
+                missing.append(f"article.md has {words} words, and the minimum is {floor}")
         if not article:
             missing.append(f"the live article link (--article https://{article_site(cfg)}/blog/…)")
         else:
@@ -896,7 +900,7 @@ def missing_items(cfg: Dict[str, Any], cur: Dict[str, Any], video: str, article:
             missing.append(f"{video} does not look like a YouTube link")
         return missing
     if not words_filled(readme_text):
-        missing.append("README.md → 'In my words': fill in the three explanations")
+        missing.append("'In my words' in README.md: fill in the three explanations")
     if not video:
         missing.append("a video link (--video https://youtu.be/…)")
     elif not video_id(video):
@@ -910,7 +914,7 @@ def scan_secrets(paths: List[Path]) -> List[str]:
         if not p.is_file():
             continue
         if p.stat().st_size > MAX_FILE_MB * 1024 * 1024:
-            hits.append(f"{p.name} is {p.stat().st_size // (1024 * 1024)} MB: videos belong on YouTube, not in git")
+            hits.append(f"{p.name} is {p.stat().st_size // (1024 * 1024)} MB. Upload videos to YouTube instead of git")
             continue
         try:
             text = p.read_text(encoding="utf-8")
@@ -937,14 +941,14 @@ def changed_files(cfg: Dict[str, Any]) -> List[Path]:
 
 def ship(ctx, video: str = "", partial: bool = False, note: str = "", article: str = "",
          no_video: bool = False) -> Dict[str, Any]:
-    """Ship the open topic. An article topic needs its live link (`article`) and cannot ship partial: it is the
-    project's finish line. `no_video` ships any other topic without a video, labelled partial."""
+    """Ship the open topic. An article topic needs its live link (`article`) and cannot ship partial, because it
+    completes the project. `no_video` ships any other topic without a video, labelled partial."""
     cfg = ctx.cfg
     with file_lock(ctx.paths, "learn", blocking=True):
         progress = load_progress(cfg)
         cur = progress.get("current")
         if not cur:
-            raise LearnError("Nothing to ship: no topic has dropped yet (fde-coach learn drop).")
+            raise LearnError("There is nothing to ship, because no topic has dropped yet (fde-coach learn drop).")
         if cur.get("shipped_at"):
             raise LearnError("This topic is already shipped. The next one drops at the next morning drop "
                              "(or now: fde-coach learn next).")
@@ -952,8 +956,8 @@ def ship(ctx, video: str = "", partial: bool = False, note: str = "", article: s
         video, article = (video or "").strip(), (article or "").strip()
         if is_article(t):
             if partial:
-                raise LearnError("An article can't ship partial: it is the project's finish line. Publish the "
-                                 f"minimum instead ({t['minimum']}), then: {ship_command(t, cfg)}")
+                raise LearnError("An article can't ship partial, because it completes the project. Publish the "
+                                 f"minimum instead ({t['minimum']}), then run: {ship_command(t, cfg)}")
         else:
             partial = partial or no_video
         missing = missing_items(cfg, cur, video, article)
@@ -961,7 +965,7 @@ def ship(ctx, video: str = "", partial: bool = False, note: str = "", article: s
             hint = ("Finish these, then ship." if is_article(t) else "Finish these, or ship what you have with --partial.")
             raise LearnError("Not ready to ship yet:\n  - " + "\n  - ".join(missing) + "\n" + hint)
         if partial and not video and len(missing) >= 3:
-            raise LearnError("Nothing to ship yet: add a video link, your explanation or your work first.")
+            raise LearnError("There is nothing to ship yet. Add a video link, your explanation or your work first.")
         secrets = scan_secrets(changed_files(cfg))
         if secrets:
             raise LearnError("Stopped before publishing:\n  - " + "\n  - ".join(secrets))
@@ -1002,9 +1006,9 @@ def ship(ctx, video: str = "", partial: bool = False, note: str = "", article: s
     calendar_sync_safe(ctx)
     yt = video_sync_safe(ctx, only=[t["id"]]) if details else []
     nxt = next_topic(t["id"])
-    after = ("Project finished. 🎉 " if is_article(t) else "") + (
+    after = ("Project finished. " if is_article(t) else "") + (
         "Next topic at the next drop, or now: fde-coach learn next." if nxt else "Track complete.")
-    macos.notify(f"{ICON[status]} Day {t['day']} {status}", f"{n}-day learning streak. {after}", sound="Hero")
+    macos.notify(f"Day {t['day']} {status}", f"{n}-day learning streak. {after}", sound="Hero")
     return {"ok": True, "status": status, "day": t["day"], "title": t["title"], "streak": n, "push": pushed,
             "missing": missing if partial else [], "link": web_link(cfg, t["folder"]), "article": article,
             "project_done": is_article(t), "youtube": yt}
@@ -1057,7 +1061,7 @@ def video_details(cfg: Dict[str, Any], progress: Dict[str, Any], t: Dict[str, An
 def _video_details_safe(cfg: Dict[str, Any], progress: Dict[str, Any], t: Dict[str, Any], **kw: Any):
     try:
         return video_details(cfg, progress, t, **kw)
-    except Exception:  # noqa: BLE001 - the video's details are a nicety: shipping must never fail on them
+    except Exception:  # noqa: BLE001 - a problem with the video's details must not stop shipping
         log.exception("learn: could not build the video details for %s", t["id"])
         return None
 
@@ -1098,7 +1102,7 @@ def video_sync(ctx, only: Optional[List[str]] = None, force: bool = False) -> Li
         if not connected:
             e["status"] = "manual"
             out.append(f"Day {day}: YouTube is not connected here, so {_manual_hint(e)}. Or run "
-                       f"`fde-coach youtube-auth` once: the coach then sets them for you.")
+                       f"`fde-coach youtube-auth` once, and the coach sets them for you.")
             done[tid] = e
             continue
         try:
@@ -1106,15 +1110,15 @@ def video_sync(ctx, only: Optional[List[str]] = None, force: bool = False) -> Li
                                        Path(e["thumbnail"]) if e.get("thumbnail") else None)
         except (youtube.YouTubeAuthExpired, youtube.YouTubeNotConfigured) as exc:
             e.update(status="manual", error=str(exc)[:300])
-            out.append(f"Day {day}: {exc}. Meanwhile you can {_manual_hint(e)}.")
+            out.append(f"Day {day}: {exc}. Until then you can {_manual_hint(e)}.")
             done[tid] = e
             connected = False
             continue
-        except Exception as exc:  # noqa: BLE001 - offline or a YouTube hiccup: retried by the 15-minute tick
+        except Exception as exc:  # noqa: BLE001 - offline or a YouTube error: the 15-minute tick retries
             log.warning("learn video %s: %s", tid, exc)
             e.update(status="failed", attempts=int(e.get("attempts", 0)) + 1, error=str(exc)[:300])
-            out.append(f"Day {day}: YouTube details not set yet ({str(exc)[:160]}). The coach retries; "
-                       f"or {_manual_hint(e)}.")
+            out.append(f"Day {day}: YouTube details not set yet ({str(exc)[:160]}). The coach retries. "
+                       f"To do it now, {_manual_hint(e)}.")
             done[tid] = e
             continue
         e.update(status="set", error="", thumbnail_status=res.get("thumbnail", ""),
@@ -1163,8 +1167,8 @@ def video_prepare(ctx) -> Dict[str, Any]:
         warnings = []
         parts = learn_video.readme_parts((folder / "README.md").read_text(encoding="utf-8"))
         if not is_article(t) and not all(k in parts for k in ("beginner", "engineer", "customer")):
-            warnings.append("'In my words' is not filled in yet: the description is built from it, so run this "
-                            "again after the explain-back (shipping rebuilds it anyway).")
+            warnings.append("'In my words' is not filled in yet. The description uses it, so run this again after "
+                            "you explain the topic. Shipping also rebuilds it.")
         pushed = ""
         if shipped:
             readme = folder / "README.md"
@@ -1240,7 +1244,7 @@ def pause(ctx, until: dt.date) -> str:
         progress["paused_until"] = until.isoformat()
         cur = progress.get("current")
         if cur and not cur.get("shipped_at"):
-            # the open topic is not counted as missed: it drops again (same attempt) when the pause ends
+            # the open topic does not count as missed: it drops again (same attempt) when the pause ends
             progress["current"] = None
             progress["resume_topic"] = cur["topic_id"]
         note = f"# Paused until {until.isoformat()}\n\nNo topics drop during a pause. Nothing counts as missed."
@@ -1273,24 +1277,24 @@ def _event_body(cfg: Dict[str, Any], t: Dict[str, Any], date: dt.date, kind: str
     link = web_link(cfg, t["folder"])
     if kind == "t":
         start = _at(date, sec.get("event_time", "06:00"))
-        summary = (f"📘 Day {t['day']}/{len(topics())} · {t['title']}"
+        summary = (f"Day {t['day']}/{len(topics())} · {t['title']}"
                    + (f" ({_morning_label(*morning)})" if morning[1] > 1 else "")
                    + (f" (attempt {attempt})" if attempt > 1 else ""))
-        lines = [f"❓ {t['question']}", "", f"WHY: {t['why']}", "",
+        lines = [f"QUESTION: {t['question']}", "", f"WHY: {t['why']}", "",
                  f"TIME: about {minutes(t, 'total', 70)} min over {topic_mornings(t)} morning(s). "
                  + (f"Today is {_morning_label(*morning)}." if morning[1] > 1 else ""), ""]
         if attempt > 1:
             lines += [f"MINIMUM TODAY: {t['minimum']}", ""]
-        lines += [f"LEARN (~{minutes(t, 'learn', 20)} min):",
-                  *[f"• {x['title']} — {x['url']} ({x['how']})" for x in t["learn"]]]
+        lines += [f"LEARN (about {minutes(t, 'learn', 20)} min):",
+                  *[f"• {x['title']}: {x['url']} ({x['how']})" for x in t["learn"]]]
         if t.get("math"):
             lines += ["", f"MATHS: {t['math']['idea']}. {t['math']['plain']}"]
         build = "WRITE AND PUBLISH" if is_article(t) else "BUILD"
-        record = "RECORD (optional)" if is_article(t) else "RECORD (≤ 5 min, 2 takes max)"
+        record = "RECORD (optional)" if is_article(t) else "RECORD (5 minutes or less, at most 2 takes)"
         proof = "<live article link>" if is_article(t) else "<YouTube link>"
         flag = "--article" if is_article(t) else "--video"
-        lines += ["", f"{build} (~{minutes(t, 'build', 40)} min):", *[f"{i}. {s}" for i, s in enumerate(t["build"], 1)],
-                  "", "DONE WHEN:", *[f"☐ {s}" for s in t["done_when"]],
+        lines += ["", f"{build} (about {minutes(t, 'build', 40)} min):", *[f"{i}. {s}" for i, s in enumerate(t["build"], 1)],
+                  "", "DONE WHEN:", *[f"[ ] {s}" for s in t["done_when"]],
                   "", f"{record}:", *[f"• {s}" for s in t["record"]],
                   "", f"SHIP BY {_fmt(deadline)}: fde-coach learn done {flag} {proof}"]
         if link:
@@ -1299,10 +1303,10 @@ def _event_body(cfg: Dict[str, Any], t: Dict[str, Any], date: dt.date, kind: str
         color = str(sec.get("color_id", "9"))
     else:
         start = _at(date, sec.get("nudge_time", "21:00"))
-        summary = f"⏳ Not shipped yet: Day {t['day']} · {t['title']}"
-        how = (f"Publish the minimum, then: {ship_command(t, cfg)}" if is_article(t)
+        summary = f"Not shipped yet: Day {t['day']} · {t['title']}"
+        how = (f"Publish the minimum, then run: {ship_command(t, cfg)}" if is_article(t)
                else "Partial work counts: fde-coach learn done --partial")
-        lines = [f"Ship by {_fmt(deadline)}. {how}", "This event disappears as soon as you ship."]
+        lines = [f"Ship by {_fmt(deadline)}. {how}", "The coach deletes this event when you ship."]
         reminders = []
         for hhmm in sec.get("nudge_popups", ["18:00", "21:00"])[:4]:
             mins = int((start - _at(date, hhmm)).total_seconds() // 60)
@@ -1318,7 +1322,7 @@ def _event_body(cfg: Dict[str, Any], t: Dict[str, Any], date: dt.date, kind: str
 
 
 def wanted_events(cfg: Dict[str, Any], progress: Dict[str, Any], t_now: dt.datetime) -> Dict[str, Optional[Dict]]:
-    """event id -> body (create/update) or None (delete if we created it).
+    """Map each event id to its body (create or update) or to None (delete it if the coach created it).
 
     Every morning of the open topic gets its 06:00 event (created the morning it arrives); the evening
     "not shipped yet" nudge exists only on the topic's last morning."""
@@ -1351,7 +1355,7 @@ def calendar_sync(ctx, clear: bool = False) -> List[str]:
     if not initialized(cfg):
         return []
     if not gcal.is_configured(ctx.paths) and not macos.dry_run():
-        return ["Learning calendar: Google Calendar not connected (run: fde-coach calendar-auth)."]
+        return ["Learning calendar: Google Calendar is not connected (run: fde-coach calendar-auth)."]
     from .app import update_runtime
     state: Dict[str, str] = dict(ctx.runtime().data.get("learn_gcal") or {})
     on = sec.get("calendar", True) and cfg.get("google_calendar", {}).get("enabled", True) and not clear

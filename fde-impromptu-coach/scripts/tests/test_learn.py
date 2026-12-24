@@ -160,7 +160,7 @@ class TestLearnFlow(unittest.TestCase):
         self.assertEqual(yt["snippet"]["title"], "Day 1 · One model call: tokens, time and randomness | FDE First Principles")
         desc = yt["snippet"]["description"]
         self.assertTrue(desc.startswith("What does one model call really cost"), desc[:80])
-        self.assertIn("▸ For a beginner: In my own words, simply.", desc)
+        self.assertIn("• For a beginner: In my own words, simply.", desc)
         self.assertIn("https://github.com/rajchampaneriya/fde-impromptu-coach", desc)
         self.assertIn("01-an-llm-call-is-http", desc)                 # the notebook on GitHub
         self.assertIn("https://docs.ollama.com/api/chat", desc)        # the free resources
@@ -262,8 +262,8 @@ class TestLearnFlow(unittest.TestCase):
         out = self.learn("done", "--article", "https://rajc.work/blog/2026/10/measure/", now="2026-10-15T20:00:00").stdout
         self.assertIn("project finished", out)
         self.assertEqual(self.progress()["log"][-1]["article"], "https://rajc.work/blog/2026/10/measure/")
-        self.assertIn("📝 **Published:**", (folder / "README.md").read_text())
-        self.assertIn("[📝](https://rajc.work/blog/2026/10/measure/)", (self.track / "README.md").read_text())
+        self.assertIn("**Published:**", (folder / "README.md").read_text())
+        self.assertIn("[article](https://rajc.work/blog/2026/10/measure/)", (self.track / "README.md").read_text())
         self.assertEqual(json.loads(self.learn("status", "--json", now="2026-10-15T21:00:00").stdout)["projects_done"], 1)
 
     def test_video_details_before_and_after_shipping(self):
@@ -394,7 +394,7 @@ class TestLearningDate(unittest.TestCase):
         self.assertEqual(meta["title"], "Day 7 · Why 30 test cases can lie: error bars | FDE First Principles")
         d = meta["description"]
         self.assertEqual(d.splitlines()[0], t["question"])
-        for piece in ("Day 7 of 66 in FDE First Principles · Project 1 of 6", "▸ For an engineer: n = 30",
+        for piece in ("Day 7 of 66 in FDE First Principles · Project 1 of 6", "• For an engineer: n = 30",
                       "What surprised me\nHow wide the range is.", "Maths in this topic: Standard error",
                       "Previous: Day 6 · Version B: https://youtu.be/prev", lv.COACH_REPO, "#FirstPrinciples"):
             self.assertIn(piece, d)

@@ -1,23 +1,23 @@
 """Tiny helper around Ollama's /api/chat and /api/embed (given on day 6).
 
-On day 1 you wrote the raw HTTP call yourself. This file is the same call plus
-three things every evaluation needs:
+On day 1 you wrote the raw HTTP call yourself. This file makes the same call and adds
+three things that every evaluation needs:
 
 * a disk cache, so re-running a notebook costs nothing and gives the same answers;
 * timing and token counts on every call;
 * `run=` to ask the same question several times on purpose (to measure randomness).
 
-It talks to the Ollama server on your own Mac: free, private, no API key.
+It calls the Ollama server on your own Mac, so it is free and private and needs no API key.
 
-Only the final run in project 6 uses a stronger model, switched with one line:
+Only the capped run in project 4, step 7 uses a stronger model. One line switches it:
 
     llm.use("qwen3:14b")        # a bigger model in your own Ollama (free)
     llm.use("api:<model>")      # a paid model behind any OpenAI-compatible API, configured in .env:
                                 #   LLM_BASE_URL=https://…/v1   LLM_API_KEY=…   (set a hard spending cap first)
     llm.use(llm.CHAT_MODEL)     # back to the small model
 
-The API path speaks the same messages as Ollama (tool calls included), so your version B and agent loop run
-unchanged. API_CALL_LIMIT stops a runaway loop long before your provider's cap does.
+The API path takes the same messages as Ollama, tool calls included, so your version B and agent loop run
+unchanged. API_CALL_LIMIT stops a loop that never ends, long before your provider's cap does.
 """
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ def chat(messages: List[Dict[str, Any]], *, model: Optional[str] = None, tempera
 
 
 def _to_openai(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Ollama-style messages -> OpenAI-style: tool calls get ids, tool results point back to them."""
+    """Convert Ollama-style messages to OpenAI-style. Tool calls get ids, and tool results point back to them."""
     out: List[Dict[str, Any]] = []
     pending: List[tuple] = []
     for m in messages:
@@ -181,7 +181,7 @@ def _post_api(url: str, body: Dict[str, Any]) -> Dict[str, Any]:
     for attempt in range(4):
         if _api_usage["calls"] >= API_CALL_LIMIT:
             raise RuntimeError(f"API call limit reached ({API_CALL_LIMIT} requests). If your estimate allows more, "
-                               f"raise llm.API_CALL_LIMIT; if not, something is looping.")
+                               f"raise llm.API_CALL_LIMIT. If not, a loop in your code never ends.")
         _api_usage["calls"] += 1
         response = requests.post(url, json=body, headers=headers, timeout=300)
         if response.status_code in (429, 500, 502, 503, 504) and attempt < 3:

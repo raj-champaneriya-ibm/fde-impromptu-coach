@@ -1,11 +1,11 @@
 """Tools the Acme agent can call (given on day 8).
 
-Day 8 is about the loop, not the tools, so these are ready-made. Each tool is
+Day 8 is about the loop, so the tools are ready-made. Each tool is
 1) a plain Python function and 2) a JSON schema that tells the model what it does.
-The model never runs anything: it only writes "please call search_kb with {...}".
-Your loop decides whether to run it.
+The model never runs a tool. It only writes "please call search_kb with {...}",
+and your loop decides whether to run it.
 
-search_kb() is deliberately simple (word overlap). In project 2 you build a real one.
+search_kb() is simple on purpose: it counts shared words. In project 2 you build a real one.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def search_kb(query: str, k: int = 2) -> List[Dict]:
 
 
 def get_article(article_id: str) -> Dict:
-    """One help article by id, e.g. KB05."""
+    """One help article by id, such as KB05."""
     return kb_by_id().get(str(article_id).strip().upper(), {"error": f"No article {article_id!r}"})
 
 

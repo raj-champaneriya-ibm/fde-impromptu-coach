@@ -1,6 +1,6 @@
 ---
 # Hugo front matter for rajc.work. If your other posts use different fields, copy theirs.
-# Save the finished post where your other posts live, e.g. content/blog/<year>/<month>/<slug>/index.md
+# Save the finished post where your other posts live, for example content/blog/<year>/<month>/<slug>/index.md
 title: "Inside the Model, for Decision Makers"
 date: 2026-01-01T06:00:00+05:30   # change to the day you publish
 draft: true                       # false when it is ready
@@ -19,7 +19,7 @@ tags: ["fde", "llm", "tokens", "inference", "fine-tuning"]
 
 …
 
-## Temperature is not a creativity dial
+## What temperature changes
 
 …
 

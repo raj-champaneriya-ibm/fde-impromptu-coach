@@ -7,9 +7,9 @@ Keep this exact signature. Later notebooks call it like this:
 
     from lab.version_b import version_b
     output = version_b(case, temperature=0.0, run=0)
-    # -> {"intent": ..., "reply": ..., "needs_human": ..., "tokens_in": ..., "tokens_out": ..., "seconds": ...}
+    # output is {"intent": ..., "reply": ..., "needs_human": ..., "tokens_in": ..., "tokens_out": ..., "seconds": ...}
 
-`temperature` and `run` are passed on to lab.llm.chat (project 6 uses them to measure randomness).
+`temperature` and `run` are passed on to lab.llm.chat (project 5 uses them to measure randomness).
 """
 from __future__ import annotations
 

@@ -1,11 +1,11 @@
 ---
 name: acme-grader
-description: TODO (one sentence that tells an agent exactly when to use this skill, e.g. "Grade a saved Acme agent run …")
+description: TODO (one sentence that tells an agent exactly when to use this skill, for example "Grade a saved Acme agent run …")
 ---
 
 # Acme grader
 
-<!-- YOU fill this in (project 4, step 2). Keep it short: an agent reads the description first, this body only when needed. -->
+<!-- YOU fill this in (project 4, step 2). Keep it short. An agent reads the description first, and reads this body only when it needs it. -->
 
 ## When to use
 

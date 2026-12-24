@@ -1,8 +1,8 @@
-"""Semantic search over Acme's help articles (given in project 2, step 5).
+"""Semantic search over Acme's help articles (given in project 2, step 4).
 
-This is the search you built by hand in the previous notebooks, packaged so other
-notebooks can use it: embed every chunk once, stack the vectors into a matrix M,
-then score a query against all chunks with one matrix-vector multiply (M @ q).
+This is the search you built by hand in the previous notebook, packaged so that other
+notebooks can use it. It embeds every chunk once and stacks the vectors into a matrix M.
+Then it scores a query against all chunks with one matrix-vector multiply (M @ q).
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class Index:
     def __init__(self, chunks: List[Dict]):
         self.chunks = chunks
         self.M = np.array(embed([c["text"] for c in chunks]), dtype=float)
-        self.M /= np.linalg.norm(self.M, axis=1, keepdims=True)   # unit length: dot product = cosine
+        self.M /= np.linalg.norm(self.M, axis=1, keepdims=True)   # with unit length, the dot product is the cosine
 
     def search(self, query: str, k: int = 3) -> List[Dict]:
         q = np.array(embed([query])[0], dtype=float)

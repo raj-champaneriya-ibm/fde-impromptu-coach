@@ -4,7 +4,7 @@
 
 ## 1. Data flow
 
-Diagram: `diagram.excalidraw.svg` in this folder (email → redaction → agent → MCP tools → Acme systems → reply).
+Diagram: `diagram.excalidraw.svg` in this folder (email, redaction, agent, MCP tools, Acme systems, reply).
 
 ## 2. Threat model (STRIDE)
 
