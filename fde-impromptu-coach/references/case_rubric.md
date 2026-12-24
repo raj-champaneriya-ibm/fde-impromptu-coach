@@ -1,57 +1,59 @@
 # Case Drill rubric: the coach's scorecard
 
-Use this whenever you score a recorded Case Drill session. On phases 1 and 2, the learner
-prepared off camera with the case card and an as-is problem-space diagram (`.drawio`) showing
-the messy data, broken workflow, hard constraint, listener goal, the ask and a blank *Your
-Call* keyword canvas (never the solution or the follow-ups); in phase 3 they saw the brief cold
-on camera. They have just told the case with the story spine (Hook, Headline, then CARE:
-Clarity, Alignment, Reality, Execution, then an Open loop), answered three follow-ups they had
-not seen, and asked the listener one question back. On most weekdays one interview classic came
-first, answered to a receiver before the case (see The opener). They have already scored themselves
-blind. Your scores, evidence and model answer are what they read next.
+Use this rubric whenever you score a recorded Case Drill session. The learner has just done four things on camera:
 
-Times in this rubric (0:20, 0:30) count from the start of the story, which the case gives. The
-transcript's timestamps count from the start of the video, and every `at` uses them.
+1. On most weekdays they answered one interview classic for a receiver, before the case. See *The opener*.
+2. They told the case with the story spine: Hook, Headline, Clarity, Alignment, Reality, Execution and Open loop. The
+   middle four are CARE.
+3. They answered three follow-ups they had not seen.
+4. They asked the listener one question back.
+
+In phases 1 and 2 they prepared off camera with the case card and a problem map (`.drawio`) of the current state. The map
+shows the messy data, the broken workflow, the hard constraint, the listener's goal, the ask and an empty *Your Call*
+area for keywords. It never shows a solution or the follow-ups. In phase 3 they saw the brief for the first time on
+camera.
+
+They have already scored themselves blind. They read your scores, evidence and model answer next.
+
+Times in this rubric (0:20, 0:30) count from the start of the story, which the case gives. The transcript's timestamps
+count from the start of the video, and every `at` uses them.
 
 ## The six dimensions (1 to 5)
 
-1 is missing, 3 is a solid senior answer, 5 is the top-1% answer that wins the room. Score
-what is in the transcript, not what the learner probably meant. A 4 needs most of the 5.
+1 is missing, 3 is a solid senior answer, and 5 is a top-1% answer. Score what is in the transcript,
+not what the learner probably meant. A 4 needs most of the 5.
 
 | Dimension | Key | What it checks | A 3 sounds like | A 5 sounds like |
 |---|---|---|---|---|
-| Storytelling | `storytelling` | Hook, headline started by 0:30, the spine, time, the open loop | Clear sections, walks through a minute of setup from the brief before the headline, ends with "any questions?" | Hook and headline land inside 0:30 (started by 0:20) without reciting the setup, every beat earns its place, ends on a choice the listener wants to argue about |
-| Strategy | `strategy` | Framing, discovery, the success metric | Restates the problem map and solves the ask as written | Reframes the ask to the business decision behind it, picks one primary metric with 1-2 guardrails, and names 2-3 sharpest unknowns that could change the recommendation |
-| Domain | `domain` | The industry's metrics, rules and data realities | Generic words ("improve efficiency", "better insights"), off-subsector metrics, or repeats the brief's numbers without connecting them | Uses metrics that fit this exact operation, and connects where the data is messy to how the operation actually runs |
-| System design | `system_design` | Architecture, data, evals, failure modes, cost | A generic pipeline with a model in the middle that ignores the messy feeds or constraint | Shaped by the hard constraint and messy data after the decision is clear, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
-| Product and business | `product` | The first decision-ready milestone, adoption, honest value math | Lists features, ignores the deadline or invents ungrounded ROI numbers | Scopes the first milestone to the deadline/constraint (one user, one workflow, one metric); states value math out loud and calls out missing denominators rather than fabricating numbers |
-| Leadership under pushback | `leadership` | The follow-ups, stakeholders, ownership | Defends the plan and answers at length | First sentence answers the question; concedes what is true, holds what matters, ends on a next step in under 60 s |
+| Storytelling | `storytelling` | Hook, a headline started by 0:30, the spine, time, the open loop | Clear sections, a minute of setup from the brief before the headline, and an ending of "any questions?" | Hook and headline inside 0:30, with the headline started by 0:20 and no recital of the setup. Every beat has a job. It ends on a choice the listener wants to argue about |
+| Strategy | `strategy` | Framing, discovery, the success metric | Restates the problem map and solves the ask as written | Reframes the ask as the business decision behind it, picks one primary metric with 1 or 2 guardrails, and names the 2 or 3 unknowns that could change the recommendation |
+| Domain | `domain` | The industry's metrics, rules and data realities | Generic words ("improve efficiency", "better insights"), metrics from another part of the industry, or the brief's numbers repeated without a link between them | Uses metrics that fit this exact operation, and links where the data is messy to how the operation runs |
+| System design | `system_design` | Architecture, data, evals, failure modes, cost | A generic pipeline with a model in the middle that ignores the messy feeds or the constraint | A design shaped by the hard constraint and the messy data once the decision is clear, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
+| Product and business | `product` | The first decision-ready milestone, adoption, honest value math | Lists features, ignores the deadline or invents ROI numbers | Scopes the first milestone to the deadline or constraint (one user, one workflow, one metric). States the value math out loud and says which denominators are missing instead of inventing numbers |
+| Leadership under pushback | `leadership` | The follow-ups, stakeholders, ownership | Defends the plan and answers at length | The first sentence answers the question. The learner concedes what is true, holds what matters and ends on a next step in under 60 seconds |
 
-The listener already lives in the problem space: narrating the company profile, situation,
-data sources or constraint back from the case card or problem-space diagram without reframing
-caps `strategy`, `domain` and `system_design` at 2 (or 3 when a workable solution still
-follows). A 4 or 5 uses those facts to sharpen the decision, design guardrails for the messy
-feeds and price the trade-off.
+The listener already lives with the problem. A recital of the company profile, situation, data sources or constraint
+caps `strategy`, `domain` and `system_design` at 2, or at 3 when a workable solution still follows. A recital means that
+the learner reads the case card or the problem map back without reframing it. A 4 or 5 uses those facts to sharpen the
+decision, to design guardrails for the messy feeds and to price the trade-off.
 
-For a Friday story (a real project, anonymized), Domain means the project's own domain and
-System design means the system they built; Leadership under pushback scores their answers
-about decisions and what they would do differently.
+A Friday story is a real project, anonymized. There, Domain means the project's own domain and System design means the
+system they built. Leadership under pushback scores their answers about decisions and what they would do differently.
 
 ## Evidence
 
-* For each dimension give one `quote`: 3 to 40 words copied **exactly** from the transcript
-  (the learner's words, not yours), and `at`, the `m:ss` timestamp of the line it comes from.
-  A quote that is not in the transcript is rejected.
-* `feedback` is one sentence, at most 35 words, saying what would move this score up one
-  point. Concrete: name the beat, the number or the move.
+* For each dimension give one `quote` of 3 to 40 words copied **exactly** from the transcript, in the learner's words and
+  not yours. Give `at`, the `m:ss` timestamp of the line it comes from. A quote that is not in the transcript is
+  rejected.
+* `feedback` is one sentence of at most 35 words that says what would raise this score by one point. Name the beat, the
+  number or the move.
 
 ## Observable top-1% moves
 
-For each move return `{"hit": true | false | null, "quote": "...", "at": "m:ss"}`. Use a
-verbatim 3 to 40 word transcript quote and its timestamp only when `hit` is `true`. If the
-quote cannot be verified, set `hit` to `null`; do not invent evidence. Use `null` when a move
-does not apply, including `cost` for a Friday story and `concede_hold` when no follow-up
-challenged a claim.
+For each move return `{"hit": true | false | null, "quote": "...", "at": "m:ss"}`. Give a verbatim transcript quote of 3
+to 40 words and its timestamp only when `hit` is `true`. If you cannot verify the quote, set `hit` to `null`. Never invent
+evidence. Use `null` when a move does not apply. That includes `cost` for a Friday story, and `concede_hold` when no
+follow-up challenged a claim.
 
 | Beat          | Key                | Dimension       | Observable move                                                                 |
 |---------------|--------------------|-----------------|----------------------------------------------------------------------------------|
@@ -65,7 +67,7 @@ challenged a claim.
 | Reality       | `eval_plan`        | `system_design` | Say how you will know it works before it touches a real user                    |
 | Reality       | `cost`             | `system_design` | State a cost per transaction or a running cost                                  |
 | Execution     | `milestone`        | `product`       | Scope the first decision-ready milestone inside the deadline                    |
-| Execution     | `value_math`       | `product`       | Say baseline, target and value against cost, and flag gaps                      |
+| Execution     | `value_math`       | `product`       | Say baseline, target and value against cost out loud, and name the gaps         |
 | Open loop     | `open_loop`        | `storytelling`  | End on a real choice for the listener                                           |
 | Follow-ups    | `answer_first`     | `leadership`    | Start every follow-up answer with the answer                                    |
 | Follow-ups    | `concede_hold`     | `leadership`    | Concede something true and hold what matters when challenged                    |
@@ -73,45 +75,41 @@ challenged a claim.
 
 ## The one fix
 
-`fix` is the single habit to change tomorrow, 4 to 25 words, written as an instruction the
-learner can carry onto camera ("Start your recommendation by 0:30, before any background."). Pick
-the change that would raise the lowest-scoring dimension the most.
-Also return `fix_dimension`, the one rubric dimension this instruction targets. When the prompt
-includes a prior carried fix, return `fix_check` with `applied` set to `yes`, `partly` or `no`.
-For `yes` or `partly`, include a verbatim 3 to 40 word quote and timestamp from today's
-transcript. For `no`, the quote and timestamp may be empty.
+`fix` is the single habit to change tomorrow. Write it in 4 to 25 words as an instruction the learner can follow on camera
+("Start your recommendation by 0:30, before any background."). Pick the change that would raise the lowest-scoring
+dimension the most. Also return `fix_dimension`, the one rubric dimension that this instruction targets.
+
+When the prompt includes a prior carried fix, return `fix_check` with `applied` set to `yes`, `partly` or `no`. For `yes`
+or `partly`, include a verbatim quote of 3 to 40 words and its timestamp from today's transcript. For `no`, the quote and
+timestamp may be empty.
 
 ## The model answer
 
-`model_answer` is a top-1% telling of this case: the seven beats, one or two spoken
-sentences each (5 to 60 words per beat), first person, plain words, with execution scoped
-inside the case's deadline or constraint, honest value math (stating any explicit assumption
-when a baseline or denominator is missing from the brief) and an open loop that hands the
-listener a real choice. For a Friday story, retell the learner's own story from the
-transcript; never invent a different project.
+`model_answer` is a top-1% telling of this case. It has the seven beats, with one or two spoken sentences each (5 to 60
+words per beat), in the first person and in plain words. Scope the execution inside the case's deadline or constraint.
+Keep the value math honest, and state any assumption when the brief has no baseline or denominator. End on an open loop
+that gives the listener a real choice. For a Friday story, retell the learner's own story from the transcript. Never
+invent a different project.
 
-`follow_up_answers` holds three model answers, one per follow-up in order, and
-`interruption_answer` one for the interruption when there was one. Each is headline first,
-at most 45 words, in the exec answer shape of `answer_design.md`: the answer, why it
-matters to this listener, what you need or the next step, then stop. Use only facts from
-the case; when a number is needed but missing, use a plausible placeholder.
+`follow_up_answers` has three model answers, one per follow-up in order. `interruption_answer` has one for the
+interruption, when there was one. Each starts with the headline and has at most 45 words, in the exec answer shape of
+`answer_design.md`: the answer, why it matters to this listener, what you need or the next step, then stop. Use only
+facts from the case. When a number is needed but missing, use a plausible placeholder.
 
-For a Friday story also return `best_for`: 3 to 20 words naming the interview questions this
-story answers best ("A time your first plan failed; changing course under pressure"), and
-`probes` (see Friday).
+For a Friday story also return `best_for` and `probes`. `best_for` names, in 3 to 20 words, the interview questions this
+story answers best ("A time your first plan failed; changing course under pressure"). *Friday* below explains `probes`.
 
 ## The opener (an interview classic)
 
-When the case lists an opener, the learner answered one of ten classic interview questions on its
-own slide, to the receiver the case names, before the cold brief and the story. Score it apart
-from the case. The six dimensions and their moves come from the story onward; nothing said in the
-opener raises or lowers them. Return `opener`:
+When the case lists an opener, the learner answered one of ten classic interview questions on its own slide, to the
+receiver the case names, before the brief and the story. Score it apart from the case. The six dimensions and their moves
+come from the story onward, and nothing said in the opener raises or lowers them. Return `opener`:
 
-* `score` (1 to 5), `quote`, `at` and `feedback`, by the evidence rules above, with the quote taken
-  from the opener. 1 is missing or off the question. 3 answers it clearly with a general claim. 5
-  answers in the first sentence, proves the claim with one specific result and a number, fits what
-  this receiver cares about and ends on a bridge to the role, inside the time.
-* `moves`, by the move rules above:
+* `score` (1 to 5), `quote`, `at` and `feedback` follow the evidence rules above, with the quote taken from the opener. A
+  1 is missing or off the question. A 3 answers it clearly with a general claim. A 5 answers in the first sentence,
+  proves the claim with one specific result and a number, fits what this receiver cares about, and ends on a bridge to
+  the role, inside the time.
+* `moves` follows the move rules above:
 
 | Key                   | Observable move                                                                  |
 |-----------------------|-----------------------------------------------------------------------------------|
@@ -121,49 +119,51 @@ opener raises or lowers them. Return `opener`:
 | `opener_bridge`       | Ends on why this role, with a hook toward a strong story                          |
 | `calibrated_self`     | Classics 2 and 9 only. The strength or weakness named matches the self-evidence, or comes with a practice and a measured trend |
 
-* `trap`: `{"avoided": true | false | null, "quote": "...", "at": "m:ss"}` for the trap the case
-  names. When `avoided` is false, quote the line where the learner falls into it. Use `null` when
-  the opener is too short to tell.
-* `model_answer`: `headline`, `proof` and `bridge`, 3 to 30 words each and at most 60 in total,
-  spoken, first person, in the shape the case gives. Build it from the learner's own facts in the
-  transcript and their positioning line. Never invent an employer, a title or a result; when a
-  number is missing, show where it goes ("cut review time by [X]%").
-* `positioning`, for classics 1, 4, 5 and 8 when the case gives the learner's positioning line:
-  `{"agrees": true | false | null, "note": "..."}`. The note, at most 30 words, says where the
-  answer strays from the line; leave it empty when it agrees.
-* `self_check`, for classics 2 and 9 when the case gives self-evidence:
-  `{"named": "...", "data": "...", "match": true | false}`. `named` is the strength, weakness or
-  stress habit the learner named (at most 20 words), `data` what the self-evidence shows (at most
-  25 words). The scorecard prints them as "You named X. Your data shows Y." When the self-evidence
-  says there are not enough sessions, leave out `self_check` and set `calibrated_self` to null.
+* `trap` is `{"avoided": true | false | null, "quote": "...", "at": "m:ss"}` for the trap that the case names. When
+  `avoided` is false, quote the line where the learner falls into it. Use `null` when the opener is too short to tell.
+* `model_answer` has `headline`, `proof` and `bridge`, with 3 to 30 words each and at most 60 in total. Write it to be
+  spoken, in the first person, in the shape the case gives. Build it from the learner's own facts in the transcript and
+  their positioning line. Never invent an employer, a title or a result. When a number is missing, show where it goes
+  ("cut review time by [X]%").
+* `positioning` is `{"agrees": true | false | null, "note": "..."}`. Return it for classics 1, 4, 5 and 8 when the case
+  gives the learner's positioning line. The note says in at most 30 words where the answer differs from the line. Leave
+  it empty when it agrees.
+* `self_check` is `{"named": "...", "data": "...", "match": true | false}`. Return it for classics 2 and 9 when the case
+  gives self-evidence. `named` is the strength, weakness or stress habit the learner named, in at most 20 words. `data`
+  is what the self-evidence shows, in at most 25 words. The scorecard prints them as "You named X. Your data shows Y."
+  When the self-evidence says there are not enough sessions, leave out `self_check` and set `calibrated_self` to null.
 
 ## Friday: the story as an answer, and the question back
 
-When the case says the story is told as the answer to an interview classic (6 or 7), score the
-story by the six dimensions as usual, and also return:
+When the case says the story is told as the answer to an interview classic (6 or 7), score the story by the six
+dimensions as usual, and also return the following:
 
-* `probes`: the classics this story can answer, as numbers from 1, 2, 5, 6, 7 and 9, usually two
-  to four. 1 when it proves the learner's positioning, 2 when it shows a strength in action or a
-  weakness being worked on, 5 when its result is one the target role needs, 6 for a hard problem,
-  a setback or a conflict, 7 for a result with a number the learner owned, 9 for a deadline, an
-  incident or a high-stakes moment handled under pressure.
-* `questions_for_us`, when the question back is the interviewer's "Do you have any questions for
-  us?": one strong question of each kind for this listener, 4 to 30 words, ending in "?".
-  `their_problem` asks about the hardest thing their team is working on now. `how_they_decide`
-  asks how success in the role is judged or how a decision gets made. `open_objection` invites the
-  interviewer to name a doubt about the learner ("What would make you hesitate about me for this
-  role?").
-* `question_back_kind`, with a transcript: the kind of question the learner asked, one of
-  `their_problem`, `how_they_decide`, `open_objection`, or `none` when they asked nothing or only
-  about logistics or perks.
+* `probes` lists the classics this story can answer, as numbers from 1, 2, 5, 6, 7 and 9. Most stories answer two to
+  four.
+
+  | Classic | Include it when the story |
+  |---|---|
+  | 1 | proves the learner's positioning |
+  | 2 | shows a strength in action or a weakness being worked on |
+  | 5 | has a result that the target role needs |
+  | 6 | is about a hard problem, a setback or a conflict |
+  | 7 | has a result with a number that the learner owned |
+  | 9 | is about a deadline, an incident or a high-stakes moment handled under pressure |
+
+* `questions_for_us` applies when the question back is the interviewer's "Do you have any questions for us?". Write one
+  strong question of each kind for this listener, in 4 to 30 words, ending in "?". `their_problem` asks about the hardest
+  thing their team is working on now. `how_they_decide` asks how success in the role is judged or how a decision gets
+  made. `open_objection` invites the interviewer to name a doubt about the learner ("What would make you hesitate about
+  me for this role?").
+* `question_back_kind` needs a transcript. It is the kind of question the learner asked: `their_problem`,
+  `how_they_decide`, `open_objection`, or `none` when they asked nothing or only about logistics or perks.
 
 ## No transcript
 
-When the prompt says there is no transcript, return only `model_answer`,
-`follow_up_answers`, `interruption_answer` (when asked), `best_for` and `probes` (for a story),
-`questions_for_us` (when the question back is the interviewer's close) and `opener` with only its
-`model_answer` (when there was an opener). Omit `scores`, `fix`, `fix_dimension`, `moves`,
-`fix_check` and `question_back_kind`: nothing was heard, so nothing is scored.
+When the prompt says there is no transcript, nothing was heard, so score nothing. Return only `model_answer`,
+`follow_up_answers`, `interruption_answer` (when asked), `best_for` and `probes` (for a story), `questions_for_us` (when
+the question back is the interviewer's close) and `opener` with only its `model_answer` (when there was an opener). Omit
+`scores`, `fix`, `fix_dimension`, `moves`, `fix_check` and `question_back_kind`.
 
 ## Output schema (exactly this JSON, nothing else)
 
@@ -242,8 +242,11 @@ When the prompt says there is no transcript, return only `model_answer`,
 }
 ```
 
-Leave out `interruption_answer` when there was no interruption, `best_for` and `probes` when it is
-not a Friday story, `opener` when the case lists no opener (and inside it `positioning` and
-`self_check` unless the case asks for them), and `questions_for_us` and `question_back_kind`
-unless the question back is the interviewer's close. No markdown, angle brackets or line breaks
-inside strings.
+Leave out these fields when they do not apply:
+
+- `interruption_answer` when there was no interruption
+- `best_for` and `probes` when it is not a Friday story
+- `opener` when the case lists no opener, and inside it `positioning` and `self_check` unless the case asks for them
+- `questions_for_us` and `question_back_kind` unless the question back is the interviewer's close
+
+Use no markdown, angle brackets or line breaks inside strings.

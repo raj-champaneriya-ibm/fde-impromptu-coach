@@ -37,7 +37,7 @@ def case_intervals(cfg: Dict[str, Any]) -> List[Dict[str, int]]:
     def add(days, hhmm: str) -> None:
         hour, minute = parse_hhmm(hhmm)
         for d in sorted(days):
-            item = {"Weekday": (d + 1) % 7, "Hour": hour, "Minute": minute}   # Python Mon=0 -> launchd Mon=1
+            item = {"Weekday": (d + 1) % 7, "Hour": hour, "Minute": minute}   # Monday is 0 in Python and 1 in launchd
             if not any(x["Weekday"] == item["Weekday"] for x in out):
                 out.append(item)
 

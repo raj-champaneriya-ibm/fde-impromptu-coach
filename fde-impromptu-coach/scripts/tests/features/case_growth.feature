@@ -1,6 +1,6 @@
 Feature: Case Drill growth reports
-  Recorded drills build a private growth report from blind-cleared scores, transcript-backed
-  moves, delivery metrics and local interview outcomes.
+  A private report uses the recorded drills. It reads blind-cleared scores, moves with a quote
+  from the transcript, delivery metrics and the interview outcomes that the learner logged.
 
   Scenario: A dimension you overrate in most sessions is named a blind spot
     Given four paired sessions where I score strategy above the coach
@@ -16,6 +16,7 @@ Feature: Case Drill growth reports
     Given two human-scored videos disagree with my strategy and domain self-scores differently
     When I open the growth report
     Then strategy is confirmed and domain is marked coach only
+    And the page says so in words, not in code names
 
   Scenario: A dimension you underrate is named a hidden strength
     Given four paired sessions where I score storytelling below the coach

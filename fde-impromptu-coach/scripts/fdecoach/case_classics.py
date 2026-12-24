@@ -1,5 +1,5 @@
-"""Case Drill's interview classics: the ten questions every interview loop asks, as probe cards
-(assets/opener_bank.json), practised inside Case Drill instead of as a practice of their own.
+"""Case Drill's interview classics: ten questions that interview loops ask, as cards in
+assets/opener_bank.json, practised inside Case Drill.
 
 * Monday to Thursday (case.opener.days) one classic opens the case on its own slide, hidden until it
   appears. The first opener of a week is always "Tell us a bit about yourself"; the others come back by
@@ -24,8 +24,9 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from . import jsonfile
 from .config import ASSETS_DIR, unslop_problems
-from .state import History, _read_json, parse_days
+from .state import History, parse_days
 
 BANK_FILE = ASSETS_DIR / "opener_bank.json"
 
@@ -49,7 +50,7 @@ OPENER_MOVES = {
     "opener_answer_first": {"label": "Answer first", "criterion": "The first sentence answers the question asked"},
     "opener_proof": {"label": "Proof with a number", "criterion": "One specific result with a number backs the claim"},
     "opener_receiver": {"label": "Fits the receiver", "criterion": "Framed for what this receiver cares about"},
-    "opener_bridge": {"label": "Bridge", "criterion": "Ends on why this role, with a hook toward a strong story"},
+    "opener_bridge": {"label": "Bridge", "criterion": "Ends on why this role, and leads to a strong story"},
 }
 SELF_MOVE = "calibrated_self"
 SELF_MOVE_INFO = {"label": "Calibrated self",
@@ -301,7 +302,7 @@ def _probes(entry: Dict[str, Any]) -> List[int]:
 def coverage(paths) -> List[Dict[str, Any]]:
     """For each classic a story can prove (1, 2, 5, 6, 7 and 9): the strongest promoted story that answers
     it (its date, the coach's best_for label and its average), or None. Briefs are never included."""
-    lib = _read_json(library_path(paths), {"stories": []})
+    lib = jsonfile.load_state(library_path(paths), {"stories": []})
     entries = [e for e in (lib.get("stories") if isinstance(lib, dict) else None) or [] if isinstance(e, dict)]
     rows = []
     for c in COVERAGE_CLASSICS:

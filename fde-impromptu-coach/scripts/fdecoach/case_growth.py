@@ -8,19 +8,19 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import case
+from . import case, jsonfile
 from . import case_classics as cc
 from .case import DIM_KEYS, DIMENSIONS, SEATS
 from .case_score import MOVE_KEYS, MOVES, coach_path, self_done
-from .state import _read_json, file_lock, now, today
+from .state import file_lock, now, today
 
 DIM_LABELS = dict(DIMENSIONS)
 SEAT_KEYS = tuple(key for key, _ in SEATS)
 PHASE_BARS = {1: 3.0, 2: 3.5, 3: 4.0}
 DELIVERY_TARGETS = {
-    "thinking_time": ("Thinking time", "< 5.0 s", "s", "timing"),
-    "pressure_filler_delta": ("Pressure filler delta", "≤ 0.0/min", "/min", "count_rate"),
-    "card_readback": ("Card read-back", "< 20%", "%", "rate"),
+    "thinking_time": ("Thinking time", "under 5.0 s", "s", "timing"),
+    "pressure_filler_delta": ("Pressure filler delta", "0.0/min or less", "/min", "count_rate"),
+    "card_readback": ("Card read-back", "under 20%", "%", "rate"),
     "hedged_openings": ("Hedged openings", "0 of 4", "count", "count"),
 }
 REAL_OUTCOMES = ("advanced", "declined")
@@ -424,7 +424,7 @@ def _latest_quote(ctx, sessions: List[Dict[str, Any]], dimension: str) -> Tuple[
     for session in reversed(sessions):
         if not _coach_scores(session):
             continue
-        coach = _read_json(coach_path(ctx.paths, dt.date.fromisoformat(session["date"])), {})
+        coach = jsonfile.load_state(coach_path(ctx.paths, dt.date.fromisoformat(session["date"])), {})
         item = (coach.get("scores") or {}).get(dimension) or {}
         if item.get("quote"):
             return str(item["quote"]), str(item.get("at") or ""), str(session["date"])
@@ -436,7 +436,7 @@ def _self_evidence(ctx, quadrants: Dict[str, Dict[str, Any]], areas: List[Dict[s
                    non_redo: List[Dict[str, Any]], sessions: List[Dict[str, Any]], calibration: Dict[str, Any],
                    phase_bar: float) -> Dict[str, Any]:
     """Three facts the learner can say in an interview, all from blind-cleared data: a strength with proof,
-    an honest weakness with its trend, and how they hold up under questions."""
+    a weakness with its trend, and how they answer under pressure."""
     from .case_review import FOCUS
     recent = non_redo[-10:]
     pressure = {
@@ -592,9 +592,10 @@ def _growth_areas(quadrants: Dict[str, Dict[str, Any]], moves: Dict[str, Dict[st
         source = "blind_spot_confirmed" if confirmed else "blind_spot_coach_only"
         priority = (4.0 if confirmed else 3.0) + gap
         drill, watch = dimension_drill(key, under_target=True)
-        human_text = "confirmed by human scores" if confirmed else "not confirmed by available human scores"
-        evidence = (f"{human_text}: self averages {quadrant['self_average']}, coach "
-                    f"{quadrant['coach_average']} (gap +{gap:.2f}) across {quadrant['sessions']} paired sessions.")
+        human_text = {"confirmed": "Human scores confirm it.", "coach_only": "Human scores do not show it."}.get(
+            quadrant["human_confirmation"], "There are not enough human scores to check it.")
+        evidence = (f"You average {quadrant['self_average']} in your own scores and {quadrant['coach_average']} in the "
+                    f"coach's (gap +{gap:.2f}) over {quadrant['sessions']} paired sessions. {human_text}")
         add(key, priority, source, drill, watch, evidence)
 
     for habit in stuck:
@@ -652,7 +653,7 @@ def _growth_areas(quadrants: Dict[str, Dict[str, Any]], moves: Dict[str, Dict[st
     for key, row in moves.items():
         if row["applicable"] < 5 or row["rate"] is None or row["rate"] >= 80.0:
             continue
-        evidence = (f"{row['label']} landed in {row['hits']} of {row['applicable']} applicable sessions "
+        evidence = (f"The coach saw {row['label']} in {row['hits']} of {row['applicable']} sessions where it applies "
                     f"({row['rate']:.1f}%, target 80%).")
         add(row["dimension"], 1.0 + (0.8 - row["rate"] / 100.0), "move_gap",
             row["drill"], _metric_watch(key, row["label"], row["rate"], 80.0, "%"), evidence)
@@ -742,6 +743,14 @@ def _value(value: Any, unit: str = "") -> str:
     return str(value)
 
 
+HUMAN_CHECK = {"confirmed": "confirmed", "coach_only": "coach only", "insufficient_human_data": "not enough human scores"}
+
+
+def human_check(row: Dict[str, Any]) -> str:
+    """What the Human check column says for a quadrant row."""
+    return HUMAN_CHECK.get(row["human_confirmation"] or "", "-")
+
+
 def format_growth_report(report: Dict[str, Any]) -> str:
     lines = [f"Case Drill growth · through {report['date']} · last {report['weeks']} weeks",
              f"Phase {report['phase']} · target average {report['phase_bar']:.1f} · "
@@ -752,12 +761,12 @@ def format_growth_report(report: Dict[str, Any]) -> str:
         if row["quadrant"] == "insufficient_data":
             lines.append(f"* {label}: insufficient data ({row['sessions_needed']} more paired sessions needed)")
         else:
-            suffix = f", humans {row['human_confirmation']}" if row["human_confirmation"] else ""
+            suffix = f", human check: {human_check(row)}" if row["human_confirmation"] else ""
             lines.append(f"* {label}: {row['quadrant'].replace('_', ' ')} "
                          f"(gap {_value(row['mean_gap'], 'points')}, n={row['sessions']}{suffix})")
     lines.append("\nTop growth areas")
     if not report["growth_areas"]:
-        lines.append("* No active growth area yet; keep recording and scoring blind.")
+        lines.append("* No active growth area yet. Keep recording and scoring blind.")
     for index, area in enumerate(report["growth_areas"], 1):
         lines.append(f"{index}. {area['dimension_label']} (priority {area['priority']:.2f})")
         lines.extend(f"   {evidence}" for evidence in area["evidence"])
@@ -767,7 +776,7 @@ def format_growth_report(report: Dict[str, Any]) -> str:
     lines.append("\nScoreboard")
     for row in report["scoreboard"]:
         lines.append(f"* {row['label']}: {_value(row['value'], row['unit'])} "
-                     f"(target {row['target'] if row['target'] is not None else '-'}, {row['trend']})")
+                     f"(target {_value(row['target'], row['unit'])}, {row['trend']})")
     lines.append("\nDelivery")
     for row in report["delivery_metrics"].values():
         lines.append(f"* {row['label']}: {_value(row['value'], row['unit'])} "
@@ -805,7 +814,7 @@ def classics_lines(report: Dict[str, Any]) -> List[str]:
         lines.append(f"* {row['label']}: {row['value']} (target {row['target']}{state})")
     lines.append("\nStory coverage (promoted stories, labels and scores only)")
     lines.extend(f"* {row['classic']} {row['label']}: {_story_text(row['story'])}" for row in report["coverage"])
-    lines.append("\nSelf-evidence (what your answers to classics 2 and 9 can stand on)")
+    lines.append("\nSelf-evidence (data for your answers to classics 2 and 9)")
     lines.extend(f"* {line}" for line in cc.self_evidence_lines(report["self_evidence"]))
     return lines
 
@@ -831,15 +840,16 @@ def classics_html(report: Dict[str, Any]) -> str:
     else:
         strength = ev.get("strength")
         if strength:
-            quote = (f"<p class='q'><b>[{_e(strength['at'])}]</b> “{_e(strength['quote'])}” ({_e(strength['date'])})</p>"
+            quote = (f"<p class='q'><b>[{_e(strength['at'])}]</b> \"{_e(strength['quote'])}\" ({_e(strength['date'])})</p>"
                      if strength.get("quote") else "")
             cards.append(f"<div class='fu'><p class='label'>A strength with proof</p><p class='a'>{_e(strength['label'])}, "
                          f"coach average {_e(_value(strength['coach_average'], 'score'))} "
                          f"({_e(strength['quadrant'].replace('_', ' '))})</p>{quote}</div>")
         weakness = ev.get("weakness")
         if weakness:
-            cards.append(f"<div class='fu'><p class='label'>An honest weakness, with its trend</p><p class='a'>"
-                         f"{_e(weakness['label'])}: {_e(weakness['watch_label'])} = {_e(weakness['watch_value'])}, "
+            metric = "" if weakness["watch_label"] == weakness["label"] else f"{weakness['watch_label']} "
+            cards.append(f"<div class='fu'><p class='label'>A weakness, with its trend</p><p class='a'>"
+                         f"{_e(weakness['label'])}: {_e(metric)}{_e(weakness['watch_value'])}, "
                          f"trend {_e(weakness['trend'])}</p><p class='q'>What you practise: {_e(weakness['drill'])}</p></div>")
     pressure = ev["pressure"]
     cards.append(f"<div class='fu'><p class='label'>Under pressure</p><p class='a'>Thinking time "
@@ -848,7 +858,7 @@ def classics_html(report: Dict[str, Any]) -> str:
                  f"(trend {_e(pressure['freezes_trend'])}), pressure filler delta "
                  f"{_e(_value(pressure['pressure_filler_delta'], '/min'))}</p></div>")
     return f"""<h2>Interview classics</h2>
-<p class="sub">The ten questions every loop asks. Openers come back by your ratings; Friday stories prove them.</p>
+<p class="sub">These are ten questions that interview loops ask. A lower rating brings an opener back sooner. Friday stories supply the evidence.</p>
 <table class="grid"><tr><th>Opener measure</th><th>Value</th><th>Target</th><th>State</th></tr>{measures}</table>
 <table class="grid"><tr><th>Classic</th><th>Times asked</th><th>Last asked</th><th>Last rating</th><th>Comes back</th></tr>{rotation}</table>
 <h3>Story coverage</h3>
@@ -878,7 +888,7 @@ def write_growth_page(ctx, date: Optional[dt.date] = None, weeks: int = 8) -> Pa
     quadrant_rows = "".join(
         f"<tr><td>{_e(DIM_LABELS[key])}</td><td>{_e(row['quadrant'].replace('_', ' '))}</td>"
         f"<td class='num'>{_e(row['sessions'])}</td><td class='num'>{_e(_value(row['mean_gap'], 'points'))}</td>"
-        f"<td>{_e(row['human_confirmation'] or '-')}</td></tr>"
+        f"<td>{_e(human_check(row))}</td></tr>"
         for key, row in report["quadrants"].items()
     )
     area_cards = []
@@ -893,7 +903,7 @@ def write_growth_page(ctx, date: Optional[dt.date] = None, weeks: int = 8) -> Pa
         area_cards.append("<p class='sub'>No active growth area yet. Keep recording and scoring blind.</p>")
     scoreboard_rows = "".join(
         f"<tr><td>{_e(row['label'])}</td><td class='num'>{_e(_value(row['value'], row['unit']))}</td>"
-        f"<td class='num'>{_e(row['target'] if row['target'] is not None else '-')}</td>"
+        f"<td class='num'>{_e(_value(row['target'], row['unit']))}</td>"
         f"<td>{_e(row['trend'])}</td></tr>"
         for row in report["scoreboard"]
     )
@@ -942,10 +952,10 @@ def write_growth_page(ctx, date: Optional[dt.date] = None, weeks: int = 8) -> Pa
 </tr>{readiness_rows}</table>
 <h2>Contexts and seats</h2>
 <table class="grid"><tr><th>Listener family</th><th>Sessions</th><th>Coach average</th></tr>{context_rows}</table>
-<p class="sub">Follow-up seats show counts only; prompt text and private interview notes are not included.</p>
+<p class="sub">Follow-up seats show counts only. This page leaves out prompt text and private interview notes.</p>
 <table class="grid"><tr><th>Seat</th><th>Answers</th><th>Overruns</th><th>Mean answer time</th></tr>{seat_rows}</table>
 {classics_html(report)}
-<footer>Older sessions without growth fields count as missing, not misses. Scores appear only after a blind self-score.</footer>
+<footer>Older sessions without growth fields count as missing data, not as misses. Scores appear only after a blind self-score.</footer>
 </main></body></html>"""
     out = growth_page_path(ctx.paths, date)
     out.parent.mkdir(parents=True, exist_ok=True)

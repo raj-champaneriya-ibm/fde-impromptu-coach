@@ -1,7 +1,8 @@
-"""Case Drill's week: the Saturday redo of the weakest case, the Sunday review page (8-week trends
-in inline SVG, the recurring weak spot, the gap between the learner's scores and the coach's, the
-week's best story and next week's single focus), the phase gates, the local story library and the
-safety checks (private names, human calibration) that the scorecard and the coach use.
+"""Case Drill's week. This module holds the Saturday redo of the weakest case, the Sunday review page,
+the phase gates, the local story library and two checks for the scorecard and the coach (private
+names and human calibration). The review page shows 8-week trends in inline SVG, the recurring weak
+spot, the gap between the learner's scores and the coach's, the week's best story and next week's
+single focus.
 """
 from __future__ import annotations
 
@@ -13,18 +14,18 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import case, macos
+from . import case, jsonfile, macos
 from .case import DIM_KEYS, DIMENSIONS, HEADLINE_BY_SECONDS, HEADLINE_ELITE_SECONDS, PHASES
 from .case_score import scores_of, self_done
-from .state import History, _read_json, _write_json, now, today
+from .state import History, now, today
 
 FOCUS = {
-    "storytelling": f"Start your headline by 0:{HEADLINE_BY_SECONDS:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for top-1%), before any background, and end on a real choice.",
-    "strategy": "Lock the business decision and one primary metric first, then name the 2-3 unknowns that could change your call.",
-    "domain": "Use metrics that fit this exact operation and connect where the data is messy to the workflow.",
-    "system_design": "Defer architecture until the decision is clear, then name the top two failure modes, their guardrails and cost per transaction.",
-    "product": "Scope the first decision-ready milestone to the deadline and state honest value math out loud (flagging missing data).",
-    "leadership": "First sentence answers; concede what is true, hold what matters, end on a next step.",
+    "storytelling": f"Start your headline by 0:{HEADLINE_BY_SECONDS:02d} (0:{HEADLINE_ELITE_SECONDS:02d} for the top 1%), before any background, and end on a real choice.",
+    "strategy": "Name the business decision and one primary metric first, then the 2 or 3 unknowns that could change your call.",
+    "domain": "Use metrics that fit this exact operation, and say how the messy data affects the workflow.",
+    "system_design": "Leave the architecture until the decision is clear, then name the top two failure modes, their guardrails and the cost per transaction.",
+    "product": "Scope the first decision-ready milestone to the deadline, say the value math out loud, and name any missing data.",
+    "leadership": "Answer in the first sentence, concede what is true, hold what matters and end on a next step.",
 }
 DIM_LABELS = dict(DIMENSIONS)
 METRICS = (("words_per_minute", "Words per minute"), ("fillers_per_minute", "Fillers per minute"),
@@ -65,7 +66,7 @@ def build_redo(hist: History, cfg: Dict[str, Any], date: dt.date) -> Tuple[Dict[
     """The week's weakest case again, in the current phase, with three new follow-ups."""
     original = weakest_this_week(hist, date)
     if original is None:
-        raise RuntimeError("Nothing scored this week yet: score a case first (fde-coach case score --self ...).")
+        raise RuntimeError("Nothing is scored this week yet. Score a case first (fde-coach case score --self ...).")
     phase = case.current_phase(hist)
     ph = PHASES[phase]
     variant, story_seconds = case.story_shape(hist, phase)
@@ -151,8 +152,8 @@ def gate(ctx, date: Optional[dt.date] = None) -> Dict[str, Any]:
                 f"{over} session(s) ran over" if all(mets) else "needs a transcript for every session")
         else:
             hires = [h for s in in_phase for h in s.get("human_scores") or [] if h.get("hire") == "yes"]
-            add("A human mock scored \u201cwould hire\u201d", bool(hires),
-                f"{len(hires)} would-hire" if hires else "log one: fde-coach case human-score DATE --scores ... --by NAME --hire yes")
+            add("A human mock scored 'would hire'", bool(hires),
+                f"{len(hires)} would hire" if hires else "log one: fde-coach case human-score DATE --scores ... --by NAME --hire yes")
     met = bool(crit) and all(c["met"] for c in crit)
     return {"phase": phase, "name": PHASES[phase]["name"], "since": since.isoformat() if since else None,
             "weeks_in_phase": weeks, "min_weeks": min_weeks, "criteria": crit, "met": met,
@@ -260,14 +261,14 @@ def name_check(session: Dict[str, Any], transcript: Optional[Dict[str, Any]], cf
     for name in (cfg.get("case") or {}).get("private_names") or []:
         n = str(name).strip()
         if n and re.search(rf"(?i)(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", text):
-            out.append(f"Private name in the transcript: \u201c{n}\u201d. Anonymize it before you share this video.")
+            out.append(f"Private name in the transcript: \"{n}\". Anonymize it before you share this video.")
     brief = json.dumps(session.get("case") or {}).lower()
     seen = set()
     for m in ORG_SUFFIX.finditer(text):
         org = m.group(1).strip()
         if org.lower() not in brief and org.lower() not in seen:
             seen.add(org.lower())
-            out.append(f"\u201c{org}\u201d is not in the brief. If it is a real client or employer, anonymize it.")
+            out.append(f"\"{org}\" is not in the brief. If it is a real client or employer, anonymize it.")
     return out
 
 
@@ -420,7 +421,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
     agree_rows = "".join(f"<tr><td>{_e(k)}</td><td class='num'>{_e(v['n'])}</td><td class='num'>{_e('-' if v['exact'] is None else str(v['exact']) + '%')}</td>"
                          f"<td class='num'>{_e('-' if v['within_1'] is None else str(v['within_1']) + '%')}</td></tr>" for k, v in agree.items())
     drift_html = (f"<div class='flag'>The coach averages {drift['drift']:+.2f} above humans over the last 4 human-scored "
-                  "videos. Those videos now go to the scoring prompt as calibration anchors.</div>") if drift["warn"] else ""
+                  "videos. The scoring prompt now includes those videos as calibration anchors.</div>") if drift["warn"] else ""
     def signed_gap(value: Optional[float]) -> str:
         return "-" if value is None else f"{value:+.2f}"
 
@@ -428,7 +429,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         f"<tr><td>{_e(case_growth.DIM_LABELS[key])}</td><td>{_e(row['quadrant'].replace('_', ' '))}</td>"
         f"<td class='num'>{_e(row['sessions'])}</td>"
         f"<td class='num'>{_e(signed_gap(row['mean_gap']))}</td>"
-        f"<td>{_e(row['human_confirmation'] or '-')}</td></tr>"
+        f"<td>{_e(case_growth.human_check(row))}</td></tr>"
         for key, row in growth["quadrants"].items()
     )
     growth_area_rows = []
@@ -436,7 +437,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         evidence = "".join(f"<li>{_e(line)}</li>" for line in area["evidence"])
         watch = area["watch_metric"]
         watch_value = case_growth._value(watch["value"], watch["unit"])
-        watch_target = watch["target"] if watch["target"] is not None else "-"
+        watch_target = case_growth._value(watch["target"], watch["unit"])
         growth_area_rows.append(
             f"<div class='fu'><p class='label'>#{index} · {_e(area['dimension_label'])}</p>"
             f"<ul>{evidence}</ul><p><b>Drill:</b> {_e(area['drill'])}</p>"
@@ -447,7 +448,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         growth_area_rows.append("<p class='sub'>No active growth area yet. Keep recording and scoring blind.</p>")
     scoreboard_rows = "".join(
         f"<tr><td>{_e(row['label'])}</td><td class='num'>{_e(case_growth._value(row['value'], row['unit']))}</td>"
-        f"<td class='num'>{_e(row['target'] if row['target'] is not None else '-')}</td>"
+        f"<td class='num'>{_e(case_growth._value(row['target'], row['unit']))}</td>"
         f"<td>{_e(row['trend'])}</td></tr>"
         for row in growth["scoreboard"]
     )
@@ -473,7 +474,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
 <body><main>
 <div class="kicker">Case Drill · Sunday review · phase {_e(g['phase'])} {_e(g['name'])}</div>
 <h1>Week of {_e(start.strftime('%d %B %Y'))}</h1>
-<p class="sub">{len(week_sessions)} case(s) recorded this week. No camera today: read, decide the one focus, rest.</p>
+<p class="sub">{len(week_sessions)} {'case' if len(week_sessions) == 1 else 'cases'} recorded this week. There is no camera today. Read the review, choose one focus and rest.</p>
 {moved_html}
 <div class="fixbox"><b>Next week's focus</b>{' (' + _e(top_growth_area['dimension_label']) + ', top growth area)' if top_growth_area and not focus.strip() else ' (' + _e(DIM_LABELS.get(weak, '')) + ', the recurring weak spot)' if weak and not focus.strip() else ''}: {_e(text or 'score a few cases first')}</div>
 <h2>Eight weeks, per dimension</h2><div class="charts">{charts}</div>
@@ -491,7 +492,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
 <h2>Calibration</h2>{drift_html}<table class="grid"><tr><th>Agreement</th><th>Scores</th><th>Exact</th><th>Within 1</th></tr>{agree_rows}</table>{human_due}
 <h2>The phase gate</h2><p class="sub">Phase {_e(g['phase'])} {_e(g['name'])}, week {_e(g['weeks_in_phase'] + 1)} (moves up when the gate is met and {_e(g['min_weeks'])} weeks have passed).</p>
 <ul>{gate_rows}</ul>
-<footer>Watch the trend; don't chase the numbers. Rubric: references/case_rubric.md.</footer>
+<footer>Watch the trend over several weeks. Rubric: references/case_rubric.md.</footer>
 </main></body></html>
 """
     out = review_path(ctx.paths, sunday)
@@ -517,7 +518,7 @@ def promote(ctx, date: dt.date) -> Dict[str, Any]:
         raise RuntimeError(f"No recorded case on {date.isoformat()}.")
     if not scores_of(s):
         raise RuntimeError(f"Score the case on {date.isoformat()} first (fde-coach case score --date {date.isoformat()} --self ...).")
-    coach = _read_json(coach_path(ctx.paths, date), {})
+    coach = jsonfile.load_state(coach_path(ctx.paths, date), {})
     c = s.get("case") or {}
     entry = {"date": s["date"], "kind": s.get("kind"), "domain": s.get("domain_label"),
              "title": "Your story" if case.is_story(s) else f"{c.get('company')}: {c.get('ask')}",
@@ -528,10 +529,10 @@ def promote(ctx, date: dt.date) -> Dict[str, Any]:
              "video": s.get("video_path"), "youtube": (s.get("youtube") or {}).get("url", ""),
              "promoted_at": now().isoformat(timespec="seconds")}
     path = library_path(ctx.paths)
-    lib = _read_json(path, {"stories": []})
+    lib = jsonfile.load_state(path, {"stories": []})
     lib["stories"] = [x for x in lib.get("stories") or [] if x.get("date") != entry["date"]] + [entry]
     lib["stories"].sort(key=lambda x: x["date"])
-    _write_json(path, lib)
+    jsonfile.write(path, lib)
     return {"library": str(path), "date": entry["date"], "title": entry["title"], "stories": len(lib["stories"])}
 
 
@@ -551,7 +552,7 @@ def weekend_run(ctx, date: dt.date) -> Dict[str, Any]:
         return {"ok": True, "off_day": True}
     try:
         session, _ = case_session.ensure_today(ctx)
-    except Exception as exc:  # noqa: BLE001 - a bonus must never fail loudly
+    except Exception as exc:  # noqa: BLE001 - the redo is optional, so an error only skips it
         return {"ok": True, "off_day": True, "redo": None, "note": str(exc)}
     if session.get("recorded"):
         return {"ok": True, "already_recorded": True}
@@ -560,7 +561,7 @@ def weekend_run(ctx, date: dt.date) -> Dict[str, Any]:
     macos.notify("Case Drill: Saturday redo", f"Your weakest case this week ({session['redo_of']}), three new follow-ups.")
     if not lock_is_held(ctx.paths, "session"):
         answer = macos.dialog(f"Saturday bonus: redo {session['redo_of']}'s case, your weakest this week, against three "
-                              "new follow-ups (about 10 minutes on camera). Never required.", APP_NAME,
+                              "new follow-ups (about 12 minutes on camera). It is optional.", APP_NAME,
                               ["Later", "Start now"], "Start now", timeout_seconds=900)
         if answer == "Start now":
             practice.run_session(ctx, case_session.SPEC)

@@ -253,6 +253,953 @@
    "author": "Mark Twain",
    "work": "Roughing It",
    "year": 1872
+  },
+  "gandhi": {
+   "source": "standardebooks",
+   "repo": "mahatma-gandhi_the-story-of-my-experiments-with-truth_mahadev-desai",
+   "author": "Mahatma Gandhi",
+   "work": "The Story of My Experiments with Truth",
+   "year": 1927,
+   "translator": "Mahadev Desai"
+  },
+  "a_carnegie": {
+   "source": "gutenberg",
+   "repo": "Autobiography-of-Andrew-Carnegie_17976",
+   "file": "17976.txt",
+   "gutenberg_id": 17976,
+   "author": "Andrew Carnegie",
+   "work": "Autobiography of Andrew Carnegie",
+   "year": 1920
+  },
+  "plutarch": {
+   "source": "gutenberg",
+   "repo": "Plutarch-Lives-of-the-noble-Grecians-and-Romans_674",
+   "file": "674.txt",
+   "gutenberg_id": 674,
+   "author": "Plutarch",
+   "work": "Lives",
+   "year": 1859,
+   "translator": "John Dryden and others, revised by Arthur Hugh Clough"
+  },
+  "hazlitt": {
+   "source": "standardebooks",
+   "repo": "william-hazlitt_table-talk",
+   "author": "William Hazlitt",
+   "work": "Table-Talk",
+   "year": 1822
+  },
+  "memories_portraits": {
+   "source": "gutenberg",
+   "repo": "Memories-and-Portraits_381",
+   "file": "381.txt",
+   "gutenberg_id": 381,
+   "author": "Robert Louis Stevenson",
+   "work": "Memories and Portraits",
+   "year": 1887
+  },
+  "qc_writing": {
+   "source": "standardebooks",
+   "repo": "arthur-quiller-couch_on-the-art-of-writing",
+   "author": "Arthur Quiller-Couch",
+   "work": "On the Art of Writing",
+   "year": 1916
+  },
+  "liberty": {
+   "source": "standardebooks",
+   "repo": "john-stuart-mill_on-liberty",
+   "author": "John Stuart Mill",
+   "work": "On Liberty",
+   "year": 1859
+  },
+  "lincoln": {
+   "source": "gutenberg",
+   "repo": "Speeches--amp--Letters-of-Abraham-Lincoln-1832-1865_14721",
+   "file": "14721.txt",
+   "gutenberg_id": 14721,
+   "author": "Abraham Lincoln",
+   "work": "Speeches and Letters",
+   "year": 1907
+  },
+  "second_inaugural": {
+   "source": "gutenberg",
+   "repo": "Abraham-Lincoln-s-Second-Inaugural-Address_8",
+   "file": "8-0.txt",
+   "gutenberg_id": 8,
+   "author": "Abraham Lincoln",
+   "work": "Second Inaugural Address",
+   "year": 1865
+  },
+  "solitude": {
+   "source": "gutenberg",
+   "repo": "Society-and-solitude-Twelve-chapters_69258",
+   "file": "69258-0.txt",
+   "gutenberg_id": 69258,
+   "author": "Ralph Waldo Emerson",
+   "work": "Society and Solitude",
+   "year": 1870
+  },
+  "social_aims": {
+   "source": "gutenberg",
+   "repo": "Letters-and-social-aims_71393",
+   "file": "71393-0.txt",
+   "gutenberg_id": 71393,
+   "author": "Ralph Waldo Emerson",
+   "work": "Letters and Social Aims",
+   "year": 1875
+  },
+  "spurgeon": {
+   "source": "standardebooks",
+   "repo": "c-h-spurgeon_the-art-of-illustration",
+   "author": "C. H. Spurgeon",
+   "work": "The Art of Illustration",
+   "year": 1894
+  },
+  "personal_record": {
+   "source": "standardebooks",
+   "repo": "joseph-conrad_a-personal-record",
+   "author": "Joseph Conrad",
+   "work": "A Personal Record",
+   "year": 1912
+  },
+  "pygmalion": {
+   "source": "standardebooks",
+   "repo": "george-bernard-shaw_pygmalion",
+   "author": "George Bernard Shaw",
+   "work": "Pygmalion",
+   "year": 1916
+  },
+  "talks_talking": {
+   "source": "gutenberg",
+   "repo": "Talks-on-Talking_17476",
+   "file": "17476.txt",
+   "gutenberg_id": 17476,
+   "author": "Grenville Kleiser",
+   "work": "Talks on Talking",
+   "year": 1916
+  },
+  "successful": {
+   "source": "gutenberg",
+   "repo": "Successful-Methods-of-Public-Speaking_18095",
+   "file": "18095.txt",
+   "gutenberg_id": 18095,
+   "author": "Grenville Kleiser",
+   "work": "Successful Methods of Public Speaking",
+   "year": 1920
+  },
+  "mahaffy": {
+   "source": "gutenberg",
+   "repo": "The-Principles-of-the-Art-of-Conversation_65638",
+   "file": "65638-0.txt",
+   "gutenberg_id": 65638,
+   "author": "J. P. Mahaffy",
+   "work": "The Principles of the Art of Conversation",
+   "year": 1887
+  },
+  "human_machine": {
+   "source": "gutenberg",
+   "repo": "The-Human-Machine_12811",
+   "file": "12811.txt",
+   "gutenberg_id": 12811,
+   "author": "Arnold Bennett",
+   "work": "The Human Machine",
+   "year": 1908
+  },
+  "cicero_brutus": {
+   "source": "gutenberg",
+   "repo": "Cicero-s-Brutus-or-History-of-Famous-Orators--also-His-Orator-or-Accomplished-Speaker._9776",
+   "file": "9776.txt",
+   "gutenberg_id": 9776,
+   "author": "Cicero",
+   "work": "The Orator",
+   "year": 1776,
+   "translator": "E. Jones"
+  },
+  "chesterfield": {
+   "source": "gutenberg",
+   "repo": "Letters-to-His-Son-Complete--13-On-the-Fine-Art-of-Becoming-a-Man-of-the-World-and-a-Gentleman_3361",
+   "file": "3361.txt",
+   "gutenberg_id": 3361,
+   "author": "Lord Chesterfield",
+   "work": "Letters to His Son",
+   "year": 1774
+  },
+  "dickens_speeches": {
+   "source": "gutenberg",
+   "repo": "Speeches-Literary-and-Social_824",
+   "file": "824-0.txt",
+   "gutenberg_id": 824,
+   "author": "Charles Dickens",
+   "work": "Speeches: Literary and Social",
+   "year": 1870
+  },
+  "roosevelt_auto": {
+   "source": "standardebooks",
+   "repo": "theodore-roosevelt_an-autobiography",
+   "author": "Theodore Roosevelt",
+   "work": "An Autobiography",
+   "year": 1913
+  },
+  "strenuous": {
+   "source": "gutenberg",
+   "repo": "The-Works-of-Theodore-Roosevelt-Volume-12-of-14-The-Strenuous-Life_58821",
+   "file": "58821-0.txt",
+   "gutenberg_id": 58821,
+   "author": "Theodore Roosevelt",
+   "work": "The Strenuous Life",
+   "year": 1900
+  },
+  "wilson": {
+   "source": "standardebooks",
+   "repo": "woodrow-wilson_the-new-freedom",
+   "author": "Woodrow Wilson",
+   "work": "The New Freedom",
+   "year": 1913
+  },
+  "paine": {
+   "source": "standardebooks",
+   "repo": "thomas-paine_the-american-crisis",
+   "author": "Thomas Paine",
+   "work": "The American Crisis",
+   "year": 1776
+  },
+  "rasselas": {
+   "source": "standardebooks",
+   "repo": "samuel-johnson_the-history-of-rasselas-prince-of-abyssinia",
+   "author": "Samuel Johnson",
+   "work": "The History of Rasselas",
+   "year": 1759
+  },
+  "talks_teachers": {
+   "source": "gutenberg",
+   "repo": "Talks-To-Teachers-On-Psychology--And-To-Students-On-Some-Of-Life-s-Ideals_16287",
+   "file": "16287.txt",
+   "gutenberg_id": 16287,
+   "author": "William James",
+   "work": "Talks to Teachers on Psychology",
+   "year": 1899
+  },
+  "pragmatism": {
+   "source": "standardebooks",
+   "repo": "william-james_pragmatism",
+   "author": "William James",
+   "work": "Pragmatism",
+   "year": 1907
+  },
+  "epictetus_s": {
+   "source": "standardebooks",
+   "repo": "epictetus_short-works_george-long",
+   "author": "Epictetus",
+   "work": "The Enchiridion",
+   "year": 1877,
+   "translator": "George Long"
+  },
+  "epictetus_d": {
+   "source": "standardebooks",
+   "repo": "epictetus_discourses_george-long",
+   "author": "Epictetus",
+   "work": "Discourses",
+   "year": 1877,
+   "translator": "George Long"
+  },
+  "seneca": {
+   "source": "standardebooks",
+   "repo": "seneca_dialogues_aubrey-stewart",
+   "author": "Seneca",
+   "work": "Dialogues",
+   "year": 1889,
+   "translator": "Aubrey Stewart"
+  },
+  "smiles_self": {
+   "source": "gutenberg",
+   "repo": "Self-Help-with-Illustrations-of-Conduct-and-Perseverance_935",
+   "file": "935-0.txt",
+   "gutenberg_id": 935,
+   "author": "Samuel Smiles",
+   "work": "Self-Help",
+   "year": 1859
+  },
+  "smiles_character": {
+   "source": "gutenberg",
+   "repo": "Character_2541",
+   "file": "2541.txt",
+   "gutenberg_id": 2541,
+   "author": "Samuel Smiles",
+   "work": "Character",
+   "year": 1871
+  },
+  "ford": {
+   "source": "gutenberg",
+   "repo": "My-Life-and-Work_7213",
+   "file": "7213.txt",
+   "gutenberg_id": 7213,
+   "author": "Henry Ford with Samuel Crowther",
+   "work": "My Life and Work",
+   "year": 1922
+  },
+  "sullivan": {
+   "source": "standardebooks",
+   "repo": "louis-h-sullivan_the-autobiography-of-an-idea",
+   "author": "Louis H. Sullivan",
+   "work": "The Autobiography of an Idea",
+   "year": 1924
+  },
+  "sesame": {
+   "source": "gutenberg",
+   "repo": "Sesame-and-Lilies_1293",
+   "file": "1293-0.txt",
+   "gutenberg_id": 1293,
+   "author": "John Ruskin",
+   "work": "Sesame and Lilies",
+   "year": 1865
+  },
+  "follett": {
+   "source": "standardebooks",
+   "repo": "mary-parker-follett_the-new-state",
+   "author": "Mary Parker Follett",
+   "work": "The New State",
+   "year": 1918
+  },
+  "book_of_tea": {
+   "source": "standardebooks",
+   "repo": "okakura-kakuzo_the-book-of-tea",
+   "author": "Okakura Kakuzō",
+   "work": "The Book of Tea",
+   "year": 1906
+  },
+  "candle": {
+   "source": "gutenberg",
+   "repo": "The-Chemical-History-of-a-Candle_14474",
+   "file": "14474.txt",
+   "gutenberg_id": 14474,
+   "author": "Michael Faraday",
+   "work": "The Chemical History of a Candle",
+   "year": 1861
+  },
+  "barnum": {
+   "source": "standardebooks",
+   "repo": "p-t-barnum_the-art-of-money-getting",
+   "author": "P. T. Barnum",
+   "work": "The Art of Money Getting",
+   "year": 1880
+  },
+  "darwin_auto": {
+   "source": "gutenberg",
+   "repo": "The-Autobiography-of-Charles-Darwin_2010",
+   "file": "2010.txt",
+   "gutenberg_id": 2010,
+   "author": "Charles Darwin",
+   "work": "The Autobiography of Charles Darwin",
+   "year": 1887
+  },
+  "henry_adams": {
+   "source": "standardebooks",
+   "repo": "henry-adams_the-education-of-henry-adams",
+   "author": "Henry Adams",
+   "work": "The Education of Henry Adams",
+   "year": 1918
+  },
+  "lay_sermons": {
+   "source": "gutenberg",
+   "repo": "Lay-Sermons-Addresses-and-Reviews_16729",
+   "file": "16729.txt",
+   "gutenberg_id": 16729,
+   "author": "Thomas Henry Huxley",
+   "work": "Lay Sermons, Addresses, and Reviews",
+   "year": 1870
+  },
+  "edison": {
+   "source": "gutenberg",
+   "repo": "Edison--His-Life-and-Inventions_820",
+   "file": "820.txt",
+   "gutenberg_id": 820,
+   "author": "F. L. Dyer and T. C. Martin",
+   "work": "Edison: His Life and Inventions",
+   "year": 1910
+  },
+  "babbage": {
+   "source": "standardebooks",
+   "repo": "charles-babbage_passages-from-the-life-of-a-philosopher",
+   "author": "Charles Babbage",
+   "work": "Passages from the Life of a Philosopher",
+   "year": 1864
+  },
+  "ryecroft": {
+   "source": "standardebooks",
+   "repo": "george-gissing_the-private-papers-of-henry-ryecroft",
+   "author": "George Gissing",
+   "work": "The Private Papers of Henry Ryecroft",
+   "year": 1903
+  },
+  "virginibus": {
+   "source": "gutenberg",
+   "repo": "Virginibus-Puerisque-and-Other-Papers_386",
+   "file": "386-0.txt",
+   "gutenberg_id": 386,
+   "author": "Robert Louis Stevenson",
+   "work": "Virginibus Puerisque",
+   "year": 1881
+  },
+  "marden": {
+   "source": "gutenberg",
+   "repo": "Pushing-to-the-Front_21291",
+   "file": "21291.txt",
+   "gutenberg_id": 21291,
+   "author": "Orison Swett Marden",
+   "work": "Pushing to the Front",
+   "year": 1911
+  },
+  "prince": {
+   "source": "standardebooks",
+   "repo": "niccolo-machiavelli_the-prince_w-k-marriott",
+   "author": "Niccolò Machiavelli",
+   "work": "The Prince",
+   "year": 1908,
+   "translator": "W. K. Marriott"
+  },
+  "wealth": {
+   "source": "standardebooks",
+   "repo": "adam-smith_the-wealth-of-nations",
+   "author": "Adam Smith",
+   "work": "The Wealth of Nations",
+   "year": 1776
+  },
+  "innocents": {
+   "source": "standardebooks",
+   "repo": "mark-twain_the-innocents-abroad",
+   "author": "Mark Twain",
+   "work": "The Innocents Abroad",
+   "year": 1869
+  },
+  "karamazov": {
+   "source": "standardebooks",
+   "repo": "fyodor-dostoevsky_the-brothers-karamazov_constance-garnett",
+   "author": "Fyodor Dostoevsky",
+   "work": "The Brothers Karamazov",
+   "year": 1912,
+   "translator": "Constance Garnett"
+  },
+  "just_so": {
+   "source": "standardebooks",
+   "repo": "rudyard-kipling_just-so-stories",
+   "author": "Rudyard Kipling",
+   "work": "Just So Stories",
+   "year": 1902
+  },
+  "copperfield": {
+   "source": "standardebooks",
+   "repo": "charles-dickens_david-copperfield",
+   "author": "Charles Dickens",
+   "work": "David Copperfield",
+   "year": 1850
+  },
+  "expectations": {
+   "source": "standardebooks",
+   "repo": "charles-dickens_great-expectations",
+   "author": "Charles Dickens",
+   "work": "Great Expectations",
+   "year": 1861
+  },
+  "bleak_house": {
+   "source": "standardebooks",
+   "repo": "charles-dickens_bleak-house",
+   "author": "Charles Dickens",
+   "work": "Bleak House",
+   "year": 1853
+  },
+  "persuasion": {
+   "source": "standardebooks",
+   "repo": "jane-austen_persuasion",
+   "author": "Jane Austen",
+   "work": "Persuasion",
+   "year": 1817
+  },
+  "northanger": {
+   "source": "standardebooks",
+   "repo": "jane-austen_northanger-abbey",
+   "author": "Jane Austen",
+   "work": "Northanger Abbey",
+   "year": 1817
+  },
+  "emma": {
+   "source": "standardebooks",
+   "repo": "jane-austen_emma",
+   "author": "Jane Austen",
+   "work": "Emma",
+   "year": 1815
+  },
+  "jane_eyre": {
+   "source": "standardebooks",
+   "repo": "charlotte-bronte_jane-eyre",
+   "author": "Charlotte Brontë",
+   "work": "Jane Eyre",
+   "year": 1847
+  },
+  "wuthering": {
+   "source": "standardebooks",
+   "repo": "emily-bronte_wuthering-heights",
+   "author": "Emily Brontë",
+   "work": "Wuthering Heights",
+   "year": 1847
+  },
+  "middlemarch": {
+   "source": "standardebooks",
+   "repo": "george-eliot_middlemarch",
+   "author": "George Eliot",
+   "work": "Middlemarch",
+   "year": 1871
+  },
+  "antonia": {
+   "source": "standardebooks",
+   "repo": "willa-cather_my-antonia",
+   "author": "Willa Cather",
+   "work": "My Ántonia",
+   "year": 1918
+  },
+  "white_fang": {
+   "source": "standardebooks",
+   "repo": "jack-london_white-fang",
+   "author": "Jack London",
+   "work": "White Fang",
+   "year": 1906
+  },
+  "time_machine": {
+   "source": "standardebooks",
+   "repo": "h-g-wells_the-time-machine",
+   "author": "H. G. Wells",
+   "work": "The Time Machine",
+   "year": 1895
+  },
+  "worlds": {
+   "source": "standardebooks",
+   "repo": "h-g-wells_the-war-of-the-worlds",
+   "author": "H. G. Wells",
+   "work": "The War of the Worlds",
+   "year": 1898
+  },
+  "polly": {
+   "source": "standardebooks",
+   "repo": "h-g-wells_the-history-of-mr-polly",
+   "author": "H. G. Wells",
+   "work": "The History of Mr. Polly",
+   "year": 1910
+  },
+  "willows": {
+   "source": "standardebooks",
+   "repo": "kenneth-grahame_the-wind-in-the-willows",
+   "author": "Kenneth Grahame",
+   "work": "The Wind in the Willows",
+   "year": 1908
+  },
+  "peter": {
+   "source": "standardebooks",
+   "repo": "j-m-barrie_peter-and-wendy",
+   "author": "J. M. Barrie",
+   "work": "Peter and Wendy",
+   "year": 1911
+  },
+  "secret_garden": {
+   "source": "standardebooks",
+   "repo": "frances-hodgson-burnett_the-secret-garden",
+   "author": "Frances Hodgson Burnett",
+   "work": "The Secret Garden",
+   "year": 1911
+  },
+  "anne": {
+   "source": "standardebooks",
+   "repo": "l-m-montgomery_anne-of-green-gables",
+   "author": "L. M. Montgomery",
+   "work": "Anne of Green Gables",
+   "year": 1908
+  },
+  "wilde_children": {
+   "source": "standardebooks",
+   "repo": "oscar-wilde_childrens-stories",
+   "author": "Oscar Wilde",
+   "work": "The Happy Prince and Other Tales",
+   "year": 1888
+  },
+  "miserables": {
+   "source": "standardebooks",
+   "repo": "victor-hugo_les-miserables_isabel-f-hapgood",
+   "author": "Victor Hugo",
+   "work": "Les Misérables",
+   "year": 1887,
+   "translator": "Isabel F. Hapgood"
+  },
+  "quixote": {
+   "source": "standardebooks",
+   "repo": "miguel-de-cervantes-saavedra_don-quixote_john-ormsby",
+   "author": "Miguel de Cervantes Saavedra",
+   "work": "Don Quixote",
+   "year": 1885,
+   "translator": "John Ormsby"
+  },
+  "crusoe": {
+   "source": "standardebooks",
+   "repo": "daniel-defoe_the-life-and-adventures-of-robinson-crusoe",
+   "author": "Daniel Defoe",
+   "work": "Robinson Crusoe",
+   "year": 1719
+  },
+  "gulliver": {
+   "source": "standardebooks",
+   "repo": "jonathan-swift_gullivers-travels",
+   "author": "Jonathan Swift",
+   "work": "Gulliver’s Travels",
+   "year": 1726
+  },
+  "madman": {
+   "source": "standardebooks",
+   "repo": "kahlil-gibran_the-madman",
+   "author": "Kahlil Gibran",
+   "work": "The Madman",
+   "year": 1918
+  },
+  "red_badge": {
+   "source": "standardebooks",
+   "repo": "stephen-crane_the-red-badge-of-courage",
+   "author": "Stephen Crane",
+   "work": "The Red Badge of Courage",
+   "year": 1895
+  },
+  "black_beauty": {
+   "source": "standardebooks",
+   "repo": "anna-sewell_black-beauty",
+   "author": "Anna Sewell",
+   "work": "Black Beauty",
+   "year": 1877
+  },
+  "madding": {
+   "source": "standardebooks",
+   "repo": "thomas-hardy_far-from-the-madding-crowd",
+   "author": "Thomas Hardy",
+   "work": "Far from the Madding Crowd",
+   "year": 1874
+  },
+  "cranford": {
+   "source": "standardebooks",
+   "repo": "elizabeth-gaskell_cranford",
+   "author": "Elizabeth Gaskell",
+   "work": "Cranford",
+   "year": 1853
+  },
+  "lighthouse": {
+   "source": "standardebooks",
+   "repo": "virginia-woolf_to-the-lighthouse",
+   "author": "Virginia Woolf",
+   "work": "To the Lighthouse",
+   "year": 1927
+  },
+  "james_lady": {
+   "source": "standardebooks",
+   "repo": "henry-james_the-portrait-of-a-lady",
+   "author": "Henry James",
+   "work": "The Portrait of a Lady",
+   "year": 1881
+  },
+  "o_henry": {
+   "source": "standardebooks",
+   "repo": "o-henry_short-fiction",
+   "author": "O. Henry",
+   "work": "The Gift of the Magi",
+   "year": 1906
+  },
+  "german_garden": {
+   "source": "standardebooks",
+   "repo": "elizabeth-von-arnim_elizabeth-and-her-german-garden",
+   "author": "Elizabeth von Arnim",
+   "work": "Elizabeth and Her German Garden",
+   "year": 1898
+  },
+  "war_peace": {
+   "source": "standardebooks",
+   "repo": "leo-tolstoy_war-and-peace_louise-maude_aylmer-maude",
+   "author": "Leo Tolstoy",
+   "work": "War and Peace",
+   "year": 1922,
+   "translator": "Louise and Aylmer Maude"
+  },
+  "anna": {
+   "source": "standardebooks",
+   "repo": "leo-tolstoy_anna-karenina_constance-garnett",
+   "author": "Leo Tolstoy",
+   "work": "Anna Karenina",
+   "year": 1901,
+   "translator": "Constance Garnett"
+  },
+  "sketchbook": {
+   "source": "standardebooks",
+   "repo": "washington-irving_the-sketchbook-of-geoffrey-crayon-gent",
+   "author": "Washington Irving",
+   "work": "The Sketch-Book of Geoffrey Crayon",
+   "year": 1820
+  },
+  "scarlet": {
+   "source": "standardebooks",
+   "repo": "nathaniel-hawthorne_the-scarlet-letter",
+   "author": "Nathaniel Hawthorne",
+   "work": "The Scarlet Letter",
+   "year": 1850
+  },
+  "dracula": {
+   "source": "standardebooks",
+   "repo": "bram-stoker_dracula",
+   "author": "Bram Stoker",
+   "work": "Dracula",
+   "year": 1897
+  },
+  "babbitt": {
+   "source": "standardebooks",
+   "repo": "sinclair-lewis_babbitt",
+   "author": "Sinclair Lewis",
+   "work": "Babbitt",
+   "year": 1922
+  },
+  "reminiscences": {
+   "source": "standardebooks",
+   "repo": "rabindranath-tagore_my-reminiscences_the-macmillan-company",
+   "author": "Rabindranath Tagore",
+   "work": "My Reminiscences",
+   "year": 1917,
+   "translator": "Surendranath Tagore"
+  },
+  "sadhana": {
+   "source": "gutenberg",
+   "repo": "Sadhana---the-realisation-of-life_6842",
+   "file": "6842.txt",
+   "gutenberg_id": 6842,
+   "author": "Rabindranath Tagore",
+   "work": "Sadhana",
+   "year": 1913
+  },
+  "kim": {
+   "source": "standardebooks",
+   "repo": "rudyard-kipling_kim",
+   "author": "Rudyard Kipling",
+   "work": "Kim",
+   "year": 1901
+  },
+  "mitra": {
+   "source": "standardebooks",
+   "repo": "s-m-mitra_hindu-tales-from-the-sanskrit",
+   "author": "S. M. Mitra and Nancy Bell",
+   "work": "Hindu Tales from the Sanskrit",
+   "year": 1919
+  },
+  "jnana": {
+   "source": "gutenberg",
+   "repo": "Jnana-Yoga-Part-II-Seven-Lectures_72368",
+   "file": "72368-0.txt",
+   "gutenberg_id": 72368,
+   "author": "Swami Vivekananda",
+   "work": "Jnana Yoga",
+   "year": 1907
+  },
+  "beagle": {
+   "source": "standardebooks",
+   "repo": "charles-darwin_the-voyage-of-the-beagle",
+   "author": "Charles Darwin",
+   "work": "The Voyage of the Beagle",
+   "year": 1845
+  },
+  "origin": {
+   "source": "standardebooks",
+   "repo": "charles-darwin_the-origin-of-species",
+   "author": "Charles Darwin",
+   "work": "The Origin of Species",
+   "year": 1872
+  },
+  "archbishop": {
+   "source": "standardebooks",
+   "repo": "willa-cather_death-comes-for-the-archbishop",
+   "author": "Willa Cather",
+   "work": "Death Comes for the Archbishop",
+   "year": 1927
+  },
+  "travel_essays": {
+   "source": "standardebooks",
+   "repo": "robert-louis-stevenson_travel-essays",
+   "author": "Robert Louis Stevenson",
+   "work": "Travels with a Donkey in the Cévennes",
+   "year": 1879
+  },
+  "muir_mountains": {
+   "source": "gutenberg",
+   "repo": "The-Mountains-of-California_10012",
+   "file": "10012.txt",
+   "gutenberg_id": 10012,
+   "author": "John Muir",
+   "work": "The Mountains of California",
+   "year": 1894
+  },
+  "muir_parks": {
+   "source": "gutenberg",
+   "repo": "Our-National-Parks_60929",
+   "file": "60929-0.txt",
+   "gutenberg_id": 60929,
+   "author": "John Muir",
+   "work": "Our National Parks",
+   "year": 1901
+  },
+  "muir_boyhood": {
+   "source": "gutenberg",
+   "repo": "The-Story-of-My-Boyhood-and-Youth_18359",
+   "file": "18359.txt",
+   "gutenberg_id": 18359,
+   "author": "John Muir",
+   "work": "The Story of My Boyhood and Youth",
+   "year": 1913
+  },
+  "stickeen": {
+   "source": "gutenberg",
+   "repo": "Stickeen_11673",
+   "file": "11673.txt",
+   "gutenberg_id": 11673,
+   "author": "John Muir",
+   "work": "Stickeen",
+   "year": 1909
+  },
+  "austin": {
+   "source": "standardebooks",
+   "repo": "mary-austin_the-land-of-little-rain",
+   "author": "Mary Austin",
+   "work": "The Land of Little Rain",
+   "year": 1903
+  },
+  "wake_robin": {
+   "source": "gutenberg",
+   "repo": "Wake-Robin_4203",
+   "file": "4203.txt",
+   "gutenberg_id": 4203,
+   "author": "John Burroughs",
+   "work": "Wake-Robin",
+   "year": 1871
+  },
+  "ways_nature": {
+   "source": "gutenberg",
+   "repo": "Ways-of-Nature_30249",
+   "file": "30249.txt",
+   "gutenberg_id": 30249,
+   "author": "John Burroughs",
+   "work": "Ways of Nature",
+   "year": 1905
+  },
+  "whymper": {
+   "source": "standardebooks",
+   "repo": "edward-whymper_scrambles-amongst-the-alps-in-the-years-1860-69",
+   "author": "Edward Whymper",
+   "work": "Scrambles Amongst the Alps",
+   "year": 1871
+  },
+  "my_heart": {
+   "source": "gutenberg",
+   "repo": "The-Story-of-My-Heart--An-Autobiography_2317",
+   "file": "2317.txt",
+   "gutenberg_id": 2317,
+   "author": "Richard Jefferies",
+   "work": "The Story of My Heart",
+   "year": 1883
+  },
+  "tyndall": {
+   "source": "gutenberg",
+   "repo": "The-Forms-of-Water-in-Clouds-and-Rivers-Ice-and-Glaciers_63803",
+   "file": "63803-0.txt",
+   "gutenberg_id": 63803,
+   "author": "John Tyndall",
+   "work": "The Forms of Water",
+   "year": 1872
+  },
+  "dana": {
+   "source": "standardebooks",
+   "repo": "richard-henry-dana-jr_two-years-before-the-mast",
+   "author": "Richard Henry Dana Jr.",
+   "work": "Two Years Before the Mast",
+   "year": 1840
+  },
+  "slocum": {
+   "source": "standardebooks",
+   "repo": "joshua-slocum_sailing-alone-around-the-world",
+   "author": "Joshua Slocum",
+   "work": "Sailing Alone Around the World",
+   "year": 1900
+  },
+  "scott": {
+   "source": "gutenberg",
+   "repo": "Scott-s-Last-Expedition-Volume-I--13-Being-the-journals-of-Captain-R.-F.-Scott_11579",
+   "file": "11579.txt",
+   "gutenberg_id": 11579,
+   "author": "Robert Falcon Scott",
+   "work": "Scott’s Last Expedition",
+   "year": 1913
+  },
+  "brazil": {
+   "source": "standardebooks",
+   "repo": "theodore-roosevelt_through-the-brazilian-wilderness",
+   "author": "Theodore Roosevelt",
+   "work": "Through the Brazilian Wilderness",
+   "year": 1914
+  },
+  "little_rivers": {
+   "source": "gutenberg",
+   "repo": "Little-Rivers--A-Book-of-Essays-in-Profitable-Idleness_1562",
+   "file": "1562.txt",
+   "gutenberg_id": 1562,
+   "author": "Henry van Dyke",
+   "work": "Little Rivers",
+   "year": 1895
+  },
+  "impromptu": {
+   "source": "gutenberg",
+   "repo": "Impromptu-or-How-to-Think-on-Your-Feet_66125",
+   "file": "66125-0.txt",
+   "gutenberg_id": 66125,
+   "author": "Grenville Kleiser",
+   "work": "Impromptu; or, How to Think on Your Feet",
+   "year": 1910
+  },
+  "thompson": {
+   "source": "gutenberg",
+   "repo": "Impromptu-or-How-to-Think-on-Your-Feet_66125",
+   "file": "66125-0.txt",
+   "gutenberg_id": 66125,
+   "author": "Isaac Grant Thompson",
+   "work": "The Study of Forensic Eloquence",
+   "year": 1910
+  },
+  "what_is_art": {
+   "source": "standardebooks",
+   "repo": "leo-tolstoy_what-is-art_aylmer-maude",
+   "author": "Leo Tolstoy",
+   "work": "What Is Art?",
+   "year": 1898,
+   "translator": "Aylmer Maude"
+  },
+  "kural": {
+   "source": "standardebooks",
+   "repo": "thiruvalluvar_the-kural_v-v-s-aiyar",
+   "author": "Thiruvalluvar",
+   "work": "The Kural",
+   "year": 1916,
+   "translator": "V. V. S. Aiyar"
+  },
+  "glimpses": {
+   "source": "gutenberg",
+   "repo": "Glimpses-of-BengalSelected-from-the-Letters-of-Sir-Rabindranath-Tagore_7951",
+   "file": "7951.txt",
+   "gutenberg_id": 7951,
+   "author": "Rabindranath Tagore",
+   "work": "Glimpses of Bengal",
+   "year": 1921,
+   "translator": "Surendranath Tagore"
+  },
+  "nursing": {
+   "source": "gutenberg",
+   "repo": "Notes-on-NursingWhat-It-Is-and-What-It-Is-Not_17366",
+   "file": "17366.txt",
+   "gutenberg_id": 17366,
+   "author": "Florence Nightingale",
+   "work": "Notes on Nursing",
+   "year": 1859
   }
  },
  "passages": [
@@ -344,7 +1291,10 @@
     792
    ],
    "section": "The Voice",
-   "theme": "speaking"
+   "theme": "speaking",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "washington-miss-lord",
@@ -374,7 +1324,10 @@
     5
    ],
    "section": "Chapter XII",
-   "theme": "speaking"
+   "theme": "speaking",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "washington-bucket",
@@ -396,7 +1349,10 @@
    ],
    "end": "help him very much.",
    "section": "Chapter XV: The Secret of Success in Public Speaking",
-   "theme": "speaking"
+   "theme": "speaking",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "franklin-spectator",
@@ -596,7 +1552,10 @@
    ],
    "span": 8,
    "section": "Poem 35",
-   "theme": "india"
+   "theme": "india",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "gitanjali-13",
@@ -607,7 +1566,10 @@
    ],
    "span": 7,
    "section": "Poem 13",
-   "theme": "india"
+   "theme": "india",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "prophet-work",
@@ -702,7 +1664,10 @@
    ],
    "span": 2,
    "section": "Chapter I",
-   "theme": "story"
+   "theme": "story",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "kipling-father-wolf",
@@ -809,7 +1774,10 @@
     0
    ],
    "section": "",
-   "theme": "story"
+   "theme": "story",
+   "practices": [
+    "pronunciation"
+   ]
   },
   {
    "id": "jerome-museum",
@@ -851,7 +1819,1908 @@
    ],
    "end": "when the slave was retaken the third time.",
    "section": "Chapter VII",
+   "theme": "speaking",
+   "practices": [
+    "pronunciation"
+   ]
+  },
+  {
+   "id": "gandhi-economy-of-words",
+   "book": "gandhi",
+   "loc": [
+    20,
+    8
+   ],
+   "start": "My hesitancy in speech",
+   "end": "discipline of a votary of truth.",
+   "section": "Part I, Chapter XVIII: Shyness My Shield",
    "theme": "speaking"
+  },
+  {
+   "id": "gandhi-few-words",
+   "book": "gandhi",
+   "loc": [
+    20,
+    8
+   ],
+   "start": "A man of few words",
+   "section": "Part I, Chapter XVIII: Shyness My Shield",
+   "theme": "speaking"
+  },
+  {
+   "id": "gandhi-first-case",
+   "book": "gandhi",
+   "loc": [
+    31,
+    11
+   ],
+   "end": "But I was past seeing anything.",
+   "section": "Part II, Chapter III: The First Case",
+   "theme": "speaking"
+  },
+  {
+   "id": "gandhi-first-speech",
+   "book": "gandhi",
+   "loc": [
+    40,
+    4
+   ],
+   "start": "My speech at this meeting",
+   "end": "as is suitable.",
+   "section": "Part II, Chapter XII: Seeking Touch with Indians",
+   "theme": "speaking"
+  },
+  {
+   "id": "carnegie-not-at-them",
+   "book": "a_carnegie",
+   "loc": [
+    0,
+    294
+   ],
+   "section": "Chapter V: The Telegraph Office",
+   "theme": "speaking"
+  },
+  {
+   "id": "plutarch-pebbles",
+   "book": "plutarch",
+   "loc": [
+    0,
+    2475
+   ],
+   "start": "Demetrius, the Phalerian",
+   "end": "go through his exercises.",
+   "section": "Demosthenes",
+   "theme": "speaking"
+  },
+  {
+   "id": "hazlitt-familiar-style",
+   "book": "hazlitt",
+   "loc": [
+    25,
+    0
+   ],
+   "start": "It is not easy to write",
+   "end": "true idiom of the language.",
+   "section": "On Familiar Style",
+   "theme": "speaking"
+  },
+  {
+   "id": "stevenson-excel-in-talk",
+   "book": "memories_portraits",
+   "loc": [
+    0,
+    127
+   ],
+   "start": "There can be no fairer",
+   "end": "by their assistance.",
+   "section": "Chapter X: Talk and Talkers",
+   "theme": "speaking"
+  },
+  {
+   "id": "stevenson-natural-talk",
+   "book": "memories_portraits",
+   "loc": [
+    0,
+    130
+   ],
+   "start": "Natural talk, like",
+   "end": "illuminate each other.",
+   "section": "Chapter X: Talk and Talkers",
+   "theme": "speaking"
+  },
+  {
+   "id": "quiller-murder-your-darlings",
+   "book": "qc_writing",
+   "loc": [
+    13,
+    5
+   ],
+   "start": "Well, in this extraneous",
+   "section": "Lecture XII: On Style",
+   "theme": "speaking"
+  },
+  {
+   "id": "quiller-jargon",
+   "book": "qc_writing",
+   "loc": [
+    6,
+    12
+   ],
+   "start": "Have you begun to detect",
+   "end": "or in verse.",
+   "section": "Lecture V: On Jargon",
+   "theme": "speaking"
+  },
+  {
+   "id": "mill-own-side",
+   "book": "liberty",
+   "loc": [
+    4,
+    23
+   ],
+   "start": "He who knows only",
+   "end": "feels most inclination.",
+   "section": "Chapter II: Of the Liberty of Thought and Discussion",
+   "theme": "speaking"
+  },
+  {
+   "id": "lincoln-extempore",
+   "book": "lincoln",
+   "loc": [
+    0,
+    213
+   ],
+   "section": "Note for Law Lecture, about July 1, 1850",
+   "theme": "speaking"
+  },
+  {
+   "id": "lincoln-malice-toward-none",
+   "book": "second_inaugural",
+   "loc": [
+    0,
+    36
+   ],
+   "section": "March 4, 1865",
+   "theme": "speaking"
+  },
+  {
+   "id": "emerson-master-of-the-keys",
+   "book": "solitude",
+   "loc": [
+    0,
+    134
+   ],
+   "start": "Him we call an artist",
+   "section": "Eloquence",
+   "theme": "speaking"
+  },
+  {
+   "id": "emerson-delight-in-an-image",
+   "book": "social_aims",
+   "loc": [
+    0,
+    40
+   ],
+   "start": "Mark the delight",
+   "end": "to the antiques!\"",
+   "section": "Poetry and Imagination",
+   "theme": "speaking"
+  },
+  {
+   "id": "spurgeon-windows",
+   "book": "spurgeon",
+   "loc": [
+    1,
+    2
+   ],
+   "end": "light of analogy.",
+   "section": "Lecture I: Illustrations in Preaching",
+   "theme": "speaking"
+  },
+  {
+   "id": "conrad-right-word",
+   "book": "personal_record",
+   "loc": [
+    1,
+    2
+   ],
+   "start": "He who wants to persuade",
+   "end": "whole social fabric.",
+   "section": "A Familiar Preface",
+   "theme": "speaking"
+  },
+  {
+   "id": "shaw-phonetics",
+   "book": "pygmalion",
+   "loc": [
+    0,
+    1
+   ],
+   "start": "The English have no respect",
+   "end": "hero of a popular play.",
+   "section": "Preface: A Professor of Phonetics",
+   "theme": "speaking"
+  },
+  {
+   "id": "kleiser-silence",
+   "book": "talks_talking",
+   "loc": [
+    0,
+    324
+   ],
+   "section": "Conversation and Public Speaking",
+   "theme": "speaking"
+  },
+  {
+   "id": "kleiser-poise",
+   "book": "talks_talking",
+   "loc": [
+    0,
+    118
+   ],
+   "section": "The Speaking Voice",
+   "theme": "speaking"
+  },
+  {
+   "id": "kleiser-demosthenes",
+   "book": "successful",
+   "loc": [
+    0,
+    201
+   ],
+   "section": "Demosthenes",
+   "theme": "speaking"
+  },
+  {
+   "id": "mahaffy-tact",
+   "book": "mahaffy",
+   "loc": [
+    0,
+    159
+   ],
+   "start": "The highest and best",
+   "end": "never acquire it.",
+   "section": "Moral Conditions: Tact",
+   "theme": "speaking"
+  },
+  {
+   "id": "aps-courage",
+   "book": "aps",
+   "loc": [
+    0,
+    71
+   ],
+   "start": "Assuming a virtue",
+   "end": "be courageous.",
+   "section": "Acquiring Confidence Before an Audience",
+   "theme": "speaking"
+  },
+  {
+   "id": "aps-write-it",
+   "book": "aps",
+   "loc": [
+    0,
+    2219
+   ],
+   "section": "Memory Training",
+   "theme": "speaking"
+  },
+  {
+   "id": "aps-crowd",
+   "book": "aps",
+   "loc": [
+    0,
+    1965
+   ],
+   "end": "would utterly repudiate.",
+   "section": "Influencing the Crowd",
+   "theme": "speaking"
+  },
+  {
+   "id": "aps-tempo",
+   "book": "aps",
+   "loc": [
+    0,
+    269
+   ],
+   "section": "Efficiency Through Change of Pace",
+   "theme": "speaking"
+  },
+  {
+   "id": "bennett-tone",
+   "book": "human_machine",
+   "loc": [
+    0,
+    98
+   ],
+   "start": "They cannot understand.",
+   "end": "important than the thought.",
+   "section": "Chapter VIII: The Daily Friction",
+   "theme": "speaking"
+  },
+  {
+   "id": "cicero-voice",
+   "book": "cicero_brutus",
+   "loc": [
+    0,
+    115
+   ],
+   "start": "If an Orator, then",
+   "end": "plaintive and flexible.",
+   "section": "",
+   "theme": "speaking"
+  },
+  {
+   "id": "bacon-discourse",
+   "book": "bacon",
+   "loc": [
+    0,
+    199
+   ],
+   "start": "Discretion of speech",
+   "end": "none at all, is blunt.",
+   "section": "Of Discourse",
+   "theme": "speaking"
+  },
+  {
+   "id": "franklin-whitefield",
+   "book": "franklin",
+   "loc": [
+    12,
+    12
+   ],
+   "start": "Being among the hindmost",
+   "end": "sometimes doubted.",
+   "section": "Chapter XI: Interest in Public Affairs",
+   "theme": "speaking"
+  },
+  {
+   "id": "chesterfield-minutes",
+   "book": "chesterfield",
+   "loc": [
+    0,
+    126
+   ],
+   "start": "I knew once a very",
+   "end": "may always be done in it.",
+   "section": "Letter XIX, November 6, 1747",
+   "theme": "reflection"
+  },
+  {
+   "id": "dickens-attention",
+   "book": "dickens_speeches",
+   "loc": [
+    0,
+    479
+   ],
+   "start": "The one serviceable",
+   "end": "always will.",
+   "section": "Birmingham, September 27, 1869",
+   "theme": "reflection"
+  },
+  {
+   "id": "roosevelt-fear",
+   "book": "roosevelt_auto",
+   "loc": [
+    3,
+    39
+   ],
+   "start": "After this is kept up",
+   "end": "ceased to be afraid.",
+   "section": "Chapter II: The Vigor of Life",
+   "theme": "reflection"
+  },
+  {
+   "id": "roosevelt-mighty-things",
+   "book": "strenuous",
+   "loc": [
+    0,
+    52
+   ],
+   "start": "Thrice happy",
+   "end": "victory nor defeat.",
+   "section": "Speech at the Hamilton Club, Chicago, April 10, 1899",
+   "theme": "reflection",
+   "practices": [
+    "pronunciation"
+   ]
+  },
+  {
+   "id": "wilson-boat",
+   "book": "wilson",
+   "loc": [
+    13,
+    9
+   ],
+   "start": "We say of a boat",
+   "end": "cannot defy.",
+   "section": "Chapter XII: The Liberation of a People’s Vital Energies",
+   "theme": "reflection"
+  },
+  {
+   "id": "paine-souls",
+   "book": "paine",
+   "loc": [
+    1,
+    0
+   ],
+   "end": "highly rated.",
+   "section": "The Crisis I",
+   "theme": "reflection"
+  },
+  {
+   "id": "johnson-first-flight",
+   "book": "rasselas",
+   "loc": [
+    6,
+    8
+   ],
+   "section": "Chapter VI: A Dissertation on the Art of Flying",
+   "theme": "reflection"
+  },
+  {
+   "id": "johnson-poet",
+   "book": "rasselas",
+   "loc": [
+    10,
+    6
+   ],
+   "section": "Chapter X: A Dissertation Upon Poetry",
+   "theme": "reflection"
+  },
+  {
+   "id": "james-ally",
+   "book": "talks_teachers",
+   "loc": [
+    0,
+    166
+   ],
+   "start": "To quote my earlier",
+   "end": "proper work.",
+   "section": "Chapter VIII: The Laws of Habit",
+   "theme": "reflection"
+  },
+  {
+   "id": "james-effort",
+   "book": "talks_teachers",
+   "loc": [
+    0,
+    181
+   ],
+   "start": "Keep the faculty",
+   "end": "salvation from ruin.",
+   "section": "Chapter VIII: The Laws of Habit",
+   "theme": "reflection"
+  },
+  {
+   "id": "james-squirrel",
+   "book": "pragmatism",
+   "loc": [
+    3,
+    1
+   ],
+   "end": "squirrel or not?",
+   "section": "Lecture II: What Pragmatism Means",
+   "theme": "reflection"
+  },
+  {
+   "id": "emerson-hobgoblin",
+   "book": "emerson",
+   "loc": [
+    1,
+    13
+   ],
+   "section": "Self-Reliance",
+   "theme": "reflection"
+  },
+  {
+   "id": "epictetus-actor",
+   "book": "epictetus_s",
+   "loc": [
+    0,
+    18
+   ],
+   "section": "Chapter XVII",
+   "theme": "reflection"
+  },
+  {
+   "id": "epictetus-opinions",
+   "book": "epictetus_s",
+   "loc": [
+    0,
+    6
+   ],
+   "start": "When then we are impeded",
+   "section": "Chapter V",
+   "theme": "reflection",
+   "practices": [
+    "pronunciation"
+   ]
+  },
+  {
+   "id": "epictetus-fig",
+   "book": "epictetus_d",
+   "loc": [
+    2,
+    77
+   ],
+   "start": "Nothing great, said",
+   "end": "if I tell you.",
+   "section": "Book I, Chapter XV: What Philosophy Promises",
+   "theme": "reflection"
+  },
+  {
+   "id": "seneca-short-life",
+   "book": "seneca",
+   "loc": [
+    4,
+    0
+   ],
+   "start": "We do not have",
+   "end": "wasteful of them.",
+   "section": "On the Shortness of Life, Chapter I",
+   "theme": "reflection"
+  },
+  {
+   "id": "smiles-self-help",
+   "book": "smiles_self",
+   "loc": [
+    0,
+    49
+   ],
+   "start": "The spirit of self-help",
+   "end": "comparatively helpless.",
+   "section": "Chapter I: Self-Help, National and Individual",
+   "theme": "reflection"
+  },
+  {
+   "id": "smiles-contagious-courage",
+   "book": "smiles_character",
+   "loc": [
+    0,
+    379
+   ],
+   "section": "Chapter V: Courage",
+   "theme": "reflection"
+  },
+  {
+   "id": "ford-honest-failure",
+   "book": "ford",
+   "loc": [
+    0,
+    68
+   ],
+   "start": "An absence of fear",
+   "section": "Introduction: What Is the Idea?",
+   "theme": "reflection"
+  },
+  {
+   "id": "ford-impossibilities",
+   "book": "ford",
+   "loc": [
+    0,
+    262
+   ],
+   "start": "I refuse to recognize",
+   "section": "Chapter V: Getting into Production",
+   "theme": "reflection"
+  },
+  {
+   "id": "ford-weight",
+   "book": "ford",
+   "loc": [
+    0,
+    593
+   ],
+   "start": "As in the automobile",
+   "end": "any one could buy it.",
+   "section": "Chapter XIV: The Tractor and Power Farming",
+   "theme": "reflection"
+  },
+  {
+   "id": "ford-habit-of-failure",
+   "book": "ford",
+   "loc": [
+    0,
+    650
+   ],
+   "section": "Chapter XV: Why Charity?",
+   "theme": "reflection"
+  },
+  {
+   "id": "sullivan-form-follows-function",
+   "book": "sullivan",
+   "loc": [
+    12,
+    33
+   ],
+   "start": "In this wise",
+   "end": "adhered to.",
+   "section": "Chapter XIII: The Garden City",
+   "theme": "reflection"
+  },
+  {
+   "id": "ruskin-books",
+   "book": "sesame",
+   "loc": [
+    0,
+    60
+   ],
+   "start": "For all books",
+   "end": "before I go farther.",
+   "section": "Lecture I: Sesame",
+   "theme": "reflection"
+  },
+  {
+   "id": "follett-group-idea",
+   "book": "follett",
+   "loc": [
+    3,
+    2
+   ],
+   "start": "A has one idea",
+   "end": "from what it was originally.",
+   "section": "Chapter II: The Collective Idea",
+   "theme": "reflection"
+  },
+  {
+   "id": "follett-free-speech",
+   "book": "follett",
+   "loc": [
+    0,
+    17
+   ],
+   "start": "All our ideas of conscious",
+   "end": "a social will created.",
+   "section": "Introduction",
+   "theme": "reflection"
+  },
+  {
+   "id": "okakura-sip-of-tea",
+   "book": "book_of_tea",
+   "loc": [
+    1,
+    17
+   ],
+   "section": "Chapter I: The Cup of Humanity",
+   "theme": "reflection"
+  },
+  {
+   "id": "okakura-teaism",
+   "book": "book_of_tea",
+   "loc": [
+    1,
+    1
+   ],
+   "section": "Chapter I: The Cup of Humanity",
+   "theme": "reflection"
+  },
+  {
+   "id": "faraday-candle",
+   "book": "candle",
+   "loc": [
+    0,
+    36
+   ],
+   "start": "There is not a law",
+   "end": "were it even so good.",
+   "section": "Lecture I",
+   "theme": "reflection"
+  },
+  {
+   "id": "barnum-thinking-fingers",
+   "book": "barnum",
+   "loc": [
+    1,
+    53
+   ],
+   "section": "Use the Best Tools",
+   "theme": "reflection"
+  },
+  {
+   "id": "darwin-golden-rule",
+   "book": "darwin_auto",
+   "loc": [
+    0,
+    131
+   ],
+   "start": "I had, also, during many",
+   "section": "My Several Publications",
+   "theme": "reflection"
+  },
+  {
+   "id": "adams-teacher",
+   "book": "henry_adams",
+   "loc": [
+    21,
+    5
+   ],
+   "start": "A teacher affects eternity",
+   "end": "philosophy is more complex still.",
+   "section": "Chapter XX: Failure (1871)",
+   "theme": "reflection"
+  },
+  {
+   "id": "huxley-chessboard",
+   "book": "lay_sermons",
+   "loc": [
+    0,
+    139
+   ],
+   "start": "The chess-board is",
+   "end": "without remorse.",
+   "section": "A Liberal Education, and Where to Find It",
+   "theme": "reflection"
+  },
+  {
+   "id": "bennett-explain-myself",
+   "book": "human_machine",
+   "loc": [
+    0,
+    93
+   ],
+   "start": "I can explain myself",
+   "end": "because I am not happy.",
+   "section": "Chapter VII: What “Living” Chiefly Is",
+   "theme": "reflection"
+  },
+  {
+   "id": "edison-talking-machine",
+   "book": "edison",
+   "loc": [
+    0,
+    240
+   ],
+   "start": "The workman who got",
+   "end": "that worked the first time.",
+   "section": "Chapter X: The Phonograph",
+   "theme": "reflection"
+  },
+  {
+   "id": "babbage-wrong-figures",
+   "book": "babbage",
+   "loc": [
+    8,
+    154
+   ],
+   "section": "Chapter V: Difference Engine No. I",
+   "theme": "reflection"
+  },
+  {
+   "id": "gissing-house",
+   "book": "ryecroft",
+   "loc": [
+    3,
+    1
+   ],
+   "section": "Spring, Chapter II",
+   "theme": "reflection"
+  },
+  {
+   "id": "stevenson-travel-hopefully",
+   "book": "virginibus",
+   "loc": [
+    0,
+    131
+   ],
+   "start": "O toiling hands",
+   "section": "El Dorado",
+   "theme": "reflection"
+  },
+  {
+   "id": "marden-trifles",
+   "book": "marden",
+   "loc": [
+    0,
+    2315
+   ],
+   "start": "Great men are noted",
+   "end": "considered worthless.",
+   "section": "Chapter XLI: The Might of Little Things",
+   "theme": "reflection"
+  },
+  {
+   "id": "machiavelli-new-order",
+   "book": "prince",
+   "loc": [
+    8,
+    5
+   ],
+   "start": "And it ought to be",
+   "end": "experience of them.",
+   "section": "Chapter VI",
+   "theme": "reflection"
+  },
+  {
+   "id": "smith-pin-maker",
+   "book": "wealth",
+   "loc": [
+    3,
+    3
+   ],
+   "end": "peculiar trades.",
+   "section": "Book I, Chapter I: Of the Division of Labour",
+   "theme": "reflection"
+  },
+  {
+   "id": "twain-travel",
+   "book": "innocents",
+   "loc": [
+    63,
+    2
+   ],
+   "section": "Conclusion",
+   "theme": "reflection"
+  },
+  {
+   "id": "dostoevsky-active-love",
+   "book": "karamazov",
+   "loc": [
+    12,
+    45
+   ],
+   "start": "I am sorry I can say",
+   "end": "a complete science.",
+   "section": "Part I, Book II, Chapter IV: A Lady of Little Faith",
+   "theme": "reflection"
+  },
+  {
+   "id": "kipling-cat",
+   "book": "just_so",
+   "loc": [
+    10,
+    0
+   ],
+   "section": "The Cat That Walked by Himself",
+   "theme": "story"
+  },
+  {
+   "id": "kipling-camel",
+   "book": "just_so",
+   "loc": [
+    1,
+    1
+   ],
+   "section": "How the Camel Got His Hump",
+   "theme": "story"
+  },
+  {
+   "id": "dickens-hero",
+   "book": "copperfield",
+   "loc": [
+    3,
+    1
+   ],
+   "section": "Chapter I: I Am Born",
+   "theme": "story"
+  },
+  {
+   "id": "dickens-micawber",
+   "book": "copperfield",
+   "loc": [
+    14,
+    44
+   ],
+   "section": "Chapter XII",
+   "theme": "story"
+  },
+  {
+   "id": "dickens-memorable-day",
+   "book": "expectations",
+   "loc": [
+    8,
+    72
+   ],
+   "section": "Chapter IX",
+   "theme": "story"
+  },
+  {
+   "id": "dickens-fog",
+   "book": "bleak_house",
+   "loc": [
+    1,
+    2
+   ],
+   "start": "Fog everywhere.",
+   "end": "boy on deck.",
+   "section": "Chapter I: In Chancery",
+   "theme": "story"
+  },
+  {
+   "id": "austen-half-agony",
+   "book": "persuasion",
+   "loc": [
+    22,
+    41
+   ],
+   "start": "I am half agony",
+   "end": "understood my wishes?",
+   "section": "Chapter XXIII",
+   "theme": "story"
+  },
+  {
+   "id": "austen-only-a-novel",
+   "book": "northanger",
+   "loc": [
+    5,
+    3
+   ],
+   "start": "“It is only Cecilia",
+   "end": "best-chosen language.",
+   "section": "Chapter V",
+   "theme": "story"
+  },
+  {
+   "id": "austen-emma",
+   "book": "emma",
+   "loc": [
+    1,
+    0
+   ],
+   "span": 2,
+   "section": "Chapter I",
+   "theme": "story"
+  },
+  {
+   "id": "bronte-calm",
+   "book": "jane_eyre",
+   "loc": [
+    13,
+    4
+   ],
+   "start": "Women are supposed",
+   "end": "for their sex.",
+   "section": "Chapter XII",
+   "theme": "story"
+  },
+  {
+   "id": "bronte-foliage",
+   "book": "wuthering",
+   "loc": [
+    8,
+    88
+   ],
+   "start": "If all else perished",
+   "end": "as my own being.",
+   "section": "Chapter IX",
+   "theme": "story"
+  },
+  {
+   "id": "eliot-unvisited-tombs",
+   "book": "middlemarch",
+   "loc": [
+    96,
+    24
+   ],
+   "start": "Her finely touched",
+   "section": "Finale",
+   "theme": "story"
+  },
+  {
+   "id": "eliot-squirrel-heartbeat",
+   "book": "middlemarch",
+   "loc": [
+    23,
+    5
+   ],
+   "start": "That element of tragedy",
+   "end": "with stupidity.",
+   "section": "Chapter XX",
+   "theme": "story"
+  },
+  {
+   "id": "cather-dissolved",
+   "book": "antonia",
+   "loc": [
+    5,
+    23
+   ],
+   "start": "I kept as still",
+   "end": "as naturally as sleep.",
+   "section": "Book I, Chapter II",
+   "theme": "story"
+  },
+  {
+   "id": "cather-red-grass",
+   "book": "antonia",
+   "loc": [
+    5,
+    14
+   ],
+   "section": "Book I, Chapter II",
+   "theme": "story"
+  },
+  {
+   "id": "london-vast-silence",
+   "book": "white_fang",
+   "loc": [
+    1,
+    1
+   ],
+   "end": "grimness of infallibility.",
+   "section": "Part I, Chapter I: The Trail of the Meat",
+   "theme": "story"
+  },
+  {
+   "id": "wells-flapping-wing",
+   "book": "time_machine",
+   "loc": [
+    2,
+    2
+   ],
+   "start": "As I put on pace",
+   "end": "painful to the eye.",
+   "section": "Chapter III",
+   "theme": "story"
+  },
+  {
+   "id": "wells-watched-world",
+   "book": "worlds",
+   "loc": [
+    3,
+    1
+   ],
+   "end": "do the same.",
+   "section": "Book I, Chapter I: The Eve of the War",
+   "theme": "story"
+  },
+  {
+   "id": "wells-paper-walls",
+   "book": "polly",
+   "loc": [
+    8,
+    1
+   ],
+   "start": "But when a man has",
+   "end": "dull and dreary.",
+   "section": "Chapter IX: The Potwell Inn",
+   "theme": "story"
+  },
+  {
+   "id": "grahame-mole",
+   "book": "willows",
+   "loc": [
+    0,
+    1
+   ],
+   "end": "put on his coat.",
+   "section": "Chapter I: The River Bank",
+   "theme": "story"
+  },
+  {
+   "id": "grahame-river",
+   "book": "willows",
+   "loc": [
+    0,
+    5
+   ],
+   "start": "Never in his life",
+   "end": "fascinated.",
+   "section": "Chapter I: The River Bank",
+   "theme": "story"
+  },
+  {
+   "id": "barrie-grow-up",
+   "book": "peter",
+   "loc": [
+    0,
+    1
+   ],
+   "section": "Chapter I: Peter Breaks Through",
+   "theme": "story"
+  },
+  {
+   "id": "burnett-forever",
+   "book": "secret_garden",
+   "loc": [
+    20,
+    1
+   ],
+   "start": "One of the strange",
+   "end": "for a moment or so.",
+   "section": "Chapter XXI: Ben Weatherstaff",
+   "theme": "story"
+  },
+  {
+   "id": "montgomery-find-out",
+   "book": "anne",
+   "loc": [
+    1,
+    28
+   ],
+   "section": "Chapter II: Matthew Cuthbert Is Surprised",
+   "theme": "story"
+  },
+  {
+   "id": "montgomery-crest-of-a-hill",
+   "book": "anne",
+   "loc": [
+    1,
+    71
+   ],
+   "start": "She opened her eyes",
+   "section": "Chapter II: Matthew Cuthbert Is Surprised",
+   "theme": "story"
+  },
+  {
+   "id": "wilde-selfish-giant",
+   "book": "wilde_children",
+   "loc": [
+    2,
+    1
+   ],
+   "section": "The Selfish Giant",
+   "theme": "story"
+  },
+  {
+   "id": "hugo-garden",
+   "book": "miserables",
+   "loc": [
+    15,
+    12
+   ],
+   "section": "Volume I, Book I, Chapter XIII: What He Believed",
+   "theme": "story"
+  },
+  {
+   "id": "cervantes-la-mancha",
+   "book": "quixote",
+   "loc": [
+    5,
+    0
+   ],
+   "end": "best homespun.",
+   "section": "Part I, Chapter I",
+   "theme": "story"
+  },
+  {
+   "id": "defoe-footprint",
+   "book": "crusoe",
+   "loc": [
+    10,
+    17
+   ],
+   "end": "impression but that one.",
+   "section": "Chapter XI: Finds Print of Man’s Foot on the Sand",
+   "theme": "story"
+  },
+  {
+   "id": "swift-tied-down",
+   "book": "gulliver",
+   "loc": [
+    3,
+    5
+   ],
+   "start": "I lay down on the grass",
+   "end": "offended my eyes.",
+   "section": "Part I, Chapter I",
+   "theme": "story"
+  },
+  {
+   "id": "gibran-stolen-masks",
+   "book": "madman",
+   "loc": [
+    0,
+    0
+   ],
+   "span": 2,
+   "section": "Prologue",
+   "theme": "story"
+  },
+  {
+   "id": "crane-army",
+   "book": "red_badge",
+   "loc": [
+    0,
+    0
+   ],
+   "section": "Chapter I",
+   "theme": "story"
+  },
+  {
+   "id": "sewell-meadow",
+   "book": "black_beauty",
+   "loc": [
+    1,
+    1
+   ],
+   "section": "Chapter I: My Early Home",
+   "theme": "story"
+  },
+  {
+   "id": "hardy-roll-of-the-world",
+   "book": "madding",
+   "loc": [
+    2,
+    6
+   ],
+   "end": "vivid and abiding.",
+   "section": "Chapter II",
+   "theme": "story",
+   "practices": [
+    "pronunciation"
+   ]
+  },
+  {
+   "id": "gaskell-cranford",
+   "book": "cranford",
+   "loc": [
+    0,
+    1
+   ],
+   "end": "if they were there?",
+   "section": "Chapter I: Our Society",
+   "theme": "story"
+  },
+  {
+   "id": "woolf-matches-struck",
+   "book": "lighthouse",
+   "loc": [
+    34,
+    5
+   ],
+   "start": "The great revelation",
+   "end": "struck into stability.",
+   "section": "Part III, Chapter III",
+   "theme": "story"
+  },
+  {
+   "id": "james-afternoon-tea",
+   "book": "james_lady",
+   "loc": [
+    1,
+    0
+   ],
+   "start": "Under certain",
+   "end": "rarest quality.",
+   "section": "Chapter I",
+   "theme": "story"
+  },
+  {
+   "id": "ohenry-magi",
+   "book": "o_henry",
+   "loc": [
+    333,
+    42
+   ],
+   "section": "",
+   "theme": "story"
+  },
+  {
+   "id": "arnim-garden",
+   "book": "german_garden",
+   "loc": [
+    0,
+    0
+   ],
+   "end": "warbling of nightingales.",
+   "section": "May 7th",
+   "theme": "story"
+  },
+  {
+   "id": "tolstoy-lofty-sky",
+   "book": "war_peace",
+   "loc": [
+    69,
+    24
+   ],
+   "start": "Above him there was now",
+   "end": "found it at last!",
+   "section": "Volume I, Part III, Chapter XVI",
+   "theme": "story"
+  },
+  {
+   "id": "tolstoy-mowing",
+   "book": "anna",
+   "loc": [
+    76,
+    3
+   ],
+   "start": "The perspiration with",
+   "end": "offered Levin a drink.",
+   "section": "Part III, Chapter V",
+   "theme": "story"
+  },
+  {
+   "id": "irving-new-scenes",
+   "book": "sketchbook",
+   "loc": [
+    2,
+    0
+   ],
+   "start": "I was always fond",
+   "end": "the surrounding country.",
+   "section": "The Author’s Account of Himself",
+   "theme": "story"
+  },
+  {
+   "id": "hawthorne-rosebush",
+   "book": "scarlet",
+   "loc": [
+    2,
+    2
+   ],
+   "start": "But on one side",
+   "section": "Chapter I: The Prison-Door",
+   "theme": "story"
+  },
+  {
+   "id": "stoker-castle-view",
+   "book": "dracula",
+   "loc": [
+    3,
+    55
+   ],
+   "start": "I went out on the stairs",
+   "section": "Chapter II",
+   "theme": "story"
+  },
+  {
+   "id": "babbitt-towers",
+   "book": "babbitt",
+   "loc": [
+    0,
+    0
+   ],
+   "span": 2,
+   "section": "Chapter I",
+   "theme": "story"
+  },
+  {
+   "id": "tagore-rain-patters",
+   "book": "reminiscences",
+   "loc": [
+    3,
+    2
+   ],
+   "start": "Whenever the joy",
+   "end": "in my consciousness.",
+   "section": "Chapter II: Teaching Begins",
+   "theme": "india"
+  },
+  {
+   "id": "tagore-mother-tongue",
+   "book": "reminiscences",
+   "loc": [
+    14,
+    5
+   ],
+   "start": "Learning should as far",
+   "end": "appetite has vanished.",
+   "section": "Chapter XI: Our Bengali Course Ends",
+   "theme": "india"
+  },
+  {
+   "id": "tagore-facts-and-truth",
+   "book": "sadhana",
+   "loc": [
+    0,
+    64
+   ],
+   "start": "Facts are many",
+   "end": "liberation of his mind.",
+   "section": "Soul Consciousness",
+   "theme": "india"
+  },
+  {
+   "id": "tagore-river-seller",
+   "book": "sadhana",
+   "loc": [
+    0,
+    76
+   ],
+   "start": "\"Why don't you preach",
+   "end": "one and all.\"",
+   "section": "Soul Consciousness",
+   "theme": "india"
+  },
+  {
+   "id": "tagore-language-of-the-eyes",
+   "book": "tagore_stories",
+   "loc": [
+    0,
+    493
+   ],
+   "start": "When we express our thought",
+   "end": "light and shadow.",
+   "section": "Subha",
+   "theme": "india"
+  },
+  {
+   "id": "gandhi-truth",
+   "book": "gandhi",
+   "loc": [
+    1,
+    5
+   ],
+   "start": "But for me, truth is",
+   "end": "prepared to give it.",
+   "section": "Introduction",
+   "theme": "india"
+  },
+  {
+   "id": "gandhi-mother",
+   "book": "gandhi",
+   "loc": [
+    3,
+    7
+   ],
+   "start": "We children on those days",
+   "end": "round of duties.",
+   "section": "Part I, Chapter I: Birth and Parentage",
+   "theme": "india"
+  },
+  {
+   "id": "gandhi-handwriting",
+   "book": "gandhi",
+   "loc": [
+    7,
+    7
+   ],
+   "end": "of my youth.",
+   "section": "Part I, Chapter V: At the High School",
+   "theme": "india"
+  },
+  {
+   "id": "gandhi-bookkeeping",
+   "book": "gandhi",
+   "loc": [
+    36,
+    4
+   ],
+   "start": "A Parsi lawyer was",
+   "end": "more and more confused.",
+   "section": "Part II, Chapter VIII: On the Way to Pretoria",
+   "theme": "india"
+  },
+  {
+   "id": "kipling-grand-trunk-road",
+   "book": "kim",
+   "loc": [
+    2,
+    181
+   ],
+   "section": "Chapter III",
+   "theme": "india"
+  },
+  {
+   "id": "kipling-mongoose",
+   "book": "jungle",
+   "loc": [
+    5,
+    6
+   ],
+   "section": "Rikki-Tikki-Tavi",
+   "theme": "india"
+  },
+  {
+   "id": "mitra-woodcutter",
+   "book": "mitra",
+   "loc": [
+    1,
+    0
+   ],
+   "end": "axe of his own.",
+   "section": "The Magic Pitcher",
+   "theme": "india"
+  },
+  {
+   "id": "mitra-beetle",
+   "book": "mitra",
+   "loc": [
+    6,
+    10
+   ],
+   "end": "she wanted them for.",
+   "section": "The Beetle and the Silken Thread",
+   "theme": "india"
+  },
+  {
+   "id": "vivekananda-beyond",
+   "book": "jnana",
+   "loc": [
+    0,
+    36
+   ],
+   "start": "The great question",
+   "end": "question the beyond.",
+   "section": "Introduction",
+   "theme": "india"
+  },
+  {
+   "id": "darwin-brazilian-forest",
+   "book": "beagle",
+   "loc": [
+    3,
+    20
+   ],
+   "start": "Delight itself, however",
+   "end": "appears to reign.",
+   "section": "Chapter I",
+   "theme": "nature"
+  },
+  {
+   "id": "darwin-earthquake",
+   "book": "beagle",
+   "loc": [
+    16,
+    19
+   ],
+   "start": "A bad earthquake",
+   "end": "rattled together.",
+   "section": "Chapter XIV",
+   "theme": "nature"
+  },
+  {
+   "id": "darwin-tangled-bank",
+   "book": "origin",
+   "loc": [
+    17,
+    56
+   ],
+   "end": "acting around us.",
+   "section": "Chapter XV: Recapitulation and Conclusion",
+   "theme": "nature"
+  },
+  {
+   "id": "cather-floor-of-the-sky",
+   "book": "archbishop",
+   "loc": [
+    8,
+    100
+   ],
+   "start": "The sky was as full",
+   "end": "the sky, the sky!",
+   "section": "Book VII: The Great Diocese",
+   "theme": "nature"
+  },
+  {
+   "id": "stevenson-open-night",
+   "book": "travel_essays",
+   "loc": [
+    2,
+    222
+   ],
+   "end": "on their feet.",
+   "section": "A Night Among the Pines",
+   "theme": "nature"
+  },
+  {
+   "id": "stevenson-granite-underfoot",
+   "book": "travel_essays",
+   "loc": [
+    2,
+    148
+   ],
+   "start": "For my part, I travel",
+   "section": "Cheylard and Luc",
+   "theme": "nature"
+  },
+  {
+   "id": "muir-winds",
+   "book": "muir_mountains",
+   "loc": [
+    0,
+    480
+   ],
+   "start": "Winds are advertisements",
+   "end": "a thousand land-flowers.",
+   "section": "Chapter X: A Wind-Storm in the Forests",
+   "theme": "nature"
+  },
+  {
+   "id": "muir-going-home",
+   "book": "muir_parks",
+   "loc": [
+    0,
+    25
+   ],
+   "start": "Thousands of tired",
+   "end": "rust and disease.",
+   "section": "Chapter I: The Wild Parks and Forest Reservations of the West",
+   "theme": "nature"
+  },
+  {
+   "id": "muir-good-tidings",
+   "book": "muir_parks",
+   "loc": [
+    0,
+    89
+   ],
+   "start": "Climb the mountains",
+   "end": "music ever playing.",
+   "section": "Chapter II: The Yellowstone National Park",
+   "theme": "nature"
+  },
+  {
+   "id": "muir-wisconsin",
+   "book": "muir_boyhood",
+   "loc": [
+    0,
+    119
+   ],
+   "section": "Chapter II: A New World",
+   "theme": "nature"
+  },
+  {
+   "id": "muir-stickeen",
+   "book": "stickeen",
+   "loc": [
+    0,
+    27
+   ],
+   "start": "That a man should",
+   "end": "nothing but weather.",
+   "section": "",
+   "theme": "nature"
+  },
+  {
+   "id": "austin-dry-lakes",
+   "book": "austin",
+   "loc": [
+    2,
+    2
+   ],
+   "start": "This is the nature",
+   "end": "alkaline deposits.",
+   "section": "",
+   "theme": "nature"
+  },
+  {
+   "id": "burroughs-return-of-the-birds",
+   "book": "wake_robin",
+   "loc": [
+    0,
+    34
+   ],
+   "start": "But each stage",
+   "section": "The Return of the Birds",
+   "theme": "nature"
+  },
+  {
+   "id": "burroughs-blind-search",
+   "book": "ways_nature",
+   "loc": [
+    0,
+    59
+   ],
+   "start": "Do you think the germs",
+   "section": "",
+   "theme": "nature"
+  },
+  {
+   "id": "whymper-prudence",
+   "book": "whymper",
+   "loc": [
+    25,
+    21
+   ],
+   "section": "Chapter XXII: Descent of the Matterhorn",
+   "theme": "nature"
+  },
+  {
+   "id": "jefferies-eternity",
+   "book": "my_heart",
+   "loc": [
+    0,
+    45
+   ],
+   "start": "It is eternity now.",
+   "end": "no such thing.",
+   "section": "Chapter III",
+   "theme": "nature"
+  },
+  {
+   "id": "tyndall-cloud",
+   "book": "tyndall",
+   "loc": [
+    0,
+    123
+   ],
+   "start": "Rain does not come",
+   "end": "opaque cloud?",
+   "section": "Clouds, Rains, and Rivers",
+   "theme": "nature"
+  },
+  {
+   "id": "dana-clear-night",
+   "book": "dana",
+   "loc": [
+    26,
+    16
+   ],
+   "start": "I shall never forget",
+   "end": "summer’s night.",
+   "section": "Chapter XXV",
+   "theme": "nature"
+  },
+  {
+   "id": "slocum-gathering-storm",
+   "book": "slocum",
+   "loc": [
+    8,
+    0
+   ],
+   "start": "In such a time as this",
+   "end": "she would bear.",
+   "section": "Chapter VIII",
+   "theme": "nature"
+  },
+  {
+   "id": "scott-midnight-sun",
+   "book": "scott",
+   "loc": [
+    0,
+    208
+   ],
+   "start": "Stayed on deck",
+   "end": "open water.",
+   "section": "Chapter I: Through Stormy Seas",
+   "theme": "nature"
+  },
+  {
+   "id": "roosevelt-paraguay",
+   "book": "brazil",
+   "loc": [
+    5,
+    1
+   ],
+   "start": "Under the brilliant sky",
+   "end": "across the marshes.",
+   "section": "Chapter II: Up the Paraguay",
+   "theme": "nature"
+  },
+  {
+   "id": "vandyke-river",
+   "book": "little_rivers",
+   "loc": [
+    0,
+    36
+   ],
+   "end": "grave and gay.",
+   "section": "",
+   "theme": "nature"
+  },
+  {
+   "id": "kleiser-stuttering-jack",
+   "book": "impromptu",
+   "loc": [
+    0,
+    27
+   ],
+   "section": "",
+   "theme": "speaking"
+  },
+  {
+   "id": "kleiser-offhand",
+   "book": "impromptu",
+   "loc": [
+    0,
+    28
+   ],
+   "section": "",
+   "theme": "speaking"
+  },
+  {
+   "id": "thompson-pen",
+   "book": "thompson",
+   "loc": [
+    0,
+    124
+   ],
+   "start": "There is nothing like the pen",
+   "end": "clear and forcible arrangement.",
+   "section": "In Grenville Kleiser’s Impromptu",
+   "theme": "speaking"
+  },
+  {
+   "id": "tolstoy-sincerity",
+   "book": "what_is_art",
+   "loc": [
+    16,
+    10
+   ],
+   "section": "Chapter XV",
+   "theme": "speaking"
+  },
+  {
+   "id": "thoreau-advance-confidently",
+   "book": "walden",
+   "loc": [
+    17,
+    9
+   ],
+   "start": "I learned this, at least",
+   "end": "nor weakness weakness.",
+   "section": "Conclusion",
+   "theme": "reflection"
+  },
+  {
+   "id": "kural-face-an-audience",
+   "book": "kural",
+   "loc": [
+    82,
+    1
+   ],
+   "span": 5,
+   "section": "Chapter LXXIII: Self-Confidence Before an Audience",
+   "theme": "india"
+  },
+  {
+   "id": "kural-eloquence",
+   "book": "kural",
+   "loc": [
+    74,
+    6
+   ],
+   "span": 5,
+   "section": "Chapter LXV: Eloquence",
+   "theme": "india"
+  },
+  {
+   "id": "kural-weigh-your-words",
+   "book": "kural",
+   "loc": [
+    81,
+    1
+   ],
+   "span": 4,
+   "section": "Chapter LXXII: Judging of the Audience",
+   "theme": "india"
+  },
+  {
+   "id": "kural-treasure-of-the-ear",
+   "book": "kural",
+   "loc": [
+    50,
+    1
+   ],
+   "span": 5,
+   "section": "Chapter XLII: Listening to the Instruction of the Wise",
+   "theme": "india"
+  },
+  {
+   "id": "kural-ambassador",
+   "book": "kural",
+   "loc": [
+    78,
+    5
+   ],
+   "span": 4,
+   "section": "Chapter LXIX: The Ambassador",
+   "theme": "india"
+  },
+  {
+   "id": "tagore-day-and-night-music",
+   "book": "glimpses",
+   "loc": [
+    0,
+    439
+   ],
+   "section": "Shelidah, 10th August 1894",
+   "theme": "india"
+  },
+  {
+   "id": "tagore-stream-of-men",
+   "book": "glimpses",
+   "loc": [
+    0,
+    153
+   ],
+   "start": "When I come to the country",
+   "section": "Shelidah, October 1891",
+   "theme": "india"
+  },
+  {
+   "id": "nightingale-leading-question",
+   "book": "nursing",
+   "loc": [
+    0,
+    462
+   ],
+   "end": "of dosing occasionally.",
+   "section": "Observation of the Sick",
+   "theme": "reflection"
   }
  ]
 }

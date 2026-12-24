@@ -2,12 +2,12 @@
 
 ## Run sheet
 
-| Minutes | Part | What I show | The one sentence to land |
+| Minutes | Part | What I show | The one sentence they must remember |
 |---|---|---|---|
-| 0–10 | Discovery | | |
-| 10–20 | Security sign-off | | |
-| 20–35 | Executive readout and questions | | |
-| 35–45 | Handover | | |
+| 0 to 10 | Discovery | | |
+| 10 to 20 | Security sign-off | | |
+| 20 to 35 | Executive readout and questions | | |
+| 35 to 45 | Handover | | |
 
 ## Hard questions
 

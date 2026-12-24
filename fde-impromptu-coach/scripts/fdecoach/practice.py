@@ -11,7 +11,7 @@ video practice (media "video") uploads its camera recording as it is. A weekly
 practice (cadence "weekly") files each session under its weekend's Saturday.
 The recording is always kept and a failure in any step never breaks a streak.
 
-Lock order (as in app.py): session -> generate -> history; upload -> history.
+Lock order (as in app.py): session, then generate, then history; upload, then history.
 """
 from __future__ import annotations
 
@@ -268,7 +268,7 @@ def daily(ctx, spec: Practice, from_prompt: bool = False) -> Dict[str, Any]:
         answer = macos.dialog(
             f"{spec.title} practice, {u} {session['day_number']} is ready.\n\n{spec.prompt_body}",
             APP_NAME, ["Later", "Start now"], "Start now", timeout_seconds=900)
-        log.info("%s prompt -> %s", spec.key, answer or "error")
+        log.info("%s prompt answered: %s", spec.key, answer or "error")
         if answer == "Start now":
             run_session(ctx, spec)
     return {"ok": True, "created": created, "deck": session["deck_path"]}
@@ -351,8 +351,7 @@ def run_session(ctx, spec: Practice, force: bool = False, max_tries: int = 2,
         msg = "Another practice session is already running."
         log.info(msg)
         return {"ok": False, "error": msg}
-    # Offer the next practice only after the session lock is released, so the
-    # follow-up session can take it (it used to be checked while still held).
+    # Offer the next practice only after the session lock is released, so the follow-up session can take it.
     if offer_next and result.get("ok") and not result.get("already_recorded") and spec.next_key:
         offer(ctx, spec_for(spec.next_key), after=spec.title)
     return result
@@ -368,23 +367,24 @@ def _run_session_locked(ctx, spec: Practice, force: bool, max_tries: int) -> Dic
     for attempt in range(1, max_tries + 1):
         log.info("%s session attempt %d for %s", spec.title, attempt, session["date"])
         result = _record_once(session, ctx.cfg, ctx.paths, spec)
-        log.info("%s record() -> %s", spec.key, result)
+        log.info("%s record() returned %s", spec.key, result)
         if result.get("ok"):
             break
         if result.get("error") == "cancelled":
             return result
         kept = result.get("audio") or result.get("video")
         keep = "Keep this video" if spec.media == "video" else "Keep this audio"
-        buttons = ["Later", keep, "Try again"] if kept else ["Later", "Try again"]
-        safe = "Your streak is safe until Sunday night." if spec.cadence == "weekly" else \
-            "Your streak is safe until midnight."
+        # The last attempt has no Try again button, because the coach would not record a third time.
+        retry = ["Try again"] if attempt < max_tries else []
+        buttons = ["Later"] + ([keep] if kept else []) + retry
+        until = "Sunday night" if spec.cadence == "weekly" else "midnight"
         answer = macos.dialog(
-            f"The {spec.title.lower()} recording didn't finish cleanly: {result.get('error')}.\n\n{safe}",
-            APP_NAME, buttons, "Try again", timeout_seconds=300, icon="caution")
+            f"The {spec.title.lower()} recording failed: {result.get('error')}.\n\nYour streak holds until {until}.",
+            APP_NAME, buttons, "Try again" if retry else "Later", timeout_seconds=300, icon="caution")
         if answer == keep and kept:
             result["ok"] = True
             break
-        if answer != "Try again" or attempt == max_tries:
+        if not retry or answer != "Try again":
             return result
     mark_recorded(ctx, spec, date, result)
     if spec.feedback:
@@ -417,7 +417,7 @@ def offer(ctx, spec: Practice, after: str) -> None:
     kind = "on camera" if spec.media == "video" else "audio only"
     answer = macos.dialog(f"{after} practice saved. {spec.title} practice next? ({mins} min, {kind})",
                           APP_NAME, ["Later", "Start now"], "Start now", timeout_seconds=300)
-    log.info("offer %s -> %s", spec.key, answer or "error")
+    log.info("offer %s answered: %s", spec.key, answer or "error")
     if answer == "Start now":
         run_session(ctx, spec)
 
@@ -453,7 +453,7 @@ def mark_recorded(ctx, spec: Practice, date: dt.date, result: Dict[str, Any]) ->
         body = "Video saved. Uploading privately." if yt_enabled else "Video saved."
     else:
         body = "Audio saved. Assembling the video and uploading privately." if yt_enabled else "Audio saved."
-    macos.notify(f"{spec.title} {u} {day} done — {stats['current']}-{u.lower()} streak{best}", body, sound="Hero")
+    macos.notify(f"{spec.title} {u} {day} done · {stats['current']}-{u.lower()} streak{best}", body, sound="Hero")
     log.info("Marked %s %s recorded (%s); streak %s", date, spec.key, media, stats["current"])
 
 
@@ -467,16 +467,16 @@ def _audio_for_video(session: Dict[str, Any], cfg: Dict[str, Any], spec: Practic
 
 
 def assemble_video(session: Dict[str, Any], cfg: Dict[str, Any], paths: Paths, spec: Practice) -> Optional[Path]:
-    """Slides + cleaned audio -> MP4 exactly as long as the audio."""
+    """Make an MP4 from the slides and the cleaned audio, exactly as long as the audio."""
     out = recordings_dir(paths, cfg, spec) / f"{session['date']}_{spec.file_stem}_Day{session['day_number']}.mp4"
     if macos.dry_run():
         out.write_bytes(b"\0" * (2 * 1024 * 1024))
-        log.info("[dry-run] %s video -> %s", spec.key, out)
+        log.info("[dry-run] %s video saved to %s", spec.key, out)
         return out
     exe = audio.ffmpeg_path()
     if not exe:
         macos.notify(APP_NAME, f"{spec.title} video skipped: ffmpeg not found",
-                     "Install it with: brew install ffmpeg — the .m4a is kept.")
+                     "Install it with: brew install ffmpeg. The .m4a is kept.")
         return None
     audio_path = _audio_for_video(session, cfg, spec)
     dur = audio.audio_duration_seconds(audio_path)
@@ -561,7 +561,7 @@ def upload_pending(ctx, spec: Practice, interactive: bool = False) -> List[str]:
                 if playlist and not macos.dry_run():
                     youtube.add_to_playlist(ctx.paths, vid, str(playlist))
                 macos.notify(f"{spec.title} uploaded (private)", url)
-                out.append(f"{s['date']}: uploaded privately -> {url}")
+                out.append(f"{s['date']}: uploaded privately to {url}")
     except LockBusy:
         return ["An upload is already running."]
     return out
@@ -582,7 +582,7 @@ def _set_yt(ctx, spec: Practice, date: dt.date, **fields: Any) -> None:
 
 
 def passage_credit(passage: Optional[Dict[str, Any]]) -> str:
-    """'Author, Work (Year), Section. Translated by X. Source: Name — URL'."""
+    """'Author, Work (Year), Section. Translated by X. Source: Name, URL'."""
     if not passage:
         return ""
     head = f"{passage.get('author', '')}, {passage.get('work', '')}"
@@ -594,7 +594,7 @@ def passage_credit(passage: Optional[Dict[str, Any]]) -> str:
         head += f". Translated by {passage['translator']}"
     src = passage.get("source") or {}
     if src.get("name") or src.get("url"):
-        head += f". Source: {src.get('name', '')} — {src.get('url', '')}".rstrip(" —")
+        head += ". Source: " + ", ".join(x for x in (src.get("name"), src.get("url")) if x)
     return head + "."
 
 
@@ -663,7 +663,7 @@ def calendar_sync(ctx, spec: Practice, clear: bool = False) -> List[str]:
                 except (gcal.CalendarAuthExpired, gcal.CalendarNotConfigured) as exc:
                     out.append(f"{iso}: {exc}")
                     break
-                except Exception as exc:  # noqa: BLE001 - offline etc.: retried on the next tick
+                except Exception as exc:  # noqa: BLE001 - such as offline: retried on the next tick
                     log.warning("%s calendar %s for %s failed: %s", spec.title, want[iso], iso, exc)
                     out.append(f"{iso}: failed, will retry ({exc})")
                     continue

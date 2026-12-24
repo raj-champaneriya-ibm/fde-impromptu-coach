@@ -17,11 +17,15 @@ from .deck import (BAR_Y, BLUE, BLUE_TINT, CONTENT_W, GRAY, GRAY_LIGHT, MARGIN, 
                    SLIDE_H, SLIDE_W, _background, _ensure_use_timings, _notes, _register_notes_master,
                    _rect, _spoiler_guard, _text, _timer, fit_font_size, make_show_copy,
                    set_auto_animations, set_transition)
-from .legato import marked_tokens
+from .legato import marked_pieces, marked_tokens, phrase_map
 from .library import session_closing_question
 
 HEADER = "PRONUNCIATION PRACTICE"
 LEGEND = "bold = stress · ‿ = link · ↗ rise · ↘ fall · / short pause · // long pause"
+MARKED_H = 4.1    # inches for a marked passage; linked words wrap badly, so it needs a little spare room
+# The marks ↗ ↘ ‿ on the video frames need macOS's Apple Symbols font. There is no other font for
+# them, so the code draws frames, and the tests check them, only where this file exists.
+SYMBOL_FONT = Path("/System/Library/Fonts/Apple Symbols.ttf")
 
 
 def _from_book(session: Dict[str, Any]) -> bool:
@@ -29,8 +33,8 @@ def _from_book(session: Dict[str, Any]) -> bool:
 
 
 def target_rule(session: Dict[str, Any]) -> str:
-    return ("Bold words are today's targets — land every one." if _from_book(session)
-            else "Every target word appears twice — land both.")
+    return ("Bold words are today's targets. Say each one clearly." if _from_book(session)
+            else "Every target word appears twice. Say it clearly both times.")
 
 
 def credit(session: Dict[str, Any], short: bool = True) -> str:
@@ -94,8 +98,8 @@ def _paragraph_runs(paragraph: str, targets: Sequence[str], size: int,
         runs.append((t["text"] + suffix, {"size": size, "bold": hit, "color": BLUE if hit else NAVY}))
         if t["pitch"]:
             runs.append((t["pitch"], mark))
-        if t["mark"]:
-            runs.append((f" {t['mark']} ", mark))
+        if t["mark"]:  # the no-break space keeps the mark off the start of a line
+            runs.append((f"\u00a0{t['mark']} ", mark))
     return [r for r in runs if r[0]]
 
 
@@ -116,7 +120,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
         (target_rule(session), {"size": 22, "color": NAVY, "newline": True}),
     ], line_spacing=1.3)
     if _from_book(session):
-        _text(s, MARGIN, 5.25, 11.5, 0.4, [("Today’s passage:  ", {"size": 15, "bold": True, "color": BLUE}),
+        _text(s, MARGIN, 5.25, 11.5, 0.4, [("Today's passage:  ", {"size": 15, "bold": True, "color": BLUE}),
                                             (credit(session), {"size": 15, "color": GRAY})])
     px, pw = 9.25, SLIDE_W - MARGIN - 9.25
     _rect(s, px, 1.45, pw, 1.6, BLUE_TINT)
@@ -124,10 +128,10 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
           align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _text(s, px, 2.6, pw, 0.35, [("day streak", {"size": 14, "color": NAVY})], align=PP_ALIGN.CENTER)
     intro = int(_pron(cfg).get("intro_seconds", 10))
-    effects = _timer(s, intro, label=f"Starting in {intro} seconds — pen ready, shoulders down", ticks=False)
+    effects = _timer(s, intro, label=f"Starting in {intro} seconds. Pen ready, shoulders down", ticks=False)
     set_transition(s, intro * 1000)
     set_auto_animations(s, effects)
-    _notes(s, "Audio recording is running. Settle, breathe, keep the pen within reach for Round 2.")
+    _notes(s, "Audio recording is running. Settle, breathe and keep the pen within reach for Round 2.")
 
 
 def _words_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int, label: str,
@@ -146,7 +150,7 @@ def _words_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
             runs.append((tip[:80], {"size": 13, "color": GRAY, "newline": True}))
     _text(s, MARGIN, 1.3, CONTENT_W, 4.6, runs, line_spacing=1.0)
     foot = "Each word slowly, then at normal speed." if again else "Say each word twice, slowly."
-    # The instruction rides on the timer label: as a separate line it overlapped the label.
+    # The instruction is part of the timer label, because a separate line would overlap it.
     effects = _timer(s, seconds, label=f"{label}  ·  {foot}", ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
@@ -160,19 +164,44 @@ def _round_slide(prs, session: Dict[str, Any], cfg: Dict[str, Any], seconds: int
     if cue:
         _text(s, SLIDE_W - MARGIN - 4.2, 0.6, 4.2, 0.5, [(cue, {"size": 20, "bold": True, "color": BLUE})],
               align=PP_ALIGN.RIGHT)
-    size = fit_font_size(session["paragraph"], CONTENT_W, 4.4, sizes=(32, 30, 28, 26, 24, 22))
+    # The ties and breath marks take room too, so the marked slide is measured with them.
+    probe, height = (phrase_map(session["paragraph"]), MARKED_H) if notated else (session["paragraph"], 4.4)
+    size = fit_font_size(probe, CONTENT_W, height, sizes=(32, 30, 28, 26, 24, 22, 20))
     runs = _paragraph_runs(session["paragraph"], session["target_words"], size, notated)
     _text(s, MARGIN, 1.4, CONTENT_W, 4.4, runs, line_spacing=1.15)
     if notated:
         _text(s, MARGIN, BAR_Y - 0.42, 7.0, 0.3, [(LEGEND, {"size": 12, "color": GRAY_LIGHT})], name="Legend")
     if _from_book(session):
-        _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [("— " + credit(session), {"size": 13, "color": GRAY})],
+        line = "From " + credit(session)
+        size = fit_font_size(line, 6.4, 0.25, sizes=(13, 12, 11, 10))
+        _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [(line, {"size": size, "color": GRAY})],
               align=PP_ALIGN.RIGHT, name="Credit")
-    effects = _timer(s, seconds, label=label, ticks=False)
+    # The legend takes the place of the timer label. The slide title already names the round.
+    effects = _timer(s, seconds, label="" if notated else label, ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
     twice = "" if _from_book(session) else " twice"
-    _notes(s, f"{cue or 'Read naturally.'} Land every bold word{twice} before the bar runs out.")
+    _notes(s, f"{cue or 'Read naturally.'} Say every bold word clearly{twice} before the bar runs out.")
+
+
+def source_line(session: Dict[str, Any]) -> str:
+    """'Standard Ebooks  ·  https://...  ·  public domain'. An imported file has its own licence line."""
+    src = (session.get("passage") or {}).get("source") or {}
+    licence = str(src.get("license") or "").lower()
+    rights = "public domain" if "public domain" in licence else licence
+    return "  ·  ".join(part for part in (src.get("name"), src.get("url"), rights) if part)
+
+
+def credit_runs(session: Dict[str, Any]) -> List[Tuple[str, Dict[str, Any]]]:
+    """The closing slide's credit and source link. A long one gets a smaller size, so that each stays on one line."""
+    full, link = credit(session, short=False), source_line(session)
+    return [
+        ("TODAY'S PASSAGE", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
+        (full, {"size": fit_font_size(full, CONTENT_W, 0.35, sizes=(18, 17, 16, 15, 14)), "color": NAVY,
+                "newline": True, "space_before": 6}),
+        (link, {"size": fit_font_size(link, CONTENT_W, 0.35, sizes=(14, 13, 12)), "color": GRAY,
+                "newline": True, "space_before": 4}),
+    ]
 
 
 def _closing_question_box(s, question: str) -> None:
@@ -193,16 +222,10 @@ def _closing_slide(prs, session: Dict[str, Any]) -> None:
     _text(s, MARGIN, 0.7, 8.0, 0.35, [("SESSION COMPLETE", {"size": 14, "bold": True, "color": BLUE,
                                         "spacing": 150})])
     _text(s, MARGIN, 1.25, CONTENT_W, 0.85, [("That's today's pronunciation.", {"size": 44, "color": NAVY})])
-    _text(s, MARGIN, 2.15, CONTENT_W, 0.45, [("Recording stops on its own. Listen back once and find one word to sharpen.",
+    _text(s, MARGIN, 2.15, CONTENT_W, 0.45, [("Recording stops on its own. Listen back once and find one word to practise again.",
                                               {"size": 18, "color": GRAY})])
     if _from_book(session):
-        src = session["passage"].get("source") or {}
-        _text(s, MARGIN, 2.85, CONTENT_W, 1.25, [
-            ("TODAY'S PASSAGE", {"size": 13, "bold": True, "color": BLUE, "spacing": 150}),
-            (credit(session, short=False), {"size": 18, "color": NAVY, "newline": True, "space_before": 6}),
-            (f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain",
-             {"size": 14, "color": GRAY, "newline": True, "space_before": 4}),
-        ], name="Credit")
+        _text(s, MARGIN, 2.85, CONTENT_W, 1.25, credit_runs(session), name="Credit")
     _closing_question_box(s, session_closing_question(session))
     set_transition(s, None)
 
@@ -224,7 +247,7 @@ def build_deck(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[str, An
     _ensure_use_timings(prs)
     _spoiler_guard(prs)
     cp = prs.core_properties
-    cp.title = f"Pronunciation Practice — Day {session['day_number']} ({session['date']})"
+    cp.title = f"Pronunciation Practice, Day {session['day_number']} ({session['date']})"
     cp.author = "FDE Impromptu Coach"
     stem = f"{session['date']}_Pronunciation"
     pptx_path = out_dir / f"{stem}.pptx"
@@ -274,7 +297,7 @@ def _symbol_font(size: int):
     """Apple Symbols has the pitch/link glyphs (↗ ↘ ‿) that Arial lacks."""
     from PIL import ImageFont
     if size not in _SYM_CACHE:
-        _SYM_CACHE[size] = ImageFont.truetype("/System/Library/Fonts/Apple Symbols.ttf", size)
+        _SYM_CACHE[size] = ImageFont.truetype(str(SYMBOL_FONT), size)
     return _SYM_CACHE[size]
 
 
@@ -290,59 +313,72 @@ def _draw_mixed(draw, xy, text: str, size: int, fill, get=None) -> None:
         x += draw.textlength(ch, font=cf)
 
 
-def _wrap_words(words: List[Tuple[str, bool, str]], draw, font_pair, max_w: int) -> List[List[Tuple[str, bool, str]]]:
-    """Greedy wrap of (word, is_target, kind) triples; returns lines."""
-    lines, line, w = [], [], 0
-    for word, target, kind in words:
-        f = font_pair(target)
-        ww = draw.textlength(word + " ", font=f)
-        if line and w + ww > max_w:
-            lines.append(line)
-            line, w = [], 0
-        line.append((word, target, kind))
-        w += ww
-    if line:
-        lines.append(line)
+def _wrap_pieces(pieces, draw, font_for, max_w: int) -> List[List[Tuple[Any, ...]]]:
+    """Greedy wrap of (text, kind, space_after, ...) pieces, measured in the fonts that draw them. A line breaks
+    after a space or after the tie between two linked words, and nowhere else."""
+    space = draw.textlength(" ", font=font_for("word"))
+    lines: List[List[Tuple[Any, ...]]] = [[]]
+    unit: List[Tuple[Any, ...]] = []          # pieces that stay together, such as a word and its breath mark
+    used = unit_w = 0.0
+    for i, piece in enumerate(pieces):
+        unit.append(piece)
+        unit_w += draw.textlength(piece[0], font=font_for(piece[1]))
+        if not (piece[2] or piece[1] == "tie" or i == len(pieces) - 1):
+            continue
+        if lines[-1] and used + unit_w > max_w:
+            lines.append([])
+            used = 0.0
+        lines[-1] += unit
+        used += unit_w + (space if piece[2] else 0)
+        unit, unit_w = [], 0.0
     return lines
+
+
+def _fit_pieces(pieces, draw, font_for, wh, size: int, leading: float) -> Tuple[int, List[List[Tuple[Any, ...]]]]:
+    """(size, lines): the largest size, from `size` down to 26, at which the wrapped pieces fit the box."""
+    while True:
+        lines = _wrap_pieces(pieces, draw, lambda kind: font_for(kind, size), wh[0])
+        if size <= 26 or len(lines) * size * leading <= wh[1]:
+            return size, lines
+        size -= 2
 
 
 def _draw_paragraph(draw, paragraph: str, targets: Sequence[str], xy, wh, notated: bool = False) -> None:
     get = _fonts()
-    size = 44
-    words = [t["word"].lower() for t in targets]
-    if not notated:
-        import re as _re
-        pattern = _re.compile(r"\b(" + "|".join(_re.escape(w) for w in words) + r")\b", _re.IGNORECASE)
-        toks: List[Tuple[str, bool, str]] = []
-        for piece in _re.findall(r"\S+\s*|\s+", paragraph):
-            if piece.strip():  # search: "word," and "word." count as targets too
-                toks.append((piece.strip(), bool(pattern.search(piece)), "word"))
-    else:
-        toks = []
-        for t in marked_tokens(paragraph):
-            bare = re.sub(r"^[^\w]+|[^\w']+$", "", t["text"].replace("’", "'")).lower()
-            toks.append((t["text"], bare in words, "word"))
-            if t["linked"]:
-                toks.append(("‿", False, "tie"))
-            if t["pitch"]:
-                toks.append((t["pitch"], False, "mark"))
-            if t["mark"]:
-                toks.append((t["mark"], False, "mark"))
-    while size >= 26:
-        font_pair = lambda target: get(size, True) if target else get(size)  # noqa: E731
-        lines = _wrap_words(toks, draw, font_pair, wh[0])
-        if len(lines) * size * 1.35 <= wh[1]:
-            break
-        size -= 2
-    x0, y0 = xy
+    pattern = re.compile(r"\b(" + "|".join(re.escape(t["word"]) for t in targets) + r")\b", re.IGNORECASE)
+    pieces = marked_pieces(paragraph, ties=True) if notated else [(w, "word", True, False) for w in paragraph.split()]
+    # search: "word," and "word." count as targets too
+    pieces = [(t, "target" if k in ("word", "chain") and targets and pattern.search(t) else k, *rest)
+              for t, k, *rest in pieces]
+
+    def font_for(kind: str, size: int):
+        return _symbol_font(size) if kind in ("mark", "tie") else get(size, kind == "target")
+
+    size, lines = _fit_pieces(pieces, draw, font_for, wh, 44, 1.35)
+    space = draw.textlength(" ", font=get(size))
+    fills = {"target": _BLUE, "tie": _BLUE, "mark": _LIGHT}
+    y = xy[1]
     for line in lines:
-        x = x0
-        for word, target, kind in line:
-            f = _symbol_font(size) if kind in ("mark", "tie") else (get(size, True) if target else get(size))
-            fill = _BLUE if (target or kind == "tie") else (_LIGHT if kind == "mark" else _NAVY)
-            draw.text((x, y0), word, font=f, fill=fill)
-            x += draw.textlength(word, font=f) + (draw.textlength(" ", font=f) if kind == "word" else 0)
-        y0 += int(size * 1.35)
+        x = xy[0]
+        for text, kind, space_after, _ in line:
+            f = font_for(kind, size)
+            draw.text((x, y), text, font=f, fill=fills.get(kind, _NAVY))
+            x += draw.textlength(text, font=f) + (space if space_after else 0)
+        y += int(size * 1.35)
+
+
+def _line_font(dr, get, text: str, size: int):
+    """The font at `size`, or smaller when the text would run past the right margin."""
+    while size > 20 and dr.textlength(text, font=get(size)) > _W - 2 * 128:
+        size -= 2
+    return get(size)
+
+
+def _draw_credit(dr, get, session: Dict[str, Any]) -> None:
+    """The closing frame's credit and source link, each on one line."""
+    dr.text((128, 415), "TODAY'S PASSAGE", font=get(30, True), fill=_BLUE)
+    for y, line, size, fill in ((468, credit(session, short=False), 38, _NAVY), (526, source_line(session), 30, _GRAY)):
+        dr.text((128, y), line, font=_line_font(dr, get, line, size), fill=fill)
 
 
 def _draw_closing_card(dr, get, question: str) -> None:
@@ -405,7 +441,8 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
                               target_rule(session)]):
         dr.text((128, 520 + i * 70), line, font=get(44, True), fill=_NAVY)
     if _from_book(session):
-        dr.text((128, 800), "Today’s passage: " + credit(session), font=get(34), fill=_GRAY)
+        line = "Today's passage: " + credit(session)
+        dr.text((128, 800), line, font=_line_font(dr, get, line, 34), fill=_GRAY)
     save(img, 1, "intro")
 
     def words_img(idx: int, name: str, title: str, foot: str) -> None:
@@ -438,7 +475,7 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
         if name == "round1":
             _draw_mixed(dr, (128, 148), LEGEND, 30, _GRAY, get)
         if _from_book(session):
-            line = "— " + credit(session)
+            line = "From " + credit(session)
             dr.text((_W - 128 - dr.textlength(line, font=get(30)), 950), line, font=get(30), fill=_GRAY)
         dr.rectangle((128, 1000, _W - 128, 1020), fill=_SOFT)
         save(img, idx, name)
@@ -446,13 +483,10 @@ def render_slide_pngs(session: Dict[str, Any], cfg: Dict[str, Any], out_dir: Pat
     img, dr = new_slide()
     dr.text((128, 80), "SESSION COMPLETE", font=get(34, True), fill=_BLUE)
     dr.text((128, 170), "That's today's pronunciation.", font=get(86, True), fill=_NAVY)
-    dr.text((128, 305), "Recording stops on its own. Listen back once and find one word to sharpen.",
+    dr.text((128, 305), "Recording stops on its own. Listen back once and find one word to practise again.",
             font=get(38), fill=_GRAY)
     if _from_book(session):
-        src = session["passage"].get("source") or {}
-        dr.text((128, 415), "TODAY'S PASSAGE", font=get(30, True), fill=_BLUE)
-        dr.text((128, 468), credit(session, short=False), font=get(38), fill=_NAVY)
-        dr.text((128, 526), f"{src.get('name', '')}  ·  {src.get('url', '')}  ·  public domain", font=get(30), fill=_GRAY)
+        _draw_credit(dr, get, session)
     _draw_closing_card(dr, get, session_closing_question(session))
     save(img, 7, "closing")
     return paths

@@ -1,9 +1,9 @@
 """Behaviour tests for Weekend Stage (one famous TED talk a weekend, three takes on camera).
 
-The scenarios live in tests/features/stage.feature. Each scenario has exactly one test
-here, named after it and written Given / When / Then; test_every_scenario_has_one_test_and_back
-fails if the two drift apart. Dry-run like the rest of the suite: no camera, upload,
-calendar or network. Run from the skill folder:
+The scenarios are in tests/features/stage.feature. Each scenario has exactly one test
+here, named after it and written Given / When / Then. test_every_scenario_has_one_test_and_back
+fails if a scenario has no test or a test has no scenario. Every test is a dry run: no camera,
+upload, calendar or network. Run from the skill folder:
 
     python3 -m unittest discover -s scripts/tests -v
 """
@@ -100,7 +100,7 @@ class StageFeature(unittest.TestCase):
         self.assertEqual(top["stage"]["streak"]["current"], 3)
         self.assertEqual(top["streak"]["current"], 0, "the daily FDE streak is untouched")
 
-    def test_a_missed_saturday_rolls_to_sunday(self):
+    def test_a_missed_saturday_moves_to_sunday(self):
         # Given the launchd agent runs on Saturday and Sunday mornings
         plist = plistlib.loads((self.h.dir / "agents" / "com.fdecoach.stage.plist").read_bytes())
         self.assertEqual(plist["StartCalendarInterval"], [{"Weekday": 6, "Hour": 8, "Minute": 0},
@@ -117,7 +117,7 @@ class StageFeature(unittest.TestCase):
         sessions = self.stage_state()["sessions"]
         self.assertEqual(list(sessions), ["2026-11-07"])
         self.assertFalse(sessions["2026-11-07"]["recorded"])
-        # And a calendar alert waits for Sunday evening
+        # And a calendar alert is set for Sunday evening
         store = json.loads((self.h.dir / "home" / "state" / "dryrun_calendar.json").read_text())
         alert = store["fdestage20261107"]
         self.assertEqual(alert["status"], "confirmed")
@@ -144,7 +144,7 @@ class StageFeature(unittest.TestCase):
         self.assertEqual(page.count(link), 1)
         self.assertNotIn("transcript", page.replace(link, "").lower())
 
-    def test_weekend_stage_copy_passes_the_unslop_rules(self):
+    def test_weekend_stage_text_passes_the_unslop_rules(self):
         # Given Weekend Stage has a prep page, deck and upload description
         out = json.loads(self.h.run("stage", "prep", "--no-open", "--json", now="2026-11-07T07:30:00").stdout)
         session = self.stage_state()["sessions"]["2026-11-07"]
@@ -154,11 +154,11 @@ class StageFeature(unittest.TestCase):
         cfg = load_config(Paths(self.h.dir / "unused"))
         metadata = stage_session.build_metadata(session, cfg, stage_session.chapters(session, cfg), streak=1)
         deck = "\n".join(slide_xml(session["deck_path"]))
-        # When their authored text is checked against the deterministic Unslop rules
+        # When our own text is checked against the Unslop rules that code can check
         authored = "\n".join((re.sub(r"<[^>]+>", " ", prep), deck,
                               metadata["snippet"]["title"], metadata["snippet"]["description"]))
         authored = authored.replace(stage.credit(talk), "").replace(talk["title"], "")
-        # Then the authored text has no violations while TED titles and credit lines stay exempt
+        # Then it has no violations, and TED titles and credit lines are exempt
         self.assertEqual(unslop_problems(authored), [])
         exempt_title = stage.talk_for_week(2)["title"]
         self.assertIn(" — ", exempt_title)
@@ -253,7 +253,7 @@ class StageFeature(unittest.TestCase):
         self.assertEqual(meta["status"]["privacyStatus"], "private")
 
     @unittest.skipUnless(IN_CLONE, "needs a clone of the repo (the deployed copy has no skills/ or AGENTS.md)")
-    def test_stage_is_a_real_skill(self):
+    def test_weekend_stage_has_its_own_skill(self):
         # Given the skills in this repo
         skill = REPO / "skills" / "stage" / "SKILL.md"
         self.assertTrue(skill.is_file())

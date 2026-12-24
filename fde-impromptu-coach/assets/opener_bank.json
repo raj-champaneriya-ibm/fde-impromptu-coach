@@ -134,7 +134,7 @@
       "label": "why leaving",
       "slot": "opener",
       "question": "Why are you leaving your current job?",
-      "tests": "Is the move a pull or a push?",
+      "tests": "Do you want this role, or do you only want to leave your job?",
       "wordings": [
         "Why are you leaving your current job?",
         "Why are you looking for a move now?",

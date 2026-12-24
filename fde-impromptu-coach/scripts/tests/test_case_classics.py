@@ -1,8 +1,8 @@
-"""Behaviour tests for the interview classics layer of Case Drill.
+"""Behaviour tests for the interview classics in Case Drill.
 
-The scenarios live in tests/features/case_classics.feature. Each scenario has exactly one test here,
-named after it and written Given / When / Then; test_every_scenario_has_one_test_and_back fails if the
-two drift apart. Dry-run like the rest of the suite. Run from the skill folder:
+The scenarios are in tests/features/case_classics.feature. Each scenario has exactly one test here,
+named after it and written Given / When / Then. test_every_scenario_has_one_test_and_back fails if a
+scenario has no test or a test has no scenario. Every test is a dry run. Run from the skill folder:
 
     python3 -m unittest discover -s scripts/tests -p "test_case_classics.py" -v
 """
@@ -105,7 +105,7 @@ class ClassicsHome(CaseHome):
 
 
 def growth_session(date: str, self_scores: dict, coach_scores: dict) -> dict:
-    """A recorded, blind-scored session as the growth layer stores it."""
+    """A recorded, blind-scored session as case_growth.py stores it."""
     dims = ("storytelling", "strategy", "domain", "system_design", "product", "leadership")
     return {"date": date, "recorded": True, "kind": "new", "phase": 1,
             "self": {"scores": {k: self_scores.get(k, 4) for k in dims}},
@@ -202,7 +202,7 @@ class CaseClassicsFeature(unittest.TestCase):
         self.h.gen(WED)
         self.assertEqual(self.h.session(WED)["opener"]["classic"], 5)
 
-    def test_the_receiver_and_the_clock_tighten_with_the_phase(self):
+    def test_each_phase_has_a_more_senior_receiver_and_less_time(self):
         expected = {1: ("Recruiter", 90), 2: ("Hiring manager", 75), 3: ("VP and Chief Architect", 60)}
         for phase, day in ((1, MON), (2, NEXT_MON), (3, WEEK3_MON)):
             # Given the learner is in phase 1, 2 or 3
@@ -445,7 +445,7 @@ class CaseClassicsFeature(unittest.TestCase):
         self.assertIn("not enough blind-scored sessions yet", page)
         self.assertNotIn("You named", page)
 
-    def test_an_answer_that_strays_from_the_positioning_line_is_named(self):
+    def test_the_scorecard_compares_an_answer_with_the_positioning_line(self):
         # Given case.positioning is set and a why should we hire you opener
         h = self.claude_home()
         h.use_whisper()
@@ -463,11 +463,11 @@ class CaseClassicsFeature(unittest.TestCase):
         self.assertIn("# The learner's positioning line", prompt)
         self.assertIn(line, prompt)
         self.assertIn("Positioning line", page)
-        self.assertIn("strays from it", page)
+        self.assertIn("does not match it", page)
 
     # ------------------------------------------------------------------ export, privacy, recitation
 
-    def test_openers_feed_the_trackers_motivation_fit_rows(self):
+    def test_the_export_lists_openers_in_the_trackers_motivation_fit_rows(self):
         # Given recorded openers since a date
         h = self.claude_home()
         for day, rating in ((MON, "4"), (TUE, "3"), (NEXT_MON, "2")):

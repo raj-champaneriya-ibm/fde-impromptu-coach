@@ -1,8 +1,8 @@
-Feature: Exec slots train headline-plus-offer
-  Executives and account leaders want what has to happen (or has happened) and
-  an offer to go into detail, not the deep technical answer that technical peers
-  appreciate. Exec slots make that the daily drill: the listener is on the
-  slide, the answer window is short, and the listener replies.
+Feature: Exec slots train a headline and an offer
+  Executives and account leaders want to hear what has to happen, or what has
+  happened, and an offer of the detail. Technical peers want the deep technical
+  answer. An exec slot shows the listener on the slide, gives a short answer
+  window and then shows the listener's reply.
 
   Scenario: Exec focus fills slots with senior listeners
     Given focus_audiences is ["exec", "account_leader"]
@@ -10,7 +10,7 @@ Feature: Exec slots train headline-plus-offer
     Then at least 2 of 5 slots have an exec or account-leader listener
     And each of those slides shows the listener and what they care about
 
-  Scenario: Exec focus survives the offline fallback
+  Scenario: Exec focus also works offline
     Given Claude is unreachable
     When today's set is built from the question bank
     Then at least 2 of 5 questions still have an exec or account-leader listener
@@ -25,7 +25,7 @@ Feature: Exec slots train headline-plus-offer
     Given a slot whose listener is "exec"
     When the deck is built
     Then the slide's bar runs for 25 seconds and is labelled "Headline window"
-    And the hint reads "Headline → So what → What I need → Offer detail"
+    And the hint reads "Headline, So what, What I need, Offer detail"
     And a constraint that needs more time than the window is dropped
 
   Scenario: The exec says that's all they needed

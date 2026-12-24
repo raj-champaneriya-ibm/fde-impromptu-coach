@@ -30,7 +30,7 @@ from fdecoach.state import History, Runtime, difficulty_curve, level_for, streak
 
 
 class Home:
-    """An isolated data folder + dry-run environment for one test."""
+    """An isolated data folder and a dry-run environment for one test."""
 
     def __init__(self, claude: bool = True):
         self.dir = Path(tempfile.mkdtemp(prefix="fdecoach-test-"))
@@ -158,7 +158,7 @@ class TestStreakAndLevel(unittest.TestCase):
         rt = Runtime(self.paths)
         seen = set()
         start = dt.date(2026, 1, 1)
-        for i in range(24):  # 24 days x 5 = 120 questions from a 144-question bank
+        for i in range(24):  # 24 days of 5 questions, all from the bank
             d = start + dt.timedelta(days=i)
             qs, label, lvl, _ = Q.generate_questions(self.history, rt, cfg, self.paths, d, source="bank")
             self.assertEqual(len(qs), 5)
@@ -227,7 +227,7 @@ class TestEndToEnd(unittest.TestCase):
             s = self.h.history()["sessions"]["2026-10-01"]
             res = recorder.record(s, {"recording": {"mode": "auto"}}, Paths(self.h.dir / "home"))
             self.assertFalse(res["ok"])
-            self.assertIn("no camera/microphone", res["error"])
+            self.assertIn("no camera or microphone", res["error"])
             self.assertIn("complete --no-video", res["error"])
         finally:
             macos.has_camera, macos.has_microphone = orig_cam, orig_mic
@@ -244,7 +244,7 @@ class TestEndToEnd(unittest.TestCase):
         self.assertEqual(st["streak"]["current"], 1)
 
     def test_deck_structure_and_timings(self):
-        # A plain deck; exec slides (headline window + reply slide) are covered in test_exec_mode.py
+        # A plain deck. test_exec_mode.py covers exec slides (the headline window and the reply slide).
         self.h.run("config", "--set", "exec_mode.enabled=false", now="2026-10-01T05:00:00")
         self.h.run("generate", now="2026-10-01T05:30:00")
         s = self.h.history()["sessions"]["2026-10-01"]
@@ -286,7 +286,7 @@ class TestEndToEnd(unittest.TestCase):
         out = self.h.run("remind", now="2026-10-02T08:10:00", answers="Later").stdout
         self.assertIn("catch-up", out)
         self.assertIn("2026-10-02", self.h.history()["sessions"])
-        # next tick within 30 minutes does not nag again
+        # the next tick within 30 minutes sends no reminder
         out = self.h.run("remind", now="2026-10-02T08:25:00").stdout
         self.assertIn("recently-prompted", out)
 
@@ -298,7 +298,7 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIn("prompted", self.h.run("remind", now="2026-10-03T06:52:00", answers="Later").stdout)
         self.assertIn("nothing-due", self.h.run("remind", now="2026-10-03T07:05:00").stdout)
         last = self.h.run("remind", now="2026-10-03T22:05:00", answers="Later")
-        self.assertIn("Last call", last.stderr)
+        self.assertIn("last reminder", last.stderr)
         self.assertIn("quiet-hours", self.h.run("remind", now="2026-10-03T22:50:00").stdout)
 
     def test_claude_failures_fall_back_to_bank(self):
@@ -454,7 +454,7 @@ class TestYouTubeUploadRequest(unittest.TestCase):
 
 
 class TestGoogleCalendarAlerts(unittest.TestCase):
-    """Missed-practice alerts: an event per unrecorded day; recording deletes it (dry run)."""
+    """Missed-practice alerts (dry run): each unrecorded day has an event, and recording deletes it."""
 
     def setUp(self):
         self.h = Home()
@@ -492,7 +492,7 @@ class TestGoogleCalendarAlerts(unittest.TestCase):
         self.assertEqual(st["fdecoach20261004"]["status"], "confirmed")
         (self.h.dir / "home" / "secrets" / "calendar_token.json").write_text("{}")  # "connected" for status
         status = self.h.run("status", now="2026-10-02T23:05:00").stdout
-        self.assertIn("Google Calendar alert today: armed", status)
+        self.assertIn("Google Calendar alert today: on", status)
 
     def test_no_new_alert_after_the_event_time(self):
         self.h.run("calendar-sync", now="2026-10-05T22:00:00")
@@ -512,7 +512,7 @@ class TestGoogleCalendarAlerts(unittest.TestCase):
         self.assertTrue(all(v["status"] == "cancelled" for v in self.store().values()))
 
     def test_calendar_api_requests_offline(self):
-        """Real googleapiclient requests: insert with our id and alerts; 409 restores via update."""
+        """Real googleapiclient requests. The insert has our id and alerts, and a 409 makes an update restore the event."""
         try:
             from google.auth.credentials import AnonymousCredentials
             from googleapiclient import http as gahttp

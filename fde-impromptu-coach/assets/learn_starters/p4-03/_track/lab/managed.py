@@ -1,6 +1,6 @@
 """Version C on a managed agent runtime. YOU fill this in (project 4, step 3).
 
-Keep the same output as lab.agent.run_agent so every notebook and the grader work unchanged:
+Keep the same output as lab.agent.run_agent, so that every notebook and the grader work unchanged:
     output, trace = run_managed(case)
 """
 from __future__ import annotations

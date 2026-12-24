@@ -6,8 +6,8 @@ Keep this exact signature. Later notebooks call it like this:
 
     from lab.agent import run_agent
     output, trace = run_agent(case, temperature=0.0, run=0)
-    # output -> {"intent": ..., "reply": ..., "needs_human": ...}
-    # trace  -> one dict per model call: {"step": i, "tokens_in": ..., "tokens_out": ...,
+    # output is {"intent": ..., "reply": ..., "needs_human": ...}
+    # trace has one dict per model call: {"step": i, "tokens_in": ..., "tokens_out": ...,
     #                                     "seconds": ..., "tool_calls": [(name, args, result), ...]}
 """
 from __future__ import annotations

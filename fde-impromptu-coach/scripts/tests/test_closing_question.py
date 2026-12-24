@@ -1,9 +1,10 @@
 """Behaviour tests for the closing question on Pronunciation and Legato decks,
 video frames and YouTube descriptions.
 
-The scenarios live in tests/features/closing_question.feature. Each scenario has
-exactly one test here, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart.
+The scenarios are in tests/features/closing_question.feature. Each scenario has
+exactly one test here, named after it and written Given / When / Then.
+test_every_scenario_has_one_test_and_back fails if a scenario has no test or a
+test has no scenario.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from test_coach import Home  # noqa: E402  (also puts scripts/ on sys.path)
 
 from fdecoach import legato_deck, legato_session, library, pronounce, pronounce_deck, pronounce_session  # noqa: E402
 from fdecoach.config import ASSETS_DIR, Paths, load_config, unslop_problems  # noqa: E402
+from fdecoach.deck import CONTENT_W  # noqa: E402
 
 TESTS = Path(__file__).resolve().parent
 FEATURE = TESTS / "features" / "closing_question.feature"
@@ -77,7 +79,7 @@ class ClosingQuestionFeature(unittest.TestCase):
         navy_pixels = sum(1 for r, g, b in box.getdata() if r < 40 and g < 60 and b < 95)
         self.assertGreater(navy_pixels, 200, f"{png_path.name}: expected rendered question text inside card")
 
-    def test_every_built_in_passage_and_bank_paragraph_has_a_tailored_unslop_clean_closing_question(self):
+    def test_every_built_in_passage_and_bank_paragraph_has_its_own_closing_question(self):
         # Given the passage library, passage_questions.json and pronunciation_bank.json
         questions = json.loads((ASSETS_DIR / "passage_questions.json").read_text(encoding="utf-8"))
         passages = library.builtin()
@@ -97,11 +99,12 @@ class ClosingQuestionFeature(unittest.TestCase):
             self._assert_question_clean(q, f"bank[{i}]")
             self.assertNotIn(q.lower(), seen, f"duplicate question on bank[{i}]")
             seen.add(q.lower())
-        # And action passages ask what to change while descriptive scenes focus on retention
+        # And advice passages ask what to change, and descriptive scenes ask what the listener remembers
         self.assertRegex(questions["aps-plunge"].lower(), r"\b(step into|will you)\b")
         for pid in DESCRIPTIVE_IDS:
             self.assertRegex(questions[pid].lower(), r"\b(detail|image|object|scene|memory|mind|see|next)\b", pid)
 
+    @unittest.skipUnless(pronounce_deck.SYMBOL_FONT.is_file(), "the frames need macOS's Apple Symbols font")
     def test_pronunciation_ends_its_session_complete_slide_video_frame_and_upload_with_the_closing_question(self):
         # Given a pronunciation session from the passage library and one from Claude mode
         self.h.run("pronounce", "generate", "--passage", "aps-plunge", now="2026-10-01T05:45:00")
@@ -130,6 +133,7 @@ class ClosingQuestionFeature(unittest.TestCase):
             desc = pronounce_session.build_metadata(session, cfg, None, streak=1)["snippet"]["description"]
             self.assertIn("Closing question\n" + q, desc)
 
+    @unittest.skipUnless(pronounce_deck.SYMBOL_FONT.is_file(), "the frames need macOS's Apple Symbols font")
     def test_legato_ends_its_session_complete_slide_video_frame_and_upload_with_the_closing_question(self):
         # Given a legato session built for a passage
         self.h.run("legato", "generate", "--passage", "washington-bucket", now="2026-10-01T06:00:00")
@@ -154,6 +158,44 @@ class ClosingQuestionFeature(unittest.TestCase):
         desc = legato_session.build_metadata(session, cfg, None, streak=1)["snippet"]["description"]
         self.assertIn("Closing question\n" + q, desc)
 
+    def test_a_long_credit_stays_on_one_line(self):
+        from PIL import Image, ImageChops, ImageDraw
+        from pptx import Presentation
+        # Given the passages with the longest credit and the longest source link, and an imported file
+        lib = library.builtin()
+        speech = self.h.dir / "speech.txt"
+        speech.write_text("Good evening, and thank you for coming out in the rain. I want to tell you about the year our "
+                          "factory stopped for eleven days, what we tried first, and why it failed. Then I will show "
+                          "you the small change that brought the machines back, and I will ask each of you to look "
+                          "for the same mistake in your own team before the winter begins.", encoding="utf-8")
+        self.h.run("library", "import-file", str(speech), "--author", "Ada Speaker", "--title",
+                   "Notes on Speaking Without Fear to a Room of Engineers, Managers and Customers, with Examples",
+                   now="2026-10-01T05:00:00")
+        mine = json.loads((self.h.dir / "home" / "library" / "passages.json").read_text(encoding="utf-8"))["passages"]
+        cases = ((max(lib, key=lambda p: len(library.credit_line(p)))["id"], "public domain"),
+                 (max(lib, key=lambda p: len(p["source"]["url"]))["id"], "public domain"),
+                 (mine[0]["id"], "provided by you"))
+        for day, (pid, rights) in enumerate(cases, 1):
+            for key, command, slide_no in (("pronunciation", "pronounce", 7), ("legato", "legato", 8)):
+                # When the closing slide and the closing video frame are built for pronunciation and legato
+                self.h.run(command, "generate", "--passage", pid, now=f"2026-10-0{day}T05:45:00")
+                session = self.state(key)["sessions"][f"2026-10-0{day}"]
+                self.assertEqual(session["passage_id"], pid)
+                shapes = Presentation(session["deck_path"]).slides[slide_no - 1].shapes
+                box = next(s for s in shapes if s.name == "Credit")
+                _, full, link = [p.runs[0] for p in box.text_frame.paragraphs]
+                frame = Image.new("RGB", (1920, 1080), "white")
+                pronounce_deck._draw_credit(ImageDraw.Draw(frame), pronounce_deck._fonts(), session)
+                _, _, right, bottom = ImageChops.invert(frame).getbbox()
+                # Then the credit and the source link each fit on one line above the closing question
+                for run in (full, link):  # a letter in these lines is at most 0.44 em wide on average
+                    self.assertLessEqual(len(run.text) * run.font.size.pt * 0.44 / 72, CONTENT_W, run.text)
+                self.assertLessEqual(right, 1920 - 128, f"{pid}: the credit runs past the margin of the frame")
+                self.assertLess(bottom, 625, f"{pid}: the credit touches the closing question")
+                # And the source line says public domain for a book from the library, and names the file's own
+                # licence for the import
+                self.assertTrue(link.text.endswith(rights), link.text)
+
     def test_cold_read_hides_the_closing_question_until_the_session_is_recorded(self):
         # Given unrecorded pronunciation and legato sessions for today
         self.h.run("pronounce", "generate", "--passage", "aps-plunge", now="2026-10-01T05:45:00")
@@ -175,7 +217,7 @@ class ClosingQuestionFeature(unittest.TestCase):
             self.assertIn(needle, st["today"]["closing_question"])
             self.assertIn(needle, rows[0]["closing_question"])
 
-    def test_imported_passages_get_a_tailored_closing_question_offline(self):
+    def test_imported_passages_get_their_own_closing_question_offline(self):
         # Given a user-imported book with an advice passage and a descriptive story passage
         paths = Paths(self.h.dir / "home")
         paths.ensure()
@@ -207,12 +249,12 @@ class ClosingQuestionFeature(unittest.TestCase):
         q_advice = self.state("legato")["sessions"]["2026-10-01"]["closing_question"]
         q_story = self.state("legato")["sessions"]["2026-10-02"]["closing_question"]
         self.assertEqual(q_pron, q_advice)
-        # Then each session gets an Unslop-clean closing question naming the author and work
+        # Then each session gets a closing question that passes the Unslop checks and names the author and the work
         for q, work in ((q_advice, "Notes on Eloquence"), (q_story, "Harbour Sketches")):
             self._assert_question_clean(q, work)
             self.assertIn("Clara Stone", q)
             self.assertIn(work, q)
-        # And the advice passage asks what to do differently while the story passage asks which detail stayed clearest
+        # And the advice passage asks what to do differently, and the story passage asks which detail stayed clearest
         self.assertIn("do differently", q_advice)
         self.assertIn("detail", q_story)
 

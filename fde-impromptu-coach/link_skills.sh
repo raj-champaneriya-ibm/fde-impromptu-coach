@@ -16,7 +16,8 @@ set -uo pipefail
 MODE="${1:-link}"
 case "$MODE" in link|--check|--remove) ;; *) echo "Usage: bash link_skills.sh [--check|--remove]" >&2; exit 2 ;; esac
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+# cd -P: run through a linked skill folder, ".." must still mean this clone
+REPO="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 TARGETS=""
 target_count=0
@@ -83,7 +84,7 @@ while IFS= read -r target; do
     case "$MODE" in
       --check)
         if [ "$dst_real" = "$src_real" ]; then
-          echo "[ok] /$name -> $src_real"
+          echo "[ok] /$name points to $src_real"
         elif [ -e "$dst" ]; then
           echo "[!!] /$name: $dst is not this clone's skill"; status=1
         else
@@ -102,7 +103,7 @@ while IFS= read -r target; do
           old="$(readlink "$dst")"
           rm -f "$dst" && ln -s "$src_real" "$dst" && echo "[ok] /$name relinked to this clone (was $old)"
         elif [ -e "$dst" ]; then
-          echo "[!!] /$name: $dst is a real folder (a copy?), left as it is. Rename or remove it, then run this again."
+          echo "[!!] /$name: $dst is a real folder, not a link, so it was left as it is. Rename or remove it, then run this again."
           status=1
         else
           ln -s "$src_real" "$dst" && echo "[ok] /$name linked"

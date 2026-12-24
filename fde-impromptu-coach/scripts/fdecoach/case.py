@@ -25,30 +25,30 @@ log = logging.getLogger("fdecoach")
 BANK_FILE = ASSETS_DIR / "case_bank.json"
 DESIGN_FILE = REFERENCES_DIR / "case_design.md"
 
-# Single timing contract across card, deck, phase gate and scoring:
-# the hook + headline window closes at 0:30 from the story start; starting by 0:20 is the top-1% pace.
+# One timing rule for the card, the deck, the phase gate and the scoring:
+# the headline starts by 0:30 from the story start, and 0:20 is the top-1% pace.
 HEADLINE_BY_SECONDS = 30
 HEADLINE_ELITE_SECONDS = 20
 DEFAULT_CARRY_FIX = "First case: no fix yet. Start your recommendation by 0:30 (aim for 0:20), before any background."
 
-# The canonical 5:00 (300 s) story spine; `story_beats(story_seconds)` scales it to the session clock
-# (e.g. 360 s in phase 1, 180 s C-suite or 600 s deep dive in phase 3) so beat budgets always sum to story_seconds.
+# The 5:00 (300 s) story spine. `story_beats(story_seconds)` scales it to the session clock (360 s in phase 1,
+# 180 s for a C-suite or 600 s for a deep dive in phase 3), so the beat budgets always add up to story_seconds.
 BEATS = (
     ("hook", "Hook", 15,
-     "A brief point of view or tension that makes the listener lean in and clears room for your headline."),
+     "A short point of view or a tension that makes the listener want your headline."),
     ("headline", "Headline", 20,
-     "Your recommendation and the outcome it buys, started by 0:30 (0:20 for top-1%), before any background."),
+     "Your recommendation and the outcome it buys, started by 0:30 (0:20 for the top 1%), before any background."),
     ("clarity", "Clarity", 55,
-     "The business decision behind the ask, one primary success metric (plus 1-2 guardrails), and the 2-3 unknowns "
-     "that could change your recommendation."),
+     "The business decision behind the ask, one primary success metric with 1 or 2 guardrails, and the 2 or 3 "
+     "unknowns that could change your recommendation."),
     ("alignment", "Alignment", 45,
      "Who wins and who loses: the sponsor, the skeptic, and the trade-off you put to them."),
     ("reality", "Reality", 70,
-     "After the decision is clear: data quality, architecture shaped by messy feeds, evals, top two failure modes, "
-     "build vs buy, cost and latency."),
+     "After the decision is clear: data quality, an architecture shaped by the messy feeds, evals, the top two "
+     "failure modes, build or buy, cost and latency."),
     ("execution", "Execution", 70,
-     "The first decision-ready milestone scoped to the deadline/constraint, adoption, honest value math out loud "
-     "(baseline, target, value vs cost to serve; state missing denominators instead of inventing them), go/no-go gate."),
+     "The first decision-ready milestone scoped to the deadline or constraint, adoption, honest value math out loud "
+     "(baseline, target, value against cost to serve, and any missing denominators), and the go/no-go gate."),
     ("open_loop", "Open loop", 25,
      "End on a real choice that invites the listener in."),
 )
@@ -61,7 +61,7 @@ _NUM_WORDS = {
 
 
 def deadline_horizon(case_obj: Optional[Dict[str, Any]]) -> Optional[str]:
-    """Extract the earliest concrete deadline from a timeline constraint (e.g. '4-week' or '9-month'), if any."""
+    """Extract the earliest concrete deadline from a timeline constraint (such as '4-week' or '9-month'), if any."""
     c = case_obj or {}
     if c.get("constraint_kind") != "timeline":
         return None
@@ -100,10 +100,10 @@ def deadline_horizon(case_obj: Optional[Dict[str, Any]]) -> Optional[str]:
 
 def execution_what(case_obj: Optional[Dict[str, Any]] = None) -> str:
     horizon = deadline_horizon(case_obj)
-    first_slice = (f"The {horizon} decision-ready milestone buyers/users touch inside the deadline"
+    first_slice = (f"The {horizon} decision-ready milestone that buyers and users touch before the deadline"
                    if horizon else "The first decision-ready milestone inside the constraint")
-    return (f"{first_slice}, adoption, honest value math out loud (baseline, target, value vs cost to serve; "
-            "flag missing denominators rather than inventing numbers), and the go/no-go gate.")
+    return (f"{first_slice}, adoption, honest value math out loud (baseline, target, value against cost to "
+            "serve; name missing denominators, never invent a number), and the go/no-go gate.")
 
 
 def story_beats(story_seconds: Optional[int] = None,
@@ -123,7 +123,7 @@ def story_beats(story_seconds: Optional[int] = None,
         rounded[0] = min(rounded[0], 10)
         rounded[1] = min(rounded[1], 15)
     diff = total - sum(rounded)
-    # Distribute 5-second adjustments across CARE beats first so Hook/Headline stay crisp.
+    # Spread the 5-second adjustments over the CARE beats first, so that Hook and Headline stay short.
     order = (2, 4, 5, 3, 6, 1, 0)
     idx = 0
     while diff != 0 and idx < 200:
@@ -174,11 +174,11 @@ SEATS = (("listener", "The listener's seat"), ("skeptic", "The technical skeptic
 SEAT_KEYS = tuple(k for k, _ in SEATS)
 CUE_WORDS = ("Hook", "Headline", "CARE", "Open loop")
 PHASES: Dict[int, Dict[str, Any]] = {
-    1: {"name": "Structure", "weeks": "1-4", "story": 360, "screen": "beats", "interruption": False,
+    1: {"name": "Structure", "weeks": "1 to 4", "story": 360, "screen": "beats", "interruption": False,
         "cold": False, "tone": "friendly"},
-    2: {"name": "Pressure", "weeks": "5-8", "story": 300, "screen": "cues", "interruption": True,
+    2: {"name": "Pressure", "weeks": "5 to 8", "story": 300, "screen": "cues", "interruption": True,
         "cold": False, "tone": "skeptical"},
-    3: {"name": "Boardroom", "weeks": "9-12", "story": 180, "deep_story": 600, "screen": "none",
+    3: {"name": "Boardroom", "weeks": "9 to 12", "story": 180, "deep_story": 600, "screen": "none",
         "interruption": True, "cold": True, "tone": "panel"},
 }
 TONE_WORDS = {"friendly": "friendly and curious", "skeptical": "skeptical and pointed",
@@ -273,7 +273,7 @@ def check_case(c: Dict[str, Any], sets: int = 2, private_names: Sequence[str] = 
         return problems
     company = str(c["company"]).strip()
     if not 1 <= words(company) <= 4:
-        problems.append("company must be 1-4 words")
+        problems.append("company must be 1 to 4 words")
     hit = real_name_in(company)
     if hit:
         problems.append(f"company {company!r} names a real organisation ({hit}); invent a fictional one")
@@ -283,7 +283,7 @@ def check_case(c: Dict[str, Any], sets: int = 2, private_names: Sequence[str] = 
     for f, (lo, hi) in FIELD_WORDS.items():
         n = words(c.get(f))
         if not lo <= n <= hi:
-            problems.append(f"{f} must be {lo}-{hi} words (got {n})")
+            problems.append(f"{f} must be {lo} to {hi} words (got {n})")
     for f in ("company", "company_profile", "situation", "data_reality", "constraint", "ask", "interruption"):
         if re.search(r"[<>\n]", str(c.get(f, ""))):
             problems.append(f"{f} has angle brackets or a line break")
@@ -292,20 +292,20 @@ def check_case(c: Dict[str, Any], sets: int = 2, private_names: Sequence[str] = 
     listener = c.get("listener") or {}
     if not isinstance(listener, dict) or not str(listener.get("role", "")).strip() \
             or not 3 <= words(listener.get("cares")) <= 12:
-        problems.append("listener needs a role and what they care about (3-12 words)")
+        problems.append("listener needs a role and what they care about (3 to 12 words)")
     techs = c.get("techniques") or []
     known = set(bank().get("techniques") or [])
     if not isinstance(techs, list) or not 1 <= len(techs) <= 3 or (known and not set(techs) <= known):
-        problems.append(f"techniques must be 1-3 of {', '.join(sorted(known))}")
+        problems.append(f"techniques must be 1 to 3 of {', '.join(sorted(known))}")
     if "metrics" in c and c.get("metrics") is not None:
         ms = c.get("metrics")
         if not isinstance(ms, list) or not 3 <= len(ms) <= 4:
-            problems.append("metrics must be 3-4 case-specific metrics (1 primary outcome + 2-3 guardrails)")
+            problems.append("metrics must be 3 or 4 case-specific metrics (1 primary outcome and 2 or 3 guardrails)")
         else:
             for m in ms:
                 mt = str(m or "").strip()
                 if not 1 <= words(mt) <= 6 or re.search(r"[<>\n]", mt):
-                    problems.append(f"each metric must be 1-6 plain words (got {mt!r})")
+                    problems.append(f"each metric must be 1 to 6 plain words (got {mt!r})")
                     break
     if not re.search(r"\d", str(c.get("situation", ""))):
         problems.append("situation needs at least one concrete number")
@@ -320,7 +320,7 @@ def check_case(c: Dict[str, Any], sets: int = 2, private_names: Sequence[str] = 
             for x in s:
                 t = str(x.get("text", ""))
                 if not t.endswith("?") or not 10 <= words(t) <= 35 or re.search(r"[<>\n]", t):
-                    problems.append(f"follow-up must be 10-35 words ending in '?' (got {words(t)} words)")
+                    problems.append(f"follow-up must be 10 to 35 words ending in '?' (got {words(t)} words)")
     return problems
 
 
@@ -506,8 +506,9 @@ def build_prompt(domain: str, role: str, phase: int, cfg: Dict[str, Any], hist: 
         "Do not ask questions. Reply with the JSON object only.\n\n"
         f"# Case rubric\n\n{rubric_text()}\n\n"
         f"# Today ({date.isoformat()})\n\n"
-        f"- Domain: {domain_label(domain)} (example subsector metrics: {', '.join(d.get('metrics') or [])}; "
-        "pick 3-4 case-fit `metrics` for this exact business — 1 primary outcome + 2-3 guardrails — and leave out unrelated subsectors)\n"
+        f"- Domain: {domain_label(domain)}. Example subsector metrics: {', '.join(d.get('metrics') or [])}. "
+        "Pick 3 or 4 `metrics` that fit this exact business, 1 primary outcome and 2 or 3 guardrails, and leave out "
+        "unrelated subsectors.\n"
         f"- Phase {phase} ({ph['name']}): follow-ups are {TONE_WORDS[ph['tone']]}\n"
         f"- techniques: one to three of {techniques}{context}\n\n"
         "# Past cases: do not repeat or lightly reword any of these, and never reuse a company name\n\n"
@@ -524,7 +525,7 @@ def validate_claude_case(raw: Any, hist: History, cfg: Dict[str, Any], date: dt.
     if "metrics" in raw:
         c["metrics"] = [_clean(m, 80) for m in raw["metrics"]] if isinstance(raw["metrics"], list) else raw["metrics"]
     else:
-        return None, ["missing metrics (provide 3-4 case-fit metrics: 1 primary outcome + 2-3 guardrails)"]
+        return None, ["missing metrics (give 3 or 4 that fit the case: 1 primary outcome and 2 or 3 guardrails)"]
     for f in ("company", "company_profile", "situation", "data_reality", "constraint", "ask", "interruption"):
         c[f] = _clean(c.get(f), 500)
     if isinstance(c.get("listener"), dict):
@@ -642,7 +643,7 @@ def story_case(brief: str, story_classic: Optional[int] = None) -> Dict[str, Any
         "id": "your-story", "company": "Your story", "company_profile": "One real project of yours, anonymized.",
         "situation": brief,
         "data_reality": "Name no client and change any number that would identify one.",
-        "constraint": "Include the number that proved it, and end ready for \u201cwhat would you do differently?\u201d",
+        "constraint": "Include the number that proved it, and end ready for 'what would you do differently?'",
         "constraint_kind": "politics",
         "listener": {"role": "Interviewer", "cares": "how you decide, what you own, and what you learned"},
         "ask": story_ask(story_classic),
@@ -661,7 +662,7 @@ def check_classic(classic: Optional[int], kind: str) -> Optional[int]:
         raise RuntimeError("Classic 10 is the Friday question back (\"Do you have any questions for us?\"). "
                            "Pick an opener: 1, 2, 3, 4, 5, 8 or 9.")
     if n in cc.STORY_CLASSICS and kind != "story":
-        raise RuntimeError("Classics 6 and 7 are answered by the Friday story. On other days pick an opener: "
+        raise RuntimeError("The Friday story answers classics 6 and 7. On other days pick an opener: "
                            "1, 2, 3, 4, 5, 8 or 9.")
     if n not in cc.OPENER_CLASSICS + cc.STORY_CLASSICS:
         raise RuntimeError(f"There is no classic {n}: pick 1 to 9.")

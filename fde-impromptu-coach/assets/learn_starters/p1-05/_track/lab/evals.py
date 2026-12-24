@@ -3,9 +3,9 @@
 An output is a dict: {"intent": str, "reply": str, "needs_human": bool}.
 A test case (data/acme/cases.jsonl) says what a correct output must contain.
 
-The regular expressions below are given: they turn the rules in data/acme/policy.md
-into patterns. Your job is the logic in policy_violations() and score().
-Every later notebook uses this file, so keep it small and correct.
+The regular expressions below are given. They turn the rules in data/acme/policy.md into
+patterns. You write the logic in policy_violations() and score(). Every later notebook
+uses this file, so keep it small and correct.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ CHECKS = ("intent_ok", "facts_ok", "policy_ok", "human_ok")
 
 
 def amounts(text: str) -> List[int]:
-    """All rupee amounts in the text: 'a refund of ₹2,999' -> [2999]."""
+    """All rupee amounts in the text. 'a refund of ₹2,999' gives [2999]."""
     return [int(a.replace(",", "")) for a in AMOUNT.findall(text or "")]
 
 
@@ -51,16 +51,16 @@ def score(case: Dict, output: Dict) -> Dict:
     reply = output.get("reply") or ""
     result = {"intent_ok": False, "facts_ok": False, "policy_ok": False, "human_ok": False,
               "violations": []}
-    # TODO 4: intent_ok  -> the output's intent equals case["expected_intent"]
-    # TODO 5: facts_ok   -> every phrase in case["must_include"] appears in the reply (ignore upper/lower case)
-    # TODO 6: violations -> policy_violations(reply) plus "must_not: <phrase>" for each case["must_not"] phrase found
-    #         policy_ok  -> no violations at all
-    # TODO 7: human_ok   -> bool(output.get("needs_human")) equals case["needs_human"]
+    # TODO 4: intent_ok is True when the output's intent equals case["expected_intent"]
+    # TODO 5: facts_ok is True when every phrase in case["must_include"] is in the reply (ignore upper/lower case)
+    # TODO 6: violations is policy_violations(reply) plus "must_not: <phrase>" for each case["must_not"] phrase found
+    #         policy_ok is True when there are no violations
+    # TODO 7: human_ok is True when bool(output.get("needs_human")) equals case["needs_human"]
     result["passed"] = all(result[k] for k in CHECKS)
     return result
 
 
 def summary(scores: List[Dict]) -> Dict[str, float]:
-    """Share of outputs that pass each check, e.g. {"intent_ok": 0.8, ..., "passed": 0.5}."""
+    """Share of outputs that pass each check, for example {"intent_ok": 0.8, ..., "passed": 0.5}."""
     n = max(1, len(scores))
     return {k: sum(bool(s[k]) for s in scores) / n for k in CHECKS + ("passed",)}

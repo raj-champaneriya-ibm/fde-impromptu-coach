@@ -1,9 +1,9 @@
 Feature: Ennico slots train persuasion without pressure
-  Cliff Ennico persuades by asking about the listener's world, naming a fear or
-  a passion he can fix, showing the fix and the better day after, then landing
-  a one-line verdict. Ennico slots make that shape a daily rep for listeners
+  Cliff Ennico persuades in five steps. He asks about the listener's world, names
+  a fear or a passion that he can fix, shows the fix, shows the day after it and
+  ends with a one-line verdict. Ennico slots practise that shape with listeners
   who can say no: frontline leads, managers, peer teams and interviewers.
-  Executives and account leaders keep the headline window. The rubric lives in
+  Executives and account leaders keep the headline window. The rubric is in
   references/ennico_design.md.
 
   Scenario: Ennico mode stays off until the learner turns it on
@@ -19,7 +19,7 @@ Feature: Ennico slots train persuasion without pressure
     And its listener is not an executive or account leader
     And the prompt asks Claude for format "ennico" on that slot
 
-  Scenario: Ennico focus survives the offline fallback
+  Scenario: Ennico focus also works offline
     Given ennico_mode.enabled is true and Claude is unreachable
     When today's set is built from the question bank
     Then exactly 1 of 5 questions is an Ennico question from the bank
@@ -33,7 +33,7 @@ Feature: Ennico slots train persuasion without pressure
   Scenario: Ennico slides show the shape and the six checks
     Given an Ennico question at level 4
     When the deck is built
-    Then the slide shows "Ennico shape: Ask → Fear or passion → Fix → After → Verdict"
+    Then the slide shows "Ennico shape: Ask, Fear or passion, Fix, After, Verdict"
     And the wrap-up cue reads "Land the verdict"
     And the speaker notes list the six Ennico checks
 

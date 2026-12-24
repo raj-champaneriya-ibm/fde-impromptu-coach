@@ -1,8 +1,8 @@
 Feature: Weekend Stage turns one famous TED talk a weekend into practice on camera
-  Reciting a talk trains memory; stealing one delivery move a week trains
-  delivery. Each weekend the learner studies one segment off camera, then
-  records three takes: Take A mirrors the speaker, Take B uses the same move on
-  their own FDE material, Take C adds a twist that stays hidden until its slide.
+  Reciting a talk trains memory. Copying one delivery move a week trains
+  delivery. Each weekend the learner studies one segment off camera and then
+  records three takes. Take A mirrors the speaker. Take B uses the same move on
+  their own FDE material. Take C adds a twist that stays hidden until its slide.
   TED talks are CC BY-NC-ND 4.0, so the catalogue keeps links, times and our own
   delivery notes, never a transcript, and nothing from TED reaches an upload.
 
@@ -18,12 +18,12 @@ Feature: Weekend Stage turns one famous TED talk a weekend into practice on came
     Then the current streak is 3 weeks
     And this weekend is due by Sunday, with nothing broken
 
-  Scenario: A missed Saturday rolls to Sunday
+  Scenario: A missed Saturday moves to Sunday
     Given the launchd agent runs on Saturday and Sunday mornings
     And Saturday ended without a recording
     When the Sunday run fires
     Then the same week's deck opens again instead of a new one
-    And a calendar alert waits for Sunday evening
+    And a calendar alert is set for Sunday evening
 
   Scenario: The prep page embeds TED's player and never the words
     Given this weekend's talk
@@ -32,10 +32,10 @@ Feature: Weekend Stage turns one famous TED talk a weekend into practice on came
     And it shows Take B's prompt but not Take C's twist
     And the transcript is a link to ted.com, never copied
 
-  Scenario: Weekend Stage copy passes the Unslop rules
+  Scenario: Weekend Stage text passes the Unslop rules
     Given Weekend Stage has a prep page, deck and upload description
-    When their authored text is checked against the deterministic Unslop rules
-    Then the authored text has no violations while TED titles and credit lines stay exempt
+    When our own text is checked against the Unslop rules that code can check
+    Then it has no violations, and TED titles and credit lines are exempt
 
   Scenario: A segment found on the first watch is saved
     Given week 4's segment has no times yet
@@ -63,7 +63,7 @@ Feature: Weekend Stage turns one famous TED talk a weekend into practice on came
     And the description credits TED under CC BY-NC-ND 4.0 with the talk's link
     And the video is private
 
-  Scenario: Stage is a real skill
+  Scenario: Weekend Stage has its own skill
     Given the skills in this repo
     When link_skills.sh, CLAUDE_SKILLS and AGENTS.md are compared
     Then each of them names stage

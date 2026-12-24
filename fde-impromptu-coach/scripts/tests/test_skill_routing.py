@@ -1,8 +1,9 @@
 """Behaviour tests for routing the learner's words to the right skill and command.
 
-The scenarios live in tests/features/skill_routing.feature. Each scenario has
-exactly one test here, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart.
+The scenarios are in tests/features/skill_routing.feature. Each scenario has
+exactly one test here, named after it and written Given / When / Then.
+test_every_scenario_has_one_test_and_back fails if a scenario has no test or a
+test has no scenario.
 
 These tests read the repo around the skill (skills/, fde-learn/, AGENTS.md), so
 they run from a clone and skip in the copy install.sh deploys to
@@ -123,7 +124,7 @@ class SkillRoutingFeature(unittest.TestCase):
             self.assertIsInstance(fm.get("description"), str, f)
             self.assertGreater(len(fm["description"]), 100, f)
 
-    def test_descriptions_fit_the_skill_listing_and_lead_with_the_practice(self):
+    def test_descriptions_fit_the_skill_listing_and_name_the_practice_first(self):
         for n in FOLDERS:
             # Given each skill's description / When Claude Code builds the skill listing
             desc = frontmatter(skill_file(n))["description"]
@@ -173,7 +174,7 @@ class SkillRoutingFeature(unittest.TestCase):
                 if "session" in argv:
                     self.assertIn("--detach", argv, f"{p}: `{span}`")
 
-    def test_the_surprise_and_the_cold_read_survive_the_shortcuts(self):
+    def test_the_one_practice_skills_keep_the_surprise_and_the_cold_read(self):
         for p in PRACTICES:
             # Given the impromptu, pronunciation, legato, stage and case skills
             text = skill_file(p).read_text(encoding="utf-8")
@@ -217,7 +218,7 @@ class SkillRoutingFeature(unittest.TestCase):
         self.assertEqual(set(links(self.skills)), set(CLAUDE_SKILLS) - {"legato"})
         self.assertEqual(link(self.skills, "--check").returncode, 1)
 
-    def test_a_clone_inside_the_skills_folder_is_explained(self):
+    def test_the_installer_explains_a_clone_inside_the_skills_folder(self):
         # Given the repo was cloned inside the skills folder
         nested = self.skills / "fde-impromptu-coach"
         for n, folder in FOLDERS.items():
@@ -249,6 +250,15 @@ class SkillRoutingFeature(unittest.TestCase):
         # Then this clone's links are gone and the other clone's link stays
         self.assertEqual(links(self.skills), {"fde-learn": str(other)})
 
+    def test_uninstall_works_through_a_linked_skill_folder(self):
+        # Given every skill is linked
+        link(self.skills)
+        # When link_skills.sh --remove runs from the linked fde-impromptu-coach folder
+        run = link(self.skills, "--remove", repo_linker=self.skills / "fde-impromptu-coach" / "link_skills.sh")
+        # Then every link is gone
+        self.assertEqual(run.returncode, 0, run.stdout)
+        self.assertEqual(links(self.skills), {})
+
     def test_the_doctor_says_when_a_skill_is_not_linked(self):
         # Given every skill except legato is linked
         link(self.skills)
@@ -263,7 +273,7 @@ class SkillRoutingFeature(unittest.TestCase):
         line = next(l for l in proc.stdout.splitlines() if "Claude Code skills" in l)
         # Then it reports legato as not found and the command that links it
         self.assertTrue(line.startswith("[!!]"), line)
-        self.assertIn(": legato -", line)
+        self.assertIn(": legato. To fix it", line)
         self.assertIn(f"bash {LINKER.resolve()}", line)
         self.assertNotEqual(proc.returncode, 0)
 
@@ -344,7 +354,7 @@ class SkillRoutingFeature(unittest.TestCase):
         copilot_line = next(l for l in proc.stdout.splitlines() if "GitHub Copilot skills" in l)
         self.assertTrue(claude_line.startswith("[ok]"), claude_line)
         self.assertTrue(copilot_line.startswith("[!!]"), copilot_line)
-        self.assertIn(": case -", copilot_line)
+        self.assertIn(": case. To fix it", copilot_line)
         self.assertIn(f"bash {LINKER.resolve()}", copilot_line)
         self.assertNotEqual(proc.returncode, 0)
         # And link_skills.sh --remove cleans up this clone's links from both folders

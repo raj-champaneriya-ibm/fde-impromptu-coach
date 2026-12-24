@@ -28,7 +28,7 @@
       "youtube_url": "",
       "move": "One idea, short sentences, light personal evidence, a clear close",
       "watch_for": [
-        "How short each sentence is, and how each one lands before the next starts",
+        "How short each sentence is, and the gap he leaves before the next one",
         "Where he lets a laugh happen instead of rushing past it",
         "The close: one direct question to the room, then he stops"
       ],
@@ -58,7 +58,7 @@
       "watch_for": [
         "The before-and-after story she opens with, told in under a minute",
         "Each formula is said once, plainly, then shown with an example",
-        "The pause after each example introduction: she lets it land"
+        "The pause after each example introduction"
       ],
       "segment": {"label": "Where she lays out the introduction formulas", "start": null, "end": null},
       "take_a_seconds": 120,
@@ -198,7 +198,7 @@
       "watch_for": [
         "How flat his voice stays on the funny lines",
         "The pause he leaves for the laugh, and how he waits it out",
-        "Asides that sound unplanned but land every time"
+        "Asides that sound unplanned and still get a laugh"
       ],
       "segment": {"label": "The opening", "start": null, "end": null},
       "take_a_seconds": 180,
@@ -224,7 +224,7 @@
       "youtube_url": "",
       "move": "Turn from research to a personal admission, and slow down at the turn",
       "watch_for": [
-        "Humour about herself early lowers the room's guard",
+        "Early humour about herself, which relaxes the audience",
         "Where she slows down: the moment the research becomes personal",
         "She names an uncomfortable feeling plainly instead of explaining it away"
       ],
@@ -250,11 +250,11 @@
       "ted_url": "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story",
       "embed_url": "https://embed.ted.com/talks/lang/en/chimamanda_ngozi_adichie_the_danger_of_a_single_story",
       "youtube_url": "",
-      "move": "Calm, warm storytelling with concrete detail; land the point quietly",
+      "move": "Calm, warm storytelling with concrete detail; state the point quietly",
       "watch_for": [
-        "Small, concrete details carry each story, not adjectives",
-        "She almost never raises her voice, and the room leans in",
-        "The big point arrives quietly, after the stories have earned it"
+        "Small, concrete details in each story, and few adjectives",
+        "She almost never raises her voice, and people keep listening",
+        "She states the big point quietly, and only after the stories"
       ],
       "segment": {"label": "The opening story", "start": null, "end": null},
       "take_a_seconds": 180,

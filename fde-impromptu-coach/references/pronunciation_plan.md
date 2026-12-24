@@ -1,104 +1,95 @@
-# Pronunciation Practice (pen method) — Implementation Plan
+# Pronunciation practice (the pen method): implementation plan
 
-> **v3 update.** The paragraph now comes from the public-domain passage library
-> by default (`pronunciation.paragraph_source=library`): a verbatim book passage
-> chosen to contain due words, hand-written coach notes, Claude used only to
-> annotate words without notes (`references/pronunciation_annotation.md`). The
-> plan below describes the original Claude-written mode, still available as
-> `paragraph_source=claude`. The session flow now runs on the shared engine
-> `fdecoach/practice.py` (also used by the legato practice).
+This is the original plan for the practice, which shipped in September 2026. Three things have changed since:
 
-Second daily practice alongside the FDE impromptu session. Same architecture,
-same CLI, same install. The FDE flow (05:30) is untouched except for one
-optional prompt after it finishes.
+- **The text comes from books.** Since v3 the paragraph comes from the public-domain passage library by default
+  (`pronunciation.paragraph_source=library`). The coach picks a verbatim passage that contains due words and shows
+  hand-written coach notes. Claude only annotates words that have no notes
+  (`references/pronunciation_annotation.md`). The Claude-written paragraph described below is still available as
+  `paragraph_source=claude`.
+- **The session uses the shared engine.** `fdecoach/practice.py` now runs the flow for every practice except impromptu.
+- **Audio gets no clean-up.** `audio_clean_preset` is `none` by default.
+
+Pronunciation was the second daily practice, built beside the impromptu session. It has the same architecture, the same
+CLI and the same install. The impromptu flow at 05:30 did not change, except for one optional prompt when it ends.
 
 ## Goal
 
-Every day at 05:45: build a 7-slide auto-advancing deck that trains the words
-the learner struggles to pronounce, record **audio only** with QuickTime while
-the slides run, keep the .m4a always, assemble a slides+voice MP4 with ffmpeg
-and upload it to YouTube as a private video.
+Every day at 05:45 the coach builds a 7-slide deck that advances by itself and trains the words the learner finds hard to
+pronounce. QuickTime records **audio only** while the slides run, and the coach always keeps the .m4a. FFmpeg combines
+the slides and the voice into an MP4, which uploads to YouTube as a private video.
 
 ## Session flow (all durations configurable)
 
-1. Intro 10 s — "Pronunciation practice, Day N" + pen-method instructions
-2. Warm-up words 45 s — 5–6 target words with respelling, stressed syllable in
-   caps, one-line tip; say each twice
-3. Round 1, 60 s — the paragraph, target words bold blue (no pen)
-4. Round 2, 75 s — same paragraph, cue "Pen between teeth. Over-articulate."
-5. Round 3, 60 s — same paragraph, cue "Pen out. Slow and clear."
-6. Words again 30 s — each word slowly, then at normal speed
-7. Closing slide, no auto-advance
+| # | Slide | Seconds | What it shows |
+|---|---|---|---|
+| 1 | Intro | 10 | "Pronunciation practice, Day N" and the pen-method instructions |
+| 2 | Warm-up words | 45 | 5 or 6 target words with a respelling, the stressed syllable in caps and a one-line tip. The learner says each one twice |
+| 3 | Round 1 | 60 | The paragraph with the target words in bold blue, read without the pen |
+| 4 | Round 2 | 75 | The same paragraph with the cue "Pen between teeth. Over-articulate." |
+| 5 | Round 3 | 60 | The same paragraph with the cue "Pen out. Slow and clear." |
+| 6 | Words again | 30 | Each word slowly, then at normal speed |
+| 7 | Closing | none | The slide stays until the learner closes it |
 
-Total 280 s; `min_audio_seconds` default 180 with the same Keep / Try-again
-loop as the FDE recorder. Paragraph text 28–32 pt.
+The session lasts 280 seconds. `min_audio_seconds` is 180 by default, and a shorter recording asks whether to keep it or
+try again, as the impromptu recorder does. The paragraph text is 28 to 32 pt.
 
 ## New modules
 
-| File | Responsibility |
+| File | What it does |
 |---|---|
-| `fdecoach/pronounce.py` | Word pool + flashcard scheduling (hard → due tomorrow; each easy answer doubles the gap 1/2/4/8; retired after 4 easy in a row), content generation via headless `claude -p` with `references/pronunciation_design.md` as rubric, paragraph validation (90–140 words, every target word ≥ 2×, never repeat a past paragraph, FDE/work context), retry once, fallback to `assets/pronunciation_bank.json` (~50 curated paragraphs, one sound pattern and scenario each, no target word reused) |
-| `fdecoach/pronounce_deck.py` | The 7-slide deck (reuses deck.py primitives: `_text`, `_rect`, `_timer`, `set_transition`, `set_auto_animations`, notes-master fix, .ppsx play copy) and 1920×1080 Pillow PNG rendering of each slide for the video (same blue/Calibri look) |
-| `fdecoach/pronounce_session.py` | Session flow: ensure deck → QuickTime **audio** recording (`new audio recording`) → run slideshow under the shared `session` lock → stop + save `.m4a` (reuse the macOS 26 sidecar recovery) → min-length check → "which words felt hard?" multi-select dialog → scheduling update → mark recorded → audio clean-up → ffmpeg video → YouTube upload (+optional playlist) → calendar alert cleanup |
-| `fdecoach/audio.py` | ffmpeg audio clean-up, presets `light` (denoise + loudnorm) / `none`; ffmpeg probe |
+| `fdecoach/pronounce.py` | It keeps the word pool and schedules words like flashcards. A hard word is due tomorrow. Each easy answer doubles the gap (1, 2, 4, 8 days), and a word retires after 4 easy answers in a row. It generates the content with headless `claude -p` and `references/pronunciation_design.md` as the rubric. It checks the paragraph: 90 to 140 words, every target word at least twice, no past paragraph repeated, and an FDE or work setting. It asks once more on a failure, then uses `assets/pronunciation_bank.json`, which has about 50 paragraphs with one sound pattern and one scenario each. |
+| `fdecoach/pronounce_deck.py` | It builds the 7-slide deck with the helpers in `deck.py` (`_text`, `_rect`, `_timer`, `set_transition`, `set_auto_animations`, the notes-master fix and the .ppsx play copy). It also draws each slide as a 1920×1080 PNG with Pillow for the video, in the same blue Calibri style. |
+| `fdecoach/pronounce_session.py` | It runs the session under the shared `session` lock. It checks the deck, starts a QuickTime **audio** recording and runs the slide show. It stops and saves the `.m4a`, using the same macOS 26 sidecar recovery as the video. It checks the length, asks "which words felt hard?", updates the schedule and marks the day recorded. Then it cleans up the audio, builds the video, uploads it to YouTube, adds it to an optional playlist and deletes the calendar alert. |
+| `fdecoach/audio.py` | It cleans up audio with FFmpeg, with the presets `light` (denoise and loudness) and `none`, and checks that FFmpeg exists. |
 
-## Reused with small extensions
+## Changes to existing modules
 
-- `config.py`: `pronunciation` defaults (times, durations, `words`, `focus_sounds`,
-  `min_audio_seconds`, `audio_clean_preset`), `youtube.pronunciation_playlist_id`;
-  `Paths.pron_state`
-- `state.py`: `History` gets an optional file argument (pronunciation keeps its
-  own `state/pronunciation.json`; streaks logic reused unchanged)
-- `macos.py`: `quicktime_start_audio_recording`, `quicktime_stop_audio_save`
-  (sidecar helpers parametrised for `Audio Recording.m4a`), `choose_from_list`
-  (multi-select dialog), `quicktime_audio_check` (doctor)
-- `scheduler.py`: third agent `com.fdecoach.pronounce` at
-  `pronunciation.daily_time` (default 05:45) running `pronounce daily`;
-  installed/uninstalled with the others
-- `gcal.py`: `event_id`/`build_event` take a prefix + title so pronunciation
-  events use ids like `fdepron20260929` (a–v, 0–9 only); separate runtime
-  bookkeeping key
-- `youtube.py`: `add_to_playlist` helper (scopes already granted)
-- `app.py`: after the FDE session is marked recorded → optional
-  "Pronunciation practice next? (5 min)" prompt (spawns `pronounce session`);
-  `status()` reports both streaks; the 05:45 agent only prompts when the
-  session lock is free
-- `fde_coach.py`: `pronounce session|generate|status|history|daily|words
-  --add/--remove/--list`; doctor checks QuickTime audio recording + ffmpeg
+- `config.py` gets the `pronunciation` defaults (times, durations, `words`, `focus_sounds`, `min_audio_seconds`,
+  `audio_clean_preset`), `youtube.pronunciation_playlist_id` and `Paths.pron_state`.
+- `state.py` gives `History` an optional file argument. Pronunciation keeps its own `state/pronunciation.json`, and the
+  streak logic does not change.
+- `macos.py` gets `quicktime_start_audio_recording`, `quicktime_stop_audio_save` (with sidecar helpers for `Audio
+  Recording.m4a`), `choose_from_list` for a multi-select dialog, and `quicktime_audio_check` for the doctor.
+- `scheduler.py` gets a third agent, `com.fdecoach.pronounce`. It runs `pronounce daily` at `pronunciation.daily_time`
+  (default 05:45) and is installed and removed with the others.
+- `gcal.py` lets `event_id` and `build_event` take a prefix and a title. Pronunciation events use ids such as
+  `fdepron20260929`, because Google allows only a to v and 0 to 9. They have their own runtime key.
+- `youtube.py` gets an `add_to_playlist` helper. The scopes were already granted.
+- `app.py` asks "Pronunciation practice next?" after the impromptu session is marked recorded. `status()` reports both
+  streaks. The 05:45 agent asks only when the session lock is free.
+- `fde_coach.py` gets `pronounce session`, `generate`, `status`, `history`, `daily` and `words` (`--add`, `--remove`).
+  The doctor checks QuickTime audio recording and FFmpeg.
 
 ## Video assembly
 
-Pillow renders each slide as PNG; ffmpeg concat demuxer with per-slide
-durations shifted by the recorded audio-vs-show offset; audio from audio.py
-clean-up; `libx264 -tune stillimage -pix_fmt yuv420p`, AAC 192 k, `-shortest`.
-Output length equals the audio length. If ffmpeg is missing: keep the .m4a,
-skip the upload, notify once with the fix (`brew install ffmpeg`).
+Pillow draws each slide as a PNG. FFmpeg's concat demuxer joins them with the slide durations, shifted by the measured
+gap between the start of the audio and the start of the show. The video uses `libx264 -tune stillimage -pix_fmt yuv420p`
+and AAC at 192 kbit/s, and its length equals the audio length. If FFmpeg is missing, the coach keeps the .m4a, skips the
+upload and notifies once with the fix (`brew install ffmpeg`).
 
 ## YouTube
 
-Title "Pronunciation · Day N · DATE"; description = paragraph + target words
-with respellings + chapters (Warm-up, Round 1, Round 2 with pen, Round 3,
-Words again); privacy private; optional playlist from
-`youtube.pronunciation_playlist_id`.
+The title is "Pronunciation · Day N · DATE". The description has the paragraph, the target words with respellings and
+the chapters (Warm-up, Round 1, Round 2 with pen, Round 3, Words again). The video is private. An optional playlist comes
+from `youtube.pronunciation_playlist_id`.
 
 ## Failure policy
 
-A failure in any step never breaks either streak and the .m4a is always kept:
-the day is marked recorded as soon as the audio exists; video/upload failures
-are logged, retried by `pronounce upload`, and the raw audio stays on disk.
+A failure in any step never breaks a streak, and the coach always keeps the .m4a. The day is marked recorded as soon as
+the audio exists. The coach logs video and upload failures, and `pronounce upload` tries them again.
 
 ## Tests (all existing tests must still pass, unchanged)
 
-- Unit: paragraph validation (length, ≥2 uses, novelty), word scheduling
-  (1/2/4/8 doubling, retire after 4, hard reset), event id format `[a-v0-9]+`
-- Dry-run end-to-end: generate → session (fake .m4a + fake mp4) → marked
-  recorded → upload queued/uploaded (dry-run YouTube)
-- Real ffmpeg test (skipped when ffmpeg is absent): synthetic audio + slides,
-  output duration matches the audio
-- `fake_claude.py` answers pronunciation prompts when the rubric asks for one
+- Unit tests cover paragraph validation (length, two uses of each word, novelty), word scheduling (1, 2, 4, 8 days,
+  retirement after 4, the reset after a hard answer) and the event id format `[a-v0-9]+`.
+- A dry-run end-to-end test generates a session, records it with a fake .m4a and a fake mp4, marks it recorded, and
+  uploads it to a dry-run YouTube.
+- A real FFmpeg test builds a video from synthetic audio and slides and checks that its length matches the audio. It is
+  skipped when FFmpeg is missing.
+- `fake_claude.py` answers pronunciation prompts when the rubric asks for one.
 
 ## Docs
 
-SKILL.md (new row "pronunciation practice" / "pen method" / "add a hard word"),
-README section, troubleshooting entries (no ffmpeg, audio save sidecar, agent
-not loaded).
+SKILL.md gets a row for "pronunciation practice", "pen method" and "add a hard word". The README gets a section. The
+troubleshooting guide gets entries for a missing FFmpeg, the audio save sidecar and an agent that is not loaded.

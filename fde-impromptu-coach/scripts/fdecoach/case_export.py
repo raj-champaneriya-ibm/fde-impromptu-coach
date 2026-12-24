@@ -1,4 +1,4 @@
-"""Case Drill export for the job-hunt tracker: CSV on stdout, in exactly the tracker's columns.
+"""Case Drill export for a job tracker: CSV on stdout, in exactly the tracker's columns.
 
 `questions` (the Questions tab): every case prompt, follow-up and interruption asked since a date,
 merged when the same question came back (a Saturday redo), with the learner's rating, when to drill
@@ -12,9 +12,9 @@ import datetime as dt
 import io
 from typing import Any, Dict, List, Optional
 
+from . import jsonfile
 from .case import is_story
 from .case_score import coach_path, scores_of, self_done
-from .state import _read_json
 
 QUESTION_COLUMNS = ("Question", "Category", "My rating (1-5)", "Next drill", "Better answer (headline first)",
                     "Company", "Asked on", "Times asked", "Last drilled")
@@ -68,7 +68,7 @@ def question_rows(ctx, since: dt.date) -> List[Dict[str, Any]]:
             row["Better answer (headline first)"] = answer
 
     for s in _sessions(ctx, since):
-        coach = _read_json(coach_path(ctx.paths, dt.date.fromisoformat(s["date"])), {})
+        coach = jsonfile.load_state(coach_path(ctx.paths, dt.date.fromisoformat(s["date"])), {})
         ma = coach.get("model_answer") or {}
         c = s.get("case") or {}
         story = is_story(s)
@@ -108,7 +108,7 @@ def story_rows(ctx, since: dt.date) -> List[Dict[str, Any]]:
     for s in _sessions(ctx, since):
         if not is_story(s):
             continue
-        coach = _read_json(coach_path(ctx.paths, dt.date.fromisoformat(s["date"])), {})
+        coach = jsonfile.load_state(coach_path(ctx.paths, dt.date.fromisoformat(s["date"])), {})
         ma = coach.get("model_answer") or {}
         brief = str((s.get("case") or {}).get("situation", ""))
         best_for = str(coach.get("best_for", ""))

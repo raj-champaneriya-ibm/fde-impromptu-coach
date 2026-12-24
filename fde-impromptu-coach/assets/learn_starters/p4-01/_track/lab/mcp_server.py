@@ -16,7 +16,7 @@ from mcp.server.mcpserver import MCPServer  # noqa: E402
 from lab import acme_tools  # noqa: E402
 
 mcp = MCPServer("acme-fibre")
-REFUNDS: Dict[str, Dict] = {}      # idempotency_key -> the first result (a real server keeps this in a database)
+REFUNDS: Dict[str, Dict] = {}      # the first result for each idempotency_key (a real server keeps this in a database)
 PAID: list = []                    # what was actually paid; tests read it
 
 
@@ -31,7 +31,7 @@ def lookup_customer(customer_id: str) -> Dict:
 
 @mcp.tool()
 def issue_refund(customer_id: str, amount_inr: int, reason: str, idempotency_key: str) -> Dict:
-    """Refund money to a customer. Above ₹500 the refund waits for a human: it is never paid here."""
+    """Refund money to a customer. A refund above ₹500 waits for a human and is never paid here."""
     # TODO 1: if idempotency_key is in REFUNDS, return the stored result (never pay twice)
     # TODO 2: above 500, result = {"status": "pending_approval", ...}; otherwise append to PAID and
     #         result = {"status": "refunded", "amount_inr": amount_inr}

@@ -9,11 +9,11 @@ the human-written text itself; nothing is generated:
   punctuation, merging very short groups and splitting long ones at a
   conjunction or preposition near the middle;
 * links: a word that ends in a consonant sound followed by one that starts
-  with a vowel sound, inside a breath group ("turn it off" -> "tur-ni-toff");
+  with a vowel sound, inside a breath group ("turn it off" becomes "tur-ni-toff");
 * chains for the linking drill: runs of linked words, longest first.
 
 The rules are spelling-based heuristics (silent h, "one", "use", silent final
-e and so on are handled); they are coaching cues, not phonetics.
+e and so on are handled). They are coaching cues, not phonetics.
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ from .state import History
 MIN_GROUP = 5          # words before a comma counts as a breath point
 MAX_GROUP = 14         # longer groups are split at a natural joint
 MAX_CHAINS = 6
+MAX_CHAIN_WORDS = 5    # nobody can say a longer run as one word
 SILENT_H = ("hour", "honest", "honour", "honor", "heir", "herb")
 CONSONANT_SOUND_START = re.compile(r"^(one\b|once\b|uni|use|usu|ura|uri|uro|ure|ute|uti|uto|eu|ewe|ubiq)")
 VOWEL_E_WORDS = {"the", "be", "he", "she", "we", "me", "ye"}
@@ -37,6 +38,7 @@ SIMPLE_FINALS = set("bdfklmnprtvz")
 JOINTS = {"and", "but", "or", "nor", "that", "which", "who", "whom", "whose", "when", "where", "while",
           "because", "if", "as", "though", "although", "until", "unless", "so", "than", "before", "after",
           "since", "for", "with", "without", "into", "from", "to", "in", "of", "on", "by", "like"}
+LOOSE_ENDS = JOINTS | {"a", "an", "the", "my", "your", "his", "her", "its", "our", "their"}
 END_PUNCT = re.compile(r"[.!?]+[”’\"')\]]*$")
 STRONG_PUNCT = re.compile(r"[;:—–]+[”’\"']*$")
 BREAK_PUNCT = re.compile(r"[,;:—–)\]]+[”’\"']*$|[.!?]+[”’\"')\]]*$")
@@ -95,17 +97,17 @@ def _simple_final(word: str) -> Optional[str]:
 
 
 def flow_respelling(chain: Sequence[str]) -> str:
-    """'turn it off' -> 'tur-ni-toff'. Only when every join is a simple
+    """'turn it off' becomes 'tur-ni-toff', but only when every join is a simple
     consonant and the shortened words stay readable (five letters or fewer,
     no silent -gh-), otherwise '' and the slide shows the joined phrase alone."""
     words = [_bare(w).replace("'", "") for w in chain]
     if any(len(w) > 5 or "gh" in w or w.endswith("ed") for w in words[:-1]):
-        return ""  # -ed may sound /t/ (vexed at -> vex-tat), so no spelling-based hint
+        return ""  # -ed may sound /t/ (vexed at becomes vex-tat), so no spelling-based hint
     pieces: List[str] = []
     carry = ""
     for i, w in enumerate(words):
         if carry and w.startswith(SILENT_H):
-            w = w[1:]                                   # an hour -> a-nour
+            w = w[1:]                                   # an hour becomes a-nour
         piece = carry + w
         if i < len(words) - 1:
             move = _simple_final(chain[i])
@@ -138,15 +140,21 @@ def tokens(text: str) -> List[str]:
     return [t for t, _ in _tokenize(text)]
 
 
+def _is_abbreviation(token: str) -> bool:
+    return token.lstrip("“‘\"'(—") in library.ABBREVIATIONS
+
+
 def breath_groups(text: str) -> List[Tuple[int, int, str]]:
     """[(start_token, end_token_exclusive, mark)] covering the text; mark is
-    '/' (breath) or '//' (sentence end)."""
+    '/' (breath) or '//' (sentence end). No breath goes between "Mrs." and the name."""
     toks = tokens(text)
     groups: List[Tuple[int, int, str]] = []
     start = 0
     for i, tok in enumerate(toks):
         n = i + 1 - start
         last = i == len(toks) - 1
+        if _is_abbreviation(tok) and not last:
+            continue
         if END_PUNCT.search(tok) or last:
             groups.append((start, i + 1, "//"))
             start = i + 1
@@ -188,7 +196,7 @@ def links(text: str) -> List[int]:
 
 
 def chains(text: str) -> List[List[int]]:
-    """Runs of linked tokens, e.g. [[4, 5, 6], [10, 11]] for 'turn it off' ..."""
+    """Runs of linked tokens, such as [[4, 5, 6], [10, 11]] for 'turn it off' ..."""
     toks = tokens(text)
     found: List[List[int]] = []
     current: List[int] = []
@@ -204,17 +212,34 @@ def chains(text: str) -> List[List[int]]:
     return [c for c in found if len(c) <= len(toks)]
 
 
+def _drill_parts(chain: List[int], toks: List[str]) -> List[List[int]]:
+    """The chain, or its end and its start when it has more than MAX_CHAIN_WORDS words. A cut leaves no
+    loose word such as "and" or "the" behind."""
+    if len(chain) <= MAX_CHAIN_WORDS:
+        return [chain]
+    end, start = chain[-MAX_CHAIN_WORDS:], chain[:MAX_CHAIN_WORDS]
+    while len(end) > 2 and _bare(toks[end[0]]) in LOOSE_ENDS:
+        end = end[1:]
+    while len(start) > 2 and _bare(toks[start[-1]]) in LOOSE_ENDS:
+        start = start[:-1]
+    return [end, start]
+
+
+def _drill_item(chain: List[int], toks: List[str]) -> Dict[str, Any]:
+    words = [re.sub(r"^[^\w]+|[^\w']+$", "", toks[i].replace("’", "'")) for i in chain]
+    flow = flow_respelling(words)
+    score = 2 * len(words) + 0.5 * sum(max(0, len(w) - 3) for w in words) + (2 if flow else 0)
+    return {"tokens": chain, "words": words, "phrase": " ".join(words), "flow": flow, "score": score}
+
+
 def drill_chains(text: str, limit: int = MAX_CHAINS) -> List[Dict[str, Any]]:
     """The linking-drill items: longest and most contentful chains, in text order."""
     toks = tokens(text)
     items = []
     for c in chains(text):
-        words = [re.sub(r"^[^\w]+|[^\w']+$", "", toks[i].replace("’", "'")) for i in c]
-        if all(len(w) <= 2 for w in words):
-            continue  # "is a", "at a": too slight to drill
-        flow = flow_respelling(words)
-        score = 2 * len(words) + 0.5 * sum(max(0, len(w) - 3) for w in words) + (2 if flow else 0)
-        items.append({"tokens": c, "words": words, "phrase": " ".join(words), "flow": flow, "score": score})
+        item = max((_drill_item(part, toks) for part in _drill_parts(c, toks)), key=lambda x: x["score"])
+        if any(len(w) > 2 for w in item["words"]):  # "is a", "at a": too slight to drill
+            items.append(item)
     best = sorted(items, key=lambda x: -x["score"])[:limit]
     seen, out = set(), []
     for it in sorted(best, key=lambda x: x["tokens"][0]):
@@ -235,6 +260,22 @@ def marked_tokens(text: str) -> List[Dict[str, Any]]:
     return [{"text": t, "space": sp, "linked": i in linked, "chain": i in in_chain,
              "mark": marks.get(i, ""), "pitch": {"//": "↘", "/": "↗"}.get(marks.get(i, ""), "")}
             for i, (t, sp) in enumerate(toks)]
+
+
+def marked_pieces(text: str, ties: bool) -> List[Tuple[str, str, bool, bool]]:
+    """The passage as pieces to draw: (text, kind, space_after, linked). The kinds are "word", "chain" for a
+    linked word, "tie" and "mark". With `ties` a "‿" stands between linked words and an arrow before each breath
+    mark. Without them a linked word keeps its space. A breath mark sticks to the word before it."""
+    out: List[Tuple[str, str, bool, bool]] = []
+    for t in marked_tokens(text):
+        mark = " ".join(m for m in ((t["pitch"] if ties else ""), t["mark"]) if m)
+        tie = ties and t["linked"]
+        out.append((t["text"], "chain" if t["chain"] else "word", t["space"] and not (tie or mark), t["linked"]))
+        if tie:
+            out.append(("‿", "tie", False, False))
+        elif mark:
+            out.append((" " + mark, "mark", True, False))
+    return out
 
 
 def phrase_map(text: str) -> str:

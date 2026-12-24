@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from . import jsonfile
 from .config import ASSETS_DIR, Paths
 
 log = logging.getLogger("fdecoach")
@@ -32,6 +33,10 @@ log = logging.getLogger("fdecoach")
 MIN_WORDS, MAX_WORDS = 50, 130
 _BUILTIN: Optional[List[Dict[str, Any]]] = None
 _QUESTIONS: Optional[Dict[str, str]] = None
+# The full stop after one of these does not end a sentence: "Mrs. Dalloway", "St. Paul's".
+ABBREVIATIONS = ("Mr.", "Mrs.", "Ms.", "Dr.", "St.", "Mt.")
+_SENTENCE_GAP = re.compile(r"(?<=[.!?])" + "".join(rf"(?<!\b{re.escape(a)})" for a in ABBREVIATIONS)
+                           + r"[”’\"']?\s+(?=[“‘\"'(]?[A-Z])")
 _ACTION_CUE = re.compile(
     r"\b(must|should|ought|never|always|habit|practise|practice|prepare|choose|act|learn|let\s+us|do\s+not)\b",
     re.IGNORECASE,
@@ -52,15 +57,14 @@ def normalize(text: str, gutenberg: bool = False) -> str:
         text = re.sub(r"_([^_]+)_", r"\1", text)
         text = re.sub(r"=([^=\s][^=]*)=", r"\1", text)
         text = text.replace("--", "—")
-        m = re.match(r"^([A-Z][A-Z']+)(\s+[a-z])", text)  # drop cap: "MAN'S mind" -> "Man's mind"
+        m = re.match(r"^([A-Z][A-Z']+)(\s+[a-z])", text)  # drop cap: "MAN'S mind" becomes "Man's mind"
         if m:
             text = m.group(1).capitalize() + text[len(m.group(1)):]
     return re.sub(r"\s+", " ", text).strip()
 
 
 def sentences(text: str) -> List[str]:
-    parts = re.split(r"(?<=[.!?])[”’\"']?\s+(?=[“‘\"'(]?[A-Z])", text)
-    return [p for p in parts if p.strip()]
+    return [p for p in _SENTENCE_GAP.split(text) if p.strip()]
 
 
 def level_of(text: str) -> int:
@@ -72,6 +76,21 @@ def level_of(text: str) -> int:
     if avg <= 26:
         return 2
     return 3
+
+
+def _beats(word: str) -> int:
+    """Vowel groups in the spelling, less a silent final e, es or ed. An estimate that needs no dictionary."""
+    w = re.sub(r"[^a-z]", "", re.sub(r"[’']s$", "", word.lower()))
+    silent = re.search(r"[^aeiouyl]e$|[^aeiouytd]ed$|[^aeiouyszxcgh]es$", w)
+    return max(1, len(re.findall(r"[aeiouy]+", w)) - (1 if silent else 0))
+
+
+def pronunciation_level(text: str) -> int:
+    """Long words (three beats or more) in every 100 words: 1 = fewer than 6, 2 = 6 to 11, 3 = more.
+    The two limits split the built-in library into three parts of about the same size."""
+    words = re.findall(r"[A-Za-z’']+", text)
+    share = 100 * sum(_beats(w) >= 3 for w in words) / max(1, len(words))
+    return 1 if share < 6 else 2 if share <= 11 else 3
 
 
 def credit_line(p: Dict[str, Any], short: bool = False) -> str:
@@ -135,7 +154,7 @@ def closing_question(passage: Optional[Dict[str, Any]], paragraph: str = "") -> 
         return "Which concrete point from today's paragraph stays with you, and what will you do differently on your next call?"
     if actionable:
         return f"Which point {source} stays with you, and what will you do differently today because of it?"
-    return f"Which concrete detail {source} stays clearest in your memory right now, and why did it land?"
+    return f"Which concrete detail {source} stays clearest in your memory right now, and why?"
 
 
 def session_closing_question(session: Dict[str, Any]) -> str:
@@ -153,13 +172,10 @@ def user_file(paths: Paths) -> Path:
 
 
 def user_passages(paths: Paths) -> List[Dict[str, Any]]:
-    path = user_file(paths)
-    if not path.exists():
-        return []
+    """The imported passages. Raises jsonfile.ReadError, so that no command saves over a file it could not read."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        log.error("library file unreadable (%s); ignoring it", exc)
+        data = jsonfile.load(user_file(paths))
+    except FileNotFoundError:
         return []
     return [dict(p, origin="user") for p in data.get("passages", [])]
 
@@ -175,7 +191,14 @@ def _save_user(paths: Paths, entries: List[Dict[str, Any]]) -> None:
 
 
 def all_passages(paths: Paths, include_user: bool = True) -> List[Dict[str, Any]]:
-    return builtin() + (user_passages(paths) if include_user else [])
+    """The practices still run on the built-in passages when the import file cannot be read."""
+    mine: List[Dict[str, Any]] = []
+    if include_user:
+        try:
+            mine = user_passages(paths)
+        except jsonfile.ReadError as exc:
+            log.error("%s This run uses only the built-in passages", exc)
+    return builtin() + mine
 
 
 def get(paths: Paths, pid: str) -> Optional[Dict[str, Any]]:
@@ -278,11 +301,12 @@ def read_log(paths: Paths, current: Optional[Tuple[str, Dict[str, Dict[str, Any]
         if current and current[0] == practice:
             sessions = current[1]
         else:
-            f = getattr(paths, STATE_ATTR[practice])
             try:
-                sessions = json.loads(f.read_text(encoding="utf-8")).get("sessions", {}) if f.exists() else {}
-            except (OSError, ValueError) as exc:
-                log.warning("could not read %s for the seen-history: %s", f.name, exc)
+                sessions = jsonfile.load(getattr(paths, STATE_ATTR[practice])).get("sessions", {})
+            except FileNotFoundError:
+                sessions = {}
+            except jsonfile.ReadError as exc:
+                log.warning("The passage history leaves out %s. %s", practice, exc)
                 sessions = {}
         reads += reads_from_sessions(practice, sessions)
     return sorted(reads, key=lambda r: (r.date, _PRACTICE_ORDER.get(r.practice, 9), not r.replaced))
@@ -440,7 +464,7 @@ def candidates(paragraphs: Sequence[str], gutenberg: bool, min_words: int = MIN_
 
 
 def spread(items: Sequence[str], n: int) -> List[str]:
-    """n items evenly spread through the book (not just the first chapter)."""
+    """n items spread evenly through the whole book."""
     if len(items) <= n:
         return list(items)
     step = len(items) / n

@@ -15,14 +15,26 @@ estimated_reading_time: 8
 
 ## Summary
 
-Add the Case Drill growth layer specified in [Case_Drill_blind_spots_growth_areas_and_progress_metrics_edited.pdf](./Case_Drill_blind_spots_growth_areas_and_progress_metrics_edited.pdf). The upgrade names blind spots and hidden strengths per dimension, checks carried fixes against the next transcript, marks 15 observable top-1% moves with verbatim quotes, computes four new code-side delivery metrics, logs real interview loop outcomes locally, ranks at most three growth areas with one drill and one watch metric each, and exposes everything through `fde-coach case growth`, `fde-coach case real`, the daily scorecard, and the Sunday review page. Camera time, the six rubric dimensions, and the 1 to 5 scoring scale remain unchanged.
+This plan adds the growth layer to Case Drill. The layer shipped on 5 December 2026, and
+[case_design.md](../../fde-impromptu-coach/references/case_design.md) describes how it works now. The spec is
+[Case_Drill_blind_spots_growth_areas_and_progress_metrics_edited.pdf](./Case_Drill_blind_spots_growth_areas_and_progress_metrics_edited.pdf).
+
+The layer does five things:
+
+* It names blind spots and hidden strengths for each rubric dimension.
+* It checks the next transcript for the carried fix.
+* It marks 15 observable top-1% moves with verbatim quotes, and computes four new delivery metrics in code.
+* It logs real interview outcomes on the Mac.
+* It ranks at most three growth areas, with one drill and one watch metric each.
+
+The results show in `fde-coach case growth`, `fde-coach case real`, the daily scorecard and the Sunday review page. The time on camera, the six rubric dimensions and the 1 to 5 scale do not change.
 
 ## Confirmed design decisions
 
 | # | Decision               | Confirmed choice                                                                                                                                      |
 |---|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1 | Weekly focus           | Sunday review takes the drill from the top-ranked growth area so a confirmed blind spot leads ahead of the lowest-scoring dimension; `--focus` overrides it. |
-| 2 | Moves checklist size   | Keep all 15 observable top-1% moves in the coach rubric and surface at most the 3 lowest-rate moves once 5 applicable sessions exist.                 |
+| 1 | Weekly focus           | The Sunday review takes its drill from the top-ranked growth area, so a confirmed blind spot comes before the lowest-scoring dimension. `--focus` overrides it. |
+| 2 | Moves checklist size   | Keep all 15 observable top-1% moves in the coach rubric. Show at most the 3 lowest-rate moves, once 5 applicable sessions exist.                      |
 | 3 | Starting thresholds    | Use `0.75` for blind-spot and hidden-strength mean gap, under `20%` for card read-back, over `5.0` seconds for a freeze, and `70%` for fix follow-through until session 20. |
 | 4 | Real interview loops   | Include `fde-coach case real <YYYY-MM-DD> --outcome advanced` and `--outcome declined` in this build, stored only in local state.                     |
 | 5 | `concede_hold` scoring | Mark `concede_hold` as `null` when no follow-up challenged a claim.                                                                                   |
@@ -30,7 +42,7 @@ Add the Case Drill growth layer specified in [Case_Drill_blind_spots_growth_area
 
 ## Architecture and data contract
 
-Every metric reads `~/FDE-Impromptu/state/case.json` on the Mac. Older sessions lack the new fields and count as missing rather than misses, so [migrate.py](../../fde-impromptu-coach/scripts/fdecoach/migrate.py) requires no changes.
+Every metric reads `~/FDE-Impromptu/state/case.json` on the Mac. Older sessions do not have the new fields. They count as missing, not as misses, so [migrate.py](../../fde-impromptu-coach/scripts/fdecoach/migrate.py) needs no changes.
 
 ### Code-computed delivery metrics
 
@@ -56,7 +68,7 @@ When a transcript exists, the coach JSON in `YYYY-MM-DD_coach.json` adds three f
 * `fix_check` holds `{"applied": "yes" | "partly" | "no", "quote": "...", "at": "m:ss"}` whenever the session carried a prior fix, requiring a verbatim quote and timestamp when `applied` is `"yes"` or `"partly"`.
 * `fix_dimension` names one of the six `DIM_KEYS` targeted by the coach's new `fix`.
 
-Store compact summaries inside `session["coach"]` in `~/FDE-Impromptu/state/case.json` so `case_growth.py` never has to open individual coach files:
+Store compact summaries inside `session["coach"]` in `~/FDE-Impromptu/state/case.json`, so `case_growth.py` never opens individual coach files:
 
 ```json
 {
@@ -122,16 +134,16 @@ Store real interview results under `hist.data["real_interviews"]` in `~/FDE-Impr
 ]
 ```
 
-Readiness summarizes total `advanced` and `declined` counts and computes the learner's trailing 14-day blind-cleared drill coach average before `advanced` dates and before `declined` dates. Freeform `stage` and `note` strings remain in local JSON and are never sent to Claude or printed in HTML exports if privacy flags apply.
+Readiness counts the `advanced` and `declined` loops. It also computes the learner's average coach score over the 14 days before each `advanced` date and before each `declined` date, from sessions with a blind self-score. The free-text `stage` and `note` values stay in local JSON. They are never sent to Claude and never printed in the HTML report.
 
 ### Blind-first, quote, and privacy invariants
 
-* Gate all coach scores, `moves`, `fix_check`, and `fix_dimension` reads on `self_done(session)` so un-scored recordings never leak coach judgments into `case growth`, `case review`, or `case scorecard`.
-* When a move marked `hit: true` or a `fix_check` marked `"yes"` or `"partly"` quotes text that fails `_quote_ok` against the transcript, store `None` for that move or `fix_check` without failing validation or burning a retry.
+* Gate all coach scores, `moves`, `fix_check`, and `fix_dimension` reads on `self_done(session)` so `case growth`, `case review` and `case scorecard` never show coach judgments for a recording without a self-score.
+* When a move marked `hit: true` or a `fix_check` marked `"yes"` or `"partly"` quotes text that fails `_quote_ok` against the transcript, store `None` for that move or `fix_check`. Do not fail validation and do not use a retry.
 * Never include follow-up prompt text in the growth report or growth HTML page; report seats and counts only.
 * Keep human scorer names and real interview notes in local state only; show aggregate counts and score averages on rendered pages.
 
-## Growth rules and ranking logic
+## Growth rules and ranking
 
 ### Self-awareness quadrants
 
@@ -165,7 +177,7 @@ Compare the latest window of non-redo sessions against the immediately preceding
 
 * `0.5` points or more for 1 to 5 scores and calibration error
 * `20` percentage points or more for rates and percentages
-* `20%` relative change or more for timing and count code metrics, with a minimum absolute delta of `0.5` seconds or `1` count so near-zero noise stays `steady`
+* `20%` relative change or more for timing and count code metrics, with a minimum absolute change of `0.5` seconds or `1` count, so small changes near zero stay `steady`
 
 ## Step-by-step file changes
 
@@ -222,14 +234,14 @@ Update [case_review.py](../../fde-impromptu-coach/scripts/fdecoach/case_review.p
 
 * Filter out `s.get("kind") == "redo"` in `week_scores` and `week_metrics`.
 * Call `case_growth.growth_report(ctx, sunday)` inside `review`.
-* Use the top growth area's `drill` as next week's focus when `--focus` is empty, falling back to `FOCUS[weak]` when no growth area is active yet. Because dimension growth areas with fewer than 5 move-rated sessions use `FOCUS[dim]`, existing tests in [test_case.py](../../fde-impromptu-coach/scripts/tests/test_case.py) stay intact.
+* Use the top growth area's `drill` as next week's focus when `--focus` is empty, falling back to `FOCUS[weak]` when no growth area is active yet. Dimension growth areas with fewer than 5 move-rated sessions use `FOCUS[dim]`, so the existing tests in [test_case.py](../../fde-impromptu-coach/scripts/tests/test_case.py) still pass.
 * Render the three growth sections on `review_YYYY-MM-DD.html`: blind spots by quadrant, top three growth areas, and the scoreboard with targets, trend words, and real interview correlation.
 
 ### Step 6. CLI subcommands
 
 Update `cmd_case` and `build_parser` in [fde_coach.py](../../fde-impromptu-coach/scripts/fde_coach.py):
 
-* Add `fde-coach case growth [--json] [--open] [--weeks N]` with default `--weeks 8`, zero state mutation, and HTML generation/open when `--open` is passed.
+* Add `fde-coach case growth [--json] [--open] [--weeks N]` with a default of `--weeks 8`. It changes no state. `--open` writes and opens the HTML page.
 * Add `fde-coach case real <YYYY-MM-DD> --outcome {advanced,declined} [--stage STAGE] [--note TEXT] [--json]`.
 
 ### Step 7. Skill routing and agent tables

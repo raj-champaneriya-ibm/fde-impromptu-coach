@@ -1,8 +1,8 @@
 """Ennico mode: the format name, the six checks and the answer moves.
 
 Cliff Ennico persuades by asking about the listener's world, naming a fear or a passion he can fix,
-showing the fix and the better day after, then closing on a one-line verdict. Ennico slots make that
-shape a daily rep for listeners who can say no but are not executives or account leaders. The rubric
+showing the fix and the better day after, then closing on a one-line verdict. Ennico slots practise that
+shape every day, for listeners who can say no but are not executives or account leaders. The rubric
 and the design live in references/ennico_design.md; questions, deck and answers read this module so
 the slide, the speaker notes and the answer key always show the same checks.
 """
@@ -25,4 +25,4 @@ MOVES = ("question", "fear", "story", "fix", "after", "verdict")
 REQUIRED_MOVES = ("question", "fear", "fix", "after", "verdict")
 MOVE_LABELS = {"question": "Ask", "fear": "Fear or passion", "story": "Story", "fix": "Fix", "after": "After",
                "verdict": "Verdict"}
-VERDICT_MAX_WORDS = 14  # the rubric asks for 12; like the exec key, the check allows a little slack
+VERDICT_MAX_WORDS = 14  # the rubric asks for 12; like the exec key, the check allows two more

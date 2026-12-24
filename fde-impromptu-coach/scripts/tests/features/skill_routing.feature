@@ -1,16 +1,16 @@
-Feature: Every practice is one command away in GitHub Copilot and Claude Code
+Feature: One slash command starts each practice in GitHub Copilot and Claude Code
   The learner types /impromptu, /pronunciation, /legato, /stage, /case or /fde-learn, or
   says what they want ("start lagato", "how should I have answered?"), and
-  GitHub Copilot or Claude Code runs the right fde-coach command. Personal skills live
-  at ~/.copilot/skills/<name>/SKILL.md for GitHub Copilot and ~/.claude/skills/<name>/SKILL.md
-  for Claude Code; each agent reads the name and description at startup and loads the rest of
-  the skill when it is used.
+  GitHub Copilot or Claude Code runs the right fde-coach command. GitHub Copilot reads personal
+  skills from ~/.copilot/skills/<name>/SKILL.md and Claude Code from ~/.claude/skills/<name>/SKILL.md.
+  Each agent reads the name and the description at startup and the rest of the skill when it
+  uses it.
 
   Scenario: Each practice has its own slash command
     Given the skills in this repo
     When Claude Code reads their names
     Then impromptu, pronunciation, legato, stage, case and fde-learn each have a skill named after its folder
-    And the umbrella fde-impromptu-coach skill is still there
+    And the fde-impromptu-coach skill, which covers every practice, is there too
     And each one-practice skill shows an argument hint after its slash command
 
   Scenario: Frontmatter parses so Claude Code sees the description
@@ -18,7 +18,7 @@ Feature: Every practice is one command away in GitHub Copilot and Claude Code
     When its frontmatter is read as YAML
     Then it parses and has a name and a description
 
-  Scenario: Descriptions fit the skill listing and lead with the practice
+  Scenario: Descriptions fit the skill listing and name the practice first
     Given each skill's description
     When Claude Code builds the skill listing
     Then every description is at most 1024 characters
@@ -40,7 +40,7 @@ Feature: Every practice is one command away in GitHub Copilot and Claude Code
     Then it runs that practice's session with --detach
     And every session command in those skills is detached
 
-  Scenario: The surprise and the cold read survive the shortcuts
+  Scenario: The one-practice skills keep the surprise and the cold read
     Given the impromptu, pronunciation, legato, stage and case skills
     Then none of them tells Claude to pass --reveal
     And each states its keep-it-hidden rule
@@ -58,7 +58,7 @@ Feature: Every practice is one command away in GitHub Copilot and Claude Code
     Then that folder is untouched and the run reports it
     And the other skills are still linked
 
-  Scenario: A clone inside the skills folder is explained
+  Scenario: The installer explains a clone inside the skills folder
     Given the repo was cloned inside the skills folder
     When link_skills.sh runs from that clone
     Then it says Claude Code cannot see skills nested in a clone there and how to move it
@@ -68,6 +68,11 @@ Feature: Every practice is one command away in GitHub Copilot and Claude Code
     Given every skill is linked and fde-learn points to another clone
     When link_skills.sh --remove runs
     Then this clone's links are gone and the other clone's link stays
+
+  Scenario: Uninstall works through a linked skill folder
+    Given every skill is linked
+    When link_skills.sh --remove runs from the linked fde-impromptu-coach folder
+    Then every link is gone
 
   Scenario: The doctor says when a skill is not linked
     Given every skill except legato is linked

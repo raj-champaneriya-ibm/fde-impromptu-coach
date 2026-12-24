@@ -1,7 +1,7 @@
 """Behaviour tests for Ennico mode (references/ennico_design.md).
 
-The scenarios live in tests/features/ennico_mode.feature (Gherkin, the readable
-spec). Each scenario has exactly one test here, named after it, written Given /
+The scenarios are in tests/features/ennico_mode.feature (Gherkin).
+Each scenario has exactly one test here, named after it, written Given /
 When / Then; TestFeatureFilesStayInSync fails if a scenario has no test or a
 test no longer has a scenario. Run from the skill folder:
 
@@ -28,7 +28,7 @@ from fdecoach.deck import build_deck  # noqa: E402
 from fdecoach.state import History, Runtime  # noqa: E402
 
 SENIOR = ("exec", "account_leader")
-SHAPE = "Ask → Fear or passion → Fix → After → Verdict"
+SHAPE = "Ask, Fear or passion, Fix, After, Verdict"
 TURN_ON = "ennico_mode.enabled=true"
 
 
@@ -94,7 +94,7 @@ class EnnicoSlotsFeature(unittest.TestCase):
         self.assertIn("not an executive or account leader", slot_line)
         self.assertEqual(prompt.count("format `ennico`:"), 1, "only one slot asks for it")
 
-    def test_ennico_focus_survives_the_offline_fallback(self):
+    def test_ennico_focus_also_works_offline(self):
         # Given ennico_mode.enabled is true and Claude is unreachable
         self.h = Home(claude=False)
         self.h.run("config", "--set", TURN_ON, now="2026-10-01T05:00:00")
@@ -135,7 +135,7 @@ class EnnicoSlotsFeature(unittest.TestCase):
         pptx, _ = build_deck(session, {"current": 2, "best": 2, "total": 2}, cfg, self.tmp)
         with zipfile.ZipFile(pptx) as z:
             xml = z.read("ppt/slides/slide2.xml").decode()
-        # Then the slide shows "Ennico shape: Ask → Fear or passion → Fix → After → Verdict"
+        # Then the slide shows "Ennico shape: Ask, Fear or passion, Fix, After, Verdict"
         self.assertIn("Ennico shape:", xml)
         self.assertIn(SHAPE, xml)
         self.assertIn('advTm="60000"', xml)

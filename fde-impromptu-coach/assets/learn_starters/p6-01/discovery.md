@@ -14,7 +14,7 @@ Volumes (emails per day, per month): … · Cost per email today: ₹… · Time
 
 ## 3. Candidate use cases
 
-| Use case | Value (1–5) | Risk (1–5) | Data ready? (1–5) | Score | Now or later? |
+| Use case | Value (1 to 5) | Risk (1 to 5) | Data ready? (1 to 5) | Score | Now or later? |
 |---|---|---|---|---|---|
 | | | | | | |
 

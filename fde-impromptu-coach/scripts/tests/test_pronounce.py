@@ -21,7 +21,7 @@ from fdecoach import audio, gcal, pronounce as P  # noqa: E402
 from fdecoach.config import Paths, load_config  # noqa: E402
 from fdecoach.state import History  # noqa: E402
 
-from test_coach import Home  # noqa: E402  (same dry-run harness)
+from test_coach import Home  # noqa: E402  (the dry-run home)
 
 
 def _history(tmp: Path) -> History:
@@ -189,7 +189,7 @@ class TestPronunciationEndToEnd(unittest.TestCase):
         return json.loads(path.read_text()) if path.exists() else {"sessions": {}}
 
     def test_daily_session_words_and_upload(self):
-        # daily prompt -> Start now; word dialog -> thesis+verdict felt hard
+        # Start now on the daily prompt, then thesis and verdict felt hard in the word dialog
         self.h.run("pronounce", "daily", now="2026-10-01T05:45:00",
                    answers="Start now,thesis+verdict")
         s = self.pron()["sessions"]["2026-10-01"]
@@ -286,11 +286,14 @@ class TestPronunciationEndToEnd(unittest.TestCase):
 
 
 class TestFfmpegAssembly(unittest.TestCase):
-    """Real ffmpeg: slides + synthetic audio; the video must match the audio length."""
+    """Runs the real ffmpeg on slides and synthetic audio. The video must be as long as the audio."""
 
     def test_video_duration_matches_audio(self):
         if not audio.has_ffmpeg():
             self.skipTest("ffmpeg not installed")
+        from fdecoach import pronounce_deck
+        if not pronounce_deck.SYMBOL_FONT.is_file():
+            self.skipTest("the frames need macOS's Apple Symbols font")
         from unittest import mock
         from fdecoach import pronounce_session as PS
         tmp = Path(tempfile.mkdtemp())

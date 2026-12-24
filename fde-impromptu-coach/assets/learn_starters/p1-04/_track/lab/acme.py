@@ -1,7 +1,7 @@
-"""Acme Fibre data loaders (given on day 4: plumbing, not the lesson).
+"""Acme Fibre data loaders (given on day 4).
 
-Everything reads from data/acme/. Results of each version (A, B, C, …) are saved
-as JSON lines in data/results/ so later notebooks can compare them.
+Every loader reads from data/acme/. save_results() writes the results of one version (such as A, B or C)
+as JSON lines in data/results/, so later notebooks can compare them.
 """
 from __future__ import annotations
 

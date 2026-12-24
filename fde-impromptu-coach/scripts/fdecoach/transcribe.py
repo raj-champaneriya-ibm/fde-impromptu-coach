@@ -1,6 +1,6 @@
 """Local speech-to-text with word timestamps, behind one function: transcribe().
 
-Two engines, both running on the Mac, so audio never leaves it:
+Both engines run on the Mac, so no transcription service gets the audio:
 
 * mlx-whisper (`mlx_whisper` CLI; Apple Silicon): word timestamps from Whisper's own alignment.
   Install: `brew install ffmpeg`, then `uv tool install mlx-whisper` (or `pipx install mlx-whisper`).
@@ -13,7 +13,6 @@ this for its delivery metrics and the coach's evidence; Weekend Stage can reuse 
 """
 from __future__ import annotations
 
-import json
 import logging
 import os
 import re
@@ -23,8 +22,8 @@ import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import audio, macos
-from .state import _read_json, _write_json, now
+from . import audio, jsonfile, macos
+from .state import now
 
 log = logging.getLogger("fdecoach")
 
@@ -93,10 +92,10 @@ def find_engine(cfg: Dict[str, Any]) -> Tuple[Optional[Dict[str, str]], str]:
 def doctor_line(cfg: Dict[str, Any]) -> Tuple[bool, str]:
     eng, why = find_engine(cfg)
     if eng is None:
-        return False, f"not installed ({why}) - Case Drill scores itself only. Install: {INSTALL_HINT}"
+        return False, f"not installed ({why}). Case Drill keeps your own scores only. Install: {INSTALL_HINT}"
     ff = _ffmpeg() or (macos.dry_run() and "dry-run")
     if not ff:
-        return False, f"{eng['engine']} found but ffmpeg is missing - brew install ffmpeg"
+        return False, f"{eng['engine']} found, but ffmpeg is missing. Run: brew install ffmpeg"
     return True, f"{eng['engine']} ({eng['exe']}, model {eng['model']})"
 
 
@@ -172,6 +171,13 @@ def _wav(media: Path, work: Path) -> Path:
     return out
 
 
+def _engine_output(path: Path) -> Dict[str, Any]:
+    try:
+        return jsonfile.load(path)
+    except FileNotFoundError:
+        return {}
+
+
 def transcribe(media: Path, cfg: Dict[str, Any]) -> Dict[str, Any]:
     """The words spoken in `media`, with start and end times in seconds from its start."""
     eng, why = find_engine(cfg)
@@ -186,12 +192,12 @@ def transcribe(media: Path, cfg: Dict[str, Any]) -> Dict[str, Any]:
             _run([eng["exe"], str(media), "--model", eng["model"], "--word-timestamps", "True", "--output-format",
                   "json", "--output-dir", str(work), "--output-name", "words", "--language", lang,
                   "--initial-prompt", FILLER_PROMPT, "--verbose", "False"], cfg)
-            words = parse_mlx(_read_json(work / "words.json", {}))
+            words = parse_mlx(_engine_output(work / "words.json"))
         else:
             wav = _wav(media, work)
             _run([eng["exe"], "-m", eng["model"], "-f", str(wav), "-l", lang, "-ml", "1", "-sow", "-oj",
                   "-of", str(work / "words"), "-np", "--prompt", FILLER_PROMPT], cfg)
-            words = parse_whisper_cpp(_read_json(work / "words.json", {}))
+            words = parse_whisper_cpp(_engine_output(work / "words.json"))
     if not words:
         raise TranscribeError(f"{eng['engine']} returned no words")
     return {"engine": eng["engine"], "model": eng["model"], "language": lang, "words": words,
@@ -200,12 +206,12 @@ def transcribe(media: Path, cfg: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def save(path: Path, transcript: Dict[str, Any]) -> Path:
-    _write_json(path, transcript)
+    jsonfile.write(path, transcript)
     return path
 
 
 def load(path: Path) -> Optional[Dict[str, Any]]:
-    data = _read_json(path, None) if path.exists() else None
+    data = jsonfile.load_state(path)
     return data if isinstance(data, dict) and data.get("words") else None
 
 

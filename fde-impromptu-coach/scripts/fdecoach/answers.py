@@ -4,19 +4,19 @@ Each question gets an *answer ladder*, the shape the learner is training:
 
 1. One breath: the headline the listener must remember.
 2. The 25-second exec answer, each sentence tagged with its move
-   (Headline -> So what -> What I need -> Offer detail).
+   (Headline, So what, What I need, Offer detail).
 3. The detail to hold back and offer if asked.
 4. The trap: what a technically strong but wrong-for-this-listener answer does.
 5. For exec slides with a reply ("What's the biggest risk?"): the next 20 seconds.
 6. For Ennico slots (ennico_mode): the same moment as a 60-second Ennico answer
-   (Ask -> Fear or passion -> Fix -> After -> Verdict) and the six checks to score the take.
+   (Ask, Fear or passion, Fix, After, Verdict) and the six checks to score the take.
 
-The answers are written by Claude headless after recording (never before: they
-would spoil the surprise), validated against the rubric in
-references/answer_design.md, and rendered as one self-contained HTML page per
-day plus an index of every day's one-breath lines. Offline, the page still
-opens with the coach notes and a fill-in exec shape; the 15-minute tick fills in
-the model answers once Claude is reachable.
+Claude writes the answers headless after the recording, because earlier they
+would spoil the surprise. This module checks them against the rubric in
+references/answer_design.md and renders one self-contained HTML page per day,
+plus an index of every day's one-breath lines. Offline, the page still opens
+with the coach notes and a fill-in exec shape. The 15-minute tick fills in the
+model answers once Claude is reachable.
 """
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import ennico, macos
+from . import ennico, jsonfile, macos
 from .config import REFERENCES_DIR
-from .state import LockBusy, _read_json, _write_json, file_lock, now, today
+from .state import LockBusy, file_lock, now, today
 
 log = logging.getLogger("fdecoach")
 
@@ -90,9 +90,9 @@ def build_prompt(session: Dict[str, Any], cfg: Dict[str, Any], slots: Sequence[i
             lines.append(f"  What a strong answer does: {q['coach_note']}")
         reply = q.get("exec_reply") or {}
         if reply.get("kind") in REPLY_NEEDS_ANSWER:
-            lines.append(f"  Reply after the headline window: “{reply['line']}” → write `reply_answer`.")
+            lines.append(f"  Reply after the headline window: \"{reply['line']}\". Also write `reply_answer`.")
         if q.get("format") == ennico.FORMAT:
-            lines.append("  Ennico slot → also write `ennico` (see Ennico slots in the rubric).")
+            lines.append("  Ennico slot: also write `ennico` (see Ennico slots in the rubric).")
         blocks.append("\n".join(lines))
     context = ""
     if str(cfg.get("learner_context") or "").strip():
@@ -104,13 +104,13 @@ def build_prompt(session: Dict[str, Any], cfg: Dict[str, Any], slots: Sequence[i
     ennico_limits = ""
     if any(q.get("format") == ennico.FORMAT for i, q in enumerate(session["questions"], 1) if i in slots):
         lo, hi = _ennico_word_limits(cfg)
-        ennico_limits = f" The Ennico answer must be {lo}–{hi} words in total."
+        ennico_limits = f" The Ennico answer must be {lo} to {hi} words in total."
     return (
         "You are writing the exec answer key for a learner training for the "
         f"{cfg.get('role', 'Forward Deployed Engineer')} role: model answers they read right after answering "
         "these questions out loud. Do not use any tools. Do not ask questions. Reply with the JSON object only.\n\n"
         f"# Rubric\n\n{rubric}{context}\n\n"
-        f"# Answer key slots\n\nThe exec answer must be {int(limits.get('min_words', 20))}–"
+        f"# Answer key slots\n\nThe exec answer must be {int(limits.get('min_words', 20))} to "
         f"{int(limits.get('max_words', 70))} words in total.{ennico_limits}\n\n" + "\n".join(blocks) + fb +
         "\n\nReturn only the JSON object described in the Output schema section."
     )
@@ -140,7 +140,7 @@ def _validate_ennico(raw: Dict[str, Any], slot: int, cfg: Dict[str, Any]) -> Tup
     lo, hi = _ennico_word_limits(cfg)
     total = sum(words(p["text"]) for p in parts)
     if not lo <= total <= hi:
-        return None, f"slot {slot}: the Ennico answer must be {lo}-{hi} words (got {total})"
+        return None, f"slot {slot}: the Ennico answer must be {lo} to {hi} words (got {total})"
     return parts, ""
 
 
@@ -163,7 +163,7 @@ def validate(raw_items: Any, session: Dict[str, Any], cfg: Dict[str, Any],
         q = session["questions"][slot - 1]
         headline = _clean(raw.get("headline"), 200)
         if not 4 <= words(headline) <= 18:
-            errors.append(f"slot {slot}: the one-breath headline must be 4-18 words (got {words(headline)})")
+            errors.append(f"slot {slot}: the one-breath headline must be 4 to 18 words (got {words(headline)})")
             continue
         moves = raw.get("answer")
         if not isinstance(moves, list) or not 3 <= len(moves) <= 4:
@@ -179,12 +179,12 @@ def validate(raw_items: Any, session: Dict[str, Any], cfg: Dict[str, Any],
             continue
         total = sum(words(p["text"]) for p in parts)
         if not lo <= total <= hi:
-            errors.append(f"slot {slot}: the exec answer must be {lo}-{hi} words to fit the headline window "
+            errors.append(f"slot {slot}: the exec answer must be {lo} to {hi} words to fit the headline window "
                           f"(got {total})")
             continue
         detail = [_clean(d, 220) for d in (raw.get("detail") or []) if _clean(d, 220)]
         if not 2 <= len(detail) <= 4 or any(words(d) > 25 for d in detail):
-            errors.append(f"slot {slot}: detail must be 2-4 bullets of at most 20 words")
+            errors.append(f"slot {slot}: detail must be 2 to 4 bullets of at most 20 words")
             continue
         trap = _clean(raw.get("trap"), 300)
         if not 1 <= words(trap) <= 35:
@@ -195,7 +195,7 @@ def validate(raw_items: Any, session: Dict[str, Any], cfg: Dict[str, Any],
         if (q.get("exec_reply") or {}).get("kind") in REPLY_NEEDS_ANSWER:
             reply = _clean(raw.get("reply_answer"), 400)
             if not 4 <= words(reply) <= 50:
-                errors.append(f"slot {slot}: reply_answer must answer “{q['exec_reply']['line']}” "
+                errors.append(f"slot {slot}: reply_answer must answer \"{q['exec_reply']['line']}\" "
                               "in at most 45 words")
                 continue
             item["reply_answer"] = reply
@@ -282,7 +282,7 @@ def _prepare_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
     session = ctx.history().get(date)
     if not session:
         return {"status": "no-session"}
-    store = _read_json(json_path(ctx.paths, date), {}) if not force else {}
+    store = jsonfile.load_state(json_path(ctx.paths, date), {}) if not force else {}
     known = {int(k): v for k, v in (store.get("answers") or {}).items()
              if int(k) <= len(session["questions"]) and v.get("question") == session["questions"][int(k) - 1]["text"]}
     missing = [i for i in range(1, len(session["questions"]) + 1) if i not in known]
@@ -292,7 +292,7 @@ def _prepare_locked(ctx, date: dt.date, force: bool) -> Dict[str, Any]:
         known.update(got)
     missing = [i for i in range(1, len(session["questions"]) + 1) if i not in known]
     status = "ready" if not missing else ("partial" if known else "pending")
-    _write_json(json_path(ctx.paths, date), {
+    jsonfile.write(json_path(ctx.paths, date), {
         "date": date.isoformat(), "updated_at": now().isoformat(timespec="seconds"),
         "answers": {str(k): v for k, v in sorted(known.items())}})
     page = write_page(ctx, session, known)
@@ -328,7 +328,7 @@ def _open(ctx, page: Path, session: Dict[str, Any], status: str) -> None:
         return
     macos.open_path(page)
     tail = ("Read each model answer, then say it back." if status == "ready" else
-            "Model answers fill in when Claude is reachable; the exec shape is there to practise now.")
+            "The model answers appear when Claude is reachable. Practise with the exec shape until then.")
     macos.notify(f"Day {session.get('day_number')} exec answer key", tail)
 
 
@@ -546,8 +546,8 @@ def _card(i: int, q: Dict[str, Any], a: Optional[Dict[str, Any]], cfg: Dict[str,
         rows = "".join(f'<li><span class="chip m-{m}">{MOVE_LABELS[m]}</span><span class="blank">&nbsp;</span></li>'
                        for m in MOVES)
         return (f'<section class="card" data-slot="{i}">{head}'
-                '<div class="pending">Model answer pending: Claude wasn’t reachable. It fills in by itself; '
-                'meanwhile, write your own in the exec shape below and say it aloud.</div>'
+                '<div class="pending">Model answer pending, because Claude was not reachable. This page updates by '
+                'itself. Until then, write your own answer in the exec shape below and say it aloud.</div>'
                 f'<p class="label">Your exec answer, in {window} seconds</p><ul class="moves fill">{rows}</ul>'
                 f'<p class="coach"><b>What a strong answer does:</b> {_e(q.get("coach_note"))}</p>'
                 f'{_ennico_checks_html() if is_ennico else ""}</section>')
@@ -565,12 +565,12 @@ def _card(i: int, q: Dict[str, Any], a: Optional[Dict[str, Any]], cfg: Dict[str,
         who = _e(q.get("listener") or "They")
         if reply.get("kind") in REPLY_NEEDS_ANSWER and a.get("reply_answer"):
             reply_html = (f'<div class="reply"><p class="label">Then the {who} replied</p>'
-                          f'<div class="said">“{_e(reply["line"])}”</div>'
+                          f'<div class="said">"{_e(reply["line"])}"</div>'
                           f'<p>{_e(a["reply_answer"])}</p></div>')
         else:
             reply_html = (f'<div class="reply"><p class="label">Then the {who} replied</p>'
-                          f'<div class="said">“{_e(reply["line"])}”</div>'
-                          '<p>“Great.” Then stop. The silence is the skill: they have what they need.</p></div>')
+                          f'<div class="said">"{_e(reply["line"])}"</div>'
+                          '<p>"Great." Then stop. They have what they need, so add nothing.</p></div>')
     return (
         f'<section class="card" data-slot="{i}" data-seconds="{window}">{head}'
         f'<p class="label">One breath</p><p class="breath">{_e(a["headline"])}</p>'
@@ -579,7 +579,7 @@ def _card(i: int, q: Dict[str, Any], a: Optional[Dict[str, Any]], cfg: Dict[str,
         f'<div class="strip" aria-hidden="true">{strip}</div>{budget}'
         f'<ul class="moves">{moves}</ul>{reply_html}{_ennico_html(a, cfg) if is_ennico else ""}'
         '<div class="cols">'
-        f'<div class="hold"><p class="label">Hold back — offer if asked</p><ul>'
+        f'<div class="hold"><p class="label">Hold back, and offer if asked</p><ul>'
         + "".join(f"<li>{_e(d)}</li>" for d in a["detail"]) + "</ul></div>"
         f'<div class="trap"><p class="label">The trap</p>{_e(a["trap"])}</div></div>'
         f'{_ennico_checks_html() if is_ennico else ""}'
@@ -595,11 +595,11 @@ def render_page(session: Dict[str, Any], answers: Dict[int, Dict[str, Any]], cfg
     window = int((cfg.get("exec_mode") or {}).get("headline_seconds", 25))
     ready = sum(1 for i in range(1, n + 1) if i in answers)
     cards = "".join(_card(i, q, answers.get(i), cfg) for i, q in enumerate(session["questions"], 1))
-    legend = (" <span class='arrow'>→</span> ".join(f'<span class="chip m-{m}">{MOVE_LABELS[m]}</span>'
+    legend = (" <span class='arrow'>then</span> ".join(f'<span class="chip m-{m}">{MOVE_LABELS[m]}</span>'
                                                          for m in MOVES))
     ennico_legend = ""
     if any(q.get("format") == ennico.FORMAT for q in session["questions"]):
-        chips = " <span class='arrow'>→</span> ".join(f'<span class="chip e-{m}">{ennico.MOVE_LABELS[m]}</span>'
+        chips = " <span class='arrow'>then</span> ".join(f'<span class="chip e-{m}">{ennico.MOVE_LABELS[m]}</span>'
                                                        for m in ennico.REQUIRED_MOVES)
         ennico_legend = f'\n<div class="shape-legend">Ennico slots: {chips}</div>'
     status = "" if ready == n else f" · {ready} of {n} model answers so far"
@@ -608,18 +608,17 @@ def render_page(session: Dict[str, Any], answers: Dict[int, Dict[str, Any]], cfg
 <title>Exec answer key · Day {_e(session.get('day_number'))}</title><style>{CSS}</style></head>
 <body data-date="{_e(session['date'])}"><main>
 <div class="kicker">FDE impromptu · exec answer key</div>
-<h1>Day {_e(session.get('day_number'))}: what landing it sounds like</h1>
+<h1>Day {_e(session.get('day_number'))}: what a strong answer sounds like</h1>
 <p class="sub">{_e(date.strftime('%A, %d %B %Y'))} · Level {_e(session.get('level'))} of 5{status}</p>
 <div class="how">
-<div><b>1 · Read the one breath</b>The line your listener must remember. Out loud.</div>
-<div><b>2 · Read the exec answer</b>Once, aloud, at speaking pace: about {window} seconds.</div>
+<div><b>1 · Read the one breath</b>Read aloud the line your listener must remember.</div>
+<div><b>2 · Read the exec answer</b>Read it once, aloud, at speaking pace. It takes about {window} seconds.</div>
 <div><b>3 · Say it back</b>The answer blurs and a {window}-second bar runs. Say it in your own words, then compare.</div>
 </div>
 <div class="shape-legend">The shape: {legend}</div>{ennico_legend}
 {cards}
-<footer>Written by Claude after your session from the rubric in references/answer_design.md. Model answers are one good
-way to say it, not the only one: keep your own words, borrow the shape. <a href="index.html">Every day’s one-breath
-lines</a></footer>
+<footer>Claude wrote this page after your session, from the rubric in references/answer_design.md. Each model answer is
+one good way to say it. Use its shape and keep your own words. <a href="index.html">Every day's one-breath lines</a></footer>
 </main><script>{JS}</script></body></html>
 """
 
@@ -642,7 +641,7 @@ def write_index(ctx) -> Path:
         date = dt.date.fromisoformat(key)
         if not s.get("recorded") or not html_path(ctx.paths, date).exists():
             continue
-        store = _read_json(json_path(ctx.paths, date), {}).get("answers") or {}
+        store = jsonfile.load_state(json_path(ctx.paths, date), {}).get("answers") or {}
         items = []
         for i, q in enumerate(s.get("questions", []), 1):
             a = store.get(str(i))
@@ -658,7 +657,7 @@ def write_index(ctx) -> Path:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exec answer keys</title><style>{CSS}</style></head><body><main>
 <div class="kicker">FDE impromptu · exec answer keys</div><h1>Every one-breath line</h1>
-<p class="sub">Read down the list aloud: the habit is the headline first. Open a day for the full answers.</p>
+<p class="sub">Read the list aloud to practise putting the headline first. Open a day for the full answers.</p>
 {body}</main></body></html>
 """, encoding="utf-8")
     return page

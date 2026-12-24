@@ -1,6 +1,6 @@
-"""Legato practice, the public-domain passage library, and pronunciation's
-library mode. Dry-run like the rest of the suite (no recording, upload,
-calendar or network); one real-ffmpeg check is skipped without ffmpeg."""
+"""Tests for legato, the public-domain passage library and pronunciation's
+library mode. Every test is a dry run (no recording, upload, calendar or
+network). One check runs the real ffmpeg and is skipped without it."""
 from __future__ import annotations
 
 import datetime as dt
@@ -22,7 +22,7 @@ sys.path.insert(0, str(SCRIPTS))
 from fdecoach import audio, legato as L, library  # noqa: E402
 from fdecoach.config import Paths, load_config  # noqa: E402
 
-from test_coach import Home  # noqa: E402  (same dry-run harness)
+from test_coach import Home  # noqa: E402  (the dry-run home)
 
 SKILL = SCRIPTS.parent
 
@@ -223,6 +223,10 @@ class TestLegatoEndToEnd(unittest.TestCase):
                     fonts.update(part.split('"')[0] for part in xml.split('typeface="')[1:])
             self.assertEqual(fonts, {"Calibri"})
 
+    def test_no_text_covers_another(self):
+        self.h.run("legato", "generate", now="2026-10-01T05:59:00")
+        self.assertEqual(texts_on_the_same_spot(self.leg()["sessions"]["2026-10-01"]["deck_path"]), [])
+
     def test_cold_read_hidden_until_recorded(self):
         out = json.loads(self.h.run("legato", "generate", now="2026-10-01T05:59:00").stdout)
         self.assertIn("hidden", out["paragraph"])
@@ -266,8 +270,8 @@ class TestLegatoEndToEnd(unittest.TestCase):
         self.assertTrue(all(v["status"] == "cancelled" for v in store.values()))
 
     def test_fde_offers_pronunciation_then_legato(self):
-        """The follow-up prompt used to be checked while the session lock was still
-        held, so it never appeared. Now: FDE -> pronunciation -> legato."""
+        """The offer of the next practice was once checked while the session lock was
+        still held, so it never appeared. Impromptu offers pronunciation, which offers legato."""
         self.h.run("daily", now="2026-10-02T05:30:00", answers="Start now,About right,Start now,none,Start now,Smooth")
         st = json.loads(self.h.run("status", "--json", now="2026-10-02T07:00:00").stdout)
         self.assertEqual(st["streak"]["current"], 1)
@@ -297,6 +301,21 @@ class TestLegatoEndToEnd(unittest.TestCase):
             self.assertIn(label, text)
 
 
+def texts_on_the_same_spot(deck_path: str) -> list:
+    """(slide number, first text, second text) for texts that start at one point, so one covers the other."""
+    from pptx import Presentation
+    clashes = []
+    for n, slide in enumerate(Presentation(deck_path).slides, 1):
+        seen = {}
+        for shape in slide.shapes:
+            if shape.has_text_frame and shape.text_frame.text.strip():
+                place, text = (shape.left, shape.top), shape.text_frame.text
+                if place in seen:
+                    clashes.append((n, seen[place], text))
+                seen[place] = text
+    return clashes
+
+
 # --------------------------------------------------------------------------- pronunciation, library mode
 
 class TestPronunciationLibraryMode(unittest.TestCase):
@@ -318,6 +337,10 @@ class TestPronunciationLibraryMode(unittest.TestCase):
         self.assertEqual(s["paragraph"], p["text"], "verbatim passage, never rewritten")
         self.assertEqual(s["words"], [t["word"] for t in p["pronunciation"]["target_words"]])
 
+    def test_no_text_covers_another(self):
+        self.h.run("pronounce", "generate", now="2026-10-01T05:40:00")
+        self.assertEqual(texts_on_the_same_spot(self.pron()["sessions"]["2026-10-01"]["deck_path"]), [])
+
     def test_due_words_first_and_marked_up_by_claude_only(self):
         self.h.run("config", "--set", 'pronunciation.words=["entrepreneur","hierarchy","diaphragm","rhythm"]',
                    now="2026-10-01T05:00:00")
@@ -329,7 +352,7 @@ class TestPronunciationLibraryMode(unittest.TestCase):
         self.assertIn("diaphragm", due_first, "a due word that appears in a passage pulls that passage in")
         self.assertIn("diaphragm", s["paragraph"])
         notes = {t["word"]: t for t in s["target_words"]}
-        self.assertEqual(notes["diaphragm"]["stress"], "DY-uh-fram", "hand-written note reused")
+        self.assertEqual(notes["diaphragm"]["stress"], "DY-uh-fram", "ready-made note reused")
         others = [w for w in due_first if w != "diaphragm"]
         self.assertTrue(all(notes[w]["stress"] == w.upper() for w in others), "fake Claude marked these up")
 
@@ -375,6 +398,9 @@ class TestLegatoVideo(unittest.TestCase):
     def test_video_duration_matches_audio(self):
         if not audio.has_ffmpeg():
             self.skipTest("ffmpeg not installed")
+        from fdecoach import pronounce_deck
+        if not pronounce_deck.SYMBOL_FONT.is_file():
+            self.skipTest("the frames need macOS's Apple Symbols font")
         from unittest import mock
         from fdecoach import legato_session as LS, practice
         tmp = Path(tempfile.mkdtemp())

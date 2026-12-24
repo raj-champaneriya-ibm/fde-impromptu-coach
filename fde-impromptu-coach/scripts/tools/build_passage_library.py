@@ -13,9 +13,10 @@ capitals. Nothing is paraphrased or written by a model.
     python3 build_passage_library.py verify  [--cache DIR]   # re-extracts, diffs against the asset
 
 Inputs (next to the skill's assets folder):
-    assets/passage_sources.json      books + passage locations
-    assets/passage_annotations.json  pronunciation target words per passage (coach notes)
+    assets/passage_sources.json      books + passage locations, and `practices` for a passage that suits only one
+    assets/passage_annotations.json  coach notes per passage: target words, focus sounds and intonation
     assets/passage_questions.json    tailored closing question per passage
+The tool computes both levels: sentence length for the passage, long words for its pronunciation notes.
 """
 from __future__ import annotations
 
@@ -120,7 +121,7 @@ def load_book(key: str, book: Dict[str, Any], cache: Path) -> List[Dict[str, Any
 sys.path.insert(0, str(SKILL / "scripts"))
 from fdecoach.config import unslop_problems  # noqa: E402
 from fdecoach.library import MAX_WORDS as LIB_MAX, MIN_WORDS as LIB_MIN  # noqa: E402
-from fdecoach.library import level_of, normalize as _normalize  # noqa: E402
+from fdecoach.library import level_of, normalize as _normalize, pronunciation_level  # noqa: E402
 
 
 def normalize(text: str, source: str) -> str:
@@ -188,8 +189,10 @@ def build(cache: Path) -> Dict[str, Any]:
         }
         if book.get("translator"):
             entry["translator"] = book["translator"]
+        if p.get("practices"):
+            entry["practices"] = p["practices"]
         if p["id"] in annotations:
-            entry["pronunciation"] = annotations[p["id"]]
+            entry["pronunciation"] = dict(annotations[p["id"]], level=pronunciation_level(text))
         question = str(questions.get(p["id"], "")).strip()
         if not question.endswith("?"):
             problems.append(f"{p['id']}: missing closing_question ending with '?' in passage_questions.json")
@@ -212,7 +215,7 @@ def main() -> int:
         print("PROBLEM:", prob, file=sys.stderr)
     if args.mode == "review":
         for e in lib["passages"]:
-            print(f"--- {e['id']}  ({e['words']}w, L{e['level']})  {e['author']}, {e['work']} — {e['section']}")
+            print(f"--- {e['id']}  ({e['words']}w, L{e['level']})  {e['author']}, {e['work']}, {e['section']}")
             print(e["text"], "\n")
         return 1 if problems else 0
     target = ASSETS / "passages.json"
@@ -225,7 +228,7 @@ def main() -> int:
     if problems:
         return 1
     target.write_text(json.dumps(lib, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {len(lib['passages'])} passages -> {target}")
+    print(f"wrote {len(lib['passages'])} passages to {target}")
     return 0
 
 

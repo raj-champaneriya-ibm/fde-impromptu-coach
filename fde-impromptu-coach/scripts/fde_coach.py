@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""FDE Impromptu Coach - command line entry point.
+"""The command line entry point of FDE Impromptu Coach (the `fde-coach` command).
 
-Daily impromptu-speaking practice for the Forward Deployed Engineer role:
-5 fresh questions in a Calibri/blue PowerPoint deck (60 s per slide, auto-advance),
-recorded with QuickTime, uploaded to YouTube as a private video, with a streak
-protected by escalating reminders. Two audio practices read verbatim passages
-from free public-domain books: pronunciation (pen method) and legato
-(smooth, connected speech).
+Impromptu shows five new questions a day in a PowerPoint deck that advances every 60 seconds.
+QuickTime records the answers, YouTube stores the video privately, and reminders cover a day
+without a recording. Pronunciation and legato read passages from public-domain books. Weekend
+Stage, Case Drill and the FDE Learn track have their own subcommands.
 
-Run `fde_coach.py --help` for commands. Python 3.9+.
+Run `fde_coach.py --help` for commands. It needs Python 3.9 or later.
 """
 from __future__ import annotations
 
@@ -87,7 +85,7 @@ def cmd_setup(args) -> int:
     print(f"{APP_NAME} {__version__}")
     print(f"  data folder   : {paths.root}")
     print(f"  recordings    : {paths.recordings_dir(cfg, create=False)}")
-    print(f"  claude CLI    : {claude or 'NOT FOUND - questions will come from the built-in bank'}")
+    print(f"  claude CLI    : {claude or 'NOT FOUND, so questions come from the built-in bank'}")
     print(f"  launcher      : {wrapper}")
     print(f"  double-click  : {paths.start_command}")
     if not args.no_agents:
@@ -113,7 +111,7 @@ def cmd_session(args) -> int:
     ctx = _ctx(args)
     if args.detach:
         app.spawn_detached(["session"] + (["--force"] if args.force else []))
-        print("Practice session started in the background: QuickTime recording + slide show "
+        print("Practice session started in the background: QuickTime recording and slide show "
               "(about 5 minutes). Check progress with: fde-coach status")
         return 0
     res = app.run_session(ctx, force=args.force)
@@ -239,8 +237,8 @@ def cmd_status(args) -> int:
     if not st["calendar_configured"]:
         print("Google Calendar alerts: not connected (run: fde-coach calendar-auth)")
     elif st["calendar_today"]:
-        state = {"created": "armed - alerts fire if you don't record",
-                 "deleted": "cleared - recorded"}.get(st["calendar_today"], st["calendar_today"])
+        state = {"created": "on, and it alerts you if you don't record",
+                 "deleted": "deleted, because you recorded"}.get(st["calendar_today"], st["calendar_today"])
         print(f"Google Calendar alert today: {state}")
     print("Scheduler: " + ", ".join(f"{k.split('.')[-1]}={'on' if v else 'OFF'}" for k, v in st["agents"].items()))
     return 0
@@ -335,8 +333,7 @@ def cmd_calendar_sync(args) -> int:
 
 
 def cmd_doctor(args) -> int:
-    from fdecoach import app, gcal, macos, questions, scheduler, youtube
-    from fdecoach.state import Runtime
+    from fdecoach import app, gcal, jsonfile, macos, questions, scheduler, youtube
     ctx = _ctx(args)
     cfg, paths = ctx.cfg, ctx.paths
     problems = []
@@ -352,7 +349,7 @@ def cmd_doctor(args) -> int:
             __import__(mod)
             line(True, f"Python module {mod}")
         except ImportError:
-            line(False, f"Python module {mod}", "missing - re-run install.sh")
+            line(False, f"Python module {mod}", "missing. Run install.sh again")
     claude = questions.resolve_claude(cfg)
     if claude:
         try:
@@ -377,13 +374,13 @@ def cmd_doctor(args) -> int:
         ) if p.is_file()),
         None,
     )
-    fix = f"bash {linker}" if linker else "run install.sh (or link_skills.sh) from your clone of the repo"
+    fix = f"run bash {linker}" if linker else "run install.sh (or link_skills.sh) from your clone of the repo"
     line(not c_missing, "Claude Code skills (/impromptu /pronunciation /legato /stage /case /fde-learn)",
          f"all linked in {c_dir}" if not c_missing
-         else f"not found in {c_dir}: {', '.join(c_missing)} - {fix}, then start a new Claude Code session")
+         else f"not found in {c_dir}: {', '.join(c_missing)}. To fix it, {fix}, then start a new Claude Code session")
     line(not cp_missing, "GitHub Copilot skills (/impromptu /pronunciation /legato /stage /case /fde-learn)",
          f"all linked in {cp_dir}" if not cp_missing
-         else f"not found in {cp_dir}: {', '.join(cp_missing)} - {fix}, then reload the window or start a new session")
+         else f"not found in {cp_dir}: {', '.join(cp_missing)}. To fix it, {fix}, then reload the window or start a new session")
     line(macos.is_macos() or macos.dry_run(), "macOS", os.uname().sysname)
     line(macos.app_exists(cfg.get("presentation_app", "Microsoft PowerPoint")), "Microsoft PowerPoint installed")
     line(macos.app_exists("QuickTime Player"), "QuickTime Player installed")
@@ -401,21 +398,26 @@ def cmd_doctor(args) -> int:
         line(True, "QuickTime audio recording", "dry-run")
     cam, mic = macos.has_camera(), macos.has_microphone()
     if cfg.get("recording", {}).get("mode") == "none":
-        line(True, "Camera & microphone", "not needed (recording.mode=none: deck show only, no video)")
+        line(True, "Camera and microphone", "not needed (recording.mode=none: deck show only, no video)")
     else:
-        line(cam and mic, "Camera & microphone",
+        line(cam and mic, "Camera and microphone",
              "found" if cam and mic else
-             "not found - run sessions on a Mac with a camera, make camera-less practice the default "
-             "(config --set recording.mode=none), or practise and mark the day: fde-coach complete --no-video")
+             "not found. Run sessions on a Mac with a camera, turn recording off (config --set recording.mode=none), "
+             "or practise and mark the day: fde-coach complete --no-video")
+    damaged = jsonfile.check([paths.history, paths.pron_state, paths.legato_state, paths.stage_state,
+                              paths.case_state, paths.runtime],
+                             [paths.state_dir, paths.answers, paths.case])
+    line(not damaged, "State files", " ".join(damaged + ["See 'State files' in references/troubleshooting.md"])
+         if damaged else "sessions and streaks are readable")
     try:
         from fdecoach import library
         built, mine = len(library.builtin()), len(library.user_passages(paths))
-        line(built > 0, "Passage library (public-domain books)", f"{built} built-in + {mine} imported")
+        line(built > 0, "Passage library (public-domain books)", f"{built} built-in, {mine} imported")
     except Exception as exc:  # noqa: BLE001
         line(False, "Passage library (public-domain books)", f"unreadable: {exc}")
     from fdecoach import transcribe
     stt_ok, stt_detail = transcribe.doctor_line(cfg)
-    # optional: without it Case Drill scores itself only, so it never counts as a problem
+    # optional: without it Case Drill keeps only your own scores, so it never counts as a problem
     print(f"[{'ok' if stt_ok else '--'}] Local transcriber (Case Drill metrics and coach scores): {stt_detail}")
     rec = paths.recordings_dir(cfg, create=False)
     if rec.exists():
@@ -424,9 +426,9 @@ def cmd_doctor(args) -> int:
     else:
         line(False, "Recordings folder", f"{rec} does not exist yet (created on first session)")
     for label, loaded in scheduler.status().items():
-        line(loaded, f"launchd agent {label}", "loaded" if loaded else "not loaded - run: fde-coach install-agents")
-        # A loaded agent can still fail on every tick (e.g. macOS TCC blocks
-        # launchd from reading the script); surface the last logged error.
+        line(loaded, f"launchd agent {label}", "loaded" if loaded else "not loaded. Run: fde-coach install-agents")
+        # A loaded agent can still fail on every tick, for example when macOS blocks
+        # launchd from reading the script, so show the last logged error.
         err = paths.logs / f"{label.split('.')[-1]}.err.log"
         if err.exists() and time.time() - err.stat().st_mtime < 86400:
             # agent stderr also carries INFO lines; only real errors matter
@@ -445,16 +447,19 @@ def cmd_doctor(args) -> int:
         line(connected, "Google Calendar missed-practice alerts",
              f"on (event {gc.get('event_time')}, alerts {', '.join(gc.get('popup_times') or [])})" if connected
              else "run: fde-coach calendar-auth")
-    rt = Runtime(paths)
-    if rt.data.get("warmup_results"):
-        print(f"     background permission check ({rt.data.get('warmup_at')}): " + "; ".join(rt.data["warmup_results"]))
+    try:
+        rt = ctx.runtime()
+        if rt.data.get("warmup_results"):
+            print(f"     background permission check ({rt.data.get('warmup_at')}): " + "; ".join(rt.data["warmup_results"]))
+    except jsonfile.Unreadable:
+        pass                                    # the State files line above has the reason
     if args.warmup:
         print("Permission warm-up from this terminal (click OK/Allow on every macOS prompt):")
         for r in app.run_warmup(ctx):
             print("   " + r)
         app.update_runtime(ctx, lambda r: r.data.update(warmup_pending=True))
         scheduler.kickstart(scheduler.REMIND_LABEL)
-        print("Also triggered the background agent so macOS asks for its own permissions now - approve those too.")
+        print("The background agent also started, so macOS asks for its permissions now. Approve those too.")
     log_file = paths.logs / "fde_coach.log"
     if log_file.exists():
         tail = log_file.read_text(encoding="utf-8", errors="ignore").splitlines()[-400:]
@@ -491,10 +496,10 @@ def _coerce(value: str):
 
 def cmd_config(args) -> int:
     from fdecoach import scheduler
-    from fdecoach.config import RETIRED_AUDIO_SETTINGS
+    from fdecoach.config import RETIRED_AUDIO_SETTINGS, user_config
     _ctx(args)
     paths = Paths()
-    user = json.loads(paths.config.read_text(encoding="utf-8")) if paths.config.exists() else {}
+    user = user_config(paths)
     if args.set:
         reinstall = False
         for item in args.set:
@@ -582,7 +587,7 @@ def cmd_pronounce(args) -> int:
     if args.pron_command == "session":
         if args.detach:
             app.spawn_detached(["pronounce", "session"] + (["--force"] if args.force else []))
-            print("Pronunciation session started in the background: QuickTime audio + slide show "
+            print("Pronunciation session started in the background: QuickTime audio and slide show "
                   "(about 5 minutes). Check progress with: fde-coach pronounce status")
             return 0
         res = pronounce_session.run_session(ctx, force=args.force)
@@ -641,27 +646,27 @@ def cmd_pronounce(args) -> int:
             mark = "✓" if r["recorded"] else "✗"
             print(f"{mark} {r['date']}  Day {r['day']}  youtube: {r['youtube']}  words: {', '.join(r['words'])}")
             if r.get("passage"):
-                print(f"     — {r['passage']}")
+                print(f"     from {r['passage']}")
             print(f"     {r['paragraph']}")
         return 0
     if args.pron_command == "words":
-        from fdecoach.config import save_config
+        from fdecoach.config import save_config, user_config
         if args.add:
             words = [w.strip().lower() for w in args.add if w.strip()]
-            user = json.loads(ctx.paths.config.read_text(encoding="utf-8")) if ctx.paths.config.exists() else {}
+            user = user_config(ctx.paths)
             have = [w.lower() for w in user.get("pronunciation", {}).get("words", [])]
             user.setdefault("pronunciation", {})["words"] = have + [w for w in words if w not in have]
             save_config(ctx.paths, user)
             print(f"Added: {', '.join(words)}")
         if args.remove:
-            user = json.loads(ctx.paths.config.read_text(encoding="utf-8")) if ctx.paths.config.exists() else {}
+            user = user_config(ctx.paths)
             gone = [w.strip().lower() for w in args.remove]
             pron_list = user.get("pronunciation", {}).get("words", [])
             user.setdefault("pronunciation", {})["words"] = [w for w in pron_list if w.lower() not in gone]
             save_config(ctx.paths, user)
             print(f"Removed: {', '.join(gone)}")
         st = pronounce_session.status(ctx)
-        print("Words:", ", ".join(st["all_words"]) or "(none yet — add with: fde-coach pronounce words --add WORD)")
+        print("Words:", ", ".join(st["all_words"]) or "(none yet; add one with: fde-coach pronounce words --add WORD)")
         print("Due today:", ", ".join(st["due_words"]) or "-")
         return 0
     if args.pron_command == "upload":
@@ -679,7 +684,7 @@ def cmd_legato(args) -> int:
     if c == "session":
         if args.detach:
             app.spawn_detached(["legato", "session"] + (["--force"] if args.force else []))
-            print("Legato session started in the background: audio recording + slide show "
+            print("Legato session started in the background: audio recording and slide show "
                   "(about 5 minutes). Check progress with: fde-coach legato status")
             return 0
         res = legato_session.run_session(ctx, force=args.force)
@@ -734,7 +739,7 @@ def cmd_legato(args) -> int:
             mark = "\u2713" if r["recorded"] else "\u2717"
             print(f"{mark} {r['date']}  Day {r['day']}  flow L{r.get('flow_level') or '-'}  "
                   f"feedback: {r.get('feedback') or '-'}  youtube: {r['youtube']}")
-            print(f"     — {r.get('passage') or ''}")
+            print(f"     from {r.get('passage') or '-'}")
             print(f"     {r['paragraph']}")
         return 0
     if c == "upload":
@@ -751,7 +756,7 @@ def cmd_stage(args) -> int:
     if c == "session":
         if args.detach:
             app.spawn_detached(["stage", "session"] + (["--force"] if args.force else []))
-            print("Weekend Stage started in the background: camera recording + slide show, three takes "
+            print("Weekend Stage started in the background: camera recording and slide show, three takes "
                   "(about 10 minutes). Check progress with: fde-coach stage status")
             return 0
         res = stage_session.run_session(ctx, force=args.force)
@@ -845,7 +850,7 @@ def cmd_case(args) -> int:
         if args.detach:
             app.spawn_detached(["case", "session"] + (["--force"] if args.force else []))
             print("Case Drill started in the background: camera recording + slide show, the story, three follow-ups "
-                  "and one question back (about 10 minutes). Check progress with: fde-coach case status")
+                  "and one question back (about 12 minutes). Check progress with: fde-coach case status")
             return 0
         res = case_session.run_session(ctx, force=args.force)
         _print(res)
@@ -948,7 +953,7 @@ def cmd_case(args) -> int:
             print(f"This week's focus: {st['focus']}")
         t = st["today"]
         if not t:
-            what = "a practice day" if st.get("practice_day") else "an off day (the streak is safe)"
+            what = "a practice day" if st.get("practice_day") else "an off day, which does not break your streak"
             print(f"Today ({st['date']}, {what}): no case yet (fde-coach case prep)")
         else:
             state = "RECORDED" if t["recorded"] else "NOT RECORDED YET"
@@ -1026,7 +1031,7 @@ def _case_week(ctx, args) -> int:
             print(f"Today's case is already recorded ({existing.get('kind')}).")
             return 0
         if case_review.weakest_this_week(hist, date) is None:
-            print("Nothing scored this week yet: score a case first (fde-coach case score --self ...).")
+            print("Nothing is scored this week yet. Score a case first (fde-coach case score --self ...).")
             return 2
         replace = bool(existing) and existing.get("kind") != "redo"
         session, created = case_session.ensure_today(ctx, replace=replace)
@@ -1152,7 +1157,7 @@ def cmd_library(args) -> int:
             _print([{k: v for k, v in p.items() if k not in ("text", "closing_question")} for p in items])
             return 0
         for p in items:
-            print(f"{p['id']:28} L{p.get('level', '?')} {p.get('words', 0):4}w  {p.get('theme', ''):10} "
+            print(f"{p['id']:31} L{p.get('level', '?')} {p.get('words', 0):4}w  {p.get('theme', ''):10} "
                   f"{library.credit_line(p, short=True)}")
         themes = sorted({p.get("theme", "") for p in library.all_passages(ctx.paths)})
         print(f"\n{len(items)} passage(s). Themes: {', '.join(themes)}. "
@@ -1166,17 +1171,25 @@ def cmd_library(args) -> int:
         src = p.get("source") or {}
         print(library.credit_line(p))
         print(f"{src.get('name', '')}  {src.get('url', '')}  ({src.get('license', '')})")
-        print(f"{p.get('words')} words  |  level {p.get('level')}  |  theme {p.get('theme')}\n")
+        print(f"{p.get('words')} words  |  level {p.get('level')}  |  theme {p.get('theme')}  |  "
+              f"for {' and '.join(library.practices_of(p))}\n")
         print(p["text"])
-        words = (p.get("pronunciation") or {}).get("target_words") or []
+        notes = p.get("pronunciation") or {}
+        words = notes.get("target_words") or []
         if words:
             print("\nPronunciation targets: " + ", ".join(f"{t['word']} ({t.get('stress', '')})" for t in words))
+        trains = [f"{label}: {', '.join(notes[key])}" for key, label in
+                  (("focus_sounds", "Focus sounds"), ("intonation", "Intonation")) if notes.get(key)]
+        if notes.get("level"):
+            trains.append(f"Long words: level {notes['level']} of 3")
+        if trains:
+            print("  |  ".join(trains))
         print(f"\nClosing question: {library.closing_question(p)}")
         return 0
     if c == "import-gutenberg":
         res = library.import_gutenberg(ctx.paths, args.book_id, max_n=args.max, theme=args.theme or "",
                                        year=args.year)
-        print(f"{res['title'] or 'Book ' + str(args.book_id)} — {res['author'] or 'unknown author'}: "
+        print(f"{res['title'] or 'Book ' + str(args.book_id)}, {res['author'] or 'unknown author'}: "
               f"{res['added']} passage(s) added, {res['skipped']} already in the library "
               f"({res['candidates']} readable paragraphs picked). Saved in {res['library_file']}")
         if res["added"]:
@@ -1185,13 +1198,13 @@ def cmd_library(args) -> int:
     if c == "import-file":
         res = library.import_file(ctx.paths, Path(args.path), author=args.author, title=args.title, year=args.year,
                                   url=args.url or "", theme=args.theme or "", max_n=args.max)
-        print(f"{res['title']} — {res['author']}: {res['added']} passage(s) added, {res['skipped']} skipped. "
+        print(f"{res['title']}, {res['author']}: {res['added']} passage(s) added, {res['skipped']} skipped. "
               f"Saved in {res['library_file']}")
         return 0
     if c == "remove":
         p = library.get(ctx.paths, args.id)
         if p is not None and p.get("origin") == "builtin":
-            print("Built-in passages can't be removed. To steer the choice use themes, e.g. "
+            print("Built-in passages can't be removed. To change the choice, set themes, for example: "
                   "fde-coach config --set 'legato.themes=[\"speaking\",\"india\"]'")
             return 1
         print("Removed." if library.remove_user(ctx.paths, args.id) else f"No imported passage {args.id!r}.")
@@ -1216,7 +1229,7 @@ def cmd_learn(args) -> int:
         if c == "next":
             res = learn.drop(ctx, early=True)
             if res.get("topic") and not res.get("already"):
-                print(f"📘 Day {res['day']} · {res['title']} dropped now · ship by {res['deadline']}"
+                print(f"Day {res['day']} · {res['title']} dropped now · ship by {res['deadline']}"
                       + (f" ({res['mornings']} mornings)" if res.get("mornings", 1) > 1 else ""))
                 print(f"   {res['folder']}")
             else:
@@ -1232,19 +1245,19 @@ def cmd_learn(args) -> int:
             if info.get("state") in ("open", "overdue"):
                 morning = (f" · morning {info['morning']} of {info['mornings']}" if info.get("mornings", 1) > 1
                            else "")
-                print(f"\n⏱  {info['hours_left']} hours left{morning} · folder: {info['folder']}")
+                print(f"\n{info['hours_left']} hours left{morning} · folder: {info['folder']}")
                 for item in info.get("missing_to_ship", []):
                     print(f"   still to do: {item}")
             return 0
         if c == "done":
             res = learn.ship(ctx, video=args.video or "", partial=args.partial, note=args.note or "",
                              article=args.article or "", no_video=args.no_video)
-            print(f"{learn.ICON[res['status']]} Day {res['day']} · {res['title']}: {res['status']} · "
+            print(f"Day {res['day']} · {res['title']}: {res['status']} · "
                   f"{res['streak']}-day learning streak · {res['push']}")
             if res.get("article"):
-                print(f"   📝 {res['article']}" + ("  · project finished 🎉" if res.get("project_done") else ""))
+                print(f"   Article: {res['article']}" + (" · project finished" if res.get("project_done") else ""))
             for line in res.get("youtube", []):
-                print(f"   🎬 {line}")
+                print(f"   {line}")
             if res.get("link"):
                 print(f"   {res['link']}")
             for item in res.get("missing", []):
@@ -1288,15 +1301,15 @@ def cmd_learn(args) -> int:
             if args.json:
                 _print(res)
                 return 0
-            print(f"🎬 Day {res['day']} · YouTube details\n   Title:       {res['title']}")
+            print(f"Day {res['day']} · YouTube details\n   Title:       {res['title']}")
             print(f"   Thumbnail:   {res['thumbnail'] or 'not made (Pillow missing)'}")
             print(f"   Description: {res['details']}")
             for w in res["warnings"]:
-                print(f"   ⚠️  {w}")
+                print(f"   Note: {w}")
             for line in res["youtube"]:
                 print(f"   {line}")
             if not res["shipped"]:
-                print("   Upload as Unlisted; when you ship with --video, the coach sets all of this on YouTube.")
+                print("   Upload the video as Unlisted. When you ship with --video, the coach sets all of this on YouTube.")
             return 0
     except learn.LearnError as exc:
         print(str(exc), file=sys.stderr)
@@ -1319,17 +1332,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("daily", help="scheduled run: build deck, open it, notify, ask to start").set_defaults(func=cmd_daily)
 
-    s = sub.add_parser("session", help="record today's session now (QuickTime + slide show)")
+    s = sub.add_parser("session", help="record today's session now (QuickTime and slide show)")
     s.add_argument("--force", action="store_true", help="record again even if today is already recorded")
     s.add_argument("--detach", action="store_true", help="run in the background and return immediately")
     s.set_defaults(func=cmd_session)
 
     sub.add_parser("remind", help="reminder tick (launchd runs it every 15 minutes)").set_defaults(func=cmd_remind)
 
-    s = sub.add_parser("generate", help="build today's questions + deck (keeps an existing one unless --replace)")
+    s = sub.add_parser("generate", help="build today's questions and deck (keeps an existing one unless --replace)")
     s.add_argument("--source", choices=["auto", "claude", "bank"])
     s.add_argument("--replace", action="store_true", help="new questions for today (only before recording)")
-    s.add_argument("--brief", help="extra guidance for Claude, e.g. 'healthcare customer, CISO audience'")
+    s.add_argument("--brief", help="extra guidance for Claude, such as 'healthcare customer, CISO audience'")
     s.add_argument("--open", action="store_true", help="open the deck afterwards")
     s.add_argument("--reveal", action="store_true", help="print the question texts (spoils the surprise)")
     s.set_defaults(func=cmd_generate)
@@ -1387,10 +1400,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("config", help="show or change settings")
     s.add_argument("--set", action="append", metavar="KEY=VALUE",
-                   help="e.g. daily_time=06:00  reminders.snooze_minutes=30  youtube.enabled=false")
+                   help="for example: daily_time=06:00  reminders.snooze_minutes=30  youtube.enabled=false")
     s.set_defaults(func=cmd_config)
 
-    s = sub.add_parser("level", help="show or nudge the difficulty level")
+    s = sub.add_parser("level", help="show or change the difficulty level")
     g = s.add_mutually_exclusive_group()
     g.add_argument("--up", action="store_true")
     g.add_argument("--down", action="store_true")
@@ -1404,7 +1417,7 @@ def build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--detach", action="store_true")
     ps.set_defaults(func=cmd_pronounce)
     psub.add_parser("daily", help="scheduled run: build the deck, notify, ask to start").set_defaults(func=cmd_pronounce)
-    pg = psub.add_parser("generate", help="build today's paragraph + deck")
+    pg = psub.add_parser("generate", help="build today's paragraph and deck")
     pg.add_argument("--replace", action="store_true")
     pg.add_argument("--passage", metavar="ID", help="use this library passage (see: fde-coach library list)")
     pg.add_argument("--reveal", action="store_true", help="print the paragraph (spoils the cold read)")
@@ -1421,7 +1434,7 @@ def build_parser() -> argparse.ArgumentParser:
     pw.add_argument("--add", action="append", metavar="WORD")
     pw.add_argument("--remove", action="append", metavar="WORD")
     pw.set_defaults(func=cmd_pronounce)
-    psub.add_parser("upload", help="assemble + upload pending pronunciation videos").set_defaults(func=cmd_pronounce)
+    psub.add_parser("upload", help="assemble and upload pending pronunciation videos").set_defaults(func=cmd_pronounce)
     pp = psub.add_parser("passage", help="flag today's passage (too easy, too hard, read recently, not useful)")
     pp.add_argument("--flag", action="append", required=True, choices=["too-easy", "too-hard", "repeated", "unhelpful"])
     pp.add_argument("--date", metavar="YYYY-MM-DD", help="another day's session (default: today)")
@@ -1434,7 +1447,7 @@ def build_parser() -> argparse.ArgumentParser:
     ls.add_argument("--detach", action="store_true")
     ls.set_defaults(func=cmd_legato)
     lsub.add_parser("daily", help="scheduled run: build the deck, notify, ask to start").set_defaults(func=cmd_legato)
-    lg = lsub.add_parser("generate", help="build today's passage + deck")
+    lg = lsub.add_parser("generate", help="build today's passage and deck")
     lg.add_argument("--replace", action="store_true", help="a different passage (only before recording)")
     lg.add_argument("--passage", metavar="ID", help="use this library passage (see: fde-coach library list)")
     lg.add_argument("--reveal", action="store_true", help="print the passage (spoils the cold read)")
@@ -1447,7 +1460,7 @@ def build_parser() -> argparse.ArgumentParser:
     lh.add_argument("--json", action="store_true")
     lh.add_argument("--reveal", action="store_true", help="also show today's passage before recording")
     lh.set_defaults(func=cmd_legato)
-    lsub.add_parser("upload", help="assemble + upload pending legato videos").set_defaults(func=cmd_legato)
+    lsub.add_parser("upload", help="assemble and upload pending legato videos").set_defaults(func=cmd_legato)
     lp = lsub.add_parser("passage", help="flag today's passage (too easy, too hard, read recently, not useful)")
     lp.add_argument("--flag", action="append", required=True, choices=["too-easy", "too-hard", "repeated", "unhelpful"])
     lp.add_argument("--date", metavar="YYYY-MM-DD", help="another day's session (default: today)")
@@ -1459,7 +1472,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--no-open", action="store_true", help="write the page without opening it")
     sp.add_argument("--json", action="store_true")
     sp.set_defaults(func=cmd_stage)
-    ss = ssub.add_parser("session", help="record this weekend's three takes (camera + slide show)")
+    ss = ssub.add_parser("session", help="record this weekend's three takes (camera and slide show)")
     ss.add_argument("--force", action="store_true", help="record again although this weekend is recorded")
     ss.add_argument("--detach", action="store_true")
     ss.set_defaults(func=cmd_stage)
@@ -1486,13 +1499,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("case", help="Case Drill: one analytics or applied-AI case a weekday, on camera, scored")
     csub = s.add_subparsers(dest="case_command", required=True)
-    cp = csub.add_parser("prep", help="open today's case card and write its draw.io problem-space map")
-    cp.add_argument("--diagram", action="store_true", help="also open the draw.io problem-space map")
-    cp.add_argument("--refresh", action="store_true", help="rebuild and re-inspect today's draw.io problem-space map")
+    cp = csub.add_parser("prep", help="open today's case card and write its draw.io problem map")
+    cp.add_argument("--diagram", action="store_true", help="also open the draw.io problem map")
+    cp.add_argument("--refresh", action="store_true", help="rebuild today's draw.io problem map and check it again")
     cp.add_argument("--no-open", action="store_true", help="write the page without opening it")
     cp.add_argument("--json", action="store_true")
     cp.set_defaults(func=cmd_case)
-    cs = csub.add_parser("session", help="record today's case (camera + slide show, about 10 minutes)")
+    cs = csub.add_parser("session", help="record today's case (camera and slide show, about 12 minutes)")
     cs.add_argument("--force", action="store_true", help="record again although today is recorded")
     cs.add_argument("--detach", action="store_true")
     cs.set_defaults(func=cmd_case)
@@ -1500,10 +1513,10 @@ def build_parser() -> argparse.ArgumentParser:
                                   "Sunday the review").set_defaults(func=cmd_case)
     cg = csub.add_parser("generate", help="build today's case and deck (keeps an existing one unless --replace)")
     cg.add_argument("--replace", action="store_true", help="a new case (only before recording)")
-    cg.add_argument("--brief", help="target an interview, e.g. 'Databricks FDE, lakehouse and agents'")
+    cg.add_argument("--brief", help="target an interview, such as 'Databricks FDE, lakehouse and agents'")
     cg.add_argument("--source", choices=["auto", "claude", "bank"], help="auto: Claude, then the bank")
     cg.add_argument("--classic", type=int, choices=range(1, 11), metavar="N",
-                    help="ask interview classic N today (1-5, 8, 9 on the opener slide; 6 or 7 frames Friday's "
+                    help="ask interview classic N today (1 to 5, 8 or 9 on the opener slide; 6 or 7 frames Friday's "
                          "story); without --replace the case stays")
     cg.add_argument("--open", action="store_true", help="open the deck afterwards")
     cg.set_defaults(func=cmd_case)
@@ -1515,12 +1528,12 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("--json", action="store_true")
     ch.set_defaults(func=cmd_case)
     csub.add_parser("upload", help="upload pending case recordings (private)").set_defaults(func=cmd_case)
-    csc = csub.add_parser("score", help="your blind self-score (six scores, one fix); then the coach's")
+    csc = csub.add_parser("score", help="your blind self-score (six scores, one fix), then the coach's")
     csc.add_argument("--date", help="YYYY-MM-DD (default: today)")
-    csc.add_argument("--self", metavar="S1,...,S6", help="six scores 1-5 in rubric order: Storytelling, Strategy, "
+    csc.add_argument("--self", metavar="S1,...,S6", help="six scores from 1 to 5 in rubric order: Storytelling, Strategy, "
                                                          "Domain, System design, Product and business, Leadership")
     csc.add_argument("--opener", type=int, choices=range(1, 6), metavar="N",
-                     help="your blind score for the opener (the interview classic before the story), 1-5")
+                     help="your blind score from 1 to 5 for the opener (the interview classic before the story)")
     csc.add_argument("--fix", help="the one habit to change tomorrow (shown on the next intro slide)")
     csc.add_argument("--skip-self", action="store_true", help="see the coach's scores without scoring yourself")
     csc.add_argument("--headline-at", metavar="M:SS", help="when your headline came, if the transcript missed it")
@@ -1532,12 +1545,12 @@ def build_parser() -> argparse.ArgumentParser:
     csd.set_defaults(func=cmd_case)
     can = csub.add_parser("analyze", help="transcribe and score a recorded case again (runs by itself after recording)")
     can.add_argument("--date", help="YYYY-MM-DD (default: today)")
-    can.add_argument("--force", action="store_true", help="a fresh transcript and a fresh coach")
+    can.add_argument("--force", action="store_true", help="make a new transcript and new coach scores")
     can.set_defaults(func=cmd_case)
     crd = csub.add_parser("redo", help="Saturday bonus: the week's weakest case again, with three new follow-ups")
     crd.add_argument("--open", action="store_true", help="open the deck afterwards")
     crd.set_defaults(func=cmd_case)
-    crv = csub.add_parser("review", help="Sunday review page: 8-week trends, weak spot, next week's focus, the gate")
+    crv = csub.add_parser("review", help="Sunday review page: 8-week trends, the weak spot, next week's focus and the phase gate")
     crv.add_argument("--open", action="store_true", help="open the page in the browser")
     crv.add_argument("--week", metavar="YYYY-MM-DD", help="any day of the week to review (default: this week)")
     crv.add_argument("--focus", help="set next week's focus yourself instead of the weak spot's")
@@ -1556,7 +1569,7 @@ def build_parser() -> argparse.ArgumentParser:
     cpr.set_defaults(func=cmd_case)
     chs = csub.add_parser("human-score", help="log a mentor's or peer's six scores for a recorded video")
     chs.add_argument("date", metavar="YYYY-MM-DD")
-    chs.add_argument("--scores", required=True, metavar="S1,...,S6", help="six scores 1-5 in rubric order")
+    chs.add_argument("--scores", required=True, metavar="S1,...,S6", help="six scores from 1 to 5 in rubric order")
     chs.add_argument("--by", required=True, help="who scored it (kept in your local data only)")
     chs.add_argument("--hire", choices=["yes", "no"], help="for a mock interview: would they hire?")
     chs.add_argument("--note")
@@ -1568,7 +1581,7 @@ def build_parser() -> argparse.ArgumentParser:
     cre.add_argument("--note", help="private note (stored locally)")
     cre.add_argument("--json", action="store_true")
     cre.set_defaults(func=cmd_case)
-    cex = csub.add_parser("export", help="CSV for your job-hunt tracker: the Questions tab (or --stories)")
+    cex = csub.add_parser("export", help="CSV for your job tracker: the Questions tab (or --stories)")
     cex.add_argument("--since", metavar="YYYY-MM-DD", help="first day to include (default: 30 days ago)")
     cex.add_argument("--stories", action="store_true", help="the Friday stories for the Stories tab")
     cex.add_argument("--out", metavar="FILE", help="write the CSV to this file instead of printing it")
@@ -1577,14 +1590,14 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("learn", help="daily first-principles learning track (topic drop, ship, streak)")
     lsub2 = s.add_subparsers(dest="learn_command", required=True)
     li = lsub2.add_parser("init", help="connect your public learning repo (a local git clone)")
-    li.add_argument("--repo", required=True, help="path of your clone, e.g. ~/Code/continuous-learning")
+    li.add_argument("--repo", required=True, help="path of your clone, such as ~/Code/continuous-learning")
     li.add_argument("--start", choices=["today", "tomorrow"], default="tomorrow")
     li.add_argument("--track", help="folder inside the repo (default fde-first-principles)")
     li.set_defaults(func=cmd_learn)
     ld = lsub2.add_parser("drop", help="drop today's topic now (the 05:50 agent runs this)")
     ld.add_argument("--scheduled", action="store_true")
     ld.set_defaults(func=cmd_learn)
-    lsub2.add_parser("next", help="finished early? drop the next topic now instead of at the next drop") \
+    lsub2.add_parser("next", help="drop the next topic now, if you finished early") \
         .set_defaults(func=cmd_learn)
     lv = lsub2.add_parser("video", help="your video's YouTube title, description and thumbnail (set on YouTube "
                                         "when you ship; after shipping this refreshes them)")
@@ -1595,7 +1608,7 @@ def build_parser() -> argparse.ArgumentParser:
     lt.set_defaults(func=cmd_learn)
     ldn = lsub2.add_parser("done", help="ship today's topic: commit, push, journal, calendar")
     ldn.add_argument("--video", help="your YouTube link (Unlisted or Public)")
-    ldn.add_argument("--article", help="an article topic: the live link of your article (e.g. on rajc.work)")
+    ldn.add_argument("--article", help="for an article topic, the live link of your article")
     ldn.add_argument("--partial", action="store_true", help="ship what you have, labelled partial")
     ldn.add_argument("--no-video", action="store_true", help="ship without a video (counts as partial)")
     ldn.add_argument("--note")
@@ -1603,7 +1616,7 @@ def build_parser() -> argparse.ArgumentParser:
     ls2 = lsub2.add_parser("status", help="topics shipped, streak, current topic")
     ls2.add_argument("--json", action="store_true")
     ls2.set_defaults(func=cmd_learn)
-    lp = lsub2.add_parser("pause", help="pause drops (travel, illness); nothing counts as missed")
+    lp = lsub2.add_parser("pause", help="pause drops, for travel or illness; nothing counts as missed")
     g2 = lp.add_mutually_exclusive_group(required=True)
     g2.add_argument("--until", help="YYYY-MM-DD: the first day topics drop again")
     g2.add_argument("--days", type=int)
@@ -1626,7 +1639,7 @@ def build_parser() -> argparse.ArgumentParser:
     bg = lb.add_parser("import-gutenberg", help="add readable paragraphs from a Project Gutenberg book")
     bg.add_argument("book_id", type=int, help="the number in gutenberg.org/ebooks/NUMBER")
     bg.add_argument("--max", type=int, default=20, help="paragraphs to add, spread through the book (default 20)")
-    bg.add_argument("--theme", help="label, e.g. speaking, story, reflection, india")
+    bg.add_argument("--theme", help="label, such as speaking, story, reflection or india")
     bg.add_argument("--year", type=int, help="first publication year, for the credit line")
     bg.set_defaults(func=cmd_library)
     bf = lb.add_parser("import-file", help="add paragraphs from a text file you have the right to use")
@@ -1652,8 +1665,13 @@ def main(argv=None) -> int:
         return 130
     except Exception as exc:  # noqa: BLE001 - log it and show a readable message
         import logging
+        from fdecoach import jsonfile, macos
+        from fdecoach.config import APP_NAME
         logging.getLogger("fdecoach").exception("command %s failed", args.command)
         print(f"error: {exc}", file=sys.stderr)
+        # A detached session has no terminal. The 15-minute tick would repeat the message all day.
+        if isinstance(exc, jsonfile.Unreadable) and args.command != "remind":
+            macos.notify(APP_NAME, f"Could not read {exc.path.name}: {exc.reason}. Run: fde-coach doctor")
         return 1
 
 

@@ -1,4 +1,4 @@
-# FDE Impromptu Coach - Python dependencies (Python 3.9+)
+# Python packages for FDE Impromptu Coach (Python 3.9 or later)
 python-pptx>=0.6.21,<2
 lxml>=4.9
 google-api-python-client>=2.80

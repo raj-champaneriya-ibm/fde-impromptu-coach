@@ -54,7 +54,7 @@ PPSX_CT = "application/vnd.openxmlformats-officedocument.presentationml.slidesho
 PPTX_CT = "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"
 
 
-# --------------------------------------------------------------------------- primitives
+# --------------------------------------------------------------------------- text and shapes
 
 def _text(slide, x: float, y: float, w: float, h: float, runs: Sequence[Tuple[str, Dict[str, Any]]],
           align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, line_spacing: float = 1.0, name: str = ""):
@@ -282,7 +282,7 @@ def format_line(session: Dict[str, Any], cfg: Dict[str, Any]) -> str:
         return (f"{n} questions  \u00b7  {k} exec slide{'s' if k != 1 else ''}: "
                 f"{headline_seconds(cfg)}-second headline, then they reply")
     if read > 0:
-        return f"{n} questions  \u00b7  {read}s read + {secs}s answer"
+        return f"{n} questions  \u00b7  {read} s to read, {secs} s to answer"
     return f"{n} questions  \u00b7  {secs} seconds each  \u00b7  no preparation"
 
 
@@ -311,7 +311,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
     _text(s, MARGIN, 2.75, 8.0, 0.5, [(date.strftime("%A, %d %B %Y"), {"size": 24, "color": GRAY})])
     _text(s, MARGIN, 3.7, 8.2, 0.45, [(format_line(session, cfg),
                                         {"size": 22 if len(format_line(session, cfg)) < 62 else 19, "color": NAVY})])
-    _text(s, MARGIN, 4.3, 7.8, 0.8, [("Pause. Lead with your point. Land it before the bar runs out.",
+    _text(s, MARGIN, 4.3, 7.8, 0.8, [("Pause. Lead with your point. Finish before the bar runs out.",
                                        {"size": 18, "color": GRAY})])
     # streak panel
     px, py, pw, ph = 9.25, 1.45, SLIDE_W - MARGIN - 9.25, 2.9
@@ -326,7 +326,7 @@ def _intro_slide(prs, session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[
     _text(s, px, py + 2.3, pw, 0.35, [(f"Best {stats.get('best', 0)}  \u00b7  Level {session['level']} of 5",
                                         {"size": 13, "color": GRAY_LIGHT})], align=PP_ALIGN.CENTER)
     intro = int(cfg.get("intro_seconds", 10))
-    effects = _timer(s, intro, label=f"Starting in {intro} seconds \u2014 sit tall, look at the camera", ticks=False)
+    effects = _timer(s, intro, label=f"Starting in {intro} seconds. Sit tall and look at the camera", ticks=False)
     set_transition(s, intro * 1000)
     set_auto_animations(s, effects)
     _notes(s, "Recording is running. Use these seconds to settle: shoulders down, one slow breath, eyes on the camera.")
@@ -369,13 +369,13 @@ def _question_slide(prs, q: Dict[str, Any], idx: int, total: int, level: int, cf
     read = int(cfg.get("read_seconds", 0))
     if is_exec:
         cue_at, cue_text = int(ec.get("wrap_up_cue_seconds", 20)), "Offer, then stop"
-        label = (f"Read for {read}s \u2014 then a {secs}-second headline window" if read > 0
+        label = (f"Read for {read} s, then a {secs}-second headline window" if read > 0
                  else f"Headline window \u00b7 {secs} seconds")
     else:
         cue_at, cue_text = int(cfg.get("wrap_up_cue_seconds", 45)), "Wrap up"
         if is_ennico:
             cue_text = str(nc.get("wrap_up_cue") or cue_text)
-        label = f"Read for {read}s — then answer" if read > 0 else ""
+        label = f"Read for {read} s, then answer" if read > 0 else ""
     effects = _timer(s, secs, ticks=True, label=label,
                      cue=(cue_at, cue_text) if 0 < cue_at < secs else None, start_delay=read)
     set_transition(s, (read + secs) * 1000)
@@ -426,7 +426,7 @@ def _reply_slide(prs, q: Dict[str, Any], idx: int) -> None:
         (f"QUESTION {idx}", {"size": 14, "bold": True, "color": BLUE, "spacing": 150}),
         (f"   \u00b7   {who.upper()} REPLIES", {"size": 14, "color": GRAY, "spacing": 100}),
     ])
-    line = f"\u201c{r['line']}\u201d"
+    line = f'"{r["line"]}"'
     _text(s, MARGIN, 1.7, CONTENT_W, 2.6, [(line, {"size": fit_font_size(line, CONTENT_W, 2.6, (54, 48, 44, 40, 36)),
                                                    "color": NAVY})],
           anchor=MSO_ANCHOR.MIDDLE, name="Reply")
@@ -448,7 +448,7 @@ def _closing_slide(prs, session: Dict[str, Any]) -> None:
     _text(s, MARGIN, 0.7, 8.0, 0.35, [("SESSION COMPLETE", {"size": 14, "bold": True, "color": BLUE, "spacing": 150})])
     words = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}
     count = words.get(len(session["questions"]), str(len(session["questions"])))
-    _text(s, MARGIN, 1.2, CONTENT_W, 0.9, [(f"That\u2019s today\u2019s {count}.", {"size": 44, "color": NAVY})])
+    _text(s, MARGIN, 1.2, CONTENT_W, 0.9, [(f"That's today's {count}.", {"size": 44, "color": NAVY})])
     _text(s, MARGIN, 2.15, CONTENT_W, 0.5, [(
         "Recording stops on its own. Your exec answer key comes next: read each model answer, then say it back."
         if session.get("answer_key_enabled", True) else
@@ -547,7 +547,7 @@ def build_deck(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[str, An
     _ensure_use_timings(prs)
     _spoiler_guard(prs)
     cp = prs.core_properties
-    cp.title = f"FDE Impromptu Practice \u2014 Day {session['day_number']} ({session['date']})"
+    cp.title = f"FDE Impromptu Practice, Day {session['day_number']} ({session['date']})"
     cp.author = "FDE Impromptu Coach"
     cp.subject = "Daily impromptu communication practice"
     cp.keywords = "impromptu; communication; leadership; forward deployed engineer"
@@ -657,7 +657,7 @@ def render_thumbnail(session: Dict[str, Any], stats: Dict[str, Any], cfg: Dict[s
     d.text((80, 310), date.strftime("%A, %d %B %Y"), font=font(fit(date.strftime("%A, %d %B %Y"), 46, False, left_w)), fill=gray)
     qline = format_line(session, cfg).replace("\u00b7", "·")
     d.text((80, 400), qline, font=font(fit(qline, 40, True, left_w), True), fill=navy)
-    pline = "Pause. Lead with your point. Land it before the bar runs out."
+    pline = "Pause. Lead with your point. Finish before the bar runs out."
     d.text((80, 480), pline, font=font(fit(pline, 32, False, left_w)), fill=gray)
 
     # streak panel (right side, like the slide)

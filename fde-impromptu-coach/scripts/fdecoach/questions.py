@@ -54,7 +54,7 @@ def audiences() -> Dict[str, Dict[str, Any]]:
 
 
 def exec_shape() -> str:
-    return bank().get("exec_shape", "Headline \u2192 So what \u2192 What I need \u2192 Offer detail")
+    return bank().get("exec_shape", "Headline, So what, What I need, Offer detail")
 
 
 def exec_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -69,7 +69,7 @@ def exec_audiences(cfg: Dict[str, Any]) -> List[str]:
     return [a for a in ec.get("audiences", ["exec", "account_leader"]) if a in audiences()]
 
 
-ENNICO = ennico.FORMAT  # the format of an Ennico slot: Ask -> Fear or passion -> Fix -> After -> Verdict
+ENNICO = ennico.FORMAT  # the format of an Ennico slot: Ask, Fear or passion, Fix, After, Verdict
 
 
 def ennico_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
@@ -488,9 +488,9 @@ def build_claude_prompt(plan: Dict[str, Any], history: History, cfg: Dict[str, A
         f"{cfg.get('role', 'Forward Deployed Engineer')} role. Do not use any tools. Do not ask questions. "
         "Reply with the JSON object only.\n\n"
         f"# Rubric\n\n{rubric}\n\n"
-        f"# Today ({date.isoformat()}) — learner level {plan['level']} of 5\n\n"
+        f"# Today ({date.isoformat()}), learner level {plan['level']} of 5\n\n"
         f"Write exactly {len(plan['slots'])} questions, one per slot:\n{slot_lines}{context}\n\n"
-        "# Past questions — do not repeat or lightly reword any of these\n\n"
+        "# Past questions\n\nDo not repeat or lightly reword any of these.\n\n"
         f"{recent_lines}{fb}\n\n"
         "Return only the JSON object described in the Output schema section."
     )

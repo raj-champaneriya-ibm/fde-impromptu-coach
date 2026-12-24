@@ -1,4 +1,4 @@
-"""YouTube Data API v3: private uploads for the audio practices (youtube.upload), plus thumbnails and the
+"""YouTube Data API v3: private uploads for every practice (youtube.upload), plus thumbnails and the
 learning track's video details on videos you uploaded yourself (youtube.force-ssl)."""
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
     title = yt.get("title_template", "FDE Impromptu \u00b7 Day {day} \u00b7 {date}").format(
         day=session.get("day_number", "?"), date=session["date"])
     lines = [
-        f"Daily impromptu practice \u2014 {cfg.get('role', 'Forward Deployed Engineer')} communication and leadership.",
+        f"Daily impromptu practice for {cfg.get('role', 'Forward Deployed Engineer')} communication and leadership.",
         f"Level {session.get('level')}/5 \u00b7 Streak {streak} day{'s' if streak != 1 else ''} \u00b7 "
         f"{format_line(session, cfg)}",
         "",
@@ -112,7 +112,7 @@ def build_metadata(session: Dict[str, Any], cfg: Dict[str, Any], marks: Optional
         if q.get("exec") and q.get("listener"):
             reply = (q.get("exec_reply") or {}).get("line")
             lines.append(f"   To the {q['listener']}: {cfg.get('exec_mode', {}).get('headline_seconds', 25)}-second "
-                         f"headline window" + (f", then they reply \u201c{reply}\u201d" if reply else ""))
+                         f"headline window" + (f', then they reply "{reply}"' if reply else ""))
         if q.get("constraint"):
             lines.append(f"   Constraint: {q['constraint']}")
     lines += ["", "Self-review: clear point in 10 s \u00b7 one concrete example \u00b7 calm pace \u00b7 clean ending."]
@@ -235,10 +235,10 @@ def update_video(paths: Paths, video_id: str, details: Dict[str, Any], thumbnail
 def add_to_playlist(paths: Paths, video_id: str, playlist_id: str) -> bool:
     """Best-effort: a failed playlist add never fails the upload."""
     if os.environ.get("FDE_COACH_DRYRUN") == "1":
-        log.info("[dry-run] playlist add %s -> %s", video_id, playlist_id)
+        log.info("[dry-run] add %s to playlist %s", video_id, playlist_id)
         return True
     try:
-        from googleapiclient.discovery import build  # was missing: every playlist add raised NameError
+        from googleapiclient.discovery import build
         service = build("youtube", "v3", credentials=_credentials(paths), cache_discovery=False)
         service.playlistItems().insert(part="snippet", body={
             "snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}
