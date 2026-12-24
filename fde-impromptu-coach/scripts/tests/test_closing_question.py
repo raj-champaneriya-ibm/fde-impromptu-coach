@@ -19,6 +19,7 @@ from test_coach import Home  # noqa: E402  (also puts scripts/ on sys.path)
 
 from fdecoach import legato_deck, legato_session, library, pronounce, pronounce_deck, pronounce_session  # noqa: E402
 from fdecoach.config import ASSETS_DIR, Paths, load_config, unslop_problems  # noqa: E402
+from fdecoach.deck import CONTENT_W  # noqa: E402
 
 TESTS = Path(__file__).resolve().parent
 FEATURE = TESTS / "features" / "closing_question.feature"
@@ -156,6 +157,44 @@ class ClosingQuestionFeature(unittest.TestCase):
         # And the YouTube description includes the closing question
         desc = legato_session.build_metadata(session, cfg, None, streak=1)["snippet"]["description"]
         self.assertIn("Closing question\n" + q, desc)
+
+    def test_a_long_credit_stays_on_one_line(self):
+        from PIL import Image, ImageChops, ImageDraw
+        from pptx import Presentation
+        # Given the passages with the longest credit and the longest source link, and an imported file
+        lib = library.builtin()
+        speech = self.h.dir / "speech.txt"
+        speech.write_text("Good evening, and thank you for coming out in the rain. I want to tell you about the year our "
+                          "factory stopped for eleven days, what we tried first, and why it failed. Then I will show "
+                          "you the small change that brought the machines back, and I will ask each of you to look "
+                          "for the same mistake in your own team before the winter begins.", encoding="utf-8")
+        self.h.run("library", "import-file", str(speech), "--author", "Ada Speaker", "--title",
+                   "Notes on Speaking Without Fear to a Room of Engineers, Managers and Customers, with Examples",
+                   now="2026-10-01T05:00:00")
+        mine = json.loads((self.h.dir / "home" / "library" / "passages.json").read_text(encoding="utf-8"))["passages"]
+        cases = ((max(lib, key=lambda p: len(library.credit_line(p)))["id"], "public domain"),
+                 (max(lib, key=lambda p: len(p["source"]["url"]))["id"], "public domain"),
+                 (mine[0]["id"], "provided by you"))
+        for day, (pid, rights) in enumerate(cases, 1):
+            for key, command, slide_no in (("pronunciation", "pronounce", 7), ("legato", "legato", 8)):
+                # When the closing slide and the closing video frame are built for pronunciation and legato
+                self.h.run(command, "generate", "--passage", pid, now=f"2026-10-0{day}T05:45:00")
+                session = self.state(key)["sessions"][f"2026-10-0{day}"]
+                self.assertEqual(session["passage_id"], pid)
+                shapes = Presentation(session["deck_path"]).slides[slide_no - 1].shapes
+                box = next(s for s in shapes if s.name == "Credit")
+                _, full, link = [p.runs[0] for p in box.text_frame.paragraphs]
+                frame = Image.new("RGB", (1920, 1080), "white")
+                pronounce_deck._draw_credit(ImageDraw.Draw(frame), pronounce_deck._fonts(), session)
+                _, _, right, bottom = ImageChops.invert(frame).getbbox()
+                # Then the credit and the source link each fit on one line above the closing question
+                for run in (full, link):  # a letter in these lines is at most 0.44 em wide on average
+                    self.assertLessEqual(len(run.text) * run.font.size.pt * 0.44 / 72, CONTENT_W, run.text)
+                self.assertLessEqual(right, 1920 - 128, f"{pid}: the credit runs past the margin of the frame")
+                self.assertLess(bottom, 625, f"{pid}: the credit touches the closing question")
+                # And the source line says public domain for a book from the library, and names the file's own
+                # licence for the import
+                self.assertTrue(link.text.endswith(rights), link.text)
 
     def test_cold_read_hides_the_closing_question_until_the_session_is_recorded(self):
         # Given unrecorded pronunciation and legato sessions for today

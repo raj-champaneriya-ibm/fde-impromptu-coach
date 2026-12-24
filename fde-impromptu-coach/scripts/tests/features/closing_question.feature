@@ -26,6 +26,12 @@ Feature: Pronunciation and legato end on a question about the passage
     And slide8_closing.png renders the closing question card
     And the YouTube description includes the closing question
 
+  Scenario: A long credit stays on one line
+    Given the passages with the longest credit and the longest source link, and an imported file
+    When the closing slide and the closing video frame are built for pronunciation and legato
+    Then the credit and the source link each fit on one line above the closing question
+    And the source line says public domain for a book from the library, and names the file's own licence for the import
+
   Scenario: Cold read hides the closing question until the session is recorded
     Given unrecorded pronunciation and legato sessions for today
     When status and history run before and after recording

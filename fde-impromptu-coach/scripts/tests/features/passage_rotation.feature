@@ -102,6 +102,12 @@ Feature: Pronunciation and legato do not repeat a passage too soon
     And its breath groups average 4 to 14 words
     And its phrase map has no breath mark after an abbreviation such as Mrs.
 
+  Scenario: The linking drill keeps every phrase short enough to say as one word
+    Given the legato passages, some with more than 5 linked words in a row
+    When their linking drills are built
+    Then no phrase has more than 5 words
+    And a phrase that was cut has no loose word such as "and" or "the" where it was cut
+
   Scenario: An abbreviation does not end a sentence
     Given a text of two sentences that names Mrs. Dalloway and Dr. Johnson
     When the coach counts its sentences and marks where to breathe

@@ -400,6 +400,29 @@ class PassageRotationFeature(CoachCase):
         example = next(iter(bad.items()), None)
         self.assertEqual(bad, {}, f"{len(bad)} of {len(pool)} legato passages fall short, for example {example}")
 
+    def test_the_linking_drill_keeps_every_phrase_short_enough_to_say_as_one_word(self):
+        # Given the legato passages, some with more than 5 linked words in a row
+        pool = E.eligible(library.builtin(), "legato")
+        long_runs = {p["id"]: [c for c in legato.chains(p["text"]) if len(c) > 5] for p in pool}
+        long_runs = {pid: runs for pid, runs in long_runs.items() if runs}
+        self.assertTrue(long_runs, "precondition: a passage with a long run")
+        # When their linking drills are built
+        cut = 0
+        for p in pool:
+            toks = legato.tokens(p["text"])
+            for item in legato.drill_chains(p["text"]):
+                # Then no phrase has more than 5 words
+                self.assertLessEqual(len(item["tokens"]), 5, f"{p['id']}: {item['phrase']}")
+                # And a phrase that was cut has no loose word such as "and" or "the" where it was cut
+                for run in long_runs.get(p["id"], []):
+                    if set(item["tokens"]) <= set(run):
+                        cut += 1
+                        edges = ([item["tokens"][0]] if item["tokens"][0] != run[0] else []) + \
+                                ([item["tokens"][-1]] if item["tokens"][-1] != run[-1] else [])
+                        loose = [toks[i] for i in edges if toks[i].lower() in legato.LOOSE_ENDS]
+                        self.assertEqual(loose, [], f"{p['id']}: {item['phrase']}")
+        self.assertGreaterEqual(cut, len(long_runs), "every long run still gives a phrase")
+
     def test_an_abbreviation_does_not_end_a_sentence(self):
         # Given a text of two sentences that names Mrs. Dalloway and Dr. Johnson
         text = ("“Mrs. Dalloway said she would buy the flowers herself,” wrote Woolf. "

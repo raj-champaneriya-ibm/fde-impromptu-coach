@@ -72,6 +72,14 @@ was merged into another branch and never reached `main`.
   place to itself.
 - The growth report and the Sunday review printed code names such as `insufficient_human_data` and a target of 80.0
   beside a rate of 0.0%. They now say "not enough human scores" and 80.0%.
+- **Marked passages on slides and video frames.** Legato's phrase-map frame cut off linked words at the right edge and
+  showed an empty box for every tie. A marked passage could cover the legend on its slide, and a long credit ran past
+  the margin of the closing frame. Now each line fits, ties and arrows come from Apple Symbols, and a breath mark
+  stays on the line of its word. `video_frames.feature` has the scenarios.
+- The linking drill cuts a run of more than five linked words, so the last phrase no longer prints over the line below
+  it.
+- The closing slide said "public domain" for every imported file. It now says "provided by you" when the text is
+  yours.
 - Legato marked a breath after "Mrs." and the other titles that end in a full stop, so the learner paused before the
   name. The mark is gone.
 - One growth drill told the learner to name "the resistor". It now says "the skeptic".
