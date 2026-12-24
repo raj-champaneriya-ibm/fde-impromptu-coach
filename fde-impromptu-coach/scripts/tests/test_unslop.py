@@ -66,12 +66,14 @@ class UnslopFeature(unittest.TestCase):
         text = UNSLOP.read_text(encoding="utf-8")
         # When a skill or a generation prompt cites it
         numbers = [int(n) for n in re.findall(r"^(\d+)\. ", text, re.MULTILINE)]
-        # Then the rules are numbered from 1 without gaps
-        self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
+        # Then every id is used once, the ids only go up, and a gap marks a removed rule
+        self.assertEqual(numbers, sorted(set(numbers)))
         self.assertGreaterEqual(len(numbers), 28)
-        self.assertIn("No AI vocabulary", text)
-        # And a removed rule leaves a gap
         self.assertIn("A removed rule leaves a gap", text)
+        # And the ids that skills cite still name the same rules
+        for rule in ("7. No AI vocabulary", "13. No em dashes", "19. Straight quotes",
+                     "26. No abstract metaphor nouns", "32. No metaphor"):
+            self.assertRegex(text, rf"(?m)^{re.escape(rule)}")
 
     def test_every_prompt_that_writes_learner_facing_text_embeds_the_unslop_rules(self):
         # Given a prompt that asks Claude for questions, model answers, a case, a diagram,
