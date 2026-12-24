@@ -4,7 +4,7 @@ FDE Impromptu Coach is a set of Agent Skills for GitHub Copilot and Claude Code.
 Engineer (FDE) to speak without a script. It runs on a Mac. At the scheduled time it builds a slide deck and asks if
 you want to start. It records you while the slides run, saves the recording and counts your streak.
 
-![Architecture diagram. launchd or a slash command starts the fde-coach CLI, which builds a deck, records you with QuickTime, and then saves, uploads and scores the recording.](architecture.png)
+![Architecture diagram. launchd or a slash command starts the fde-coach CLI, which writes the content, builds a deck, records you with QuickTime, and then saves and scores the recording. Claude, YouTube, Google Calendar and GitHub are optional online services.](architecture.png)
 
 ## The practices
 
