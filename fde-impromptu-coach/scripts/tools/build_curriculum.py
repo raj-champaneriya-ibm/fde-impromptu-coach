@@ -122,7 +122,7 @@ def render(data: Dict[str, Any]) -> str:
         "### How each topic's time is calculated",
         "",
         f"- **Learn.** The resource minutes × {e['learn_factor']}, rounded up to 5. The extra time is for pausing, "
-        "replaying and reading in a second language.",
+        "replaying and taking notes.",
         f"- **Build.** {steps['notebook']} minutes per build step for a notebook or code, {steps['diagram']} for a "
         f"diagram, {steps['doc']} for a document and {steps['article']} for an article. Set-up adds "
         f"{e['setup_minutes']}, and new maths adds {e['maths_minutes']}."

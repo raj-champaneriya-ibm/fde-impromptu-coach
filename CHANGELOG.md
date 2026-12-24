@@ -21,6 +21,8 @@ was merged into another branch and never reached `main`.
   runs one command in a temporary dry-run home (`scripts/tools/sandbox.sh`).
 - **Docs that match the data.** `agent_navigation.feature` fails when the map misses a module, when a doc counts
   skills or agents, when a size in a doc differs from the data, or when `uninstall.sh` misses an agent.
+- **A private background for FDE Learn.** `fde-coach learn today --json` returns `learner_context` from your local
+  config, so the agent can choose the examples and the level of the maths. The public learning repo never gets it.
 
 **Changed**
 
@@ -36,6 +38,11 @@ was merged into another branch and never reached `main`.
   in black ink on white as ground rule 11 asks.
 - **Regression baseline.** The question bank now has straight quotes, so the impromptu part was recorded again. The
   questions are the same.
+
+**Removed**
+
+- The learner's background is no longer in `fde-learn/SKILL.md`. It belongs in `learner_context` in your local config.
+- The PDF copy of the Case Drill plan. `spec/case/` keeps the Markdown version.
 
 **Fixed**
 

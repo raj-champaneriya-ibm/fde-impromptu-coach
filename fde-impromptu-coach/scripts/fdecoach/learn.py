@@ -1192,6 +1192,10 @@ def today_info(ctx) -> Dict[str, Any]:
     t_now = now()
     info: Dict[str, Any] = {"learning_date": learning_date(t_now, cfg).isoformat(),
                             "track_dir": str(track_dir(cfg)), "today_md": str(state_path(cfg, "TODAY.md"))}
+    # The learner's background is private. It goes to the agent here and never into the public learning repo.
+    context = str(cfg.get("learner_context") or "").strip()
+    if context:
+        info["learner_context"] = context
     if not cur:
         info["state"] = "nothing dropped yet"
         return info

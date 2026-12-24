@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import plistlib
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -13,6 +14,7 @@ from test_coach import Home
 
 SKILL = Path(__file__).resolve().parents[2]
 ASSETS = SKILL / "assets"
+CONTEXT_FEATURE = Path(__file__).resolve().parent / "features" / "learner_context.feature"
 
 
 def git(cwd, *args):
@@ -67,7 +69,9 @@ class TestCurriculum(unittest.TestCase):
         self.assertTrue(3 <= s["months_fast"] <= s["months_schedule"] <= 6, s)
 
 
-class TestLearnFlow(unittest.TestCase):
+class LearnRepoCase(unittest.TestCase):
+    """A dry-run home and a learning repo with a local remote for each test."""
+
     def setUp(self):
         self.h = Home()
         self.remote = self.h.dir / "remote.git"
@@ -110,6 +114,8 @@ class TestLearnFlow(unittest.TestCase):
         if nb.exists():
             nb.write_text(nb.read_text().replace("data = None", "data = {}"))
 
+
+class TestLearnFlow(LearnRepoCase):
     def test_full_cycle(self):
         data = json.loads((ASSETS / "learning_path.json").read_text())
         mornings = {t["id"]: t["time"]["mornings"] for t in data["topics"]}
@@ -414,6 +420,47 @@ class TestLearningDate(unittest.TestCase):
         self.assertIn("not on rajc.work", learn.article_url_problem("https://notrajc.work/x", cfg))
         body = "---\ntitle: \"Hello world\"\ntags: [a, b]\n---\n\n**The setup:** …\n<!-- hidden note -->\nOne [link](https://x.y/z) here."
         self.assertEqual(learn.count_words(learn.article_body(body)), 5)    # The setup One link here
+
+
+class LearnerContextFeature(LearnRepoCase):
+    """The scenarios in tests/features/learner_context.feature, one test each."""
+    BACKGROUND = "Backend engineer who knows Azure; new to linear algebra."
+
+    def _today(self, context: str) -> dict:
+        self.h.run("config", "--set", f"learner_context={context}", now="2026-10-13T09:00:00")
+        self.learn("init", "--repo", str(self.repo), now="2026-10-13T10:00:00")
+        self.learn("drop", now="2026-10-14T05:55:00")
+        return json.loads(self.learn("today", "--json", now="2026-10-14T07:00:00").stdout)
+
+    def test_todays_topic_comes_with_the_learners_background(self):
+        # Given learner_context is set in the local config
+        # When fde-coach learn today --json runs
+        info = self._today(self.BACKGROUND)
+        # Then the JSON has the learner's background
+        self.assertEqual(info.get("learner_context"), self.BACKGROUND)
+
+    def test_the_learning_repo_never_gets_the_learners_background(self):
+        # Given learner_context is set in the local config
+        # When a topic drops into the learning repo
+        self._today(self.BACKGROUND)
+        # Then no file and no commit in the repo has the background
+        found = [str(p) for p in self.repo.rglob("*") if p.is_file() and ".git" not in p.parts
+                 and self.BACKGROUND.encode() in p.read_bytes()]
+        self.assertEqual(found, [])
+        self.assertNotIn(self.BACKGROUND, git(self.remote, "log", "-p", "main"))
+
+    def test_without_a_background_the_json_leaves_it_out(self):
+        # Given learner_context is empty
+        # When fde-coach learn today --json runs
+        info = self._today("")
+        # Then the JSON has no learner_context
+        self.assertNotIn("learner_context", info)
+
+    def test_every_scenario_has_one_test_and_back(self):
+        names = re.findall(r"^\s*Scenario: (.+?)\s*$", CONTEXT_FEATURE.read_text(encoding="utf-8"), re.MULTILINE)
+        slugs = {re.sub(r"[^a-z0-9]+", "_", re.sub(r"['’]", "", n.lower())).strip("_") for n in names}
+        have = {n for n in dir(self) if n.startswith("test_")} - {"test_every_scenario_has_one_test_and_back"}
+        self.assertEqual(have, {f"test_{s}" for s in slugs})
 
 
 if __name__ == "__main__":

@@ -56,7 +56,12 @@ bash fde-impromptu-coach/install.sh                      # also links this skill
 git clone https://github.com/<you>/continuous-learning ~/Code/continuous-learning
 fde-coach learn init --repo ~/Code/continuous-learning   # add --start today to begin now
 cd ~/Code/continuous-learning/fde-first-principles && uv sync && ollama pull qwen3:4b
+fde-coach config --set 'learner_context=Backend engineer who knows Azure; new to linear algebra'
 ```
+
+The last line is optional. The agent uses it to choose examples and the level of the maths. It stays in
+`~/FDE-Impromptu/config.json` and never goes into the learning repo. The speaking practices use the same setting for
+your questions and cases.
 
 Then say one of these to GitHub Copilot or Claude Code: **"what's today's topic?"**, **"I'm stuck"** or **"ship it"**.
 

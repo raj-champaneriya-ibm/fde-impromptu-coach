@@ -17,7 +17,7 @@ A topic drops in the morning and gets as many mornings as its estimate needs. Mo
 
 ### How each topic's time is calculated
 
-- **Learn.** The resource minutes × 1.5, rounded up to 5. The extra time is for pausing, replaying and reading in a second language.
+- **Learn.** The resource minutes × 1.5, rounded up to 5. The extra time is for pausing, replaying and taking notes.
 - **Build.** 12 minutes per build step for a notebook or code, 10 for a diagram, 15 for a document and 35 for an article. Set-up adds 10, and new maths adds 10. Day 3 adds 30 for reviewing 40 drafted test cases by hand. Day 52 adds 45 for recording the 45-minute rehearsal.
 - **Explain.** 25 minutes for "In my words" and two takes of a 5-minute video, or 10 for an article, where the video is optional.
 - **Mornings.** The total ÷ 80 minutes, rounded up after 10 minutes of grace.

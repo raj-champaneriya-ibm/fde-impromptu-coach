@@ -359,9 +359,10 @@ Auto-play > Every minute** there. Only PowerPoint on the Mac runs the full timin
 Four things leave your Mac:
 
 - **Prompts to Claude through your Claude Code login.** They ask for questions, answer keys, cases, scorecards and word
-  notes. The Case Drill scorecard prompt includes the transcript of your recording, your positioning line and
-  `learner_context`, with the names in `case.private_names` removed. On a Friday that transcript is your own story. The
-  prompts never include the Friday story brief or your audio.
+  notes. If you set `learner_context`, the prompts for questions, answer keys, cases and scorecards include it. The Case
+  Drill scorecard prompt also includes the transcript of your recording and your positioning line. Both Case Drill
+  prompts leave out the names in `case.private_names`. On a Friday that transcript is your own story. The prompts never
+  include the Friday story brief or your audio.
 - **Private videos** to your own YouTube channel.
 - **Calendar events** to your own Google Calendar.
 - **FDE Learn topics** to your public GitHub repo, once you set up that track.

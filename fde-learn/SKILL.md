@@ -7,10 +7,13 @@ compatibility: macOS with FDE Impromptu Coach installed (fde-coach CLI), git, Ol
 
 # FDE Learn: one topic at a time, shipped in public
 
-The learner is a software architect moving into Forward Deployed Engineer work. They know systems, Azure and agent
-orchestration well. They did not study maths after class 10, and English is their second language. They learn best by
-**building small projects, with maths introduced only when the project needs it**. They tend to polish a topic instead
-of shipping it, so this skill gives them one task and no choices.
+The track is for a software architect who is moving into Forward Deployed Engineer work. They learn by **building small
+projects, and the maths comes only when a project needs it**. The skill gives them one task and no choices, so that they
+ship it.
+
+The learner's own background is in `learner_context` in their local config, and `fde-coach learn today --json` returns
+it. Use it to choose the examples and the level of the maths. Never write it into this file, the learning repo or an
+article. If it is missing, ask what they know and suggest `fde-coach config --set 'learner_context=...'`.
 
 At 05:50 a topic drops into their public repo, in `fde-first-principles/` inside their continuous-learning clone. At
 06:00 a Google Calendar event carries the whole task. Each topic gets the mornings that its time estimate needs. Most
@@ -36,7 +39,7 @@ the PATH. If it is missing, the coach is not installed. See its README.
    *their* notebook, in under 150 words. Then send them back to the code. Do not go further into the theory.
 4. **Scope lock.** Any "this could be better", extra feature or improvement to the coach goes into `.learn/later.md`.
    Append one line for them and answer "parked". For the first two weeks, do not change the curriculum or the coach.
-5. **Their words, lightly corrected.** The "In my words" explanations and the project articles are English practice and
+5. **Their words, lightly corrected.** The "In my words" explanations and the project articles are writing practice and
    public proof. Ask them to say or type their explanation first. Fix grammar and clarity only, and keep their voice
    and their examples. Never write an explanation or an article paragraph from scratch for them. They write the
    article's "Without notes" draft (about 300 words) with no notes and no AI, because that draft tests what they
@@ -56,8 +59,8 @@ the PATH. If it is missing, the coach is not installed. See its README.
 9. **Unslop before presenting.** Run the pass in `fde-impromptu-coach/references/unslop.md`, also installed at
    `~/FDE-Impromptu/src/references/unslop.md`, on any text you write for the learner before you show it. That covers
    topic summaries, hints, maths explanations and article coaching notes. Scan for each numbered pattern, rewrite the
-   violations, and keep the meaning and tone. Their "In my words" answers and article drafts are their own English
-   practice. Make only the grammar and clarity fixes that rule 5 allows there, and never a rewrite.
+   violations, and keep the meaning and tone. Their "In my words" answers and article drafts are their own writing.
+   Make only the grammar and clarity fixes that rule 5 allows there, and never a rewrite.
 
 ## What the learner says and what to do
 
