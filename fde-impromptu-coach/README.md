@@ -246,7 +246,7 @@ fails.
 Words are scheduled like flashcards. A word you mark **hard** after the session comes back tomorrow. Each easy answer
 doubles the gap (1, 2, 4, then 8 days), and a word retires after four easy answers in a row. Each day's passage
 contains your due words where possible. Up to three due words lead the warm-up list, then the passage's own hard words
-fill it to six. Each word has a hand-written respelling and tip. The coach asks Claude Code only to mark up words that
+fill it to six. Each word has a respelling and a tip. The coach asks Claude Code only to mark up words that
 have no notes yet (`references/pronunciation_annotation.md`). Claude never writes or edits the text, and the practice
 works without it.
 
@@ -296,12 +296,16 @@ The [repo README](../README.md) explains both practices and lists their main com
 
 ### Reading passages from real books
 
-The library has 56 passages from 34 public-domain works by 29 writers. They include *The Art of Public Speaking* by
-Carnegie and Esenwein on pause, breath and fluency; Booker T. Washington, Franklin and Douglass on learning to speak;
-Tagore's *Gitanjali* and *The Cabuliwallah*; Gibran's *On Talking*; Marcus Aurelius, Thoreau and Emerson; and stories by
-Twain, Dickens, Austen, Fitzgerald and Woolf. Each passage is verbatim from a free Standard Ebooks or Project Gutenberg
-edition, and the closing slide shows the link. `fde-coach library list` lists them, and `fde-coach library show ID`
-prints one.
+The library has 224 passages from 155 public-domain works by 108 writers. They include *The Art of Public Speaking* by
+Carnegie and Esenwein on pause, breath and fluency; Washington, Franklin, Douglass, Lincoln and Gandhi on learning to
+speak; Tagore's *Gitanjali*, stories and letters; five chapters of the *Kural*; Marcus Aurelius, Epictetus, Thoreau and
+William James; Darwin and Muir on nature; and stories by Dickens, Austen, Twain, Tolstoy, Cather and Woolf. Each passage
+is verbatim from a free Standard Ebooks or Project Gutenberg edition, and the closing slide shows the link.
+`fde-coach library list` lists them. `fde-coach library show ID` prints one with its hard words, focus sounds and
+intonation.
+
+Two reads a day take 112 days to go through the library, so a daily learner meets the first repeat on day 113. Every
+passage suits pronunciation. Legato leaves out the 11 whose words link too rarely.
 
 You can add any free book. `fde-coach library import-gutenberg NUMBER` keeps up to 20 readable paragraphs from across
 the book. `fde-coach library import-file PATH --author A --title T` takes any text you have the right to use.

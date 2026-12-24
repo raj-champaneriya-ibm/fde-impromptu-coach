@@ -35,6 +35,9 @@
   "focus_sounds": [
    "schwa",
    "st as ch"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "aps-prepare": {
@@ -72,7 +75,11 @@
   ],
   "focus_sounds": [
    "silent letters",
-   "v"
+   "v",
+   "-tion"
+  ],
+  "intonation": [
+   "conditional"
   ]
  },
  "aps-deep-breath": {
@@ -111,6 +118,9 @@
   "focus_sounds": [
    "zh",
    "x sounds"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "aps-practise": {
@@ -149,6 +159,10 @@
   "focus_sounds": [
    "schwa",
    "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
   ]
  },
  "aps-lens": {
@@ -188,6 +202,9 @@
    "stress shift",
    "th",
    "-ed endings"
+  ],
+  "intonation": [
+   "conditional"
   ]
  },
  "aps-silence": {
@@ -226,6 +243,9 @@
   "focus_sounds": [
    "sh spellings",
    "th"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "aps-take-time": {
@@ -264,6 +284,9 @@
   "focus_sounds": [
    "kw",
    "z spellings"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "aps-ready-speaker": {
@@ -302,6 +325,10 @@
   "focus_sounds": [
    "z spellings",
    "-edness"
+  ],
+  "intonation": [
+   "question",
+   "parenthesis"
   ]
  },
  "aps-breath": {
@@ -339,7 +366,12 @@
   ],
   "focus_sounds": [
    "voiced vs voiceless th",
-   "silent g"
+   "silent g",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
   ]
  },
  "washington-miss-lord": {
@@ -378,6 +410,10 @@
   "focus_sounds": [
    "-tion stress",
    "noun/adjective stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
   ]
  },
  "washington-twenty-minutes": {
@@ -416,6 +452,9 @@
   "focus_sounds": [
    "str clusters",
    "yoo starts"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "washington-idea-per-word": {
@@ -454,6 +493,9 @@
   "focus_sounds": [
    "s vs z endings",
    "v"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "washington-bucket": {
@@ -493,6 +535,9 @@
    "th",
    "-tion",
    "v"
+  ],
+  "intonation": [
+   "parenthesis"
   ]
  },
  "washington-message": {
@@ -531,6 +576,10 @@
   "focus_sounds": [
    "d as j",
    "-tion"
+  ],
+  "intonation": [
+   "conditional",
+   "parenthesis"
   ]
  },
  "franklin-spectator": {
@@ -569,6 +618,10 @@
   "focus_sounds": [
    "soft g",
    "schwa"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
   ]
  },
  "franklin-diffidence": {
@@ -606,7 +659,12 @@
   ],
   "focus_sounds": [
    "silent b",
-   "z spellings"
+   "z spellings",
+   "long-word stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
   ]
  },
  "douglass-sheridan": {
@@ -645,6 +703,9 @@
   "focus_sounds": [
    "-tion stress",
    "sh spellings"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "prophet-talking": {
@@ -682,7 +743,11 @@
   ],
   "focus_sounds": [
    "silent l",
-   "zh"
+   "zh",
+   "v"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "prophet-truth-within": {
@@ -720,7 +785,11 @@
   ],
   "focus_sounds": [
    "silent letters",
-   "voiced th"
+   "voiced th",
+   "z spellings"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "bacon-studies": {
@@ -758,7 +827,12 @@
   ],
   "focus_sounds": [
    "silent letters",
-   "first-syllable stress"
+   "first-syllable stress",
+   "schwa"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
   ]
  },
  "emerson-genius": {
@@ -796,7 +870,11 @@
   ],
   "focus_sounds": [
    "silent gh",
-   "-tion"
+   "-tion",
+   "v"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "emerson-trust": {
@@ -835,6 +913,10 @@
   "focus_sounds": [
    "ch as k",
    "long-word stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
   ]
  },
  "gatsby-advice": {
@@ -873,6 +955,10 @@
   "focus_sounds": [
    "v",
    "long-word stress"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
   ]
  },
  "tagore-cabuliwallah": {
@@ -910,7 +996,13 @@
   ],
   "focus_sounds": [
    "-teen numbers",
-   "silent gh"
+   "silent gh",
+   "v"
+  ],
+  "intonation": [
+   "question",
+   "contrast",
+   "parenthesis"
   ]
  },
  "aurelius-morning": {
@@ -949,6 +1041,10 @@
   "focus_sounds": [
    "schwa",
    "c as s"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
   ]
  },
  "aurelius-last-act": {
@@ -987,6 +1083,10 @@
   "focus_sounds": [
    "zh",
    "-ate endings"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
   ]
  },
  "walden-woods": {
@@ -1025,6 +1125,9 @@
   "focus_sounds": [
    "-ately",
    "z spellings"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "walden-simplicity": {
@@ -1062,7 +1165,11 @@
   ],
   "focus_sounds": [
    "th",
-   "silent b"
+   "silent b",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "walden-drummer": {
@@ -1101,6 +1208,10 @@
   "focus_sounds": [
    "zh",
    "dropped syllables"
+  ],
+  "intonation": [
+   "question",
+   "conditional"
   ]
  },
  "bennett-daily-miracle": {
@@ -1139,6 +1250,9 @@
   "focus_sounds": [
    "sh spellings",
    "long-word stress"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "allen-gardener": {
@@ -1177,6 +1291,9 @@
   "focus_sounds": [
    "ch as k",
    "schwa"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "gitanjali-35": {
@@ -1215,6 +1332,9 @@
   "focus_sounds": [
    "str clusters",
    "noun/verb stress"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "gitanjali-13": {
@@ -1252,7 +1372,11 @@
   ],
   "focus_sounds": [
    "ng",
-   "silent gh"
+   "silent gh",
+   "str clusters"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "prophet-work": {
@@ -1291,6 +1415,10 @@
   "focus_sounds": [
    "v / w",
    "th clusters"
+  ],
+  "intonation": [
+   "question",
+   "list"
   ]
  },
  "thoreau-walking": {
@@ -1329,6 +1457,9 @@
   "focus_sounds": [
    "stress shift",
    "-tion"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "muir-sierra-day": {
@@ -1367,6 +1498,9 @@
   "focus_sounds": [
    "z spellings",
    "th"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "chesterton-yachtsman": {
@@ -1404,7 +1538,11 @@
   ],
   "focus_sounds": [
    "silent letters",
-   "-tion"
+   "-tion",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "parenthesis"
   ]
  },
  "twain-saturday": {
@@ -1443,6 +1581,10 @@
   "focus_sounds": [
    "soft g",
    "sh spellings"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
   ]
  },
  "twain-coyote": {
@@ -1481,6 +1623,9 @@
   "focus_sounds": [
    "schwa",
    "soft g"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "dickens-best-of-times": {
@@ -1519,6 +1664,10 @@
   "focus_sounds": [
    "th",
    "ch as k"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
   ]
  },
  "dickens-scrooge": {
@@ -1556,7 +1705,11 @@
   ],
   "focus_sounds": [
    "silent w",
-   "consonant clusters"
+   "consonant clusters",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "austen-truth": {
@@ -1594,7 +1747,11 @@
   ],
   "focus_sounds": [
    "silent gh",
-   "z and sh"
+   "z and sh",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "kipling-father-wolf": {
@@ -1633,6 +1790,9 @@
   "focus_sounds": [
    "-ed endings",
    "consonant clusters"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "stevenson-treasure": {
@@ -1671,6 +1831,9 @@
   "focus_sounds": [
    "zh",
    "soft g"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "doyle-the-woman": {
@@ -1709,6 +1872,9 @@
   "focus_sounds": [
    "sh spellings",
    "first-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "baum-kansas": {
@@ -1746,7 +1912,12 @@
   ],
   "focus_sounds": [
    "silent p",
-   "schwa"
+   "schwa",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
   ]
  },
  "carroll-rabbit": {
@@ -1785,6 +1956,11 @@
   "focus_sounds": [
    "-ed endings",
    "z"
+  ],
+  "intonation": [
+   "question",
+   "contrast",
+   "parenthesis"
   ]
  },
  "melville-ishmael": {
@@ -1823,6 +1999,9 @@
   "focus_sounds": [
    "kyuh / yuh",
    "consonant clusters"
+  ],
+  "intonation": [
+   "parenthesis"
   ]
  },
  "london-buck": {
@@ -1860,7 +2039,12 @@
   ],
   "focus_sounds": [
    "silent c",
-   "z spellings"
+   "z spellings",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
   ]
  },
  "woolf-flowers": {
@@ -1899,6 +2083,9 @@
   "focus_sounds": [
    "soft g",
    "kw"
+  ],
+  "intonation": [
+   "parenthesis"
   ]
  },
  "tagore-vermilion": {
@@ -1937,6 +2124,9 @@
   "focus_sounds": [
    "zh",
    "str"
+  ],
+  "intonation": [
+   "list"
   ]
  },
  "chekhov-seafront": {
@@ -1974,7 +2164,12 @@
   ],
   "focus_sounds": [
    "silent letters",
-   "French loanwords"
+   "French loanwords",
+   "second-syllable stress",
+   "schwa"
+  ],
+  "intonation": [
+   "parenthesis"
   ]
  },
  "jerome-museum": {
@@ -2013,6 +2208,9 @@
   "focus_sounds": [
    "z spellings",
    "consonant clusters"
+  ],
+  "intonation": [
+   "parenthesis"
   ]
  },
  "jacobs-tiger": {
@@ -2051,6 +2249,11 @@
   "focus_sounds": [
    "th + s",
    "dropped syllables"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional",
+   "parenthesis"
   ]
  },
  "gatsby-green-light": {
@@ -2088,7 +2291,11 @@
   ],
   "focus_sounds": [
    "sp / sk clusters",
-   "silent k"
+   "silent k",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
   ]
  },
  "douglass-twelve": {
@@ -2126,7 +2333,7006 @@
   ],
   "focus_sounds": [
    "v",
-   "silent letters"
+   "silent letters",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "gandhi-economy-of-words": {
+  "target_words": [
+   {
+    "word": "hesitancy",
+    "respelling": "HEZ-ih-tun-see",
+    "stress": "HEZ-ih-tun-see",
+    "tip": "The s is z; stress HEZ and keep four beats."
+   },
+   {
+    "word": "annoyance",
+    "respelling": "uh-NOY-uns",
+    "stress": "uh-NOY-uns",
+    "tip": "Stress NOY; a light 'uns' to finish."
+   },
+   {
+    "word": "economy",
+    "respelling": "ih-KON-uh-mee",
+    "stress": "ih-KON-uh-mee",
+    "tip": "Stress KON, unlike ek-uh-NOM-ik."
+   },
+   {
+    "word": "recollect",
+    "respelling": "rek-uh-LEKT",
+    "stress": "rek-uh-LEKT",
+    "tip": "Stress the last beat; finish on a crisp 'kt'."
+   },
+   {
+    "word": "votary",
+    "respelling": "VOH-tuh-ree",
+    "stress": "VOH-tuh-ree",
+    "tip": "Long o, with teeth on lip for v. A follower."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "schwa"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "gandhi-few-words": {
+  "target_words": [
+   {
+    "word": "thoughtless",
+    "respelling": "THAWT-lis",
+    "stress": "THAWT-lis",
+    "tip": "Tongue out for th; the gh is silent."
+   },
+   {
+    "word": "pestered",
+    "respelling": "PES-terd",
+    "stress": "PES-terd",
+    "tip": "Stress PES; end on a soft 'd'."
+   },
+   {
+    "word": "permission",
+    "respelling": "per-MISH-un",
+    "stress": "per-MISH-un",
+    "tip": "Stress MISH; the ss is 'sh'."
+   },
+   {
+    "word": "buckler",
+    "respelling": "BUK-ler",
+    "stress": "BUK-ler",
+    "tip": "Two beats. A small round shield."
+   },
+   {
+    "word": "discernment",
+    "respelling": "dih-SURN-munt",
+    "stress": "dih-SURN-munt",
+    "tip": "Stress SURN; the sc is a single s."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "-ed endings"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
+  ]
+ },
+ "gandhi-first-case": {
+  "target_words": [
+   {
+    "word": "début",
+    "respelling": "day-BYOO",
+    "stress": "day-BYOO",
+    "tip": "A French word with a silent t. Stress BYOO."
+   },
+   {
+    "word": "defendant",
+    "respelling": "dih-FEN-dunt",
+    "stress": "dih-FEN-dunt",
+    "tip": "Stress FEN; end on a crisp 'nt'."
+   },
+   {
+    "word": "plaintiff",
+    "respelling": "PLAYN-tif",
+    "stress": "PLAYN-tif",
+    "tip": "Stress PLAYN. The person who brings the case."
+   },
+   {
+    "word": "vakils",
+    "respelling": "vuh-KEELZ",
+    "stress": "vuh-KEELZ",
+    "tip": "An Indian word for lawyers. Stress KEELZ."
+   },
+   {
+    "word": "spectacle",
+    "respelling": "SPEK-tuh-kul",
+    "stress": "SPEK-tuh-kul",
+    "tip": "Stress SPEK; three light beats."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "gandhi-first-speech": {
+  "target_words": [
+   {
+    "word": "merchants",
+    "respelling": "MUR-chunts",
+    "stress": "MUR-chunts",
+    "tip": "Stress MUR; finish on 'nts'."
+   },
+   {
+    "word": "truthfulness",
+    "respelling": "TROOTH-ful-nis",
+    "stress": "TROOTH-ful-nis",
+    "tip": "From th to f: move from tongue to lip."
+   },
+   {
+    "word": "contend",
+    "respelling": "kun-TEND",
+    "stress": "kun-TEND",
+    "tip": "Stress TEND; a weak 'kun' first."
+   },
+   {
+    "word": "inconsistent",
+    "respelling": "in-kun-SIS-tunt",
+    "stress": "in-kun-SIS-tunt",
+    "tip": "Stress SIS; four beats."
+   },
+   {
+    "word": "suitable",
+    "respelling": "SOO-tuh-bul",
+    "stress": "SOO-tuh-bul",
+    "tip": "Stress SOO; the ui is one long oo."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "carnegie-not-at-them": {
+  "target_words": [
+   {
+    "word": "forthcoming",
+    "respelling": "forth-KUM-ing",
+    "stress": "forth-KUM-ing",
+    "tip": "Stress KUM; finish the th before the k."
+   },
+   {
+    "word": "debates",
+    "respelling": "dih-BAYTS",
+    "stress": "dih-BAYTS",
+    "tip": "Stress BAYTS; finish on a crisp 'ts'."
+   },
+   {
+    "word": "fixity",
+    "respelling": "FIK-sih-tee",
+    "stress": "FIK-sih-tee",
+    "tip": "Stress FIK; the x is k + s."
+   },
+   {
+    "word": "attributed",
+    "respelling": "uh-TRIB-yuh-tid",
+    "stress": "uh-TRIB-yuh-tid",
+    "tip": "The verb: stress TRIB. The noun is AT-ruh-byoot."
+   },
+   {
+    "word": "orate",
+    "respelling": "or-AYT",
+    "stress": "or-AYT",
+    "tip": "Stress the end here; OR-ayt is also heard."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "plutarch-pebbles": {
+  "target_words": [
+   {
+    "word": "infirmities",
+    "respelling": "in-FUR-mih-teez",
+    "stress": "in-FUR-mih-teez",
+    "tip": "Stress FUR; four beats ending in 'teez'."
+   },
+   {
+    "word": "inarticulate",
+    "respelling": "in-ar-TIK-yuh-lit",
+    "stress": "in-ar-TIK-yuh-lit",
+    "tip": "Stress TIK; the end is a short '-lit'."
+   },
+   {
+    "word": "stammering",
+    "respelling": "STAM-er-ing",
+    "stress": "STAM-er-ing",
+    "tip": "Stress STAM; three light beats."
+   },
+   {
+    "word": "pronunciation",
+    "respelling": "pruh-nun-see-AY-shun",
+    "stress": "pruh-nun-see-AY-shun",
+    "tip": "It is 'nun', not 'noun'. Stress AY."
+   },
+   {
+    "word": "declaiming",
+    "respelling": "dih-KLAY-ming",
+    "stress": "dih-KLAY-ming",
+    "tip": "Stress KLAY; keep k and l together."
+   }
+  ],
+  "focus_sounds": [
+   "-ate endings",
+   "long-word stress"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "hazlitt-familiar-style": {
+  "target_words": [
+   {
+    "word": "affectation",
+    "respelling": "af-ek-TAY-shun",
+    "stress": "af-ek-TAY-shun",
+    "tip": "Stress TAY; four beats."
+   },
+   {
+    "word": "precision",
+    "respelling": "prih-SIZH-un",
+    "stress": "prih-SIZH-un",
+    "tip": "The s is 'zh'; stress SIZH."
+   },
+   {
+    "word": "slipshod",
+    "respelling": "SLIP-shod",
+    "stress": "SLIP-shod",
+    "tip": "Stress SLIP; p and sh meet in the middle."
+   },
+   {
+    "word": "allusions",
+    "respelling": "uh-LOO-zhunz",
+    "stress": "uh-LOO-zhunz",
+    "tip": "Stress LOO; the s is 'zh'."
+   },
+   {
+    "word": "idiom",
+    "respelling": "ID-ee-um",
+    "stress": "ID-ee-um",
+    "tip": "Stress ID; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "zh"
+  ],
+  "intonation": [
+   "list",
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "stevenson-excel-in-talk": {
+  "target_words": [
+   {
+    "word": "ambition",
+    "respelling": "am-BISH-un",
+    "stress": "am-BISH-un",
+    "tip": "Stress BISH; the ti is 'sh'."
+   },
+   {
+    "word": "excel",
+    "respelling": "ik-SEL",
+    "stress": "ik-SEL",
+    "tip": "Stress SEL; the x is k + s."
+   },
+   {
+    "word": "affable",
+    "respelling": "AF-uh-bul",
+    "stress": "AF-uh-bul",
+    "tip": "Stress AF; a weak 'uh' in the middle."
+   },
+   {
+    "word": "intimates",
+    "respelling": "IN-tuh-mits",
+    "stress": "IN-tuh-mits",
+    "tip": "The noun ends in '-mits'; the verb ends in '-mayts'."
+   },
+   {
+    "word": "parliament",
+    "respelling": "PAR-luh-munt",
+    "stress": "PAR-luh-munt",
+    "tip": "Three beats; the second a is barely heard."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "stevenson-natural-talk": {
+  "target_words": [
+   {
+    "word": "geological",
+    "respelling": "jee-uh-LOJ-ih-kul",
+    "stress": "jee-uh-LOJ-ih-kul",
+    "tip": "Stress LOJ; both g sounds are soft."
+   },
+   {
+    "word": "anecdote",
+    "respelling": "AN-ik-doht",
+    "stress": "AN-ik-doht",
+    "tip": "Stress AN; the c is a k before the d."
+   },
+   {
+    "word": "flotsam",
+    "respelling": "FLOT-sum",
+    "stress": "FLOT-sum",
+    "tip": "Stress FLOT. Wreckage that floats on the sea."
+   },
+   {
+    "word": "apposite",
+    "respelling": "AP-uh-zit",
+    "stress": "AP-uh-zit",
+    "tip": "Stress AP; the end is '-zit', not '-site'."
+   },
+   {
+    "word": "expository",
+    "respelling": "ik-SPOZ-ih-tor-ee",
+    "stress": "ik-SPOZ-ih-tor-ee",
+    "tip": "Stress SPOZ; the s is z."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "x sounds"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "quiller-murder-your-darlings": {
+  "target_words": [
+   {
+    "word": "extraneous",
+    "respelling": "ik-STRAY-nee-us",
+    "stress": "ik-STRAY-nee-us",
+    "tip": "Stress STRAY; four beats."
+   },
+   {
+    "word": "ornamentation",
+    "respelling": "or-nuh-men-TAY-shun",
+    "stress": "or-nuh-men-TAY-shun",
+    "tip": "Stress TAY; five beats."
+   },
+   {
+    "word": "perpetrate",
+    "respelling": "PUR-puh-trayt",
+    "stress": "PUR-puh-trayt",
+    "tip": "Stress PUR; end on a full 'trayt'."
+   },
+   {
+    "word": "wholeheartedly",
+    "respelling": "hohl-HAR-tid-lee",
+    "stress": "hohl-HAR-tid-lee",
+    "tip": "Silent w; stress HAR."
+   },
+   {
+    "word": "manuscript",
+    "respelling": "MAN-yuh-skript",
+    "stress": "MAN-yuh-skript",
+    "tip": "Stress MAN; finish on a crisp 'pt'."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "long-word stress"
+  ],
+  "intonation": [
+   "conditional",
+   "parenthesis"
+  ]
+ },
+ "quiller-jargon": {
+  "target_words": [
+   {
+    "word": "jargon",
+    "respelling": "JAR-gun",
+    "stress": "JAR-gun",
+    "tip": "Stress JAR; a hard g in the second beat."
+   },
+   {
+    "word": "circumlocution",
+    "respelling": "sur-kum-loh-KYOO-shun",
+    "stress": "sur-kum-loh-KYOO-shun",
+    "tip": "Stress KYOO; five beats."
+   },
+   {
+    "word": "deceased",
+    "respelling": "dih-SEEST",
+    "stress": "dih-SEEST",
+    "tip": "Stress SEEST; the c and the s both hiss."
+   },
+   {
+    "word": "superfluous",
+    "respelling": "soo-PUR-floo-us",
+    "stress": "soo-PUR-floo-us",
+    "tip": "Stress PUR, not FLOO."
+   },
+   {
+    "word": "concrete",
+    "respelling": "KON-kreet",
+    "stress": "KON-kreet",
+    "tip": "As an adjective, stress KON; end on a crisp t."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "-tion"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "mill-own-side": {
+  "target_words": [
+   {
+    "word": "refute",
+    "respelling": "rih-FYOOT",
+    "stress": "rih-FYOOT",
+    "tip": "Stress FYOOT; 'fyoo' as in 'few'."
+   },
+   {
+    "word": "rational",
+    "respelling": "RASH-uh-nul",
+    "stress": "RASH-uh-nul",
+    "tip": "Short a: RASH. The ti is 'sh'."
+   },
+   {
+    "word": "suspension",
+    "respelling": "suh-SPEN-shun",
+    "stress": "suh-SPEN-shun",
+    "tip": "Stress SPEN; s and p together."
+   },
+   {
+    "word": "preferring",
+    "respelling": "prih-FUR-ing",
+    "stress": "prih-FUR-ing",
+    "tip": "Stress FUR, unlike PREF-er-uns."
+   },
+   {
+    "word": "generality",
+    "respelling": "jen-uh-RAL-ih-tee",
+    "stress": "jen-uh-RAL-ih-tee",
+    "tip": "Stress RAL; five beats. The g is soft."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "conditional",
+   "contrast"
+  ]
+ },
+ "lincoln-extempore": {
+  "target_words": [
+   {
+    "word": "extemporaneous",
+    "respelling": "ik-stem-puh-RAY-nee-us",
+    "stress": "ik-stem-puh-RAY-nee-us",
+    "tip": "Stress RAY; six beats."
+   },
+   {
+    "word": "avenue",
+    "respelling": "AV-uh-noo",
+    "stress": "AV-uh-noo",
+    "tip": "Stress AV; teeth on lip for v."
+   },
+   {
+    "word": "respects",
+    "respelling": "rih-SPEKTS",
+    "stress": "rih-SPEKTS",
+    "tip": "Finish on all three sounds: k, t, s."
+   },
+   {
+    "word": "exemption",
+    "respelling": "ig-ZEMP-shun",
+    "stress": "ig-ZEMP-shun",
+    "tip": "The x is g + z; stress ZEMP."
+   },
+   {
+    "word": "drudgery",
+    "respelling": "DRUJ-uh-ree",
+    "stress": "DRUJ-uh-ree",
+    "tip": "Stress DRUJ; the dg is j."
+   }
+  ],
+  "focus_sounds": [
+   "x sounds",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "lincoln-malice-toward-none": {
+  "target_words": [
+   {
+    "word": "malice",
+    "respelling": "MAL-is",
+    "stress": "MAL-is",
+    "tip": "Stress MAL; it ends '-is', not '-ice'."
+   },
+   {
+    "word": "charity",
+    "respelling": "CHAIR-ih-tee",
+    "stress": "CHAIR-ih-tee",
+    "tip": "Stress CHAIR; three beats."
+   },
+   {
+    "word": "orphan",
+    "respelling": "OR-fun",
+    "stress": "OR-fun",
+    "tip": "The ph is f; a light 'fun' to end."
+   },
+   {
+    "word": "cherish",
+    "respelling": "CHAIR-ish",
+    "stress": "CHAIR-ish",
+    "tip": "Start with ch and end with sh."
+   },
+   {
+    "word": "achieve",
+    "respelling": "uh-CHEEV",
+    "stress": "uh-CHEEV",
+    "tip": "Stress CHEEV; end on a buzzing v."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "v"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
+  ]
+ },
+ "emerson-master-of-the-keys": {
+  "target_words": [
+   {
+    "word": "assembly",
+    "respelling": "uh-SEM-blee",
+    "stress": "uh-SEM-blee",
+    "tip": "Stress SEM; keep b and l together."
+   },
+   {
+    "word": "furious",
+    "respelling": "FYOOR-ee-us",
+    "stress": "FYOOR-ee-us",
+    "tip": "Stress FYOOR; three beats."
+   },
+   {
+    "word": "laughter",
+    "respelling": "LAF-ter",
+    "stress": "LAF-ter",
+    "tip": "The gh is f: LAF-ter."
+   },
+   {
+    "word": "confessor",
+    "respelling": "kun-FES-er",
+    "stress": "kun-FES-er",
+    "tip": "Stress FES; a weak 'kun' first."
+   },
+   {
+    "word": "execute",
+    "respelling": "EK-suh-kyoot",
+    "stress": "EK-suh-kyoot",
+    "tip": "Stress EK; 'kyoot' at the end."
+   }
+  ],
+  "focus_sounds": [
+   "x sounds",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast",
+   "list",
+   "parenthesis"
+  ]
+ },
+ "emerson-delight-in-an-image": {
+  "target_words": [
+   {
+    "word": "equipped",
+    "respelling": "ih-KWIPT",
+    "stress": "ih-KWIPT",
+    "tip": "Stress KWIPT; the -ed is a crisp t."
+   },
+   {
+    "word": "ballooning",
+    "respelling": "buh-LOO-ning",
+    "stress": "buh-LOO-ning",
+    "tip": "Stress LOO; a weak 'buh' first."
+   },
+   {
+    "word": "testify",
+    "respelling": "TES-tuh-fy",
+    "stress": "TES-tuh-fy",
+    "tip": "Stress TES; a long i at the end."
+   },
+   {
+    "word": "vivacity",
+    "respelling": "vih-VAS-ih-tee",
+    "stress": "vih-VAS-ih-tee",
+    "tip": "Stress VAS; two v sounds, teeth on lip."
+   },
+   {
+    "word": "antiques",
+    "respelling": "an-TEEKS",
+    "stress": "an-TEEKS",
+    "tip": "Stress TEEKS; the 'que' is k."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "conditional"
+  ]
+ },
+ "spurgeon-windows": {
+  "target_words": [
+   {
+    "word": "parables",
+    "respelling": "PAIR-uh-bulz",
+    "stress": "PAIR-uh-bulz",
+    "tip": "Stress PAIR; end on a buzzing z."
+   },
+   {
+    "word": "similes",
+    "respelling": "SIM-uh-leez",
+    "stress": "SIM-uh-leez",
+    "tip": "Three beats, unlike 'smiles'."
+   },
+   {
+    "word": "metaphors",
+    "respelling": "MET-uh-forz",
+    "stress": "MET-uh-forz",
+    "tip": "Stress MET; the ph is f."
+   },
+   {
+    "word": "didactic",
+    "respelling": "dy-DAK-tik",
+    "stress": "dy-DAK-tik",
+    "tip": "Stress DAK; start with a long i."
+   },
+   {
+    "word": "analogy",
+    "respelling": "uh-NAL-uh-jee",
+    "stress": "uh-NAL-uh-jee",
+    "tip": "Stress NAL; the g is soft."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "conrad-right-word": {
+  "target_words": [
+   {
+    "word": "persuade",
+    "respelling": "per-SWAYD",
+    "stress": "per-SWAYD",
+    "tip": "Stress SWAYD; the su is 'sw'."
+   },
+   {
+    "word": "disparagement",
+    "respelling": "dih-SPAIR-ij-munt",
+    "stress": "dih-SPAIR-ij-munt",
+    "tip": "Stress SPAIR; the a becomes '-ij'."
+   },
+   {
+    "word": "impressionable",
+    "respelling": "im-PRESH-uh-nuh-bul",
+    "stress": "im-PRESH-uh-nuh-bul",
+    "tip": "Stress PRESH; five beats."
+   },
+   {
+    "word": "ardour",
+    "respelling": "AR-der",
+    "stress": "AR-der",
+    "tip": "Stress AR; the end is a light 'der'."
+   },
+   {
+    "word": "upheaved",
+    "respelling": "up-HEEVD",
+    "stress": "up-HEEVD",
+    "tip": "Stress HEEVD; end on 'vd'."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "shaw-phonetics": {
+  "target_words": [
+   {
+    "word": "abominably",
+    "respelling": "uh-BOM-ih-nuh-blee",
+    "stress": "uh-BOM-ih-nuh-blee",
+    "tip": "Stress BOM; five beats."
+   },
+   {
+    "word": "despise",
+    "respelling": "dih-SPYZ",
+    "stress": "dih-SPYZ",
+    "tip": "Stress SPYZ; end on a buzzing z."
+   },
+   {
+    "word": "accessible",
+    "respelling": "ak-SES-uh-bul",
+    "stress": "ak-SES-uh-bul",
+    "tip": "Say k, then s: ak-SES."
+   },
+   {
+    "word": "phonetic",
+    "respelling": "fuh-NET-ik",
+    "stress": "fuh-NET-ik",
+    "tip": "The ph is f; stress NET."
+   },
+   {
+    "word": "enthusiast",
+    "respelling": "en-THOO-zee-ast",
+    "stress": "en-THOO-zee-ast",
+    "tip": "Tongue out for th; the s is z."
+   }
+  ],
+  "focus_sounds": [
+   "th clusters",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "kleiser-silence": {
+  "target_words": [
+   {
+    "word": "underestimate",
+    "respelling": "un-der-ES-tuh-mayt",
+    "stress": "un-der-ES-tuh-mayt",
+    "tip": "The verb ends in a full '-mayt'. Stress ES."
+   },
+   {
+    "word": "meditation",
+    "respelling": "med-ih-TAY-shun",
+    "stress": "med-ih-TAY-shun",
+    "tip": "Stress TAY; four beats."
+   },
+   {
+    "word": "cultivation",
+    "respelling": "kul-tih-VAY-shun",
+    "stress": "kul-tih-VAY-shun",
+    "tip": "Stress VAY; teeth on lip for v."
+   },
+   {
+    "word": "accumulation",
+    "respelling": "uh-kyoo-myuh-LAY-shun",
+    "stress": "uh-kyoo-myuh-LAY-shun",
+    "tip": "Stress LAY; five beats."
+   },
+   {
+    "word": "profound",
+    "respelling": "pruh-FOWND",
+    "stress": "pruh-FOWND",
+    "tip": "Stress FOWND; end on 'nd'."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "long-word stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "kleiser-poise": {
+  "target_words": [
+   {
+    "word": "quietness",
+    "respelling": "KWY-it-nis",
+    "stress": "KWY-it-nis",
+    "tip": "Three beats: KWY-it-nis."
+   },
+   {
+    "word": "equanimity",
+    "respelling": "ee-kwuh-NIM-ih-tee",
+    "stress": "ee-kwuh-NIM-ih-tee",
+    "tip": "Stress NIM; five beats. A calm, even mind."
+   },
+   {
+    "word": "deprive",
+    "respelling": "dih-PRYV",
+    "stress": "dih-PRYV",
+    "tip": "Stress PRYV; end on a buzzing v."
+   },
+   {
+    "word": "irritations",
+    "respelling": "ir-ih-TAY-shunz",
+    "stress": "ir-ih-TAY-shunz",
+    "tip": "Stress TAY; four beats."
+   },
+   {
+    "word": "poise",
+    "respelling": "POYZ",
+    "stress": "POYZ",
+    "tip": "One beat; the s is a buzzing z."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "-tion"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "kleiser-demosthenes": {
+  "target_words": [
+   {
+    "word": "indefatigable",
+    "respelling": "in-dih-FAT-ih-guh-bul",
+    "stress": "in-dih-FAT-ih-guh-bul",
+    "tip": "Stress FAT; six beats. Never tired."
+   },
+   {
+    "word": "characterized",
+    "respelling": "KAIR-ik-ter-yzd",
+    "stress": "KAIR-ik-ter-yzd",
+    "tip": "The ch is k; stress KAIR."
+   },
+   {
+    "word": "forethought",
+    "respelling": "FOR-thawt",
+    "stress": "FOR-thawt",
+    "tip": "Stress FOR; tongue out for th."
+   },
+   {
+    "word": "oratorical",
+    "respelling": "or-uh-TOR-ih-kul",
+    "stress": "or-uh-TOR-ih-kul",
+    "tip": "Stress TOR; five beats."
+   },
+   {
+    "word": "insuperable",
+    "respelling": "in-SOO-per-uh-bul",
+    "stress": "in-SOO-per-uh-bul",
+    "tip": "Stress SOO; five beats."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "mahaffy-tact": {
+  "target_words": [
+   {
+    "word": "doubtful",
+    "respelling": "DOWT-ful",
+    "stress": "DOWT-ful",
+    "tip": "Silent b: DOWT-ful."
+   },
+   {
+    "word": "separate",
+    "respelling": "SEP-rit",
+    "stress": "SEP-rit",
+    "tip": "As an adjective, two beats: SEP-rit."
+   },
+   {
+    "word": "intellectual",
+    "respelling": "in-tuh-LEK-choo-ul",
+    "stress": "in-tuh-LEK-choo-ul",
+    "tip": "Stress LEK; the t becomes 'ch'."
+   },
+   {
+    "word": "sympathy",
+    "respelling": "SIM-puh-thee",
+    "stress": "SIM-puh-thee",
+    "tip": "Stress SIM; tongue out for th."
+   },
+   {
+    "word": "acquire",
+    "respelling": "uh-KWYR",
+    "stress": "uh-KWYR",
+    "tip": "Stress KWYR; the c is silent."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "schwa"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "aps-courage": {
+  "target_words": [
+   {
+    "word": "vitalizes",
+    "respelling": "VY-tuh-ly-ziz",
+    "stress": "VY-tuh-ly-ziz",
+    "tip": "Stress VY; end in a buzzing '-ziz'."
+   },
+   {
+    "word": "infinitely",
+    "respelling": "IN-fuh-nit-lee",
+    "stress": "IN-fuh-nit-lee",
+    "tip": "Stress IN; it is not 'in-FY-nite-lee'."
+   },
+   {
+    "word": "assumption",
+    "respelling": "uh-SUMP-shun",
+    "stress": "uh-SUMP-shun",
+    "tip": "Stress SUMP; say the p lightly."
+   },
+   {
+    "word": "colossal",
+    "respelling": "kuh-LOS-ul",
+    "stress": "kuh-LOS-ul",
+    "tip": "Stress LOS; a weak 'kuh' first."
+   },
+   {
+    "word": "impudence",
+    "respelling": "IM-pyuh-duns",
+    "stress": "IM-pyuh-duns",
+    "tip": "Stress IM; 'pyuh' in the middle."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "schwa"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "aps-write-it": {
+  "target_words": [
+   {
+    "word": "intently",
+    "respelling": "in-TENT-lee",
+    "stress": "in-TENT-lee",
+    "tip": "Stress TENT; keep the t before 'lee'."
+   },
+   {
+    "word": "impressions",
+    "respelling": "im-PRESH-unz",
+    "stress": "im-PRESH-unz",
+    "tip": "Stress PRESH; end on a buzzing z."
+   },
+   {
+    "word": "auditory",
+    "respelling": "AW-dih-tor-ee",
+    "stress": "AW-dih-tor-ee",
+    "tip": "Stress AW; four beats."
+   },
+   {
+    "word": "muscular",
+    "respelling": "MUS-kyuh-ler",
+    "stress": "MUS-kyuh-ler",
+    "tip": "Here the c is sounded: MUS-kyuh-ler."
+   },
+   {
+    "word": "visual",
+    "respelling": "VIZH-oo-ul",
+    "stress": "VIZH-oo-ul",
+    "tip": "The s is 'zh'; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "zh"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
+  ]
+ },
+ "aps-crowd": {
+  "target_words": [
+   {
+    "word": "psychology",
+    "respelling": "sy-KOL-uh-jee",
+    "stress": "sy-KOL-uh-jee",
+    "tip": "Silent p; the ch is k. Stress KOL."
+   },
+   {
+    "word": "entity",
+    "respelling": "EN-tih-tee",
+    "stress": "EN-tih-tee",
+    "tip": "Stress EN; three beats."
+   },
+   {
+    "word": "dictates",
+    "respelling": "DIK-tayts",
+    "stress": "DIK-tayts",
+    "tip": "The noun: stress DIK. End on 'ts'."
+   },
+   {
+    "word": "incitements",
+    "respelling": "in-SYT-munts",
+    "stress": "in-SYT-munts",
+    "tip": "Stress SYT; the c is s."
+   },
+   {
+    "word": "repudiate",
+    "respelling": "rih-PYOO-dee-ayt",
+    "stress": "rih-PYOO-dee-ayt",
+    "tip": "Stress PYOO; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "aps-tempo": {
+  "target_words": [
+   {
+    "word": "tempo",
+    "respelling": "TEM-poh",
+    "stress": "TEM-poh",
+    "tip": "Stress TEM; a full 'oh' at the end."
+   },
+   {
+    "word": "tremendously",
+    "respelling": "trih-MEN-dus-lee",
+    "stress": "trih-MEN-dus-lee",
+    "tip": "Stress MEN; '-dus', with no extra beat."
+   },
+   {
+    "word": "element",
+    "respelling": "EL-uh-munt",
+    "stress": "EL-uh-munt",
+    "tip": "Stress EL; three light beats."
+   },
+   {
+    "word": "pitcher",
+    "respelling": "PICH-er",
+    "stress": "PICH-er",
+    "tip": "Two beats; one clear ch."
+   },
+   {
+    "word": "observe",
+    "respelling": "ub-ZURV",
+    "stress": "ub-ZURV",
+    "tip": "The s is z; end on a buzzing v."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "v"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "bennett-tone": {
+  "target_words": [
+   {
+    "word": "precisely",
+    "respelling": "prih-SYS-lee",
+    "stress": "prih-SYS-lee",
+    "tip": "Stress SYS; a hiss, then 'lee'."
+   },
+   {
+    "word": "experiment",
+    "respelling": "ik-SPAIR-uh-munt",
+    "stress": "ik-SPAIR-uh-munt",
+    "tip": "Stress SPAIR; four beats."
+   },
+   {
+    "word": "valuable",
+    "respelling": "VAL-yuh-bul",
+    "stress": "VAL-yuh-bul",
+    "tip": "Three beats in speech: VAL-yuh-bul."
+   },
+   {
+    "word": "attitude",
+    "respelling": "AT-ih-tood",
+    "stress": "AT-ih-tood",
+    "tip": "Stress AT; ends 'tood' or 'tyood'."
+   },
+   {
+    "word": "friction",
+    "respelling": "FRIK-shun",
+    "stress": "FRIK-shun",
+    "tip": "Stress FRIK; the t is 'sh'."
+   }
+  ],
+  "focus_sounds": [
+   "x sounds",
+   "dropped syllables"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "cicero-voice": {
+  "target_words": [
+   {
+    "word": "ambitious",
+    "respelling": "am-BISH-us",
+    "stress": "am-BISH-us",
+    "tip": "Stress BISH; the ti is 'sh'."
+   },
+   {
+    "word": "palm",
+    "respelling": "PAHM",
+    "stress": "PAHM",
+    "tip": "Silent l: PAHM."
+   },
+   {
+    "word": "sedate",
+    "respelling": "sih-DAYT",
+    "stress": "sih-DAYT",
+    "tip": "Stress DAYT. Calm and serious."
+   },
+   {
+    "word": "mournful",
+    "respelling": "MORN-ful",
+    "stress": "MORN-ful",
+    "tip": "Stress MORN; end on a dark l."
+   },
+   {
+    "word": "plaintive",
+    "respelling": "PLAYN-tiv",
+    "stress": "PLAYN-tiv",
+    "tip": "Stress PLAYN; end on a buzzing v."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "v"
+  ],
+  "intonation": [
+   "conditional",
+   "parenthesis"
+  ]
+ },
+ "bacon-discourse": {
+  "target_words": [
+   {
+    "word": "discretion",
+    "respelling": "dih-SKRESH-un",
+    "stress": "dih-SKRESH-un",
+    "tip": "Stress SKRESH; the e is short."
+   },
+   {
+    "word": "agreeably",
+    "respelling": "uh-GREE-uh-blee",
+    "stress": "uh-GREE-uh-blee",
+    "tip": "Stress GREE; four beats."
+   },
+   {
+    "word": "interlocution",
+    "respelling": "in-ter-loh-KYOO-shun",
+    "stress": "in-ter-loh-KYOO-shun",
+    "tip": "Stress KYOO. Speech between two people."
+   },
+   {
+    "word": "nimblest",
+    "respelling": "NIM-blist",
+    "stress": "NIM-blist",
+    "tip": "Stress NIM; keep b and l together."
+   },
+   {
+    "word": "wearisome",
+    "respelling": "WEER-ee-sum",
+    "stress": "WEER-ee-sum",
+    "tip": "Stress WEER; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "franklin-whitefield": {
+  "target_words": [
+   {
+    "word": "hindmost",
+    "respelling": "HYND-mohst",
+    "stress": "HYND-mohst",
+    "tip": "Long i; say the d before 'mohst'."
+   },
+   {
+    "word": "semicircle",
+    "respelling": "SEM-ee-sur-kul",
+    "stress": "SEM-ee-sur-kul",
+    "tip": "Stress SEM; the c is s, then k."
+   },
+   {
+    "word": "auditors",
+    "respelling": "AW-dih-terz",
+    "stress": "AW-dih-terz",
+    "tip": "Stress AW. Here it means listeners."
+   },
+   {
+    "word": "computed",
+    "respelling": "kum-PYOO-tid",
+    "stress": "kum-PYOO-tid",
+    "tip": "Stress PYOO; three beats."
+   },
+   {
+    "word": "haranguing",
+    "respelling": "huh-RANG-ing",
+    "stress": "huh-RANG-ing",
+    "tip": "The gu is silent: huh-RANG-ing."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "parenthesis"
+  ]
+ },
+ "chesterfield-minutes": {
+  "target_words": [
+   {
+    "word": "sordid",
+    "respelling": "SOR-did",
+    "stress": "SOR-did",
+    "tip": "Stress SOR; two short beats."
+   },
+   {
+    "word": "frequently",
+    "respelling": "FREE-kwunt-lee",
+    "stress": "FREE-kwunt-lee",
+    "tip": "Stress FREE; the qu is 'kw'."
+   },
+   {
+    "word": "miser",
+    "respelling": "MY-zer",
+    "stress": "MY-zer",
+    "tip": "Long i; the s is z."
+   },
+   {
+    "word": "recommend",
+    "respelling": "rek-uh-MEND",
+    "stress": "rek-uh-MEND",
+    "tip": "Stress MEND; a short 'rek' first."
+   },
+   {
+    "word": "whatsoever",
+    "respelling": "wut-soh-EV-er",
+    "stress": "wut-soh-EV-er",
+    "tip": "Stress EV; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "z spellings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "dickens-attention": {
+  "target_words": [
+   {
+    "word": "serviceable",
+    "respelling": "SUR-vih-suh-bul",
+    "stress": "SUR-vih-suh-bul",
+    "tip": "Stress SUR; four beats."
+   },
+   {
+    "word": "remunerative",
+    "respelling": "rih-MYOO-ner-uh-tiv",
+    "stress": "rih-MYOO-ner-uh-tiv",
+    "tip": "The m comes before the n: rih-MYOO. Well paid."
+   },
+   {
+    "word": "penetration",
+    "respelling": "pen-uh-TRAY-shun",
+    "stress": "pen-uh-TRAY-shun",
+    "tip": "Stress TRAY; four beats."
+   },
+   {
+    "word": "apparition",
+    "respelling": "ap-uh-RISH-un",
+    "stress": "ap-uh-RISH-un",
+    "tip": "Stress RISH. A ghostly figure."
+   },
+   {
+    "word": "submissive",
+    "respelling": "sub-MIS-iv",
+    "stress": "sub-MIS-iv",
+    "tip": "Stress MIS; end on a buzzing v."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "-tion"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "roosevelt-fear": {
+  "target_words": [
+   {
+    "word": "pretense",
+    "respelling": "PREE-tens",
+    "stress": "PREE-tens",
+    "tip": "Stress PREE; prih-TENS is also heard."
+   },
+   {
+    "word": "fearlessness",
+    "respelling": "FEER-lis-nis",
+    "stress": "FEER-lis-nis",
+    "tip": "Stress FEER; the rest is light."
+   },
+   {
+    "word": "theory",
+    "respelling": "THEER-ee",
+    "stress": "THEER-ee",
+    "tip": "Tongue out for th; stress the first beat."
+   },
+   {
+    "word": "grizzly",
+    "respelling": "GRIZ-lee",
+    "stress": "GRIZ-lee",
+    "tip": "Two beats; a buzzing z before the l."
+   },
+   {
+    "word": "gradually",
+    "respelling": "GRAJ-oo-uh-lee",
+    "stress": "GRAJ-oo-uh-lee",
+    "tip": "Stress GRAJ; the d becomes 'j'."
+   }
+  ],
+  "focus_sounds": [
+   "d as j",
+   "th"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "roosevelt-mighty-things": {
+  "target_words": [
+   {
+    "word": "thrice",
+    "respelling": "THRYS",
+    "stress": "THRYS",
+    "tip": "One beat: th + r together, then a hiss."
+   },
+   {
+    "word": "triumphs",
+    "respelling": "TRY-umfs",
+    "stress": "TRY-umfs",
+    "tip": "Stress TRY; the ph is f."
+   },
+   {
+    "word": "checkered",
+    "respelling": "CHEK-erd",
+    "stress": "CHEK-erd",
+    "tip": "Stress CHEK; end on a soft 'd'."
+   },
+   {
+    "word": "twilight",
+    "respelling": "TWY-lyt",
+    "stress": "TWY-lyt",
+    "tip": "Silent gh; stress TWY."
+   },
+   {
+    "word": "victory",
+    "respelling": "VIK-tuh-ree",
+    "stress": "VIK-tuh-ree",
+    "tip": "Stress VIK; teeth on lip for v."
+   }
+  ],
+  "focus_sounds": [
+   "th clusters",
+   "-ed endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "wilson-boat": {
+  "target_words": [
+   {
+    "word": "skimming",
+    "respelling": "SKIM-ing",
+    "stress": "SKIM-ing",
+    "tip": "s + k together; stress SKIM."
+   },
+   {
+    "word": "adjusted",
+    "respelling": "uh-JUS-tid",
+    "stress": "uh-JUS-tid",
+    "tip": "The d is silent before j: uh-JUS-tid."
+   },
+   {
+    "word": "stagger",
+    "respelling": "STAG-er",
+    "stress": "STAG-er",
+    "tip": "Stress STAG; a hard g."
+   },
+   {
+    "word": "shiver",
+    "respelling": "SHIV-er",
+    "stress": "SHIV-er",
+    "tip": "Short i; teeth on lip for v."
+   },
+   {
+    "word": "defy",
+    "respelling": "dih-FY",
+    "stress": "dih-FY",
+    "tip": "Stress FY; a long i at the end."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "v"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "paine-souls": {
+  "target_words": [
+   {
+    "word": "patriot",
+    "respelling": "PAY-tree-ut",
+    "stress": "PAY-tree-ut",
+    "tip": "Stress PAY; three beats."
+   },
+   {
+    "word": "tyranny",
+    "respelling": "TIR-uh-nee",
+    "stress": "TIR-uh-nee",
+    "tip": "Stress TIR; the y is a short i."
+   },
+   {
+    "word": "consolation",
+    "respelling": "kon-suh-LAY-shun",
+    "stress": "kon-suh-LAY-shun",
+    "tip": "Stress LAY; four beats."
+   },
+   {
+    "word": "esteem",
+    "respelling": "ih-STEEM",
+    "stress": "ih-STEEM",
+    "tip": "Stress STEEM; a weak 'ih' first."
+   },
+   {
+    "word": "celestial",
+    "respelling": "suh-LES-chul",
+    "stress": "suh-LES-chul",
+    "tip": "Stress LES; the st becomes s + ch."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "c as s"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "johnson-first-flight": {
+  "target_words": [
+   {
+    "word": "objections",
+    "respelling": "ub-JEK-shunz",
+    "stress": "ub-JEK-shunz",
+    "tip": "Stress JEK; end on a buzzing z."
+   },
+   {
+    "word": "volant",
+    "respelling": "VOH-lunt",
+    "stress": "VOH-lunt",
+    "tip": "Stress VOH. An old word for flying."
+   },
+   {
+    "word": "continuity",
+    "respelling": "kon-tih-NOO-ih-tee",
+    "stress": "kon-tih-NOO-ih-tee",
+    "tip": "Stress NOO; five beats."
+   },
+   {
+    "word": "accommodated",
+    "respelling": "uh-KOM-uh-day-tid",
+    "stress": "uh-KOM-uh-day-tid",
+    "tip": "Stress KOM; five beats."
+   },
+   {
+    "word": "divulged",
+    "respelling": "dih-VULJD",
+    "stress": "dih-VULJD",
+    "tip": "Stress VULJD; end on 'jd'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "v"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "johnson-poet": {
+  "target_words": [
+   {
+    "word": "species",
+    "respelling": "SPEE-sheez",
+    "stress": "SPEE-sheez",
+    "tip": "Stress SPEE; the ci is 'sh'."
+   },
+   {
+    "word": "verdure",
+    "respelling": "VUR-jer",
+    "stress": "VUR-jer",
+    "tip": "The d becomes j: VUR-jer. Green plants."
+   },
+   {
+    "word": "prominent",
+    "respelling": "PROM-ih-nunt",
+    "stress": "PROM-ih-nunt",
+    "tip": "Stress PROM; three beats."
+   },
+   {
+    "word": "portraits",
+    "respelling": "POR-trits",
+    "stress": "POR-trits",
+    "tip": "Stress POR; it ends '-trits', not '-traits'."
+   },
+   {
+    "word": "vigilance",
+    "respelling": "VIJ-ih-luns",
+    "stress": "VIJ-ih-luns",
+    "tip": "Stress VIJ; the g is soft."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "v"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "james-ally": {
+  "target_words": [
+   {
+    "word": "ally",
+    "respelling": "AL-eye",
+    "stress": "AL-eye",
+    "tip": "The noun: stress AL and end on a long i."
+   },
+   {
+    "word": "acquisitions",
+    "respelling": "ak-wih-ZISH-unz",
+    "stress": "ak-wih-ZISH-unz",
+    "tip": "Stress ZISH; the s is z."
+   },
+   {
+    "word": "habitual",
+    "respelling": "huh-BICH-oo-ul",
+    "stress": "huh-BICH-oo-ul",
+    "tip": "Stress BICH; the t becomes 'ch'."
+   },
+   {
+    "word": "capitalize",
+    "respelling": "KAP-ih-tuh-lyz",
+    "stress": "KAP-ih-tuh-lyz",
+    "tip": "Stress KAP; four beats."
+   },
+   {
+    "word": "custody",
+    "respelling": "KUS-tuh-dee",
+    "stress": "KUS-tuh-dee",
+    "tip": "Stress KUS; three light beats."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "james-effort": {
+  "target_words": [
+   {
+    "word": "faculty",
+    "respelling": "FAK-ul-tee",
+    "stress": "FAK-ul-tee",
+    "tip": "Stress FAK; three beats."
+   },
+   {
+    "word": "gratuitous",
+    "respelling": "gruh-TOO-ih-tus",
+    "stress": "gruh-TOO-ih-tus",
+    "tip": "Stress TOO; four beats."
+   },
+   {
+    "word": "systematically",
+    "respelling": "sis-tuh-MAT-ih-klee",
+    "stress": "sis-tuh-MAT-ih-klee",
+    "tip": "Five beats; '-ically' is just 'ih-klee'."
+   },
+   {
+    "word": "asceticism",
+    "respelling": "uh-SET-ih-siz-um",
+    "stress": "uh-SET-ih-siz-um",
+    "tip": "Stress SET; the sc is s."
+   },
+   {
+    "word": "salvation",
+    "respelling": "sal-VAY-shun",
+    "stress": "sal-VAY-shun",
+    "tip": "Stress VAY; teeth on lip for v."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "james-squirrel": {
+  "target_words": [
+   {
+    "word": "ferocious",
+    "respelling": "fuh-ROH-shus",
+    "stress": "fuh-ROH-shus",
+    "tip": "Stress ROH; the ci is 'sh'."
+   },
+   {
+    "word": "metaphysical",
+    "respelling": "met-uh-FIZ-ih-kul",
+    "stress": "met-uh-FIZ-ih-kul",
+    "tip": "Stress FIZ; the ph is f, the s is z."
+   },
+   {
+    "word": "squirrel",
+    "respelling": "SKWUR-ul",
+    "stress": "SKWUR-ul",
+    "tip": "'skw', then 'ul': two beats."
+   },
+   {
+    "word": "corpus",
+    "respelling": "KOR-pus",
+    "stress": "KOR-pus",
+    "tip": "Stress KOR. Here it is the main subject."
+   },
+   {
+    "word": "resultant",
+    "respelling": "rih-ZUL-tunt",
+    "stress": "rih-ZUL-tunt",
+    "tip": "The s is z; stress ZUL."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "sh spellings"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "emerson-hobgoblin": {
+  "target_words": [
+   {
+    "word": "consistency",
+    "respelling": "kun-SIS-tun-see",
+    "stress": "kun-SIS-tun-see",
+    "tip": "Stress SIS; four beats."
+   },
+   {
+    "word": "hobgoblin",
+    "respelling": "HOB-gob-lin",
+    "stress": "HOB-gob-lin",
+    "tip": "Stress HOB. A small, bad spirit."
+   },
+   {
+    "word": "philosophers",
+    "respelling": "fih-LOS-uh-ferz",
+    "stress": "fih-LOS-uh-ferz",
+    "tip": "Both ph sounds are f; stress LOS."
+   },
+   {
+    "word": "contradict",
+    "respelling": "kon-truh-DIKT",
+    "stress": "kon-truh-DIKT",
+    "tip": "Stress DIKT; end on 'kt'."
+   },
+   {
+    "word": "misunderstood",
+    "respelling": "mis-un-der-STUUD",
+    "stress": "mis-un-der-STUUD",
+    "tip": "Stress STUUD; 'uu' as in 'book'."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "long-word stress"
+  ],
+  "intonation": [
+   "question",
+   "list"
+  ]
+ },
+ "epictetus-actor": {
+  "target_words": [
+   {
+    "word": "magistrate",
+    "respelling": "MAJ-ih-strayt",
+    "stress": "MAJ-ih-strayt",
+    "tip": "Stress MAJ; a full 'strayt' at the end."
+   },
+   {
+    "word": "actor",
+    "respelling": "AK-ter",
+    "stress": "AK-ter",
+    "tip": "Stress AK; a light 'ter'."
+   },
+   {
+    "word": "select",
+    "respelling": "sih-LEKT",
+    "stress": "sih-LEKT",
+    "tip": "Stress LEKT; end on 'kt'."
+   },
+   {
+    "word": "private",
+    "respelling": "PRY-vit",
+    "stress": "PRY-vit",
+    "tip": "Stress PRY; it ends '-vit', not '-vayt'."
+   },
+   {
+    "word": "belongs",
+    "respelling": "bih-LAWNGZ",
+    "stress": "bih-LAWNGZ",
+    "tip": "Soft ng, then a buzzing z."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "str clusters"
+  ],
+  "intonation": [
+   "conditional",
+   "contrast"
+  ]
+ },
+ "epictetus-opinions": {
+  "target_words": [
+   {
+    "word": "impeded",
+    "respelling": "im-PEE-did",
+    "stress": "im-PEE-did",
+    "tip": "Stress PEE; end on a soft 'did'."
+   },
+   {
+    "word": "grieved",
+    "respelling": "GREEVD",
+    "stress": "GREEVD",
+    "tip": "One beat; end on 'vd'."
+   },
+   {
+    "word": "ourselves",
+    "respelling": "ow-er-SELVZ",
+    "stress": "ow-er-SELVZ",
+    "tip": "Stress SELVZ; end on a buzzing 'vz'."
+   },
+   {
+    "word": "condition",
+    "respelling": "kun-DISH-un",
+    "stress": "kun-DISH-un",
+    "tip": "Stress DISH; the ti is 'sh'."
+   },
+   {
+    "word": "instruction",
+    "respelling": "in-STRUK-shun",
+    "stress": "in-STRUK-shun",
+    "tip": "Stress STRUK; a tight 'str'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "-tion",
+   "v"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
+  ]
+ },
+ "epictetus-fig": {
+  "target_words": [
+   {
+    "word": "produced",
+    "respelling": "pruh-DOOST",
+    "stress": "pruh-DOOST",
+    "tip": "Stress DOOST; end on a crisp 'st'."
+   },
+   {
+    "word": "suddenly",
+    "respelling": "SUD-un-lee",
+    "stress": "SUD-un-lee",
+    "tip": "Stress SUD; three light beats."
+   },
+   {
+    "word": "requires",
+    "respelling": "rih-KWYRZ",
+    "stress": "rih-KWYRZ",
+    "tip": "The qu is 'kw'; end on a buzzing z."
+   },
+   {
+    "word": "perfected",
+    "respelling": "per-FEK-tid",
+    "stress": "per-FEK-tid",
+    "tip": "The verb: stress FEK. The adjective is PUR-fikt."
+   },
+   {
+    "word": "possess",
+    "respelling": "puh-ZES",
+    "stress": "puh-ZES",
+    "tip": "The first ss is z, the last is s."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "question",
+   "conditional",
+   "list"
+  ]
+ },
+ "seneca-short-life": {
+  "target_words": [
+   {
+    "word": "assigned",
+    "respelling": "uh-SYND",
+    "stress": "uh-SYND",
+    "tip": "Silent g; stress SYND."
+   },
+   {
+    "word": "ample",
+    "respelling": "AM-pul",
+    "stress": "AM-pul",
+    "tip": "Stress AM; a dark l at the end."
+   },
+   {
+    "word": "luxury",
+    "respelling": "LUK-shuh-ree",
+    "stress": "LUK-shuh-ree",
+    "tip": "The x is k + sh: LUK-shuh-ree."
+   },
+   {
+    "word": "carelessness",
+    "respelling": "KAIR-lis-nis",
+    "stress": "KAIR-lis-nis",
+    "tip": "Stress KAIR; the rest is light."
+   },
+   {
+    "word": "devoted",
+    "respelling": "dih-VOH-tid",
+    "stress": "dih-VOH-tid",
+    "tip": "Stress VOH; teeth on lip for v."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "sh spellings"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "smiles-self-help": {
+  "target_words": [
+   {
+    "word": "exhibited",
+    "respelling": "ig-ZIB-ih-tid",
+    "stress": "ig-ZIB-ih-tid",
+    "tip": "Silent h; the x is g + z."
+   },
+   {
+    "word": "constitutes",
+    "respelling": "KON-stih-toots",
+    "stress": "KON-stih-toots",
+    "tip": "Stress KON; 'toots' or 'tyoots' at the end."
+   },
+   {
+    "word": "vigour",
+    "respelling": "VIG-er",
+    "stress": "VIG-er",
+    "tip": "Stress VIG; teeth on lip for v."
+   },
+   {
+    "word": "invigorates",
+    "respelling": "in-VIG-uh-rayts",
+    "stress": "in-VIG-uh-rayts",
+    "tip": "Stress VIG; four beats."
+   },
+   {
+    "word": "inevitable",
+    "respelling": "in-EV-ih-tuh-bul",
+    "stress": "in-EV-ih-tuh-bul",
+    "tip": "Stress EV; five beats."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "smiles-contagious-courage": {
+  "target_words": [
+   {
+    "word": "conquer",
+    "respelling": "KONG-ker",
+    "stress": "KONG-ker",
+    "tip": "Stress KONG; the qu is just a k."
+   },
+   {
+    "word": "confidence",
+    "respelling": "KON-fih-duns",
+    "stress": "KON-fih-duns",
+    "tip": "Stress KON; three beats."
+   },
+   {
+    "word": "inspires",
+    "respelling": "in-SPYRZ",
+    "stress": "in-SPYRZ",
+    "tip": "Stress SPYRZ; end on a buzzing z."
+   },
+   {
+    "word": "contagious",
+    "respelling": "kun-TAY-jus",
+    "stress": "kun-TAY-jus",
+    "tip": "Stress TAY; three beats, with a soft g."
+   },
+   {
+    "word": "awes",
+    "respelling": "AWZ",
+    "stress": "AWZ",
+    "tip": "One beat: the vowel of 'saw', then z."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "soft g"
+  ],
+  "intonation": [
+   "question"
+  ]
+ },
+ "ford-honest-failure": {
+  "target_words": [
+   {
+    "word": "absence",
+    "respelling": "AB-suns",
+    "stress": "AB-suns",
+    "tip": "Stress AB; end on a hiss."
+   },
+   {
+    "word": "veneration",
+    "respelling": "ven-uh-RAY-shun",
+    "stress": "ven-uh-RAY-shun",
+    "tip": "Stress RAY; teeth on lip for v."
+   },
+   {
+    "word": "activities",
+    "respelling": "ak-TIV-ih-teez",
+    "stress": "ak-TIV-ih-teez",
+    "tip": "Stress TIV; end on a buzzing z."
+   },
+   {
+    "word": "intelligently",
+    "respelling": "in-TEL-ih-junt-lee",
+    "stress": "in-TEL-ih-junt-lee",
+    "tip": "Stress TEL; five beats."
+   },
+   {
+    "word": "disgrace",
+    "respelling": "dis-GRAYS",
+    "stress": "dis-GRAYS",
+    "tip": "Stress GRAYS; end on a hiss."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "v",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "ford-impossibilities": {
+  "target_words": [
+   {
+    "word": "recognize",
+    "respelling": "REK-ug-nyz",
+    "stress": "REK-ug-nyz",
+    "tip": "Say the g: REK-ug-nyz."
+   },
+   {
+    "word": "authority",
+    "respelling": "uh-THOR-ih-tee",
+    "stress": "uh-THOR-ih-tee",
+    "tip": "Stress THOR; tongue out for th."
+   },
+   {
+    "word": "definitely",
+    "respelling": "DEF-ih-nit-lee",
+    "stress": "DEF-ih-nit-lee",
+    "tip": "Stress DEF; it ends 'nit-lee', not 'nate-lee'."
+   },
+   {
+    "word": "technical",
+    "respelling": "TEK-nih-kul",
+    "stress": "TEK-nih-kul",
+    "tip": "The ch is k; stress TEK."
+   },
+   {
+    "word": "chorus",
+    "respelling": "KOR-us",
+    "stress": "KOR-us",
+    "tip": "The ch is k: KOR-us."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "th"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "ford-weight": {
+  "target_words": [
+   {
+    "word": "automobile",
+    "respelling": "AW-tuh-muh-beel",
+    "stress": "AW-tuh-muh-beel",
+    "tip": "Stress AW; end in 'beel'."
+   },
+   {
+    "word": "tractor",
+    "respelling": "TRAK-ter",
+    "stress": "TRAK-ter",
+    "tip": "Stress TRAK; a light 'ter'."
+   },
+   {
+    "word": "excess",
+    "respelling": "EK-ses",
+    "stress": "EK-ses",
+    "tip": "Before a noun, stress EK: EK-ses weight."
+   },
+   {
+    "word": "weight",
+    "respelling": "WAYT",
+    "stress": "WAYT",
+    "tip": "Silent gh; it sounds like 'wait'."
+   },
+   {
+    "word": "climber",
+    "respelling": "KLY-mer",
+    "stress": "KLY-mer",
+    "tip": "Silent b: KLY-mer."
+   }
+  ],
+  "focus_sounds": [
+   "x sounds",
+   "c as s"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
+  ]
+ },
+ "ford-habit-of-failure": {
+  "target_words": [
+   {
+    "word": "purely",
+    "respelling": "PYOOR-lee",
+    "stress": "PYOOR-lee",
+    "tip": "Stress PYOOR; start with 'pyoo'."
+   },
+   {
+    "word": "vision",
+    "respelling": "VIZH-un",
+    "stress": "VIZH-un",
+    "tip": "The s is 'zh'; stress VIZH."
+   },
+   {
+    "word": "stumble",
+    "respelling": "STUM-bul",
+    "stress": "STUM-bul",
+    "tip": "Stress STUM; a dark l at the end."
+   },
+   {
+    "word": "disproved",
+    "respelling": "dis-PROOVD",
+    "stress": "dis-PROOVD",
+    "tip": "Stress PROOVD; end on 'vd'."
+   },
+   {
+    "word": "difficulty",
+    "respelling": "DIF-ih-kul-tee",
+    "stress": "DIF-ih-kul-tee",
+    "tip": "Stress DIF, not FIK; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "zh"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "sullivan-form-follows-function": {
+  "target_words": [
+   {
+    "word": "formula",
+    "respelling": "FOR-myuh-luh",
+    "stress": "FOR-myuh-luh",
+    "tip": "Stress FOR; 'myuh' in the middle."
+   },
+   {
+    "word": "evolved",
+    "respelling": "ih-VOLVD",
+    "stress": "ih-VOLVD",
+    "tip": "Stress VOLVD; end on 'lvd'."
+   },
+   {
+    "word": "contemplation",
+    "respelling": "kon-tum-PLAY-shun",
+    "stress": "kon-tum-PLAY-shun",
+    "tip": "Stress PLAY; four beats."
+   },
+   {
+    "word": "architecture",
+    "respelling": "AR-kih-tek-cher",
+    "stress": "AR-kih-tek-cher",
+    "tip": "The ch is k; stress AR."
+   },
+   {
+    "word": "adhered",
+    "respelling": "ud-HEERD",
+    "stress": "ud-HEERD",
+    "tip": "Sound the h; stress HEERD."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "-ed endings"
+  ],
+  "intonation": [
+   "conditional"
+  ]
+ },
+ "ruskin-books": {
+  "target_words": [
+   {
+    "word": "divisible",
+    "respelling": "dih-VIZ-uh-bul",
+    "stress": "dih-VIZ-uh-bul",
+    "tip": "The s is z; stress VIZ."
+   },
+   {
+    "word": "distinction",
+    "respelling": "dih-STINK-shun",
+    "stress": "dih-STINK-shun",
+    "tip": "Stress STINK, then a light 'shun'."
+   },
+   {
+    "word": "merely",
+    "respelling": "MEER-lee",
+    "stress": "MEER-lee",
+    "tip": "Stress MEER; two beats."
+   },
+   {
+    "word": "define",
+    "respelling": "dih-FYN",
+    "stress": "dih-FYN",
+    "tip": "Stress FYN; a long i."
+   },
+   {
+    "word": "farther",
+    "respelling": "FAR-ther",
+    "stress": "FAR-ther",
+    "tip": "Voiced th: the tongue buzzes."
+   }
+  ],
+  "focus_sounds": [
+   "voiced th",
+   "z spellings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "follett-group-idea": {
+  "target_words": [
+   {
+    "word": "mechanical",
+    "respelling": "muh-KAN-ih-kul",
+    "stress": "muh-KAN-ih-kul",
+    "tip": "The ch is k; stress KAN."
+   },
+   {
+    "word": "aggregation",
+    "respelling": "ag-rih-GAY-shun",
+    "stress": "ag-rih-GAY-shun",
+    "tip": "Stress GAY; both g sounds are hard."
+   },
+   {
+    "word": "subtle",
+    "respelling": "SUT-ul",
+    "stress": "SUT-ul",
+    "tip": "Silent b: SUT-ul."
+   },
+   {
+    "word": "intermingling",
+    "respelling": "in-ter-MING-gling",
+    "stress": "in-ter-MING-gling",
+    "tip": "Stress MING; sound the hard g."
+   },
+   {
+    "word": "thereupon",
+    "respelling": "thair-uh-PON",
+    "stress": "thair-uh-PON",
+    "tip": "Voiced th; stress PON."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "long-word stress"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "follett-free-speech": {
+  "target_words": [
+   {
+    "word": "conscious",
+    "respelling": "KON-shus",
+    "stress": "KON-shus",
+    "tip": "Two beats: the sci is 'sh'."
+   },
+   {
+    "word": "determination",
+    "respelling": "dih-tur-mih-NAY-shun",
+    "stress": "dih-tur-mih-NAY-shun",
+    "tip": "Stress NAY; five beats."
+   },
+   {
+    "word": "govern",
+    "respelling": "GUV-ern",
+    "stress": "GUV-ern",
+    "tip": "The o is a short u; stress GUV."
+   },
+   {
+    "word": "invent",
+    "respelling": "in-VENT",
+    "stress": "in-VENT",
+    "tip": "Stress VENT; teeth on lip for v."
+   },
+   {
+    "word": "machinery",
+    "respelling": "muh-SHEE-nuh-ree",
+    "stress": "muh-SHEE-nuh-ree",
+    "tip": "The ch is 'sh'; stress SHEE."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "v"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
+  ]
+ },
+ "okakura-sip-of-tea": {
+  "target_words": [
+   {
+    "word": "egotism",
+    "respelling": "EE-guh-tiz-um",
+    "stress": "EE-guh-tiz-um",
+    "tip": "Stress EE; four beats."
+   },
+   {
+    "word": "benevolence",
+    "respelling": "buh-NEV-uh-luns",
+    "stress": "buh-NEV-uh-luns",
+    "tip": "Stress NEV; four beats."
+   },
+   {
+    "word": "devastation",
+    "respelling": "dev-uh-STAY-shun",
+    "stress": "dev-uh-STAY-shun",
+    "tip": "Stress STAY; four beats."
+   },
+   {
+    "word": "soughing",
+    "respelling": "SOW-ing",
+    "stress": "SOW-ing",
+    "tip": "As in 'now'. The sound of wind in trees."
+   },
+   {
+    "word": "evanescence",
+    "respelling": "ev-uh-NES-uns",
+    "stress": "ev-uh-NES-uns",
+    "tip": "Stress NES; the sc is a single s."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "long-word stress"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "okakura-teaism": {
+  "target_words": [
+   {
+    "word": "beverage",
+    "respelling": "BEV-rij",
+    "stress": "BEV-rij",
+    "tip": "Two beats in speech: BEV-rij."
+   },
+   {
+    "word": "eighth",
+    "respelling": "AYTTH",
+    "stress": "AYTTH",
+    "tip": "One beat: say the t, then tongue out for th."
+   },
+   {
+    "word": "aestheticism",
+    "respelling": "es-THET-ih-siz-um",
+    "stress": "es-THET-ih-siz-um",
+    "tip": "Stress THET; five beats."
+   },
+   {
+    "word": "inculcates",
+    "respelling": "in-KUL-kayts",
+    "stress": "in-KUL-kayts",
+    "tip": "Stress KUL; IN-kul-kayts is also heard."
+   },
+   {
+    "word": "romanticism",
+    "respelling": "roh-MAN-tih-siz-um",
+    "stress": "roh-MAN-tih-siz-um",
+    "tip": "Stress MAN; five beats."
+   }
+  ],
+  "focus_sounds": [
+   "th clusters",
+   "soft g"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "faraday-candle": {
+  "target_words": [
+   {
+    "word": "universe",
+    "respelling": "YOO-nih-vurs",
+    "stress": "YOO-nih-vurs",
+    "tip": "Starts with 'yoo'; stress YOO."
+   },
+   {
+    "word": "touched",
+    "respelling": "TUCHT",
+    "stress": "TUCHT",
+    "tip": "One beat; the -ed is a crisp t."
+   },
+   {
+    "word": "phenomena",
+    "respelling": "fih-NOM-ih-nuh",
+    "stress": "fih-NOM-ih-nuh",
+    "tip": "Stress NOM. The singular is 'phenomenon'."
+   },
+   {
+    "word": "physical",
+    "respelling": "FIZ-ih-kul",
+    "stress": "FIZ-ih-kul",
+    "tip": "The ph is f, the s is z."
+   },
+   {
+    "word": "disappoint",
+    "respelling": "dis-uh-POYNT",
+    "stress": "dis-uh-POYNT",
+    "tip": "Stress POYNT; end on 'nt'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "z spellings"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "barnum-thinking-fingers": {
+  "target_words": [
+   {
+    "word": "employee",
+    "respelling": "im-PLOY-ee",
+    "stress": "im-PLOY-ee",
+    "tip": "Stress PLOY; em-ploy-EE is also right."
+   },
+   {
+    "word": "employer",
+    "respelling": "im-PLOY-er",
+    "stress": "im-PLOY-er",
+    "tip": "Stress PLOY; the end is 'er', not 'ee'."
+   },
+   {
+    "word": "thumbs",
+    "respelling": "THUMZ",
+    "stress": "THUMZ",
+    "tip": "Silent b; tongue out for th."
+   },
+   {
+    "word": "finally",
+    "respelling": "FY-nuh-lee",
+    "stress": "FY-nuh-lee",
+    "tip": "Three beats: FY-nuh-lee."
+   },
+   {
+    "word": "delighted",
+    "respelling": "dih-LY-tid",
+    "stress": "dih-LY-tid",
+    "tip": "Silent gh; stress LY."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "darwin-golden-rule": {
+  "target_words": [
+   {
+    "word": "observation",
+    "respelling": "ob-zer-VAY-shun",
+    "stress": "ob-zer-VAY-shun",
+    "tip": "The s is z; stress VAY."
+   },
+   {
+    "word": "opposed",
+    "respelling": "uh-POHZD",
+    "stress": "uh-POHZD",
+    "tip": "Stress POHZD; end on 'zd'."
+   },
+   {
+    "word": "memorandum",
+    "respelling": "mem-uh-RAN-dum",
+    "stress": "mem-uh-RAN-dum",
+    "tip": "Stress RAN; four beats."
+   },
+   {
+    "word": "favourable",
+    "respelling": "FAY-ver-uh-bul",
+    "stress": "FAY-ver-uh-bul",
+    "tip": "Stress FAY; four beats."
+   },
+   {
+    "word": "attempted",
+    "respelling": "uh-TEMP-tid",
+    "stress": "uh-TEMP-tid",
+    "tip": "Stress TEMP; say the p and the t."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "-ed endings",
+   "v"
+  ],
+  "intonation": [
+   "conditional"
+  ]
+ },
+ "adams-teacher": {
+  "target_words": [
+   {
+    "word": "eternity",
+    "respelling": "ih-TUR-nih-tee",
+    "stress": "ih-TUR-nih-tee",
+    "tip": "Stress TUR; four beats."
+   },
+   {
+    "word": "influence",
+    "respelling": "IN-floo-uns",
+    "stress": "IN-floo-uns",
+    "tip": "Stress IN, not FLOO."
+   },
+   {
+    "word": "flatter",
+    "respelling": "FLAT-er",
+    "stress": "FLAT-er",
+    "tip": "Stress FLAT; a quick tap for the tt."
+   },
+   {
+    "word": "alphabet",
+    "respelling": "AL-fuh-bet",
+    "stress": "AL-fuh-bet",
+    "tip": "The ph is f; stress AL."
+   },
+   {
+    "word": "multiplication",
+    "respelling": "mul-tih-plih-KAY-shun",
+    "stress": "mul-tih-plih-KAY-shun",
+    "tip": "Stress KAY; five beats."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "c as s"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "huxley-chessboard": {
+  "target_words": [
+   {
+    "word": "allowance",
+    "respelling": "uh-LOW-uns",
+    "stress": "uh-LOW-uns",
+    "tip": "Stress LOW, which rhymes with 'now'."
+   },
+   {
+    "word": "ignorance",
+    "respelling": "IG-ner-uns",
+    "stress": "IG-ner-uns",
+    "tip": "Stress IG; say both the g and the n."
+   },
+   {
+    "word": "generosity",
+    "respelling": "jen-uh-ROS-ih-tee",
+    "stress": "jen-uh-ROS-ih-tee",
+    "tip": "Stress ROS; the g is soft."
+   },
+   {
+    "word": "checkmated",
+    "respelling": "CHEK-may-tid",
+    "stress": "CHEK-may-tid",
+    "tip": "Stress CHEK; a soft 'tid' to end."
+   },
+   {
+    "word": "remorse",
+    "respelling": "rih-MORS",
+    "stress": "rih-MORS",
+    "tip": "Stress MORS; end on a hiss."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "soft g"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "bennett-explain-myself": {
+  "target_words": [
+   {
+    "word": "forged",
+    "respelling": "FORJD",
+    "stress": "FORJD",
+    "tip": "One beat; a soft g, then d."
+   },
+   {
+    "word": "cheque",
+    "respelling": "CHEK",
+    "stress": "CHEK",
+    "tip": "Sounds like 'check'; the '-que' is k."
+   },
+   {
+    "word": "sympathise",
+    "respelling": "SIM-puh-thyz",
+    "stress": "SIM-puh-thyz",
+    "tip": "Stress SIM; tongue out for th, then z."
+   },
+   {
+    "word": "excessively",
+    "respelling": "ik-SES-iv-lee",
+    "stress": "ik-SES-iv-lee",
+    "tip": "Stress SES; the x and c make k + s."
+   },
+   {
+    "word": "seclusion",
+    "respelling": "sih-KLOO-zhun",
+    "stress": "sih-KLOO-zhun",
+    "tip": "The s is 'zh'; stress KLOO."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "edison-talking-machine": {
+  "target_words": [
+   {
+    "word": "absurd",
+    "respelling": "ub-SURD",
+    "stress": "ub-SURD",
+    "tip": "Stress SURD; end on 'rd'."
+   },
+   {
+    "word": "reproducer",
+    "respelling": "ree-pruh-DOO-ser",
+    "stress": "ree-pruh-DOO-ser",
+    "tip": "Stress DOO; four beats."
+   },
+   {
+    "word": "perfectly",
+    "respelling": "PUR-fikt-lee",
+    "stress": "PUR-fikt-lee",
+    "tip": "Stress PUR; keep the t before 'lee'."
+   },
+   {
+    "word": "aback",
+    "respelling": "uh-BAK",
+    "stress": "uh-BAK",
+    "tip": "Stress BAK; a weak 'uh' first."
+   },
+   {
+    "word": "astonished",
+    "respelling": "uh-STON-isht",
+    "stress": "uh-STON-isht",
+    "tip": "Stress STON; the -ed is a crisp t."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "babbage-wrong-figures": {
+  "target_words": [
+   {
+    "word": "occasions",
+    "respelling": "uh-KAY-zhunz",
+    "stress": "uh-KAY-zhunz",
+    "tip": "The s is 'zh'; stress KAY."
+   },
+   {
+    "word": "figures",
+    "respelling": "FIG-yerz",
+    "stress": "FIG-yerz",
+    "tip": "Stress FIG; it is FIG-erz in the UK."
+   },
+   {
+    "word": "confusion",
+    "respelling": "kun-FYOO-zhun",
+    "stress": "kun-FYOO-zhun",
+    "tip": "Stress FYOO; the s is 'zh'."
+   },
+   {
+    "word": "provoke",
+    "respelling": "pruh-VOHK",
+    "stress": "pruh-VOHK",
+    "tip": "Stress VOHK; teeth on lip for v."
+   },
+   {
+    "word": "approach",
+    "respelling": "uh-PROHCH",
+    "stress": "uh-PROHCH",
+    "tip": "Stress PROHCH; end on a clear ch."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "-tion",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "question",
+   "conditional",
+   "parenthesis"
+  ]
+ },
+ "gissing-house": {
+  "target_words": [
+   {
+    "word": "housekeeper",
+    "respelling": "HOWS-kee-per",
+    "stress": "HOWS-kee-per",
+    "tip": "Stress HOWS; a hiss before the k."
+   },
+   {
+    "word": "discreet",
+    "respelling": "dih-SKREET",
+    "stress": "dih-SKREET",
+    "tip": "Stress SKREET; it sounds like 'discrete'."
+   },
+   {
+    "word": "deft",
+    "respelling": "DEFT",
+    "stress": "DEFT",
+    "tip": "One beat; end on 'ft'. Quick and skilful."
+   },
+   {
+    "word": "crockery",
+    "respelling": "KROK-uh-ree",
+    "stress": "KROK-uh-ree",
+    "tip": "Stress KROK; three beats."
+   },
+   {
+    "word": "blessed",
+    "respelling": "BLES-id",
+    "stress": "BLES-id",
+    "tip": "As an adjective, two beats: BLES-id."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "stevenson-travel-hopefully": {
+  "target_words": [
+   {
+    "word": "mortals",
+    "respelling": "MOR-tulz",
+    "stress": "MOR-tulz",
+    "tip": "Stress MOR; end on a buzzing z."
+   },
+   {
+    "word": "unwearied",
+    "respelling": "un-WEER-eed",
+    "stress": "un-WEER-eed",
+    "tip": "Stress WEER; round the lips for w."
+   },
+   {
+    "word": "whither",
+    "respelling": "WITH-er",
+    "stress": "WITH-er",
+    "tip": "An old word for 'where to'; a buzzing th."
+   },
+   {
+    "word": "conspicuous",
+    "respelling": "kun-SPIK-yoo-us",
+    "stress": "kun-SPIK-yoo-us",
+    "tip": "Stress SPIK; four beats."
+   },
+   {
+    "word": "descry",
+    "respelling": "dih-SKRY",
+    "stress": "dih-SKRY",
+    "tip": "Stress SKRY. To catch sight of."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "voiced th"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "marden-trifles": {
+  "target_words": [
+   {
+    "word": "trifles",
+    "respelling": "TRY-fulz",
+    "stress": "TRY-fulz",
+    "tip": "Stress TRY; a long i."
+   },
+   {
+    "word": "monarch",
+    "respelling": "MON-ark",
+    "stress": "MON-ark",
+    "tip": "The ch is k; stress MON."
+   },
+   {
+    "word": "adjoining",
+    "respelling": "uh-JOY-ning",
+    "stress": "uh-JOY-ning",
+    "tip": "The d is silent; stress JOY."
+   },
+   {
+    "word": "vulcanize",
+    "respelling": "VUL-kuh-nyz",
+    "stress": "VUL-kuh-nyz",
+    "tip": "Stress VUL; end on a buzzing z."
+   },
+   {
+    "word": "kaleidoscope",
+    "respelling": "kuh-LY-duh-skohp",
+    "stress": "kuh-LY-duh-skohp",
+    "tip": "Stress LY; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "schwa"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "machiavelli-new-order": {
+  "target_words": [
+   {
+    "word": "perilous",
+    "respelling": "PAIR-uh-lus",
+    "stress": "PAIR-uh-lus",
+    "tip": "Stress PAIR; three beats."
+   },
+   {
+    "word": "uncertain",
+    "respelling": "un-SUR-tun",
+    "stress": "un-SUR-tun",
+    "tip": "Stress SUR; the end is a quick 'tn'."
+   },
+   {
+    "word": "introduction",
+    "respelling": "in-truh-DUK-shun",
+    "stress": "in-truh-DUK-shun",
+    "tip": "Stress DUK; four beats."
+   },
+   {
+    "word": "innovator",
+    "respelling": "IN-uh-vay-ter",
+    "stress": "IN-uh-vay-ter",
+    "tip": "Stress IN; teeth on lip for v."
+   },
+   {
+    "word": "opponents",
+    "respelling": "uh-POH-nunts",
+    "stress": "uh-POH-nunts",
+    "tip": "Stress POH; a weak 'uh' first."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "schwa"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "smith-pin-maker": {
+  "target_words": [
+   {
+    "word": "manufacture",
+    "respelling": "man-yuh-FAK-cher",
+    "stress": "man-yuh-FAK-cher",
+    "tip": "Stress FAK; the t becomes 'ch'."
+   },
+   {
+    "word": "division",
+    "respelling": "dih-VIZH-un",
+    "stress": "dih-VIZH-un",
+    "tip": "The s is 'zh'; stress VIZH."
+   },
+   {
+    "word": "acquainted",
+    "respelling": "uh-KWAYN-tid",
+    "stress": "uh-KWAYN-tid",
+    "tip": "The c is silent; stress KWAYN."
+   },
+   {
+    "word": "utmost",
+    "respelling": "UT-mohst",
+    "stress": "UT-mohst",
+    "tip": "Stress UT; a full 'mohst' to end."
+   },
+   {
+    "word": "peculiar",
+    "respelling": "pih-KYOOL-yer",
+    "stress": "pih-KYOOL-yer",
+    "tip": "Stress KYOOL; end in 'yer'."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "twain-travel": {
+  "target_words": [
+   {
+    "word": "excursion",
+    "respelling": "ik-SKUR-zhun",
+    "stress": "ik-SKUR-zhun",
+    "tip": "Stress SKUR; the s is 'zh'."
+   },
+   {
+    "word": "inaugurated",
+    "respelling": "ih-NAW-gyuh-ray-tid",
+    "stress": "ih-NAW-gyuh-ray-tid",
+    "tip": "Stress NAW; five beats."
+   },
+   {
+    "word": "prejudice",
+    "respelling": "PREJ-uh-dis",
+    "stress": "PREJ-uh-dis",
+    "tip": "Stress PREJ; it ends '-dis', not '-dice'."
+   },
+   {
+    "word": "bigotry",
+    "respelling": "BIG-uh-tree",
+    "stress": "BIG-uh-tree",
+    "tip": "Stress BIG; three beats."
+   },
+   {
+    "word": "vegetating",
+    "respelling": "VEJ-ih-tay-ting",
+    "stress": "VEJ-ih-tay-ting",
+    "tip": "Stress VEJ; the g is soft."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "soft g"
+  ],
+  "intonation": [
+   "list",
+   "conditional"
+  ]
+ },
+ "dostoevsky-active-love": {
+  "target_words": [
+   {
+    "word": "consoling",
+    "respelling": "kun-SOH-ling",
+    "stress": "kun-SOH-ling",
+    "tip": "Stress SOH; a weak 'kun' first."
+   },
+   {
+    "word": "immediate",
+    "respelling": "ih-MEE-dee-it",
+    "stress": "ih-MEE-dee-it",
+    "tip": "Stress MEE; it ends '-it', not '-ayt'."
+   },
+   {
+    "word": "ordeal",
+    "respelling": "or-DEEL",
+    "stress": "or-DEEL",
+    "tip": "Stress DEEL; two beats."
+   },
+   {
+    "word": "applauding",
+    "respelling": "uh-PLAW-ding",
+    "stress": "uh-PLAW-ding",
+    "tip": "Stress PLAW; keep p and l together."
+   },
+   {
+    "word": "fortitude",
+    "respelling": "FOR-tih-tood",
+    "stress": "FOR-tih-tood",
+    "tip": "Stress FOR. Courage over a long time."
+   }
+  ],
+  "focus_sounds": [
+   "-ate endings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional",
+   "parenthesis"
+  ]
+ },
+ "kipling-cat": {
+  "target_words": [
+   {
+    "word": "befell",
+    "respelling": "bih-FEL",
+    "stress": "bih-FEL",
+    "tip": "Stress FEL; a weak 'bih' first."
+   },
+   {
+    "word": "listen",
+    "respelling": "LIS-un",
+    "stress": "LIS-un",
+    "tip": "Silent t: LIS-un."
+   },
+   {
+    "word": "animals",
+    "respelling": "AN-uh-mulz",
+    "stress": "AN-uh-mulz",
+    "tip": "Stress AN; end on a buzzing z."
+   },
+   {
+    "word": "wildest",
+    "respelling": "WYL-dist",
+    "stress": "WYL-dist",
+    "tip": "Long i; say the d."
+   },
+   {
+    "word": "alike",
+    "respelling": "uh-LYK",
+    "stress": "uh-LYK",
+    "tip": "Stress LYK; a crisp k."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "kipling-camel": {
+  "target_words": [
+   {
+    "word": "beginning",
+    "respelling": "bih-GIN-ing",
+    "stress": "bih-GIN-ing",
+    "tip": "Stress GIN; a hard g."
+   },
+   {
+    "word": "howling",
+    "respelling": "HOW-ling",
+    "stress": "HOW-ling",
+    "tip": "Stress HOW, which rhymes with 'now'."
+   },
+   {
+    "word": "tamarisks",
+    "respelling": "TAM-uh-risks",
+    "stress": "TAM-uh-risks",
+    "tip": "Stress TAM; finish all of 'sks'."
+   },
+   {
+    "word": "prickles",
+    "respelling": "PRIK-ulz",
+    "stress": "PRIK-ulz",
+    "tip": "Stress PRIK; end on a buzzing z."
+   },
+   {
+    "word": "thorns",
+    "respelling": "THORNZ",
+    "stress": "THORNZ",
+    "tip": "Tongue out for th; end on 'nz'."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "dickens-hero": {
+  "target_words": [
+   {
+    "word": "hero",
+    "respelling": "HEER-oh",
+    "stress": "HEER-oh",
+    "tip": "Stress HEER; a full 'oh' at the end."
+   },
+   {
+    "word": "whether",
+    "respelling": "WETH-er",
+    "stress": "WETH-er",
+    "tip": "A buzzing th; round the lips for w."
+   },
+   {
+    "word": "informed",
+    "respelling": "in-FORMD",
+    "stress": "in-FORMD",
+    "tip": "Stress FORMD; end on 'md'."
+   },
+   {
+    "word": "remarked",
+    "respelling": "rih-MARKT",
+    "stress": "rih-MARKT",
+    "tip": "Stress MARKT; the -ed is a crisp t."
+   },
+   {
+    "word": "simultaneously",
+    "respelling": "sy-mul-TAY-nee-us-lee",
+    "stress": "sy-mul-TAY-nee-us-lee",
+    "tip": "Stress TAY; six beats."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "dickens-micawber": {
+  "target_words": [
+   {
+    "word": "annual",
+    "respelling": "AN-yoo-ul",
+    "stress": "AN-yoo-ul",
+    "tip": "Stress AN; three beats."
+   },
+   {
+    "word": "expenditure",
+    "respelling": "ik-SPEN-dih-cher",
+    "stress": "ik-SPEN-dih-cher",
+    "tip": "Stress SPEN; the t becomes 'ch'."
+   },
+   {
+    "word": "misery",
+    "respelling": "MIZ-uh-ree",
+    "stress": "MIZ-uh-ree",
+    "tip": "Stress MIZ; the s is z."
+   },
+   {
+    "word": "blighted",
+    "respelling": "BLY-tid",
+    "stress": "BLY-tid",
+    "tip": "Silent gh; stress BLY."
+   },
+   {
+    "word": "withered",
+    "respelling": "WITH-erd",
+    "stress": "WITH-erd",
+    "tip": "A buzzing th; end on a soft 'd'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "voiced th"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "dickens-memorable-day": {
+  "target_words": [
+   {
+    "word": "memorable",
+    "respelling": "MEM-ruh-bul",
+    "stress": "MEM-ruh-bul",
+    "tip": "Three beats in speech: MEM-ruh-bul."
+   },
+   {
+    "word": "imagine",
+    "respelling": "ih-MAJ-in",
+    "stress": "ih-MAJ-in",
+    "tip": "Stress MAJ; the g is soft."
+   },
+   {
+    "word": "selected",
+    "respelling": "sih-LEK-tid",
+    "stress": "sih-LEK-tid",
+    "tip": "Stress LEK; three beats."
+   },
+   {
+    "word": "moment",
+    "respelling": "MOH-munt",
+    "stress": "MOH-munt",
+    "tip": "Stress MOH; a light 'munt'."
+   },
+   {
+    "word": "formation",
+    "respelling": "for-MAY-shun",
+    "stress": "for-MAY-shun",
+    "tip": "Stress MAY; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "dickens-fog": {
+  "target_words": [
+   {
+    "word": "defiled",
+    "respelling": "dih-FYLD",
+    "stress": "dih-FYLD",
+    "tip": "Stress FYLD. Made dirty."
+   },
+   {
+    "word": "gunwales",
+    "respelling": "GUN-ulz",
+    "stress": "GUN-ulz",
+    "tip": "Nothing like its spelling: GUN-ulz."
+   },
+   {
+    "word": "barges",
+    "respelling": "BAR-jiz",
+    "stress": "BAR-jiz",
+    "tip": "The g is soft; end on a buzzing z."
+   },
+   {
+    "word": "wheezing",
+    "respelling": "WEE-zing",
+    "stress": "WEE-zing",
+    "tip": "Silent h; a buzzing z."
+   },
+   {
+    "word": "wrathful",
+    "respelling": "RATH-ful",
+    "stress": "RATH-ful",
+    "tip": "Silent w; tongue out for th."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "soft g"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "austen-half-agony": {
+  "target_words": [
+   {
+    "word": "precious",
+    "respelling": "PRESH-us",
+    "stress": "PRESH-us",
+    "tip": "The ci is 'sh'; stress PRESH."
+   },
+   {
+    "word": "almost",
+    "respelling": "AWL-mohst",
+    "stress": "AWL-mohst",
+    "tip": "Stress AWL; a dark l."
+   },
+   {
+    "word": "unjust",
+    "respelling": "un-JUST",
+    "stress": "un-JUST",
+    "tip": "Stress JUST; end on a crisp 'st'."
+   },
+   {
+    "word": "resentful",
+    "respelling": "rih-ZENT-ful",
+    "stress": "rih-ZENT-ful",
+    "tip": "The s is z; stress ZENT."
+   },
+   {
+    "word": "inconstant",
+    "respelling": "in-KON-stunt",
+    "stress": "in-KON-stunt",
+    "tip": "Stress KON. Not faithful."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "austen-only-a-novel": {
+  "target_words": [
+   {
+    "word": "thorough",
+    "respelling": "THUR-oh",
+    "stress": "THUR-oh",
+    "tip": "The gh is silent; tongue out for th."
+   },
+   {
+    "word": "delineation",
+    "respelling": "dih-lin-ee-AY-shun",
+    "stress": "dih-lin-ee-AY-shun",
+    "tip": "Stress AY; five beats. A description."
+   },
+   {
+    "word": "liveliest",
+    "respelling": "LYV-lee-ist",
+    "stress": "LYV-lee-ist",
+    "tip": "Long i: LYV, as in 'alive'."
+   },
+   {
+    "word": "effusions",
+    "respelling": "ih-FYOO-zhunz",
+    "stress": "ih-FYOO-zhunz",
+    "tip": "Stress FYOO; the s is 'zh'."
+   },
+   {
+    "word": "conveyed",
+    "respelling": "kun-VAYD",
+    "stress": "kun-VAYD",
+    "tip": "Stress VAYD; teeth on lip for v."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "v"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "austen-emma": {
+  "target_words": [
+   {
+    "word": "disposition",
+    "respelling": "dis-puh-ZISH-un",
+    "stress": "dis-puh-ZISH-un",
+    "tip": "Stress ZISH; the s is z."
+   },
+   {
+    "word": "indulgent",
+    "respelling": "in-DUL-junt",
+    "stress": "in-DUL-junt",
+    "tip": "Stress DUL; the g is soft."
+   },
+   {
+    "word": "consequence",
+    "respelling": "KON-sih-kwuns",
+    "stress": "KON-sih-kwuns",
+    "tip": "Stress KON; the qu is 'kw'."
+   },
+   {
+    "word": "caresses",
+    "respelling": "kuh-RES-iz",
+    "stress": "kuh-RES-iz",
+    "tip": "Stress RES; a buzzing 'iz'."
+   },
+   {
+    "word": "governess",
+    "respelling": "GUV-er-nis",
+    "stress": "GUV-er-nis",
+    "tip": "The o is a short u; stress GUV."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "kw"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "bronte-calm": {
+  "target_words": [
+   {
+    "word": "rigid",
+    "respelling": "RIJ-id",
+    "stress": "RIJ-id",
+    "tip": "The g is soft; stress RIJ."
+   },
+   {
+    "word": "restraint",
+    "respelling": "rih-STRAYNT",
+    "stress": "rih-STRAYNT",
+    "tip": "Stress STRAYNT; end on 'nt'."
+   },
+   {
+    "word": "stagnation",
+    "respelling": "stag-NAY-shun",
+    "stress": "stag-NAY-shun",
+    "tip": "Stress NAY; say the g and the n."
+   },
+   {
+    "word": "embroidering",
+    "respelling": "im-BROY-der-ing",
+    "stress": "im-BROY-der-ing",
+    "tip": "Stress BROY; four beats."
+   },
+   {
+    "word": "condemn",
+    "respelling": "kun-DEM",
+    "stress": "kun-DEM",
+    "tip": "Silent n: kun-DEM."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "list",
+   "conditional"
+  ]
+ },
+ "bronte-foliage": {
+  "target_words": [
+   {
+    "word": "perished",
+    "respelling": "PAIR-isht",
+    "stress": "PAIR-isht",
+    "tip": "Stress PAIR; the -ed is a crisp t."
+   },
+   {
+    "word": "annihilated",
+    "respelling": "uh-NY-uh-lay-tid",
+    "stress": "uh-NY-uh-lay-tid",
+    "tip": "Silent h; stress NY. Five beats."
+   },
+   {
+    "word": "foliage",
+    "respelling": "FOH-lee-ij",
+    "stress": "FOH-lee-ij",
+    "tip": "Three beats; FOH-lij is also heard."
+   },
+   {
+    "word": "beneath",
+    "respelling": "bih-NEETH",
+    "stress": "bih-NEETH",
+    "tip": "Stress NEETH; tongue out at the end."
+   },
+   {
+    "word": "resembles",
+    "respelling": "rih-ZEM-bulz",
+    "stress": "rih-ZEM-bulz",
+    "tip": "The first s is z; stress ZEM."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "eliot-unvisited-tombs": {
+  "target_words": [
+   {
+    "word": "channels",
+    "respelling": "CHAN-ulz",
+    "stress": "CHAN-ulz",
+    "tip": "Stress CHAN; end on a buzzing z."
+   },
+   {
+    "word": "incalculably",
+    "respelling": "in-KAL-kyuh-luh-blee",
+    "stress": "in-KAL-kyuh-luh-blee",
+    "tip": "Stress KAL; five beats."
+   },
+   {
+    "word": "diffusive",
+    "respelling": "dih-FYOO-siv",
+    "stress": "dih-FYOO-siv",
+    "tip": "Stress FYOO; a hissing s here."
+   },
+   {
+    "word": "unhistoric",
+    "respelling": "un-his-TOR-ik",
+    "stress": "un-his-TOR-ik",
+    "tip": "Stress TOR; sound the h."
+   },
+   {
+    "word": "tombs",
+    "respelling": "TOOMZ",
+    "stress": "TOOMZ",
+    "tip": "Silent b: TOOMZ."
+   }
+  ],
+  "focus_sounds": [
+   "kyuh / yuh",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "eliot-squirrel-heartbeat": {
+  "target_words": [
+   {
+    "word": "tragedy",
+    "respelling": "TRAJ-ih-dee",
+    "stress": "TRAJ-ih-dee",
+    "tip": "Stress TRAJ; the g is soft."
+   },
+   {
+    "word": "frequency",
+    "respelling": "FREE-kwun-see",
+    "stress": "FREE-kwun-see",
+    "tip": "Stress FREE; three beats."
+   },
+   {
+    "word": "wrought",
+    "respelling": "RAWT",
+    "stress": "RAWT",
+    "tip": "Silent w and gh: RAWT."
+   },
+   {
+    "word": "coarse",
+    "respelling": "KORS",
+    "stress": "KORS",
+    "tip": "One beat; it sounds like 'course'."
+   },
+   {
+    "word": "stupidity",
+    "respelling": "stoo-PID-ih-tee",
+    "stress": "stoo-PID-ih-tee",
+    "tip": "Stress PID; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "kw"
+  ],
+  "intonation": [
+   "conditional"
+  ]
+ },
+ "cather-dissolved": {
+  "target_words": [
+   {
+    "word": "nothing",
+    "respelling": "NUTH-ing",
+    "stress": "NUTH-ing",
+    "tip": "The o is a short u; tongue out for th."
+   },
+   {
+    "word": "pumpkins",
+    "respelling": "PUMP-kunz",
+    "stress": "PUMP-kunz",
+    "tip": "Say the p before the k: PUMP-kinz."
+   },
+   {
+    "word": "entirely",
+    "respelling": "in-TYR-lee",
+    "stress": "in-TYR-lee",
+    "tip": "Stress TYR; three beats."
+   },
+   {
+    "word": "goodness",
+    "respelling": "GUUD-nis",
+    "stress": "GUUD-nis",
+    "tip": "'uu' as in 'book'; say the d."
+   },
+   {
+    "word": "happiness",
+    "respelling": "HAP-ee-nis",
+    "stress": "HAP-ee-nis",
+    "tip": "Stress HAP; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "cather-red-grass": {
+  "target_words": [
+   {
+    "word": "country",
+    "respelling": "KUN-tree",
+    "stress": "KUN-tree",
+    "tip": "The 'ou' is a short u; stress KUN."
+   },
+   {
+    "word": "winestains",
+    "respelling": "WYN-staynz",
+    "stress": "WYN-staynz",
+    "tip": "Long i, then a clear 'st'."
+   },
+   {
+    "word": "seaweeds",
+    "respelling": "SEE-weedz",
+    "stress": "SEE-weedz",
+    "tip": "Stress SEE; round the lips for w."
+   },
+   {
+    "word": "motion",
+    "respelling": "MOH-shun",
+    "stress": "MOH-shun",
+    "tip": "Stress MOH; the ti is 'sh'."
+   },
+   {
+    "word": "somehow",
+    "respelling": "SUM-how",
+    "stress": "SUM-how",
+    "tip": "Stress SUM; sound the h."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "-tion"
+  ],
+  "intonation": [
+   "parenthesis"
+  ]
+ },
+ "london-vast-silence": {
+  "target_words": [
+   {
+    "word": "ominous",
+    "respelling": "OM-ih-nus",
+    "stress": "OM-ih-nus",
+    "tip": "Stress OM; three beats."
+   },
+   {
+    "word": "desolation",
+    "respelling": "des-uh-LAY-shun",
+    "stress": "des-uh-LAY-shun",
+    "tip": "Stress LAY; a hissing s."
+   },
+   {
+    "word": "mirthless",
+    "respelling": "MURTH-lis",
+    "stress": "MURTH-lis",
+    "tip": "Tongue out for th, then l."
+   },
+   {
+    "word": "sphinx",
+    "respelling": "SFINKS",
+    "stress": "SFINKS",
+    "tip": "One beat; the ph is f."
+   },
+   {
+    "word": "infallibility",
+    "respelling": "in-fal-uh-BIL-ih-tee",
+    "stress": "in-fal-uh-BIL-ih-tee",
+    "tip": "Stress BIL; six beats."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "-tion"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "wells-flapping-wing": {
+  "target_words": [
+   {
+    "word": "laboratory",
+    "respelling": "LAB-ruh-tor-ee",
+    "stress": "LAB-ruh-tor-ee",
+    "tip": "US: stress LAB. UK: luh-BOR-uh-tree."
+   },
+   {
+    "word": "swiftly",
+    "respelling": "SWIFT-lee",
+    "stress": "SWIFT-lee",
+    "tip": "Keep the t before 'lee'."
+   },
+   {
+    "word": "scaffolding",
+    "respelling": "SKAF-ul-ding",
+    "stress": "SKAF-ul-ding",
+    "tip": "Stress SKAF; the o is weak."
+   },
+   {
+    "word": "succession",
+    "respelling": "suk-SESH-un",
+    "stress": "suk-SESH-un",
+    "tip": "The cc is k + s; stress SESH."
+   },
+   {
+    "word": "twinkling",
+    "respelling": "TWINK-ling",
+    "stress": "TWINK-ling",
+    "tip": "Two beats; t + w together."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "c as s"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "wells-watched-world": {
+  "target_words": [
+   {
+    "word": "scrutinised",
+    "respelling": "SKROO-tih-nyzd",
+    "stress": "SKROO-tih-nyzd",
+    "tip": "Stress SKROO; end on 'zd'."
+   },
+   {
+    "word": "transient",
+    "respelling": "TRAN-zee-unt",
+    "stress": "TRAN-zee-unt",
+    "tip": "Stress TRAN. It means passing quickly."
+   },
+   {
+    "word": "multiply",
+    "respelling": "MUL-tuh-ply",
+    "stress": "MUL-tuh-ply",
+    "tip": "Stress MUL; a long i at the end."
+   },
+   {
+    "word": "complacency",
+    "respelling": "kum-PLAY-sun-see",
+    "stress": "kum-PLAY-sun-see",
+    "tip": "Stress PLAY; the c is s."
+   },
+   {
+    "word": "assurance",
+    "respelling": "uh-SHOOR-uns",
+    "stress": "uh-SHOOR-uns",
+    "tip": "The ss is 'sh'; stress SHOOR."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "wells-paper-walls": {
+  "target_words": [
+   {
+    "word": "unsubstantial",
+    "respelling": "un-sub-STAN-shul",
+    "stress": "un-sub-STAN-shul",
+    "tip": "Stress STAN; the ti is 'sh'."
+   },
+   {
+    "word": "securely",
+    "respelling": "sih-KYOOR-lee",
+    "stress": "sih-KYOOR-lee",
+    "tip": "Stress KYOOR; three beats."
+   },
+   {
+    "word": "determine",
+    "respelling": "dih-TUR-min",
+    "stress": "dih-TUR-min",
+    "tip": "Stress TUR; it ends '-min', not '-mine'."
+   },
+   {
+    "word": "sinister",
+    "respelling": "SIN-ih-ster",
+    "stress": "SIN-ih-ster",
+    "tip": "Stress SIN; three beats."
+   },
+   {
+    "word": "appalling",
+    "respelling": "uh-PAW-ling",
+    "stress": "uh-PAW-ling",
+    "tip": "Stress PAW; a weak 'uh' first."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "conditional",
+   "contrast",
+   "list"
+  ]
+ },
+ "grahame-mole": {
+  "target_words": [
+   {
+    "word": "whitewash",
+    "respelling": "WYT-wosh",
+    "stress": "WYT-wosh",
+    "tip": "Two w sounds; round the lips twice."
+   },
+   {
+    "word": "aching",
+    "respelling": "AY-king",
+    "stress": "AY-king",
+    "tip": "The ch is k: AY-king."
+   },
+   {
+    "word": "penetrating",
+    "respelling": "PEN-ih-tray-ting",
+    "stress": "PEN-ih-tray-ting",
+    "tip": "Stress PEN; four beats."
+   },
+   {
+    "word": "discontent",
+    "respelling": "dis-kun-TENT",
+    "stress": "dis-kun-TENT",
+    "tip": "Stress TENT; three beats."
+   },
+   {
+    "word": "bolted",
+    "respelling": "BOHL-tid",
+    "stress": "BOHL-tid",
+    "tip": "Long o; a soft 'tid'."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "-ed endings"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "grahame-river": {
+  "target_words": [
+   {
+    "word": "sinuous",
+    "respelling": "SIN-yoo-us",
+    "stress": "SIN-yoo-us",
+    "tip": "Stress SIN; three beats. Full of curves."
+   },
+   {
+    "word": "gurgle",
+    "respelling": "GUR-gul",
+    "stress": "GUR-gul",
+    "tip": "Stress GUR; both g sounds are hard."
+   },
+   {
+    "word": "rustle",
+    "respelling": "RUS-ul",
+    "stress": "RUS-ul",
+    "tip": "Silent t: RUS-ul."
+   },
+   {
+    "word": "bewitched",
+    "respelling": "bih-WICHT",
+    "stress": "bih-WICHT",
+    "tip": "Stress WICHT; the -ed is a crisp t."
+   },
+   {
+    "word": "fascinated",
+    "respelling": "FAS-ih-nay-tid",
+    "stress": "FAS-ih-nay-tid",
+    "tip": "The sc is s; stress FAS."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "kyuh / yuh"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "barrie-grow-up": {
+  "target_words": [
+   {
+    "word": "plucked",
+    "respelling": "PLUKT",
+    "stress": "PLUKT",
+    "tip": "One beat; end on 'kt'."
+   },
+   {
+    "word": "delightful",
+    "respelling": "dih-LYT-ful",
+    "stress": "dih-LYT-ful",
+    "tip": "Silent gh; stress LYT."
+   },
+   {
+    "word": "remain",
+    "respelling": "rih-MAYN",
+    "stress": "rih-MAYN",
+    "tip": "Stress MAYN; a weak 'rih' first."
+   },
+   {
+    "word": "henceforth",
+    "respelling": "HENS-forth",
+    "stress": "HENS-forth",
+    "tip": "Stress HENS; tongue out at the end."
+   },
+   {
+    "word": "except",
+    "respelling": "ik-SEPT",
+    "stress": "ik-SEPT",
+    "tip": "Stress SEPT; end on 'pt'."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "burnett-forever": {
+  "target_words": [
+   {
+    "word": "forever",
+    "respelling": "fer-EV-er",
+    "stress": "fer-EV-er",
+    "tip": "Stress EV; three beats."
+   },
+   {
+    "word": "solemn",
+    "respelling": "SOL-um",
+    "stress": "SOL-um",
+    "tip": "Silent n: SOL-um."
+   },
+   {
+    "word": "marvelous",
+    "respelling": "MAR-vuh-lus",
+    "stress": "MAR-vuh-lus",
+    "tip": "Stress MAR; three beats."
+   },
+   {
+    "word": "unchanging",
+    "respelling": "un-CHAYN-jing",
+    "stress": "un-CHAYN-jing",
+    "tip": "Stress CHAYN; a soft g."
+   },
+   {
+    "word": "majesty",
+    "respelling": "MAJ-ih-stee",
+    "stress": "MAJ-ih-stee",
+    "tip": "Stress MAJ; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "soft g"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "montgomery-find-out": {
+  "target_words": [
+   {
+    "word": "splendid",
+    "respelling": "SPLEN-did",
+    "stress": "SPLEN-did",
+    "tip": "A tight 'spl'; stress SPLEN."
+   },
+   {
+    "word": "interesting",
+    "respelling": "IN-truh-sting",
+    "stress": "IN-truh-sting",
+    "tip": "Three beats in speech: IN-truh-sting."
+   },
+   {
+    "word": "everything",
+    "respelling": "EV-ree-thing",
+    "stress": "EV-ree-thing",
+    "tip": "Three beats; tongue out for th."
+   },
+   {
+    "word": "imagination",
+    "respelling": "ih-maj-ih-NAY-shun",
+    "stress": "ih-maj-ih-NAY-shun",
+    "tip": "Stress NAY; five beats."
+   },
+   {
+    "word": "although",
+    "respelling": "awl-THOH",
+    "stress": "awl-THOH",
+    "tip": "A buzzing th; stress THOH."
+   }
+  ],
+  "focus_sounds": [
+   "voiced vs voiceless th",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "question",
+   "conditional"
+  ]
+ },
+ "montgomery-crest-of-a-hill": {
+  "target_words": [
+   {
+    "word": "landscape",
+    "respelling": "LAND-skayp",
+    "stress": "LAND-skayp",
+    "tip": "Stress LAND; say the d before 'skayp'."
+   },
+   {
+    "word": "marigold",
+    "respelling": "MAIR-ih-gohld",
+    "stress": "MAIR-ih-gohld",
+    "tip": "Stress MAIR; three beats."
+   },
+   {
+    "word": "wistful",
+    "respelling": "WIST-ful",
+    "stress": "WIST-ful",
+    "tip": "Stress WIST; finish the t."
+   },
+   {
+    "word": "lingered",
+    "respelling": "LING-gerd",
+    "stress": "LING-gerd",
+    "tip": "Sound the hard g: LING-gerd."
+   },
+   {
+    "word": "guidance",
+    "respelling": "GY-duns",
+    "stress": "GY-duns",
+    "tip": "Hard g; the u is silent."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "ng"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "wilde-selfish-giant": {
+  "target_words": [
+   {
+    "word": "beautiful",
+    "respelling": "BYOO-tih-ful",
+    "stress": "BYOO-tih-ful",
+    "tip": "Stress BYOO; three beats."
+   },
+   {
+    "word": "springtime",
+    "respelling": "SPRING-tym",
+    "stress": "SPRING-tym",
+    "tip": "A tight 'spr'; soft ng."
+   },
+   {
+    "word": "delicate",
+    "respelling": "DEL-ih-kit",
+    "stress": "DEL-ih-kit",
+    "tip": "It ends '-kit', not '-kate'."
+   },
+   {
+    "word": "blossoms",
+    "respelling": "BLOS-umz",
+    "stress": "BLOS-umz",
+    "tip": "Stress BLOS; end on a buzzing z."
+   },
+   {
+    "word": "autumn",
+    "respelling": "AW-tum",
+    "stress": "AW-tum",
+    "tip": "Silent n: AW-tum."
+   }
+  ],
+  "focus_sounds": [
+   "-ate endings",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "hugo-garden": {
+  "target_words": [
+   {
+    "word": "leisure",
+    "respelling": "LEZH-er",
+    "stress": "LEZH-er",
+    "tip": "The s is 'zh'. LEE-zher is also right."
+   },
+   {
+    "word": "enclosure",
+    "respelling": "in-KLOH-zher",
+    "stress": "in-KLOH-zher",
+    "tip": "Stress KLOH; the s is 'zh'."
+   },
+   {
+    "word": "sufficient",
+    "respelling": "suh-FISH-unt",
+    "stress": "suh-FISH-unt",
+    "tip": "Stress FISH; the ci is 'sh'."
+   },
+   {
+    "word": "comprehend",
+    "respelling": "kom-prih-HEND",
+    "stress": "kom-prih-HEND",
+    "tip": "Stress HEND; sound the h."
+   },
+   {
+    "word": "immensity",
+    "respelling": "ih-MEN-sih-tee",
+    "stress": "ih-MEN-sih-tee",
+    "tip": "Stress MEN; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "cervantes-la-mancha": {
+  "target_words": [
+   {
+    "word": "greyhound",
+    "respelling": "GRAY-hownd",
+    "stress": "GRAY-hownd",
+    "tip": "Stress GRAY; sound the h."
+   },
+   {
+    "word": "lentils",
+    "respelling": "LEN-tulz",
+    "stress": "LEN-tulz",
+    "tip": "Stress LEN; end on a buzzing z."
+   },
+   {
+    "word": "pigeon",
+    "respelling": "PIJ-un",
+    "stress": "PIJ-un",
+    "tip": "Two beats; a soft g."
+   },
+   {
+    "word": "doublet",
+    "respelling": "DUB-lit",
+    "stress": "DUB-lit",
+    "tip": "The o is silent: DUB-lit. A fitted jacket."
+   },
+   {
+    "word": "velvet",
+    "respelling": "VEL-vit",
+    "stress": "VEL-vit",
+    "tip": "Two v sounds, teeth on lip."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "v"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "defoe-footprint": {
+  "target_words": [
+   {
+    "word": "exceedingly",
+    "respelling": "ik-SEE-ding-lee",
+    "stress": "ik-SEE-ding-lee",
+    "tip": "Stress SEE; the x and c make k + s."
+   },
+   {
+    "word": "surprised",
+    "respelling": "ser-PRYZD",
+    "stress": "ser-PRYZD",
+    "tip": "The first r is weak; stress PRYZD."
+   },
+   {
+    "word": "naked",
+    "respelling": "NAY-kid",
+    "stress": "NAY-kid",
+    "tip": "Two beats: NAY-kid."
+   },
+   {
+    "word": "thunderstruck",
+    "respelling": "THUN-der-struk",
+    "stress": "THUN-der-struk",
+    "tip": "Tongue out for th; a tight 'str'."
+   },
+   {
+    "word": "anything",
+    "respelling": "EN-ee-thing",
+    "stress": "EN-ee-thing",
+    "tip": "The a sounds like a short e."
+   }
+  ],
+  "focus_sounds": [
+   "th",
+   "-ed endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "swift-tied-down": {
+  "target_words": [
+   {
+    "word": "reckoned",
+    "respelling": "REK-und",
+    "stress": "REK-und",
+    "tip": "Stress REK; end on 'nd'."
+   },
+   {
+    "word": "fastened",
+    "respelling": "FAS-und",
+    "stress": "FAS-und",
+    "tip": "Silent t: FAS-und."
+   },
+   {
+    "word": "slender",
+    "respelling": "SLEN-der",
+    "stress": "SLEN-der",
+    "tip": "s + l together; stress SLEN."
+   },
+   {
+    "word": "ligatures",
+    "respelling": "LIG-uh-cherz",
+    "stress": "LIG-uh-cherz",
+    "tip": "Stress LIG; the t becomes 'ch'."
+   },
+   {
+    "word": "thighs",
+    "respelling": "THYZ",
+    "stress": "THYZ",
+    "tip": "Silent gh; tongue out for th."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "gibran-stolen-masks": {
+  "target_words": [
+   {
+    "word": "stolen",
+    "respelling": "STOH-lun",
+    "stress": "STOH-lun",
+    "tip": "Stress STOH; a light 'lun'."
+   },
+   {
+    "word": "fashioned",
+    "respelling": "FASH-und",
+    "stress": "FASH-und",
+    "tip": "The shi is 'sh'; end on 'nd'."
+   },
+   {
+    "word": "crowded",
+    "respelling": "KROW-did",
+    "stress": "KROW-did",
+    "tip": "The ow is as in 'now'; stress KROW."
+   },
+   {
+    "word": "thieves",
+    "respelling": "THEEVZ",
+    "stress": "THEEVZ",
+    "tip": "Tongue out for th; end on 'vz'."
+   },
+   {
+    "word": "laughed",
+    "respelling": "LAFT",
+    "stress": "LAFT",
+    "tip": "The gh is f; the -ed is a crisp t."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "th"
+  ],
+  "intonation": [
+   "parenthesis"
+  ]
+ },
+ "crane-army": {
+  "target_words": [
+   {
+    "word": "reluctantly",
+    "respelling": "rih-LUK-tunt-lee",
+    "stress": "rih-LUK-tunt-lee",
+    "tip": "Stress LUK; four beats."
+   },
+   {
+    "word": "revealed",
+    "respelling": "rih-VEELD",
+    "stress": "rih-VEELD",
+    "tip": "Stress VEELD; end on 'ld'."
+   },
+   {
+    "word": "liquid",
+    "respelling": "LIK-wid",
+    "stress": "LIK-wid",
+    "tip": "Stress LIK; the qu is 'kw'."
+   },
+   {
+    "word": "thoroughfares",
+    "respelling": "THUR-oh-fairz",
+    "stress": "THUR-oh-fairz",
+    "tip": "The gh is silent; stress THUR."
+   },
+   {
+    "word": "hostile",
+    "respelling": "HOS-tul",
+    "stress": "HOS-tul",
+    "tip": "US: HOS-tul. UK: HOS-tyl."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "th"
+  ],
+  "intonation": [
+   "parenthesis"
+  ]
+ },
+ "sewell-meadow": {
+  "target_words": [
+   {
+    "word": "pleasant",
+    "respelling": "PLEZ-unt",
+    "stress": "PLEZ-unt",
+    "tip": "The 'ea' is a short e; the s is z."
+   },
+   {
+    "word": "meadow",
+    "respelling": "MED-oh",
+    "stress": "MED-oh",
+    "tip": "The 'ea' is a short e: MED-oh."
+   },
+   {
+    "word": "remember",
+    "respelling": "rih-MEM-ber",
+    "stress": "rih-MEM-ber",
+    "tip": "Stress MEM; three beats."
+   },
+   {
+    "word": "plowed",
+    "respelling": "PLOWD",
+    "stress": "PLOWD",
+    "tip": "Rhymes with 'loud'; end on 'd'."
+   },
+   {
+    "word": "overhung",
+    "respelling": "oh-ver-HUNG",
+    "stress": "oh-ver-HUNG",
+    "tip": "Stress HUNG; a soft ng to end."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "-ed endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "hardy-roll-of-the-world": {
+  "target_words": [
+   {
+    "word": "palpable",
+    "respelling": "PAL-puh-bul",
+    "stress": "PAL-puh-bul",
+    "tip": "Stress PAL; three beats."
+   },
+   {
+    "word": "sensation",
+    "respelling": "sen-SAY-shun",
+    "stress": "sen-SAY-shun",
+    "tip": "Stress SAY; three beats."
+   },
+   {
+    "word": "panoramic",
+    "respelling": "pan-uh-RAM-ik",
+    "stress": "pan-uh-RAM-ik",
+    "tip": "Stress RAM; four beats."
+   },
+   {
+    "word": "perceptible",
+    "respelling": "per-SEP-tih-bul",
+    "stress": "per-SEP-tih-bul",
+    "tip": "Stress SEP; the c is s."
+   },
+   {
+    "word": "vivid",
+    "respelling": "VIV-id",
+    "stress": "VIV-id",
+    "tip": "Two v sounds, teeth on lip."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "c as s"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "gaskell-cranford": {
+  "target_words": [
+   {
+    "word": "frightened",
+    "respelling": "FRY-tund",
+    "stress": "FRY-tund",
+    "tip": "Silent gh; end on 'nd'."
+   },
+   {
+    "word": "accounted",
+    "respelling": "uh-KOWN-tid",
+    "stress": "uh-KOWN-tid",
+    "tip": "Stress KOWN; three beats."
+   },
+   {
+    "word": "regiment",
+    "respelling": "REJ-ih-munt",
+    "stress": "REJ-ih-munt",
+    "tip": "Stress REJ; a soft g."
+   },
+   {
+    "word": "engaged",
+    "respelling": "in-GAYJD",
+    "stress": "in-GAYJD",
+    "tip": "Stress GAYJD; a hard g, then a soft one."
+   },
+   {
+    "word": "commercial",
+    "respelling": "kuh-MUR-shul",
+    "stress": "kuh-MUR-shul",
+    "tip": "Stress MUR; the ci is 'sh'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "soft g"
+  ],
+  "intonation": [
+   "question",
+   "list",
+   "conditional"
+  ]
+ },
+ "woolf-matches-struck": {
+  "target_words": [
+   {
+    "word": "revelation",
+    "respelling": "rev-uh-LAY-shun",
+    "stress": "rev-uh-LAY-shun",
+    "tip": "Stress LAY; four beats."
+   },
+   {
+    "word": "miracles",
+    "respelling": "MIR-uh-kulz",
+    "stress": "MIR-uh-kulz",
+    "tip": "Stress MIR; end on a buzzing z."
+   },
+   {
+    "word": "illuminations",
+    "respelling": "ih-loo-mih-NAY-shunz",
+    "stress": "ih-loo-mih-NAY-shunz",
+    "tip": "Stress NAY; five beats."
+   },
+   {
+    "word": "unexpectedly",
+    "respelling": "un-ik-SPEK-tid-lee",
+    "stress": "un-ik-SPEK-tid-lee",
+    "tip": "Stress SPEK; five beats."
+   },
+   {
+    "word": "permanent",
+    "respelling": "PUR-muh-nunt",
+    "stress": "PUR-muh-nunt",
+    "tip": "Stress PUR; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "james-afternoon-tea": {
+  "target_words": [
+   {
+    "word": "dedicated",
+    "respelling": "DED-ih-kay-tid",
+    "stress": "DED-ih-kay-tid",
+    "tip": "Stress DED; four beats."
+   },
+   {
+    "word": "ceremony",
+    "respelling": "SAIR-uh-moh-nee",
+    "stress": "SAIR-uh-moh-nee",
+    "tip": "Stress SAIR; four beats, with a full 'moh'."
+   },
+   {
+    "word": "partake",
+    "respelling": "par-TAYK",
+    "stress": "par-TAYK",
+    "tip": "Stress TAYK; two beats."
+   },
+   {
+    "word": "implements",
+    "respelling": "IM-plih-munts",
+    "stress": "IM-plih-munts",
+    "tip": "Stress IM. Here it means tools."
+   },
+   {
+    "word": "admirable",
+    "respelling": "AD-mer-uh-bul",
+    "stress": "AD-mer-uh-bul",
+    "tip": "Stress AD, not MY; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "ohenry-magi": {
+  "target_words": [
+   {
+    "word": "magi",
+    "respelling": "MAY-jy",
+    "stress": "MAY-jy",
+    "tip": "MAJ-eye is also right; a soft g."
+   },
+   {
+    "word": "manger",
+    "respelling": "MAYN-jer",
+    "stress": "MAYN-jer",
+    "tip": "Stress MAYN; a soft g."
+   },
+   {
+    "word": "privilege",
+    "respelling": "PRIV-lij",
+    "stress": "PRIV-lij",
+    "tip": "Two beats in speech: PRIV-lij."
+   },
+   {
+    "word": "duplication",
+    "respelling": "doo-plih-KAY-shun",
+    "stress": "doo-plih-KAY-shun",
+    "tip": "Stress KAY; four beats."
+   },
+   {
+    "word": "chronicle",
+    "respelling": "KRON-ih-kul",
+    "stress": "KRON-ih-kul",
+    "tip": "The ch is k; stress KRON."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "ch as k"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "arnim-garden": {
+  "target_words": [
+   {
+    "word": "interrupted",
+    "respelling": "in-tuh-RUP-tid",
+    "stress": "in-tuh-RUP-tid",
+    "tip": "Stress RUP; four beats."
+   },
+   {
+    "word": "mosquitoes",
+    "respelling": "muh-SKEE-tohz",
+    "stress": "muh-SKEE-tohz",
+    "tip": "Stress SKEE; the qu is k."
+   },
+   {
+    "word": "temptation",
+    "respelling": "temp-TAY-shun",
+    "stress": "temp-TAY-shun",
+    "tip": "Stress TAY; say the p."
+   },
+   {
+    "word": "warbling",
+    "respelling": "WOR-bling",
+    "stress": "WOR-bling",
+    "tip": "Stress WOR; two beats."
+   },
+   {
+    "word": "nightingales",
+    "respelling": "NY-ting-gaylz",
+    "stress": "NY-ting-gaylz",
+    "tip": "Silent gh; stress NY."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "-ed endings"
+  ],
+  "intonation": [
+   "parenthesis"
+  ]
+ },
+ "tolstoy-lofty-sky": {
+  "target_words": [
+   {
+    "word": "lofty",
+    "respelling": "LAWF-tee",
+    "stress": "LAWF-tee",
+    "tip": "Stress LAWF; say the f and the t."
+   },
+   {
+    "word": "immeasurably",
+    "respelling": "ih-MEZH-er-uh-blee",
+    "stress": "ih-MEZH-er-uh-blee",
+    "tip": "Stress MEZH; the s is 'zh'."
+   },
+   {
+    "word": "gliding",
+    "respelling": "GLY-ding",
+    "stress": "GLY-ding",
+    "tip": "g + l together; a long i."
+   },
+   {
+    "word": "struggled",
+    "respelling": "STRUG-uld",
+    "stress": "STRUG-uld",
+    "tip": "A tight 'str'; a hard g."
+   },
+   {
+    "word": "infinite",
+    "respelling": "IN-fih-nit",
+    "stress": "IN-fih-nit",
+    "tip": "Stress IN; it ends '-nit', not '-nite'."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "-ed endings"
+  ],
+  "intonation": [
+   "question",
+   "contrast",
+   "list"
+  ]
+ },
+ "tolstoy-mowing": {
+  "target_words": [
+   {
+    "word": "perspiration",
+    "respelling": "pur-spuh-RAY-shun",
+    "stress": "pur-spuh-RAY-shun",
+    "tip": "Stress RAY; it starts 'pur', not 'pres'."
+   },
+   {
+    "word": "energy",
+    "respelling": "EN-er-jee",
+    "stress": "EN-er-jee",
+    "tip": "Stress EN; a soft g."
+   },
+   {
+    "word": "dogged",
+    "respelling": "DAW-gid",
+    "stress": "DAW-gid",
+    "tip": "As an adjective, two beats: DAW-gid."
+   },
+   {
+    "word": "scythe",
+    "respelling": "SITH",
+    "stress": "SITH",
+    "tip": "One beat; the c is silent and the th buzzes."
+   },
+   {
+    "word": "rinsed",
+    "respelling": "RINST",
+    "stress": "RINST",
+    "tip": "One beat; end on 'nst'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "voiced th"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "irving-new-scenes": {
+  "target_words": [
+   {
+    "word": "foreign",
+    "respelling": "FOR-in",
+    "stress": "FOR-in",
+    "tip": "Silent g: FOR-in."
+   },
+   {
+    "word": "regions",
+    "respelling": "REE-junz",
+    "stress": "REE-junz",
+    "tip": "Stress REE; a soft g."
+   },
+   {
+    "word": "emolument",
+    "respelling": "ih-MOL-yuh-munt",
+    "stress": "ih-MOL-yuh-munt",
+    "tip": "Stress MOL. A fee or a gain."
+   },
+   {
+    "word": "rambles",
+    "respelling": "RAM-bulz",
+    "stress": "RAM-bulz",
+    "tip": "Stress RAM; end on a buzzing z."
+   },
+   {
+    "word": "surrounding",
+    "respelling": "suh-ROWN-ding",
+    "stress": "suh-ROWN-ding",
+    "tip": "Stress ROWN; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "hawthorne-rosebush": {
+  "target_words": [
+   {
+    "word": "portal",
+    "respelling": "POR-tul",
+    "stress": "POR-tul",
+    "tip": "Stress POR. A large door."
+   },
+   {
+    "word": "threshold",
+    "respelling": "THRESH-ohld",
+    "stress": "THRESH-ohld",
+    "tip": "th + r together; stress THRESH."
+   },
+   {
+    "word": "fragile",
+    "respelling": "FRAJ-ul",
+    "stress": "FRAJ-ul",
+    "tip": "US: FRAJ-ul. UK: FRAJ-yl."
+   },
+   {
+    "word": "prisoner",
+    "respelling": "PRIZ-uh-ner",
+    "stress": "PRIZ-uh-ner",
+    "tip": "The s is z; stress PRIZ."
+   },
+   {
+    "word": "criminal",
+    "respelling": "KRIM-ih-nul",
+    "stress": "KRIM-ih-nul",
+    "tip": "Stress KRIM; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "th clusters",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "stoker-castle-view": {
+  "target_words": [
+   {
+    "word": "magnificent",
+    "respelling": "mag-NIF-ih-sunt",
+    "stress": "mag-NIF-ih-sunt",
+    "tip": "Stress NIF; four beats."
+   },
+   {
+    "word": "precipice",
+    "respelling": "PRES-ih-pis",
+    "stress": "PRES-ih-pis",
+    "tip": "Stress PRES; both c sounds are s."
+   },
+   {
+    "word": "occasionally",
+    "respelling": "uh-KAY-zhuh-nuh-lee",
+    "stress": "uh-KAY-zhuh-nuh-lee",
+    "tip": "The s is 'zh'; stress KAY."
+   },
+   {
+    "word": "chasm",
+    "respelling": "KAZ-um",
+    "stress": "KAZ-um",
+    "tip": "The ch is k: KAZ-um."
+   },
+   {
+    "word": "gorges",
+    "respelling": "GOR-jiz",
+    "stress": "GOR-jiz",
+    "tip": "A hard g, then a soft one."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "zh"
+  ],
+  "intonation": [
+   "conditional"
+  ]
+ },
+ "babbitt-towers": {
+  "target_words": [
+   {
+    "word": "austere",
+    "respelling": "aw-STEER",
+    "stress": "aw-STEER",
+    "tip": "Stress STEER. Plain and severe."
+   },
+   {
+    "word": "citadels",
+    "respelling": "SIT-uh-delz",
+    "stress": "SIT-uh-delz",
+    "tip": "The c is s; stress SIT."
+   },
+   {
+    "word": "minarets",
+    "respelling": "min-uh-RETS",
+    "stress": "min-uh-RETS",
+    "tip": "Stress RETS; MIN-uh-rets is also heard."
+   },
+   {
+    "word": "tenements",
+    "respelling": "TEN-uh-munts",
+    "stress": "TEN-uh-munts",
+    "tip": "Stress TEN; three beats."
+   },
+   {
+    "word": "tranquillity",
+    "respelling": "tran-KWIL-ih-tee",
+    "stress": "tran-KWIL-ih-tee",
+    "tip": "Stress KWIL; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "kw"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "tagore-rain-patters": {
+  "target_words": [
+   {
+    "word": "rhyme",
+    "respelling": "RYM",
+    "stress": "RYM",
+    "tip": "Silent h; it rhymes with 'time'."
+   },
+   {
+    "word": "poetry",
+    "respelling": "POH-ih-tree",
+    "stress": "POH-ih-tree",
+    "tip": "Stress POH; three beats."
+   },
+   {
+    "word": "patter",
+    "respelling": "PAT-er",
+    "stress": "PAT-er",
+    "tip": "Stress PAT; a quick tap for the tt."
+   },
+   {
+    "word": "quiver",
+    "respelling": "KWIV-er",
+    "stress": "KWIV-er",
+    "tip": "The qu is 'kw'; teeth on lip for v."
+   },
+   {
+    "word": "consciousness",
+    "respelling": "KON-shus-nis",
+    "stress": "KON-shus-nis",
+    "tip": "Three beats; the sci is 'sh'."
+   }
+  ],
+  "focus_sounds": [
+   "sh spellings",
+   "kw"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "tagore-mother-tongue": {
+  "target_words": [
+   {
+    "word": "stomach",
+    "respelling": "STUM-uk",
+    "stress": "STUM-uk",
+    "tip": "The o is a short u; the ch is k."
+   },
+   {
+    "word": "veritable",
+    "respelling": "VAIR-ih-tuh-bul",
+    "stress": "VAIR-ih-tuh-bul",
+    "tip": "Stress VAIR; teeth on lip for v."
+   },
+   {
+    "word": "earthquake",
+    "respelling": "URTH-kwayk",
+    "stress": "URTH-kwayk",
+    "tip": "Tongue out for th, then 'kw'."
+   },
+   {
+    "word": "genus",
+    "respelling": "JEE-nus",
+    "stress": "JEE-nus",
+    "tip": "Stress JEE; a soft g."
+   },
+   {
+    "word": "appetite",
+    "respelling": "AP-ih-tyt",
+    "stress": "AP-ih-tyt",
+    "tip": "Stress AP; a long i at the end."
+   }
+  ],
+  "focus_sounds": [
+   "ch as k",
+   "th"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "tagore-facts-and-truth": {
+  "target_words": [
+   {
+    "word": "descends",
+    "respelling": "dih-SENDZ",
+    "stress": "dih-SENDZ",
+    "tip": "The sc is s; end on 'ndz'."
+   },
+   {
+    "word": "gravitation",
+    "respelling": "grav-ih-TAY-shun",
+    "stress": "grav-ih-TAY-shun",
+    "tip": "Stress TAY; four beats."
+   },
+   {
+    "word": "dispense",
+    "respelling": "dih-SPENS",
+    "stress": "dih-SPENS",
+    "tip": "Stress SPENS; end on a hiss."
+   },
+   {
+    "word": "necessity",
+    "respelling": "nih-SES-ih-tee",
+    "stress": "nih-SES-ih-tee",
+    "tip": "Stress SES; both the c and the ss hiss."
+   },
+   {
+    "word": "liberation",
+    "respelling": "lib-uh-RAY-shun",
+    "stress": "lib-uh-RAY-shun",
+    "tip": "Stress RAY; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "tagore-river-seller": {
+  "target_words": [
+   {
+    "word": "doctrine",
+    "respelling": "DOK-trin",
+    "stress": "DOK-trin",
+    "tip": "Stress DOK; it ends '-trin', not '-trine'."
+   },
+   {
+    "word": "whoever",
+    "respelling": "hoo-EV-er",
+    "stress": "hoo-EV-er",
+    "tip": "Stress EV; the wh is just h."
+   },
+   {
+    "word": "gentle",
+    "respelling": "JEN-tul",
+    "stress": "JEN-tul",
+    "tip": "A soft g; stress JEN."
+   },
+   {
+    "word": "tinge",
+    "respelling": "TINJ",
+    "stress": "TINJ",
+    "tip": "One beat; a soft g. A slight trace."
+   },
+   {
+    "word": "impatience",
+    "respelling": "im-PAY-shuns",
+    "stress": "im-PAY-shuns",
+    "tip": "Stress PAY; the ti is 'sh'."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "sh spellings"
+  ],
+  "intonation": [
+   "question"
+  ]
+ },
+ "tagore-language-of-the-eyes": {
+  "target_words": [
+   {
+    "word": "inexact",
+    "respelling": "in-ig-ZAKT",
+    "stress": "in-ig-ZAKT",
+    "tip": "Stress ZAKT; the x is g + z."
+   },
+   {
+    "word": "lightning",
+    "respelling": "LYT-ning",
+    "stress": "LYT-ning",
+    "tip": "Silent gh; two beats: LYT-ning."
+   },
+   {
+    "word": "illumines",
+    "respelling": "ih-LOO-minz",
+    "stress": "ih-LOO-minz",
+    "tip": "Stress LOO; end on a buzzing z."
+   },
+   {
+    "word": "quarters",
+    "respelling": "KWOR-terz",
+    "stress": "KWOR-terz",
+    "tip": "The qu is 'kw'; stress KWOR."
+   },
+   {
+    "word": "wherein",
+    "respelling": "weh-RIN",
+    "stress": "weh-RIN",
+    "tip": "Stress RIN; two beats."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "kw"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
+  ]
+ },
+ "gandhi-truth": {
+  "target_words": [
+   {
+    "word": "sovereign",
+    "respelling": "SOV-rin",
+    "stress": "SOV-rin",
+    "tip": "Silent g; two beats in speech."
+   },
+   {
+    "word": "innumerable",
+    "respelling": "ih-NOO-mer-uh-bul",
+    "stress": "ih-NOO-mer-uh-bul",
+    "tip": "Stress NOO; five beats."
+   },
+   {
+    "word": "manifestations",
+    "respelling": "man-ih-fuh-STAY-shunz",
+    "stress": "man-ih-fuh-STAY-shunz",
+    "tip": "Stress STAY; five beats."
+   },
+   {
+    "word": "overwhelm",
+    "respelling": "oh-ver-WELM",
+    "stress": "oh-ver-WELM",
+    "tip": "Stress WELM; silent h."
+   },
+   {
+    "word": "pursuit",
+    "respelling": "per-SOOT",
+    "stress": "per-SOOT",
+    "tip": "Stress SOOT; the first beat is weak."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "dropped syllables"
+  ],
+  "intonation": [
+   "contrast",
+   "conditional"
+  ]
+ },
+ "gandhi-mother": {
+  "target_words": [
+   {
+    "word": "announce",
+    "respelling": "uh-NOWNS",
+    "stress": "uh-NOWNS",
+    "tip": "Stress NOWNS; end on a hiss."
+   },
+   {
+    "word": "rainy",
+    "respelling": "RAY-nee",
+    "stress": "RAY-nee",
+    "tip": "Two beats; round the lips for r."
+   },
+   {
+    "word": "condescend",
+    "respelling": "kon-dih-SEND",
+    "stress": "kon-dih-SEND",
+    "tip": "Stress SEND; the sc is s."
+   },
+   {
+    "word": "fugitive",
+    "respelling": "FYOO-jih-tiv",
+    "stress": "FYOO-jih-tiv",
+    "tip": "Stress FYOO; a soft g."
+   },
+   {
+    "word": "cheerfully",
+    "respelling": "CHEER-fuh-lee",
+    "stress": "CHEER-fuh-lee",
+    "tip": "Stress CHEER; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "c as s"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "gandhi-handwriting": {
+  "target_words": [
+   {
+    "word": "penalty",
+    "respelling": "PEN-ul-tee",
+    "stress": "PEN-ul-tee",
+    "tip": "Stress PEN; three beats."
+   },
+   {
+    "word": "neglect",
+    "respelling": "nih-GLEKT",
+    "stress": "nih-GLEKT",
+    "tip": "Stress GLEKT; end on 'kt'."
+   },
+   {
+    "word": "retained",
+    "respelling": "rih-TAYND",
+    "stress": "rih-TAYND",
+    "tip": "Stress TAYND; end on 'nd'."
+   },
+   {
+    "word": "especially",
+    "respelling": "uh-SPESH-lee",
+    "stress": "uh-SPESH-lee",
+    "tip": "Stress SPESH; it starts 'uh', not 'ek'."
+   },
+   {
+    "word": "repented",
+    "respelling": "rih-PEN-tid",
+    "stress": "rih-PEN-tid",
+    "tip": "Stress PEN; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "gandhi-bookkeeping": {
+  "target_words": [
+   {
+    "word": "lawyer",
+    "respelling": "LOY-er",
+    "stress": "LOY-er",
+    "tip": "Also LAW-yer; two beats."
+   },
+   {
+    "word": "examining",
+    "respelling": "ig-ZAM-in-ing",
+    "stress": "ig-ZAM-in-ing",
+    "tip": "The x is g + z; stress ZAM."
+   },
+   {
+    "word": "debit",
+    "respelling": "DEB-it",
+    "stress": "DEB-it",
+    "tip": "Stress DEB; end on a crisp t."
+   },
+   {
+    "word": "entries",
+    "respelling": "EN-treez",
+    "stress": "EN-treez",
+    "tip": "Stress EN; t + r together."
+   },
+   {
+    "word": "credited",
+    "respelling": "KRED-ih-tid",
+    "stress": "KRED-ih-tid",
+    "tip": "Stress KRED; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "x sounds",
+   "-ed endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "kipling-grand-trunk-road": {
+  "target_words": [
+   {
+    "word": "exists",
+    "respelling": "ig-ZISTS",
+    "stress": "ig-ZISTS",
+    "tip": "The x is g + z; finish all of 'sts'."
+   },
+   {
+    "word": "straight",
+    "respelling": "STRAYT",
+    "stress": "STRAYT",
+    "tip": "Silent gh; a tight 'str'."
+   },
+   {
+    "word": "breadth",
+    "respelling": "BRETTH",
+    "stress": "BRETTH",
+    "tip": "One beat; the ea is a short e."
+   },
+   {
+    "word": "speckled",
+    "respelling": "SPEK-uld",
+    "stress": "SPEK-uld",
+    "tip": "Stress SPEK; end on 'ld'."
+   },
+   {
+    "word": "opposite",
+    "respelling": "OP-uh-zit",
+    "stress": "OP-uh-zit",
+    "tip": "The s is z; stress OP."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "kipling-mongoose": {
+  "target_words": [
+   {
+    "word": "mongoose",
+    "respelling": "MONG-goos",
+    "stress": "MONG-goos",
+    "tip": "Stress MONG; end on a hiss."
+   },
+   {
+    "word": "curiosity",
+    "respelling": "kyoor-ee-OS-ih-tee",
+    "stress": "kyoor-ee-OS-ih-tee",
+    "tip": "Stress OS; five beats."
+   },
+   {
+    "word": "motto",
+    "respelling": "MOT-oh",
+    "stress": "MOT-oh",
+    "tip": "Stress MOT; a full 'oh' at the end."
+   },
+   {
+    "word": "jumped",
+    "respelling": "JUMPT",
+    "stress": "JUMPT",
+    "tip": "One beat; say the p, then a crisp t."
+   },
+   {
+    "word": "shoulder",
+    "respelling": "SHOHL-der",
+    "stress": "SHOHL-der",
+    "tip": "The ou is a long o; stress SHOHL."
+   }
+  ],
+  "focus_sounds": [
+   "ng",
+   "-ed endings"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "mitra-woodcutter": {
+  "target_words": [
+   {
+    "word": "woodcutter",
+    "respelling": "WUUD-kut-er",
+    "stress": "WUUD-kut-er",
+    "tip": "Stress WUUD; say the d."
+   },
+   {
+    "word": "neighbours",
+    "respelling": "NAY-berz",
+    "stress": "NAY-berz",
+    "tip": "Silent gh; stress NAY."
+   },
+   {
+    "word": "treat",
+    "respelling": "TREET",
+    "stress": "TREET",
+    "tip": "One beat; t + r together."
+   },
+   {
+    "word": "trot",
+    "respelling": "TROT",
+    "stress": "TROT",
+    "tip": "One beat; a short o and a crisp t."
+   },
+   {
+    "word": "chop",
+    "respelling": "CHOP",
+    "stress": "CHOP",
+    "tip": "One beat; a clear ch and a crisp p."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "parenthesis"
+  ]
+ },
+ "mitra-beetle": {
+  "target_words": [
+   {
+    "word": "attentively",
+    "respelling": "uh-TEN-tiv-lee",
+    "stress": "uh-TEN-tiv-lee",
+    "tip": "Stress TEN; four beats."
+   },
+   {
+    "word": "beetle",
+    "respelling": "BEE-tul",
+    "stress": "BEE-tul",
+    "tip": "A quick tap for the tt; a dark l."
+   },
+   {
+    "word": "honey",
+    "respelling": "HUN-ee",
+    "stress": "HUN-ee",
+    "tip": "The o is a short u: HUN-ee."
+   },
+   {
+    "word": "explanations",
+    "respelling": "ek-spluh-NAY-shunz",
+    "stress": "ek-spluh-NAY-shunz",
+    "tip": "Stress NAY; the i of 'explain' is gone."
+   },
+   {
+    "word": "obtaining",
+    "respelling": "ub-TAY-ning",
+    "stress": "ub-TAY-ning",
+    "tip": "Stress TAY; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "x sounds"
+  ],
+  "intonation": [
+   "question",
+   "list"
+  ]
+ },
+ "vivekananda-beyond": {
+  "target_words": [
+   {
+    "word": "unknowable",
+    "respelling": "un-NOH-uh-bul",
+    "stress": "un-NOH-uh-bul",
+    "tip": "Silent k; stress NOH."
+   },
+   {
+    "word": "professor",
+    "respelling": "pruh-FES-er",
+    "stress": "pruh-FES-er",
+    "tip": "Stress FES; a weak 'pruh' first."
+   },
+   {
+    "word": "prattling",
+    "respelling": "PRAT-ling",
+    "stress": "PRAT-ling",
+    "tip": "Stress PRAT. It means chattering."
+   },
+   {
+    "word": "truism",
+    "respelling": "TROO-ih-zum",
+    "stress": "TROO-ih-zum",
+    "tip": "Stress TROO. An obvious truth."
+   },
+   {
+    "word": "fortunately",
+    "respelling": "FOR-chuh-nit-lee",
+    "stress": "FOR-chuh-nit-lee",
+    "tip": "Stress FOR; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "-ately"
+  ],
+  "intonation": [
+   "question",
+   "list"
+  ]
+ },
+ "darwin-brazilian-forest": {
+  "target_words": [
+   {
+    "word": "naturalist",
+    "respelling": "NACH-ruh-list",
+    "stress": "NACH-ruh-list",
+    "tip": "Three beats in speech; the t is 'ch'."
+   },
+   {
+    "word": "novelty",
+    "respelling": "NOV-ul-tee",
+    "stress": "NOV-ul-tee",
+    "tip": "Stress NOV; three beats."
+   },
+   {
+    "word": "luxuriance",
+    "respelling": "lug-ZHOOR-ee-uns",
+    "stress": "lug-ZHOOR-ee-uns",
+    "tip": "Stress ZHOOR; four beats."
+   },
+   {
+    "word": "paradoxical",
+    "respelling": "pair-uh-DOK-sih-kul",
+    "stress": "pair-uh-DOK-sih-kul",
+    "tip": "Stress DOK; five beats."
+   },
+   {
+    "word": "pervades",
+    "respelling": "per-VAYDZ",
+    "stress": "per-VAYDZ",
+    "tip": "Stress VAYDZ; teeth on lip for v."
+   }
+  ],
+  "focus_sounds": [
+   "x sounds",
+   "v"
+  ],
+  "intonation": [
+   "list",
+   "parenthesis"
+  ]
+ },
+ "darwin-earthquake": {
+  "target_words": [
+   {
+    "word": "solidity",
+    "respelling": "suh-LID-ih-tee",
+    "stress": "suh-LID-ih-tee",
+    "tip": "Stress LID; four beats."
+   },
+   {
+    "word": "crust",
+    "respelling": "KRUST",
+    "stress": "KRUST",
+    "tip": "One beat; finish both the s and the t."
+   },
+   {
+    "word": "insecurity",
+    "respelling": "in-sih-KYOOR-ih-tee",
+    "stress": "in-sih-KYOOR-ih-tee",
+    "tip": "Stress KYOOR; five beats."
+   },
+   {
+    "word": "violently",
+    "respelling": "VY-uh-lunt-lee",
+    "stress": "VY-uh-lunt-lee",
+    "tip": "Stress VY; four beats."
+   },
+   {
+    "word": "creaked",
+    "respelling": "KREEKT",
+    "stress": "KREEKT",
+    "tip": "One beat; end on 'kt'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "darwin-tangled-bank": {
+  "target_words": [
+   {
+    "word": "contemplate",
+    "respelling": "KON-tum-playt",
+    "stress": "KON-tum-playt",
+    "tip": "Stress KON; three beats."
+   },
+   {
+    "word": "tangled",
+    "respelling": "TANG-guld",
+    "stress": "TANG-guld",
+    "tip": "Sound the hard g: TANG-guld."
+   },
+   {
+    "word": "crawling",
+    "respelling": "KRAW-ling",
+    "stress": "KRAW-ling",
+    "tip": "k + r together; stress KRAW."
+   },
+   {
+    "word": "elaborately",
+    "respelling": "ih-LAB-rit-lee",
+    "stress": "ih-LAB-rit-lee",
+    "tip": "Stress LAB; four beats in speech."
+   },
+   {
+    "word": "complex",
+    "respelling": "KOM-pleks",
+    "stress": "KOM-pleks",
+    "tip": "Stress KOM; kum-PLEKS is also heard."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "ng"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "cather-floor-of-the-sky": {
+  "target_words": [
+   {
+    "word": "elsewhere",
+    "respelling": "ELS-wair",
+    "stress": "ELS-wair",
+    "tip": "Stress ELS; round the lips for w."
+   },
+   {
+    "word": "monotonous",
+    "respelling": "muh-NOT-uh-nus",
+    "stress": "muh-NOT-uh-nus",
+    "tip": "Stress NOT; four beats."
+   },
+   {
+    "word": "brilliant",
+    "respelling": "BRIL-yunt",
+    "stress": "BRIL-yunt",
+    "tip": "Two beats: BRIL-yunt."
+   },
+   {
+    "word": "stinging",
+    "respelling": "STING-ing",
+    "stress": "STING-ing",
+    "tip": "A soft ng twice; no hard g."
+   },
+   {
+    "word": "anthills",
+    "respelling": "ANT-hilz",
+    "stress": "ANT-hilz",
+    "tip": "Stress ANT; sound the h."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "th clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "stevenson-open-night": {
+  "target_words": [
+   {
+    "word": "perfumes",
+    "respelling": "PUR-fyoomz",
+    "stress": "PUR-fyoomz",
+    "tip": "The noun: stress PUR. Both are heard."
+   },
+   {
+    "word": "temporal",
+    "respelling": "TEM-per-ul",
+    "stress": "TEM-per-ul",
+    "tip": "Stress TEM; three beats."
+   },
+   {
+    "word": "curtains",
+    "respelling": "KUR-tunz",
+    "stress": "KUR-tunz",
+    "tip": "Stress KUR; the end is a quick 'tnz'."
+   },
+   {
+    "word": "slumber",
+    "respelling": "SLUM-ber",
+    "stress": "SLUM-ber",
+    "tip": "Stress SLUM; say the b."
+   },
+   {
+    "word": "hemisphere",
+    "respelling": "HEM-ih-sfeer",
+    "stress": "HEM-ih-sfeer",
+    "tip": "Stress HEM; the ph is f."
+   }
+  ],
+  "focus_sounds": [
+   "s vs z endings",
+   "noun/verb stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "stevenson-granite-underfoot": {
+  "target_words": [
+   {
+    "word": "granite",
+    "respelling": "GRAN-it",
+    "stress": "GRAN-it",
+    "tip": "Stress GRAN; it ends '-it', not '-ite'."
+   },
+   {
+    "word": "strewn",
+    "respelling": "STROON",
+    "stress": "STROON",
+    "tip": "One beat; a tight 'str'."
+   },
+   {
+    "word": "preoccupied",
+    "respelling": "pree-OK-yuh-pyd",
+    "stress": "pree-OK-yuh-pyd",
+    "tip": "Stress OK; four beats."
+   },
+   {
+    "word": "affairs",
+    "respelling": "uh-FAIRZ",
+    "stress": "uh-FAIRZ",
+    "tip": "Stress FAIRZ; a weak 'uh' first."
+   },
+   {
+    "word": "compose",
+    "respelling": "kum-POHZ",
+    "stress": "kum-POHZ",
+    "tip": "Stress POHZ; end on a buzzing z."
+   }
+  ],
+  "focus_sounds": [
+   "str clusters",
+   "-ed endings"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "muir-winds": {
+  "target_words": [
+   {
+    "word": "advertisements",
+    "respelling": "AD-ver-tyz-munts",
+    "stress": "AD-ver-tyz-munts",
+    "tip": "US: stress AD. UK: ud-VUR-tis-munts."
+   },
+   {
+    "word": "mariners",
+    "respelling": "MAR-ih-nerz",
+    "stress": "MAR-ih-nerz",
+    "tip": "Stress MAR; three beats."
+   },
+   {
+    "word": "dulse",
+    "respelling": "DULS",
+    "stress": "DULS",
+    "tip": "One beat; end on a hiss. A red seaweed."
+   },
+   {
+    "word": "mingled",
+    "respelling": "MING-guld",
+    "stress": "MING-guld",
+    "tip": "Sound the hard g: MING-guld."
+   },
+   {
+    "word": "scents",
+    "respelling": "SENTS",
+    "stress": "SENTS",
+    "tip": "The c is silent; it sounds like 'cents'."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "ng"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "muir-going-home": {
+  "target_words": [
+   {
+    "word": "reservations",
+    "respelling": "rez-er-VAY-shunz",
+    "stress": "rez-er-VAY-shunz",
+    "tip": "The s is z; stress VAY."
+   },
+   {
+    "word": "irrigating",
+    "respelling": "IR-ih-gay-ting",
+    "stress": "IR-ih-gay-ting",
+    "tip": "Stress IR; four beats."
+   },
+   {
+    "word": "stupefying",
+    "respelling": "STOO-pih-fy-ing",
+    "stress": "STOO-pih-fy-ing",
+    "tip": "Stress STOO; four beats."
+   },
+   {
+    "word": "apathy",
+    "respelling": "AP-uh-thee",
+    "stress": "AP-uh-thee",
+    "tip": "Stress AP; tongue out for th."
+   },
+   {
+    "word": "disease",
+    "respelling": "dih-ZEEZ",
+    "stress": "dih-ZEEZ",
+    "tip": "The s is z; stress ZEEZ."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "long-word stress"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "muir-good-tidings": {
+  "target_words": [
+   {
+    "word": "tidings",
+    "respelling": "TY-dingz",
+    "stress": "TY-dingz",
+    "tip": "Stress TY; a soft ng. An old word for news."
+   },
+   {
+    "word": "generous",
+    "respelling": "JEN-er-us",
+    "stress": "JEN-er-us",
+    "tip": "Stress JEN; a soft g."
+   },
+   {
+    "word": "brimming",
+    "respelling": "BRIM-ing",
+    "stress": "BRIM-ing",
+    "tip": "Stress BRIM; a short i."
+   },
+   {
+    "word": "decorated",
+    "respelling": "DEK-er-ay-tid",
+    "stress": "DEK-er-ay-tid",
+    "tip": "Stress DEK; four beats."
+   },
+   {
+    "word": "enlivened",
+    "respelling": "en-LY-vund",
+    "stress": "en-LY-vund",
+    "tip": "Stress LY; end on 'nd'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "soft g"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
+  ]
+ },
+ "muir-wisconsin": {
+  "target_words": [
+   {
+    "word": "plash",
+    "respelling": "PLASH",
+    "stress": "PLASH",
+    "tip": "An old form of 'splash'; end on 'sh'."
+   },
+   {
+    "word": "baptism",
+    "respelling": "BAP-tiz-um",
+    "stress": "BAP-tiz-um",
+    "tip": "Stress BAP; the s is z."
+   },
+   {
+    "word": "dismal",
+    "respelling": "DIZ-mul",
+    "stress": "DIZ-mul",
+    "tip": "The s is z; stress DIZ."
+   },
+   {
+    "word": "cinders",
+    "respelling": "SIN-derz",
+    "stress": "SIN-derz",
+    "tip": "The c is s; stress SIN."
+   },
+   {
+    "word": "mysteriously",
+    "respelling": "mih-STEER-ee-us-lee",
+    "stress": "mih-STEER-ee-us-lee",
+    "tip": "Stress STEER; five beats."
+   }
+  ],
+  "focus_sounds": [
+   "z spellings",
+   "c as s"
+  ],
+  "intonation": [
+   "contrast",
+   "list",
+   "parenthesis"
+  ]
+ },
+ "muir-stickeen": {
+  "target_words": [
+   {
+    "word": "exhilarating",
+    "respelling": "ig-ZIL-er-ay-ting",
+    "stress": "ig-ZIL-er-ay-ting",
+    "tip": "Silent h; the x is g + z."
+   },
+   {
+    "word": "fascination",
+    "respelling": "fas-uh-NAY-shun",
+    "stress": "fas-uh-NAY-shun",
+    "tip": "The sc is s; stress NAY."
+   },
+   {
+    "word": "tremendous",
+    "respelling": "truh-MEN-dus",
+    "stress": "truh-MEN-dus",
+    "tip": "Stress MEN; three beats, not four."
+   },
+   {
+    "word": "geology",
+    "respelling": "jee-OL-uh-jee",
+    "stress": "jee-OL-uh-jee",
+    "tip": "Stress OL; a soft g twice."
+   },
+   {
+    "word": "noddle",
+    "respelling": "NOD-ul",
+    "stress": "NOD-ul",
+    "tip": "Stress NOD. An old joke word for head."
+   }
+  ],
+  "focus_sounds": [
+   "soft g",
+   "long-word stress"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "austin-dry-lakes": {
+  "target_words": [
+   {
+    "word": "accumulates",
+    "respelling": "uh-KYOO-myuh-layts",
+    "stress": "uh-KYOO-myuh-layts",
+    "tip": "Stress KYOO; four beats."
+   },
+   {
+    "word": "intolerable",
+    "respelling": "in-TOL-er-uh-bul",
+    "stress": "in-TOL-er-uh-bul",
+    "tip": "Stress TOL; five beats."
+   },
+   {
+    "word": "evaporating",
+    "respelling": "ih-VAP-er-ay-ting",
+    "stress": "ih-VAP-er-ay-ting",
+    "tip": "Stress VAP; five beats."
+   },
+   {
+    "word": "efflorescence",
+    "respelling": "ef-luh-RES-uns",
+    "stress": "ef-luh-RES-uns",
+    "tip": "Stress RES; the sc is s."
+   },
+   {
+    "word": "alkaline",
+    "respelling": "AL-kuh-lyn",
+    "stress": "AL-kuh-lyn",
+    "tip": "Stress AL; a long i at the end."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "burroughs-return-of-the-birds": {
+  "target_words": [
+   {
+    "word": "prominence",
+    "respelling": "PROM-ih-nuns",
+    "stress": "PROM-ih-nuns",
+    "tip": "Stress PROM; three beats."
+   },
+   {
+    "word": "dandelion",
+    "respelling": "DAN-dih-ly-un",
+    "stress": "DAN-dih-ly-un",
+    "tip": "Stress DAN; four beats."
+   },
+   {
+    "word": "violet",
+    "respelling": "VY-uh-lit",
+    "stress": "VY-uh-lit",
+    "tip": "Stress VY; three beats."
+   },
+   {
+    "word": "associated",
+    "respelling": "uh-SOH-see-ay-tid",
+    "stress": "uh-SOH-see-ay-tid",
+    "tip": "Stress SOH; five beats."
+   },
+   {
+    "word": "rehabilitation",
+    "respelling": "ree-huh-bil-ih-TAY-shun",
+    "stress": "ree-huh-bil-ih-TAY-shun",
+    "tip": "Stress TAY; six beats."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "long-word stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "burroughs-blind-search": {
+  "target_words": [
+   {
+    "word": "germs",
+    "respelling": "JURMZ",
+    "stress": "JURMZ",
+    "tip": "A soft g; one beat."
+   },
+   {
+    "word": "knot",
+    "respelling": "NOT",
+    "stress": "NOT",
+    "tip": "Silent k; it sounds like 'not'."
+   },
+   {
+    "word": "direction",
+    "respelling": "dih-REK-shun",
+    "stress": "dih-REK-shun",
+    "tip": "Stress REK. In the UK also dy-REK-shun."
+   },
+   {
+    "word": "fraction",
+    "respelling": "FRAK-shun",
+    "stress": "FRAK-shun",
+    "tip": "Stress FRAK; the ti is 'sh'."
+   },
+   {
+    "word": "purposes",
+    "respelling": "PUR-puh-siz",
+    "stress": "PUR-puh-siz",
+    "tip": "Stress PUR; it ends '-puh-siz'."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "whymper-prudence": {
+  "target_words": [
+   {
+    "word": "hovers",
+    "respelling": "HUV-erz",
+    "stress": "HUV-erz",
+    "tip": "A short u; teeth on lip for v."
+   },
+   {
+    "word": "prudence",
+    "respelling": "PROO-duns",
+    "stress": "PROO-duns",
+    "tip": "Stress PROO; end on a hiss."
+   },
+   {
+    "word": "momentary",
+    "respelling": "MOH-mun-tair-ee",
+    "stress": "MOH-mun-tair-ee",
+    "tip": "Stress MOH; four beats."
+   },
+   {
+    "word": "negligence",
+    "respelling": "NEG-lih-juns",
+    "stress": "NEG-lih-juns",
+    "tip": "Stress NEG; a hard g, then a soft one."
+   },
+   {
+    "word": "haste",
+    "respelling": "HAYST",
+    "stress": "HAYST",
+    "tip": "One beat; finish the 'st'."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "soft g"
+  ],
+  "intonation": [
+   "conditional",
+   "contrast"
+  ]
+ },
+ "jefferies-eternity": {
+  "target_words": [
+   {
+    "word": "midst",
+    "respelling": "MIDST",
+    "stress": "MIDST",
+    "tip": "One beat; end on 'dst'."
+   },
+   {
+    "word": "butterfly",
+    "respelling": "BUT-er-fly",
+    "stress": "BUT-er-fly",
+    "tip": "Stress BUT; a quick tap for the tt."
+   },
+   {
+    "word": "immortal",
+    "respelling": "ih-MOR-tul",
+    "stress": "ih-MOR-tul",
+    "tip": "Stress MOR; three beats."
+   },
+   {
+    "word": "centuries",
+    "respelling": "SEN-chuh-reez",
+    "stress": "SEN-chuh-reez",
+    "tip": "The t becomes 'ch'; stress SEN."
+   },
+   {
+    "word": "mutually",
+    "respelling": "MYOO-choo-uh-lee",
+    "stress": "MYOO-choo-uh-lee",
+    "tip": "Stress MYOO; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "list",
+   "contrast"
+  ]
+ },
+ "tyndall-cloud": {
+  "target_words": [
+   {
+    "word": "resemble",
+    "respelling": "rih-ZEM-bul",
+    "stress": "rih-ZEM-bul",
+    "tip": "The s is z; stress ZEM."
+   },
+   {
+    "word": "condensed",
+    "respelling": "kun-DENST",
+    "stress": "kun-DENST",
+    "tip": "Stress DENST; end on 'nst'."
+   },
+   {
+    "word": "locomotive",
+    "respelling": "loh-kuh-MOH-tiv",
+    "stress": "loh-kuh-MOH-tiv",
+    "tip": "Stress MOH; four beats."
+   },
+   {
+    "word": "transparent",
+    "respelling": "tran-SPAIR-unt",
+    "stress": "tran-SPAIR-unt",
+    "tip": "Stress SPAIR; three beats."
+   },
+   {
+    "word": "opaque",
+    "respelling": "oh-PAYK",
+    "stress": "oh-PAYK",
+    "tip": "Stress PAYK; the '-que' is k."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "question",
+   "contrast"
+  ]
+ },
+ "dana-clear-night": {
+  "target_words": [
+   {
+    "word": "chilly",
+    "respelling": "CHIL-ee",
+    "stress": "CHIL-ee",
+    "tip": "Stress CHIL; two beats."
+   },
+   {
+    "word": "intense",
+    "respelling": "in-TENS",
+    "stress": "in-TENS",
+    "tip": "Stress TENS; end on a hiss."
+   },
+   {
+    "word": "horizon",
+    "respelling": "huh-RY-zun",
+    "stress": "huh-RY-zun",
+    "tip": "Stress RY; three beats."
+   },
+   {
+    "word": "windward",
+    "respelling": "WIND-werd",
+    "stress": "WIND-werd",
+    "tip": "Stress WIND, with a short i."
+   },
+   {
+    "word": "eyesight",
+    "respelling": "EYE-syt",
+    "stress": "EYE-syt",
+    "tip": "Silent gh; stress EYE."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "z"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "slocum-gathering-storm": {
+  "target_words": [
+   {
+    "word": "fisherman",
+    "respelling": "FISH-er-man",
+    "stress": "FISH-er-man",
+    "tip": "Stress FISH; it ends '-mun' or '-man'."
+   },
+   {
+    "word": "gleaming",
+    "respelling": "GLEE-ming",
+    "stress": "GLEE-ming",
+    "tip": "g + l together; stress GLEE."
+   },
+   {
+    "word": "crests",
+    "respelling": "KRESTS",
+    "stress": "KRESTS",
+    "tip": "One beat; finish all of 'sts'."
+   },
+   {
+    "word": "sloop",
+    "respelling": "SLOOP",
+    "stress": "SLOOP",
+    "tip": "One beat. A boat with one mast."
+   },
+   {
+    "word": "offing",
+    "respelling": "AW-fing",
+    "stress": "AW-fing",
+    "tip": "Stress AW. The far part of the sea in view."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "scott-midnight-sun": {
+  "target_words": [
+   {
+    "word": "incomparable",
+    "respelling": "in-KOM-pruh-bul",
+    "stress": "in-KOM-pruh-bul",
+    "tip": "Stress KOM, not PAIR."
+   },
+   {
+    "word": "burnished",
+    "respelling": "BUR-nisht",
+    "stress": "BUR-nisht",
+    "tip": "Stress BUR; the -ed is a crisp t."
+   },
+   {
+    "word": "salmon",
+    "respelling": "SAM-un",
+    "stress": "SAM-un",
+    "tip": "Silent l: SAM-un."
+   },
+   {
+    "word": "hue",
+    "respelling": "HYOO",
+    "stress": "HYOO",
+    "tip": "One beat; it sounds like 'Hugh'."
+   },
+   {
+    "word": "saffron",
+    "respelling": "SAF-run",
+    "stress": "SAF-run",
+    "tip": "Stress SAF; two beats."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "long-word stress"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "roosevelt-paraguay": {
+  "target_words": [
+   {
+    "word": "steamed",
+    "respelling": "STEEMD",
+    "stress": "STEEMD",
+    "tip": "One beat; end on 'md'."
+   },
+   {
+    "word": "radiance",
+    "respelling": "RAY-dee-uns",
+    "stress": "RAY-dee-uns",
+    "tip": "Stress RAY; three beats."
+   },
+   {
+    "word": "crimson",
+    "respelling": "KRIM-zun",
+    "stress": "KRIM-zun",
+    "tip": "The s is z; stress KRIM."
+   },
+   {
+    "word": "flamingoes",
+    "respelling": "fluh-MING-gohz",
+    "stress": "fluh-MING-gohz",
+    "tip": "Stress MING; sound the hard g."
+   },
+   {
+    "word": "egrets",
+    "respelling": "EE-grits",
+    "stress": "EE-grits",
+    "tip": "Stress EE; finish the 'ts'."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "z spellings"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "vandyke-river": {
+  "target_words": [
+   {
+    "word": "companionable",
+    "respelling": "kum-PAN-yuh-nuh-bul",
+    "stress": "kum-PAN-yuh-nuh-bul",
+    "tip": "Stress PAN; five beats."
+   },
+   {
+    "word": "inanimate",
+    "respelling": "in-AN-ih-mit",
+    "stress": "in-AN-ih-mit",
+    "tip": "Stress AN; it ends '-mit', not '-mate'."
+   },
+   {
+    "word": "fellowship",
+    "respelling": "FEL-oh-ship",
+    "stress": "FEL-oh-ship",
+    "tip": "Stress FEL; three beats."
+   },
+   {
+    "word": "maple",
+    "respelling": "MAY-pul",
+    "stress": "MAY-pul",
+    "tip": "Stress MAY; a dark l at the end."
+   },
+   {
+    "word": "grave",
+    "respelling": "GRAYV",
+    "stress": "GRAYV",
+    "tip": "One beat; end on a buzzing v."
+   }
+  ],
+  "focus_sounds": [
+   "-ate endings",
+   "v"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "kleiser-stuttering-jack": {
+  "target_words": [
+   {
+    "word": "distinguished",
+    "respelling": "dih-STING-gwisht",
+    "stress": "dih-STING-gwisht",
+    "tip": "Stress STING; the -ed is a crisp t."
+   },
+   {
+    "word": "stuttering",
+    "respelling": "STUT-er-ing",
+    "stress": "STUT-er-ing",
+    "tip": "Stress STUT; three beats."
+   },
+   {
+    "word": "debating",
+    "respelling": "dih-BAY-ting",
+    "stress": "dih-BAY-ting",
+    "tip": "Stress BAY; a weak 'dih' first."
+   },
+   {
+    "word": "petrified",
+    "respelling": "PET-rih-fyd",
+    "stress": "PET-rih-fyd",
+    "tip": "Stress PET; a long i at the end."
+   },
+   {
+    "word": "profited",
+    "respelling": "PROF-ih-tid",
+    "stress": "PROF-ih-tid",
+    "tip": "Stress PROF; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "-ed endings",
+   "first-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "parenthesis"
+  ]
+ },
+ "kleiser-offhand": {
+  "target_words": [
+   {
+    "word": "implies",
+    "respelling": "im-PLYZ",
+    "stress": "im-PLYZ",
+    "tip": "Stress PLYZ; end on a buzzing z."
+   },
+   {
+    "word": "sequence",
+    "respelling": "SEE-kwuns",
+    "stress": "SEE-kwuns",
+    "tip": "Stress SEE; the qu is 'kw'."
+   },
+   {
+    "word": "advised",
+    "respelling": "ad-VYZD",
+    "stress": "ad-VYZD",
+    "tip": "The s is z; stress VYZD."
+   },
+   {
+    "word": "readiness",
+    "respelling": "RED-ee-nis",
+    "stress": "RED-ee-nis",
+    "tip": "The ea is a short e; stress RED."
+   },
+   {
+    "word": "elapse",
+    "respelling": "ih-LAPS",
+    "stress": "ih-LAPS",
+    "tip": "Stress LAPS; a weak 'ih' first."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "thompson-pen": {
+  "target_words": [
+   {
+    "word": "vagueness",
+    "respelling": "VAYG-nis",
+    "stress": "VAYG-nis",
+    "tip": "The gue is a hard g; stress VAYG."
+   },
+   {
+    "word": "looseness",
+    "respelling": "LOOS-nis",
+    "stress": "LOOS-nis",
+    "tip": "A hissing s here; stress LOOS."
+   },
+   {
+    "word": "advisable",
+    "respelling": "ud-VY-zuh-bul",
+    "stress": "ud-VY-zuh-bul",
+    "tip": "The s is z; stress VY."
+   },
+   {
+    "word": "untrammeled",
+    "respelling": "un-TRAM-uld",
+    "stress": "un-TRAM-uld",
+    "tip": "Stress TRAM. It means free."
+   },
+   {
+    "word": "inspiration",
+    "respelling": "in-spih-RAY-shun",
+    "stress": "in-spih-RAY-shun",
+    "tip": "Stress RAY; four beats."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "tolstoy-sincerity": {
+  "target_words": [
+   {
+    "word": "sincerity",
+    "respelling": "sin-SAIR-ih-tee",
+    "stress": "sin-SAIR-ih-tee",
+    "tip": "Stress SAIR; four beats."
+   },
+   {
+    "word": "spectator",
+    "respelling": "SPEK-tay-ter",
+    "stress": "SPEK-tay-ter",
+    "tip": "Stress SPEK; spek-TAY-ter is also right."
+   },
+   {
+    "word": "resistance",
+    "respelling": "rih-ZIS-tuns",
+    "stress": "rih-ZIS-tuns",
+    "tip": "The s is z; stress ZIS."
+   },
+   {
+    "word": "technique",
+    "respelling": "tek-NEEK",
+    "stress": "tek-NEEK",
+    "tip": "The ch is k; stress NEEK."
+   },
+   {
+    "word": "repel",
+    "respelling": "rih-PEL",
+    "stress": "rih-PEL",
+    "tip": "Stress PEL; a weak 'rih' first."
+   }
+  ],
+  "focus_sounds": [
+   "c as s",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "list",
+   "parenthesis"
+  ]
+ },
+ "thoreau-advance-confidently": {
+  "target_words": [
+   {
+    "word": "confidently",
+    "respelling": "KON-fih-dunt-lee",
+    "stress": "KON-fih-dunt-lee",
+    "tip": "Stress KON; four beats."
+   },
+   {
+    "word": "endeavors",
+    "respelling": "in-DEV-erz",
+    "stress": "in-DEV-erz",
+    "tip": "The ea is a short e; stress DEV."
+   },
+   {
+    "word": "invisible",
+    "respelling": "in-VIZ-ih-bul",
+    "stress": "in-VIZ-ih-bul",
+    "tip": "Stress VIZ; four beats."
+   },
+   {
+    "word": "interpreted",
+    "respelling": "in-TUR-prih-tid",
+    "stress": "in-TUR-prih-tid",
+    "tip": "Stress TUR; four beats."
+   },
+   {
+    "word": "simplifies",
+    "respelling": "SIM-plih-fyz",
+    "stress": "SIM-plih-fyz",
+    "tip": "Stress SIM; end on a buzzing z."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "consonant clusters",
+   "s vs z endings"
+  ],
+  "intonation": [
+   "conditional",
+   "list"
+  ]
+ },
+ "kural-face-an-audience": {
+  "target_words": [
+   {
+    "word": "scholar",
+    "respelling": "SKOL-er",
+    "stress": "SKOL-er",
+    "tip": "The ch is k; stress SKOL."
+   },
+   {
+    "word": "congregation",
+    "respelling": "kong-grih-GAY-shun",
+    "stress": "kong-grih-GAY-shun",
+    "tip": "Stress GAY; four beats."
+   },
+   {
+    "word": "sustain",
+    "respelling": "suh-STAYN",
+    "stress": "suh-STAYN",
+    "tip": "Stress STAYN; a weak 'suh' first."
+   },
+   {
+    "word": "battlefield",
+    "respelling": "BAT-ul-feeld",
+    "stress": "BAT-ul-feeld",
+    "tip": "Stress BAT; a dark l in the middle."
+   },
+   {
+    "word": "conclusions",
+    "respelling": "kun-KLOO-zhunz",
+    "stress": "kun-KLOO-zhunz",
+    "tip": "Stress KLOO; the s is 'zh'."
+   }
+  ],
+  "focus_sounds": [
+   "-tion",
+   "consonant clusters"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "kural-eloquence": {
+  "target_words": [
+   {
+    "word": "captivate",
+    "respelling": "KAP-tih-vayt",
+    "stress": "KAP-tih-vayt",
+    "tip": "Stress KAP; three beats."
+   },
+   {
+    "word": "seize",
+    "respelling": "SEEZ",
+    "stress": "SEEZ",
+    "tip": "One beat; it sounds like 'seas'."
+   },
+   {
+    "word": "consummate",
+    "respelling": "KON-suh-mit",
+    "stress": "KON-suh-mit",
+    "tip": "The adjective ends '-mit', not '-mate'."
+   },
+   {
+    "word": "couched",
+    "respelling": "KOWCHT",
+    "stress": "KOWCHT",
+    "tip": "One beat; end on 'cht'."
+   },
+   {
+    "word": "expound",
+    "respelling": "ik-SPOWND",
+    "stress": "ik-SPOWND",
+    "tip": "Stress SPOWND; end on 'nd'."
+   }
+  ],
+  "focus_sounds": [
+   "-ate endings",
+   "-ed endings"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "kural-weigh-your-words": {
+  "target_words": [
+   {
+    "word": "weigh",
+    "respelling": "WAY",
+    "stress": "WAY",
+    "tip": "Silent gh; it sounds like 'way'."
+   },
+   {
+    "word": "eloquence",
+    "respelling": "EL-ih-kwuns",
+    "stress": "EL-ih-kwuns",
+    "tip": "Stress EL; the qu is 'kw'."
+   },
+   {
+    "word": "ascertain",
+    "respelling": "as-er-TAYN",
+    "stress": "as-er-TAYN",
+    "tip": "Stress TAYN; three beats."
+   },
+   {
+    "word": "deliberation",
+    "respelling": "dih-lib-uh-RAY-shun",
+    "stress": "dih-lib-uh-RAY-shun",
+    "tip": "Stress RAY; five beats."
+   },
+   {
+    "word": "discuss",
+    "respelling": "dih-SKUS",
+    "stress": "dih-SKUS",
+    "tip": "Stress SKUS; end on a hiss."
+   }
+  ],
+  "focus_sounds": [
+   "kw",
+   "-tion"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "kural-treasure-of-the-ear": {
+  "target_words": [
+   {
+    "word": "treasures",
+    "respelling": "TREZH-erz",
+    "stress": "TREZH-erz",
+    "tip": "The s is 'zh'; stress TREZH."
+   },
+   {
+    "word": "wealth",
+    "respelling": "WELTH",
+    "stress": "WELTH",
+    "tip": "The ea is a short e; tongue out for th."
+   },
+   {
+    "word": "encompassed",
+    "respelling": "en-KUM-pust",
+    "stress": "en-KUM-pust",
+    "tip": "Stress KUM; the -ed is a crisp t."
+   },
+   {
+    "word": "counsel",
+    "respelling": "KOWN-sul",
+    "stress": "KOWN-sul",
+    "tip": "Stress KOWN. Advice."
+   },
+   {
+    "word": "righteous",
+    "respelling": "RY-chus",
+    "stress": "RY-chus",
+    "tip": "Silent gh; the t is 'ch'."
+   }
+  ],
+  "focus_sounds": [
+   "zh",
+   "th"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "kural-ambassador": {
+  "target_words": [
+   {
+    "word": "conciseness",
+    "respelling": "kun-SYS-nis",
+    "stress": "kun-SYS-nis",
+    "tip": "Stress SYS; the c is a hiss."
+   },
+   {
+    "word": "eschewing",
+    "respelling": "es-CHOO-ing",
+    "stress": "es-CHOO-ing",
+    "tip": "Stress CHOO. It means avoiding."
+   },
+   {
+    "word": "ambassador",
+    "respelling": "am-BAS-uh-der",
+    "stress": "am-BAS-uh-der",
+    "tip": "Stress BAS; four beats."
+   },
+   {
+    "word": "sangfroid",
+    "respelling": "son-FRWAH",
+    "stress": "son-FRWAH",
+    "tip": "French: stress FRWAH; no d. Calm."
+   },
+   {
+    "word": "embassies",
+    "respelling": "EM-buh-seez",
+    "stress": "EM-buh-seez",
+    "tip": "Stress EM; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "list"
+  ]
+ },
+ "tagore-day-and-night-music": {
+  "target_words": [
+   {
+    "word": "resolving",
+    "respelling": "rih-ZOL-ving",
+    "stress": "rih-ZOL-ving",
+    "tip": "The s is z; stress ZOL."
+   },
+   {
+    "word": "progression",
+    "respelling": "pruh-GRESH-un",
+    "stress": "pruh-GRESH-un",
+    "tip": "Stress GRESH; the ss is 'sh'."
+   },
+   {
+    "word": "unfettered",
+    "respelling": "un-FET-erd",
+    "stress": "un-FET-erd",
+    "tip": "Stress FET. It means free."
+   },
+   {
+    "word": "poignant",
+    "respelling": "POYN-yunt",
+    "stress": "POYN-yunt",
+    "tip": "Silent g; stress POYN."
+   },
+   {
+    "word": "evolving",
+    "respelling": "ih-VOL-ving",
+    "stress": "ih-VOL-ving",
+    "tip": "Stress VOL; two v sounds."
+   }
+  ],
+  "focus_sounds": [
+   "v",
+   "second-syllable stress"
+  ],
+  "intonation": [
+   "contrast",
+   "list"
+  ]
+ },
+ "tagore-stream-of-men": {
+  "target_words": [
+   {
+    "word": "clime",
+    "respelling": "KLYM",
+    "stress": "KLYM",
+    "tip": "It sounds like 'climb'. An old word for region."
+   },
+   {
+    "word": "babble",
+    "respelling": "BAB-ul",
+    "stress": "BAB-ul",
+    "tip": "Stress BAB; a dark l at the end."
+   },
+   {
+    "word": "humanity",
+    "respelling": "hyoo-MAN-ih-tee",
+    "stress": "hyoo-MAN-ih-tee",
+    "tip": "Stress MAN; four beats."
+   },
+   {
+    "word": "confluent",
+    "respelling": "KON-floo-unt",
+    "stress": "KON-floo-unt",
+    "tip": "Stress KON. It means flowing together."
+   },
+   {
+    "word": "mysteries",
+    "respelling": "MIS-tuh-reez",
+    "stress": "MIS-tuh-reez",
+    "tip": "Stress MIS; three beats."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "kyuh / yuh"
+  ],
+  "intonation": [
+   "contrast"
+  ]
+ },
+ "nightingale-leading-question": {
+  "target_words": [
+   {
+    "word": "patients",
+    "respelling": "PAY-shunts",
+    "stress": "PAY-shunts",
+    "tip": "The ti is 'sh'; stress PAY."
+   },
+   {
+    "word": "information",
+    "respelling": "in-fer-MAY-shun",
+    "stress": "in-fer-MAY-shun",
+    "tip": "Stress MAY; four beats."
+   },
+   {
+    "word": "singular",
+    "respelling": "SING-gyuh-ler",
+    "stress": "SING-gyuh-ler",
+    "tip": "Stress SING; three beats."
+   },
+   {
+    "word": "instance",
+    "respelling": "IN-stuns",
+    "stress": "IN-stuns",
+    "tip": "Stress IN; end on a hiss."
+   },
+   {
+    "word": "intervals",
+    "respelling": "IN-ter-vulz",
+    "stress": "IN-ter-vulz",
+    "tip": "Stress IN; end on a buzzing z."
+   }
+  ],
+  "focus_sounds": [
+   "consonant clusters",
+   "sh spellings"
+  ],
+  "intonation": [
+   "question",
+   "conditional",
+   "parenthesis"
   ]
  }
 }

@@ -4,7 +4,7 @@ paragraph.
 Default (`pronunciation.paragraph_source = "library"`): the paragraph is a
 verbatim passage from a public-domain book (fdecoach.library), chosen to
 contain the learner's due words where possible. Its hard words come with
-hand-written coach notes; Claude is asked only to mark up words that have no
+ready-made coach notes; Claude is asked only to mark up words that have no
 notes yet (respelling + one tip) and never writes the text itself.
 
 Legacy (`"claude"`): headless claude -p writes a work-context paragraph, with

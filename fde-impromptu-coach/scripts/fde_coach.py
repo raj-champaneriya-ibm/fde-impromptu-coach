@@ -1157,7 +1157,7 @@ def cmd_library(args) -> int:
             _print([{k: v for k, v in p.items() if k not in ("text", "closing_question")} for p in items])
             return 0
         for p in items:
-            print(f"{p['id']:28} L{p.get('level', '?')} {p.get('words', 0):4}w  {p.get('theme', ''):10} "
+            print(f"{p['id']:31} L{p.get('level', '?')} {p.get('words', 0):4}w  {p.get('theme', ''):10} "
                   f"{library.credit_line(p, short=True)}")
         themes = sorted({p.get("theme", "") for p in library.all_passages(ctx.paths)})
         print(f"\n{len(items)} passage(s). Themes: {', '.join(themes)}. "
@@ -1171,11 +1171,19 @@ def cmd_library(args) -> int:
         src = p.get("source") or {}
         print(library.credit_line(p))
         print(f"{src.get('name', '')}  {src.get('url', '')}  ({src.get('license', '')})")
-        print(f"{p.get('words')} words  |  level {p.get('level')}  |  theme {p.get('theme')}\n")
+        print(f"{p.get('words')} words  |  level {p.get('level')}  |  theme {p.get('theme')}  |  "
+              f"for {' and '.join(library.practices_of(p))}\n")
         print(p["text"])
-        words = (p.get("pronunciation") or {}).get("target_words") or []
+        notes = p.get("pronunciation") or {}
+        words = notes.get("target_words") or []
         if words:
             print("\nPronunciation targets: " + ", ".join(f"{t['word']} ({t.get('stress', '')})" for t in words))
+        trains = [f"{label}: {', '.join(notes[key])}" for key, label in
+                  (("focus_sounds", "Focus sounds"), ("intonation", "Intonation")) if notes.get(key)]
+        if notes.get("level"):
+            trains.append(f"Long words: level {notes['level']} of 3")
+        if trains:
+            print("  |  ".join(trains))
         print(f"\nClosing question: {library.closing_question(p)}")
         return 0
     if c == "import-gutenberg":

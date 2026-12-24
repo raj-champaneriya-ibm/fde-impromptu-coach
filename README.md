@@ -201,8 +201,9 @@ Legato trains speech without gaps between words. It starts with breathing and hu
 passage ("turn it off" becomes "tur-ni-toff"). You read the passage three times with breath marks, then answer the
 author for 45 seconds.
 
-The library has 56 passages from 34 public-domain works, including Thoreau, Twain, Tagore and Franklin. Pronunciation
-and legato together read two a day, so they use all 56 in 28 days. You can add any free book from Project Gutenberg:
+The library has 224 passages from 155 public-domain works by 108 writers, including Thoreau, Austen, Tagore and Gandhi.
+Pronunciation and legato together read two a day, so your first 112 days bring no repeat. You can add any free book from
+Project Gutenberg:
 
 ```bash
 fde-coach library import-gutenberg 2680               # the number in gutenberg.org/ebooks/2680

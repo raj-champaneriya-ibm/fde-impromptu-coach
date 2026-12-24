@@ -9,7 +9,10 @@ questions (all 12 categories, from the bank, without Claude), legato and pronunc
 each, and a digest of skill evals 1 to 8. The regression scenarios in `passage_rotation.feature` compare against it.
 Record it again only when you mean to change those outputs, and say so in `CHANGELOG.md`.
 
-Two later changes recorded the impromptu part again. The passages and the evals digest still match the first recording.
+Later changes recorded parts of it again. The passage texts, drill chains and word notes, and the evals digest, still
+match the first recording.
 
 - `feat/question-bank-voice` added questions to the bank, so the bank picks different questions for the 7 days.
 - `docs/unslop` replaced the curly quotes in the bank with straight ones. The questions are the same.
+- `docs/unslop` also gave every passage at least two focus sounds, so *douglass-twelve* has "first-syllable stress" as a
+  third one.

@@ -237,6 +237,9 @@ spec/case/                      the plans Case Drill was built from
   settings, so sessions recorded before openers existed keep their timeline.
 - **Passages.** Never edit passage text by hand. Change `assets/passage_sources.json` and run
   `python3 scripts/tools/build_passage_library.py build`. The `verify` command checks every passage against its source.
+  Each passage needs five target words that no other passage uses, two focus sounds and an intonation label.
+  A passage that is too choppy for legato gets `"practices": ["pronunciation"]` in the spec. The checks are in
+  `scripts/tests/passage_evals.py`.
 - **Shipping.** Keep Python compatible with 3.9 and shell scripts compatible with bash 3.2, which are the macOS
   defaults. Add a `CHANGELOG.md` entry. launchd runs the copy in `~/FDE-Impromptu/src`, so run `install.sh` on the Mac
   again after changing runtime code. In Claude's cloud sandbox `gh pr create` fails, because GitHub's GraphQL API is

@@ -9,10 +9,7 @@ There are two test classes:
 
 * **PassageRotationFeature** runs the real skill. The long simulations call practice.ensure_today
   in-process, as the CLI does. The tests for replacing, feedback, saved state and migration run the
-  CLI itself. A test marked @pending(step) fails until that step is done, and the suite reports the
-  failure as a skip with the step and the first reason. If the test passes, the run fails until
-  somebody removes the marker. Any other exception is an error in the eval. FDE_EVALS_STRICT=1 runs
-  the pending tests as plain tests.
+  CLI itself.
 * **TestEvalHarness** tests the checkers. Each one must flag the learner's real logs and selectors
   that are known to be bad, and must pass a reference selector. A checker that misses the bug fails
   here.
@@ -30,7 +27,6 @@ from __future__ import annotations
 
 import collections
 import datetime as dt
-import functools
 import hashlib
 import json
 import os
@@ -59,10 +55,9 @@ ASSETS = SKILL_DIR / "assets"
 PROMPTS = ASSETS / "legato_prompts.json"
 BUILD_TOOL = SKILL_DIR / "scripts" / "tools" / "build_passage_library.py"
 SOURCES_CACHE = os.environ.get("FDE_PASSAGE_SOURCES_CACHE", "")
-STRICT = os.environ.get("FDE_EVALS_STRICT") == "1"
 
 DAY = dt.date(2026, 12, 1)
-INDIA_CFG = {"legato": {"themes": ["india"]}, "pronunciation": {"themes": ["india"]}}
+SMALL_CFG = {"legato": {"themes": ["small"]}, "pronunciation": {"themes": ["small"]}}
 PINNED = {"legato": ["dickens-best-of-times", "aps-take-time", "woolf-flowers"],
           "pronunciation": ["douglass-twelve", "carroll-rabbit", "muir-sierra-day"]}
 
@@ -76,27 +71,15 @@ def scenario_test_name(scenario: str) -> str:
     return "test_" + re.sub(r"[^a-z0-9]+", "_", slug).strip("_")
 
 
-def pending(step: str):
-    """The test fails until `step` is done (see the docstring at the top)."""
-    def deco(fn):
-        if STRICT:
-            return fn
-
-        @functools.wraps(fn)
-        def wrapper(self):
-            try:
-                fn(self)
-            except AssertionError as exc:
-                first = (str(exc).strip().splitlines() or ["assertion failed"])[0][:240]
-                raise unittest.SkipTest(f"fails until step {step} is done: {first}")
-            self.fail(f"pending eval now passes: remove @pending({step!r}) from {fn.__name__}")
-        wrapper.pending_step = step
-        return wrapper
-    return deco
-
-
-def india() -> list:
-    return [p["id"] for p in library.by_theme(library.builtin(), ["india"])]
+def add_small_theme(home: Path) -> list:
+    """Gives the learner a theme of 6 passages, saved where an import saves them, and returns the ids.
+    They are copies of passages by 6 writers that suit both practices."""
+    both = {p["author"]: p for p in library.builtin() if library.practices_of(p) == library.PRACTICES}
+    six = [dict(p, id=f"small-{i}", theme="small") for i, p in enumerate(list(both.values())[:6], 1)]
+    f = Path(home) / "library" / "passages.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"version": 1, "passages": six}), encoding="utf-8")
+    return [p["id"] for p in six]
 
 
 def days(start: dt.date, n: int) -> list:
@@ -139,7 +122,6 @@ class PassageRotationFeature(CoachCase):
 
     # ----------------------------------------------------------------------- E1 near-term repeats
 
-    @pending("2-3 (one seen-log, tiered pick) and 8 (168-passage bank)")
     def test_nothing_repeats_within_60_sessions_or_across_practices_within_30_days(self):
         # Given the learner's backed-up history of 30 legato and 40 pronunciation sessions
         c = self.coach(state_from=BACKUP)
@@ -151,10 +133,9 @@ class PassageRotationFeature(CoachCase):
         self.assertEqual(bad, [], f"{len(bad)} near-term repeats in 730 sessions: {summary(bad)}")
 
     def test_a_small_pool_is_read_in_full_before_anything_repeats(self):
-        # Given both practices read only the 6 India-themed passages
-        pool = india()
-        self.assertEqual(len(pool), 6, "fixture assumption: 6 India-themed passages")
-        c = self.coach(INDIA_CFG)
+        # Given both practices read only a theme that has 6 passages
+        c = self.coach(SMALL_CFG)
+        pool = add_small_theme(c.paths.root)
         # When both practices run for 3 days
         c.run_days(DAY, 3)
         served = [r.pid for r in c.reads() if not r.replaced]
@@ -223,9 +204,9 @@ class PassageRotationFeature(CoachCase):
         self.assertEqual(bad, [], f"{len(bad)} serves inside an exclusion window ({leg}, {pron}): {msg}")
 
     def test_a_too_easy_passage_goes_to_the_back_of_the_queue(self):
-        # Given pronunciation reads only the 6 India-themed passages and has read all 6 once
-        pool = india()
-        c = self.coach(INDIA_CFG)
+        # Given pronunciation reads only a theme that has 6 passages, and it has read all 6 once
+        c = self.coach(SMALL_CFG)
+        pool = add_small_theme(c.paths.root)
         for day in days(DAY, 6):
             c.session("pronunciation", day)
         first_cycle = [s["passage_id"] for s in c.sessions("pronunciation")]
@@ -291,14 +272,15 @@ class PassageRotationFeature(CoachCase):
 
     def test_one_practice_sees_what_the_other_already_served(self):
         h = self.home()
-        h.run("config", "--set", 'legato.themes=["india"]', "--set", 'pronunciation.themes=["india"]',
+        h.run("config", "--set", 'legato.themes=["small"]', "--set", 'pronunciation.themes=["small"]',
               now="2026-10-01T05:00:00")
-        # Given both practices read only the 6 India-themed passages
+        # Given both practices read only a theme that has 6 passages
+        pool = add_small_theme(h.dir / "home")
         # And pronunciation read 5 of them on 5 days, each in its own process
         for day in days(dt.date(2026, 10, 1), 5):
             h.run("pronounce", "generate", now=f"{day}T05:45:00")
         read = {s["passage_id"] for s in home_state(h, "pronunciation")["sessions"].values()}
-        unread = set(india()) - read
+        unread = set(pool) - read
         self.assertEqual(len(unread), 1, f"precondition: pronunciation read 5 different passages, got {read}")
         # When a new process builds the next legato deck
         h.run("legato", "generate", now="2026-10-06T06:00:00")
@@ -357,7 +339,6 @@ class PassageRotationFeature(CoachCase):
 
     # ----------------------------------------------------------------------- E5 bank size and coverage
 
-    @pending("8 (168-passage bank, tagged by practice)")
     def test_the_passage_bank_is_big_enough_and_varied(self):
         # When the passage library is loaded
         lib = library.builtin()
@@ -410,7 +391,6 @@ class PassageRotationFeature(CoachCase):
 
     # ----------------------------------------------------------------------- E6 content quality
 
-    @pending("7-8 (practice tags, abbreviation fix, new passages)")
     def test_legato_passages_have_connected_speech_features(self):
         # When every legato-eligible passage is analysed as text
         pool = E.eligible(library.builtin(), "legato")
@@ -420,7 +400,33 @@ class PassageRotationFeature(CoachCase):
         example = next(iter(bad.items()), None)
         self.assertEqual(bad, {}, f"{len(bad)} of {len(pool)} legato passages fall short, for example {example}")
 
-    @pending("8 (pronunciation level and intonation on every passage)")
+    def test_an_abbreviation_does_not_end_a_sentence(self):
+        # Given a text of two sentences that names Mrs. Dalloway and Dr. Johnson
+        text = ("“Mrs. Dalloway said she would buy the flowers herself,” wrote Woolf. "
+                "It was Dr. Johnson who gave the literal rendering of the word illustrate.")
+        # When the coach counts its sentences and marks where to breathe
+        found, toks = library.sentences(text), legato.tokens(text)
+        ends = [toks[b - 1] for _, b, mark in legato.breath_groups(text) if mark == "//"]
+        # Then it finds two sentences
+        self.assertEqual(len(found), 2, found)
+        # And the only sentence-end breaths are after those two
+        self.assertEqual(ends, ["Woolf.", "illustrate."])
+
+    def test_the_library_shows_what_a_passage_trains(self):
+        h = self.home()
+        by_id = {p["id"]: p for p in library.builtin()}
+        for pid, practices in (("aps-plunge", "legato and pronunciation"), ("gitanjali-35", "pronunciation")):
+            # When the learner runs library show for a passage that suits both practices and one that suits
+            # pronunciation only
+            out = h.run("library", "show", pid, now="2026-10-01T09:00:00").stdout
+            notes = by_id[pid]["pronunciation"]
+            # Then each lists its focus sounds, its intonation and its level for long words
+            self.assertIn(f"Focus sounds: {', '.join(notes['focus_sounds'])}", out)
+            self.assertIn(f"Intonation: {', '.join(notes['intonation'])}", out)
+            self.assertIn(f"Long words: level {notes['level']} of 3", out)
+            # And each names the practices it is for
+            self.assertRegex(out, rf"(?m)\|  for {practices}$")
+
     def test_pronunciation_passages_have_contrasts_and_stress_or_intonation_patterns(self):
         # When every pronunciation-eligible passage is checked
         pool = E.eligible(library.builtin(), "pronunciation")
@@ -760,13 +766,13 @@ class TestEvalHarness(unittest.TestCase):
 
     def test_legato_checker_separates_flowing_from_choppy_text(self):
         woolf = next(p for p in library.builtin() if p["id"] == "woolf-flowers")
-        self.assertIn("breath mark after an abbreviation", E.legato_quality_failures(woolf))
+        self.assertEqual(E.legato_quality_failures(woolf), [])
+        with mock.patch.object(library, "ABBREVIATIONS", ()):          # the old rule: every full stop ends a sentence
+            self.assertIn("breath mark after an abbreviation", E.legato_quality_failures(woolf))
         choppy = {"text": "I sat. He ran. We ate. It rained. They left. She slept. Dogs barked. Cats hid. "
                           "Night fell. Lamps glowed. Doors shut. Birds sang. Wind blew. Trees swayed. "
                           "Clocks ticked. Bells rang. Fires burned. Rain stopped. Sun rose. Day came."}
         self.assertTrue(E.legato_quality_failures(choppy))
-        passing = [p["id"] for p in library.builtin() if not E.legato_quality_failures(p)]
-        self.assertGreaterEqual(len(passing), 40, "most of today's passages already flow")
 
     def test_pronunciation_checker_needs_targets_contrasts_and_intonation(self):
         text = ("Speech is simply a modified form of singing; why, then, do we ignore the efficiency of "

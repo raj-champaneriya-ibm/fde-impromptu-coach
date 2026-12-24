@@ -33,6 +33,10 @@ log = logging.getLogger("fdecoach")
 MIN_WORDS, MAX_WORDS = 50, 130
 _BUILTIN: Optional[List[Dict[str, Any]]] = None
 _QUESTIONS: Optional[Dict[str, str]] = None
+# The full stop after one of these does not end a sentence: "Mrs. Dalloway", "St. Paul's".
+ABBREVIATIONS = ("Mr.", "Mrs.", "Ms.", "Dr.", "St.", "Mt.")
+_SENTENCE_GAP = re.compile(r"(?<=[.!?])" + "".join(rf"(?<!\b{re.escape(a)})" for a in ABBREVIATIONS)
+                           + r"[”’\"']?\s+(?=[“‘\"'(]?[A-Z])")
 _ACTION_CUE = re.compile(
     r"\b(must|should|ought|never|always|habit|practise|practice|prepare|choose|act|learn|let\s+us|do\s+not)\b",
     re.IGNORECASE,
@@ -60,8 +64,7 @@ def normalize(text: str, gutenberg: bool = False) -> str:
 
 
 def sentences(text: str) -> List[str]:
-    parts = re.split(r"(?<=[.!?])[”’\"']?\s+(?=[“‘\"'(]?[A-Z])", text)
-    return [p for p in parts if p.strip()]
+    return [p for p in _SENTENCE_GAP.split(text) if p.strip()]
 
 
 def level_of(text: str) -> int:
@@ -73,6 +76,21 @@ def level_of(text: str) -> int:
     if avg <= 26:
         return 2
     return 3
+
+
+def _beats(word: str) -> int:
+    """Vowel groups in the spelling, less a silent final e, es or ed. An estimate that needs no dictionary."""
+    w = re.sub(r"[^a-z]", "", re.sub(r"[’']s$", "", word.lower()))
+    silent = re.search(r"[^aeiouyl]e$|[^aeiouytd]ed$|[^aeiouyszxcgh]es$", w)
+    return max(1, len(re.findall(r"[aeiouy]+", w)) - (1 if silent else 0))
+
+
+def pronunciation_level(text: str) -> int:
+    """Long words (three beats or more) in every 100 words: 1 = fewer than 6, 2 = 6 to 11, 3 = more.
+    The two limits split the built-in library into three parts of about the same size."""
+    words = re.findall(r"[A-Za-z’']+", text)
+    share = 100 * sum(_beats(w) >= 3 for w in words) / max(1, len(words))
+    return 1 if share < 6 else 2 if share <= 11 else 3
 
 
 def credit_line(p: Dict[str, Any], short: bool = False) -> str:

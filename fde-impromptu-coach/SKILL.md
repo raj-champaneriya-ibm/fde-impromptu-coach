@@ -195,16 +195,18 @@ The rubric and design are in `references/ennico_design.md`.
 
 ## How the reading passages are chosen
 
-- **The library** (`fdecoach/library.py`) has 56 built-in passages of 50 to 130 words. They come from works published
+- **The library** (`fdecoach/library.py`) has 224 built-in passages of 50 to 130 words. They come from works published
   before 1929 whose authors and translators died before 1956. Each has an author, work, year, section, source link
-  (Standard Ebooks or Project Gutenberg), theme, level and five hand-written pronunciation notes. Learners add more with
+  (Standard Ebooks or Project Gutenberg), theme, level and five pronunciation notes. The notes also name the focus
+  sounds, the intonation and a level for long words, and `library show ID` prints them. Eleven of them are for
+  pronunciation only (`practices`), because their words link too rarely for legato. Learners add more with
   `library import-gutenberg` and `library import-file`, which store them in `~/FDE-Impromptu/library/`.
   `scripts/tools/build_passage_library.py verify` downloads the source editions again and checks that every built-in
   passage is verbatim.
 - **Both practices share one reading history** (`library.choose`). A passage read in pronunciation counts as read in
   legato, and the other way round. Passages the learner has never read come first. After that, a passage waits 30 days
   from its last read in either practice and 60 sessions of the same practice, as long as another passage is left. Two
-  reads a day use all 56 in 28 days, so a daily learner sees repeats sooner unless they import more. Each practice
+  reads a day bring the first repeat on day 113. A learner who sets a small theme meets repeats sooner. Each practice
   serves every passage equally often, and a replaced passage never comes straight back. The list after a session, or
   `passage --flag`, flags a passage. *Read it recently* keeps it away for 120 days and *Not useful* for a year. *Too
   easy* and *Too hard* send it to the back of the queue. Each session records its `selection.tier`.

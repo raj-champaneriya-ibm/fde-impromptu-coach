@@ -1,13 +1,11 @@
 Feature: Pronunciation and legato do not repeat a passage too soon
   Both practices read verbatim passages from one public-domain library. The learner saw the same
-  passages again and again. The logs showed why: each practice remembered only its own reads, so a
-  passage read in one was new to the other. Now a read in either practice counts for both, and feedback
-  about a passage changes what comes next. The scenarios read only text (state JSON, passage text,
-  config and source code). None of them processes audio or uses it as evidence.
-
-  Four scenarios need a library of about 168 passages, and it has 56. They are marked pending in
-  test_passage_rotation.py, and the suite reports each as a skip with its reason until the library
-  grows. The thresholds are in passage_evals.py.
+  passages again and again. The logs showed two causes. Each practice remembered only its own reads, so a
+  passage read in one was new to the other. The library was also too small for two reads a day. Now a read
+  in either practice counts for both, feedback about a passage changes what comes next, and the library is
+  big enough to keep a passage away for 60 sessions. The scenarios read only text (state JSON, passage text,
+  config and source code). None of them processes audio or uses it as evidence. The thresholds are in
+  passage_evals.py.
 
   # E1 No near-term repeats
   Scenario: Nothing repeats within 60 sessions or across practices within 30 days
@@ -18,7 +16,7 @@ Feature: Pronunciation and legato do not repeat a passage too soon
     And on no day do both practices serve the same passage
 
   Scenario: A small pool is read in full before anything repeats
-    Given both practices read only the 6 India-themed passages
+    Given both practices read only a theme that has 6 passages
     When both practices run for 3 days
     Then the 6 reads are 6 different passages
 
@@ -44,7 +42,7 @@ Feature: Pronunciation and legato do not repeat a passage too soon
     And the second is served in neither practice for 365 days
 
   Scenario: A too-easy passage goes to the back of the queue
-    Given pronunciation reads only the 6 India-themed passages and has read all 6 once
+    Given pronunciation reads only a theme that has 6 passages, and it has read all 6 once
     And the learner flagged the first of them too easy
     When the next 6 pronunciation sessions run
     Then the flagged passage comes back only after the other 5
@@ -68,7 +66,7 @@ Feature: Pronunciation and legato do not repeat a passage too soon
 
   # E4 State persists
   Scenario: One practice sees what the other already served
-    Given both practices read only the 6 India-themed passages
+    Given both practices read only a theme that has 6 passages
     And pronunciation read 5 of them on 5 days, each in its own process
     When a new process builds the next legato deck
     Then legato serves the one passage neither practice has read
@@ -104,12 +102,23 @@ Feature: Pronunciation and legato do not repeat a passage too soon
     And its breath groups average 4 to 14 words
     And its phrase map has no breath mark after an abbreviation such as Mrs.
 
+  Scenario: An abbreviation does not end a sentence
+    Given a text of two sentences that names Mrs. Dalloway and Dr. Johnson
+    When the coach counts its sentences and marks where to breathe
+    Then it finds two sentences
+    And the only sentence-end breaths are after those two
+
   Scenario: Pronunciation passages have contrasts and stress or intonation patterns
     When every pronunciation-eligible passage is checked
     Then it has exactly 5 target words, each in the text
     And at least 2 focus labels that name a sound contrast or a stress pattern
     And at least 1 intonation pattern and a pronunciation level of 1, 2 or 3
     And each pronunciation level holds at least 20% of the pool
+
+  Scenario: The library shows what a passage trains
+    When the learner runs library show for a passage that suits both practices and one that suits pronunciation only
+    Then each lists its focus sounds, its intonation and its level for long words
+    And each names the practices it is for
 
   # E7 Schema validity
   Scenario: Every passage passes the schema and source checks

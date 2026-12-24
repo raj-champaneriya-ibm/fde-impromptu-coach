@@ -46,4 +46,4 @@ shorten, modernise or paraphrase the passage, and you never write new sentences.
 ```
 
 A validator keeps only words that occur in the passage (passage task) or were listed (word task). If fewer than three
-survive, the session uses a built-in passage with hand-written notes instead.
+survive, the session uses a built-in passage with ready-made notes instead.

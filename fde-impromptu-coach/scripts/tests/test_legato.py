@@ -352,7 +352,7 @@ class TestPronunciationLibraryMode(unittest.TestCase):
         self.assertIn("diaphragm", due_first, "a due word that appears in a passage pulls that passage in")
         self.assertIn("diaphragm", s["paragraph"])
         notes = {t["word"]: t for t in s["target_words"]}
-        self.assertEqual(notes["diaphragm"]["stress"], "DY-uh-fram", "hand-written note reused")
+        self.assertEqual(notes["diaphragm"]["stress"], "DY-uh-fram", "ready-made note reused")
         others = [w for w in due_first if w != "diaphragm"]
         self.assertTrue(all(notes[w]["stress"] == w.upper() for w in others), "fake Claude marked these up")
 

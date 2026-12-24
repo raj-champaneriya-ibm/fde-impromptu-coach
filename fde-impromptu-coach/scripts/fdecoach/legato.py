@@ -138,15 +138,21 @@ def tokens(text: str) -> List[str]:
     return [t for t, _ in _tokenize(text)]
 
 
+def _is_abbreviation(token: str) -> bool:
+    return token.lstrip("“‘\"'(—") in library.ABBREVIATIONS
+
+
 def breath_groups(text: str) -> List[Tuple[int, int, str]]:
     """[(start_token, end_token_exclusive, mark)] covering the text; mark is
-    '/' (breath) or '//' (sentence end)."""
+    '/' (breath) or '//' (sentence end). No breath goes between "Mrs." and the name."""
     toks = tokens(text)
     groups: List[Tuple[int, int, str]] = []
     start = 0
     for i, tok in enumerate(toks):
         n = i + 1 - start
         last = i == len(toks) - 1
+        if _is_abbreviation(tok) and not last:
+            continue
         if END_PUNCT.search(tok) or last:
             groups.append((start, i + 1, "//"))
             start = i + 1

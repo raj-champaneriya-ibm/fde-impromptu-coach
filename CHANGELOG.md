@@ -21,6 +21,13 @@ was merged into another branch and never reached `main`.
   runs one command in a temporary dry-run home (`scripts/tools/sandbox.sh`).
 - **Docs that match the data.** `agent_navigation.feature` fails when the map misses a module, when a doc counts
   skills or agents, when a size in a doc differs from the data, or when `uninstall.sh` misses an agent.
+- **168 more reading passages.** The library has 224 passages from 155 works by 108 writers. Two reads a day bring the
+  first repeat on day 113. Before, 56 passages lasted 28 days. The new ones come from Gandhi, the *Kural*, Epictetus,
+  Darwin, George Eliot, Tolstoy and others. Each has five target words, focus sounds, an intonation label and a
+  closing question. Every passage is verbatim, and `build_passage_library.py verify` checks all 224 against their
+  sources.
+- `fde-coach library show ID` also prints the focus sounds, the intonation, a level for long words and the practices
+  that a passage is for.
 - **A private background for FDE Learn.** `fde-coach learn today --json` returns `learner_context` from your local
   config, so the agent can choose the examples and the level of the maths. The public learning repo never gets it.
 
@@ -34,6 +41,10 @@ was merged into another branch and never reached `main`.
 - **Settings and imported passages.** `fde-coach library import-gutenberg` no longer saves over a library file that it
   cannot read. When `config.json` has a typing mistake, `fde-coach config --set` names the file and the line.
 - The tests that draw video frames skip when macOS's Apple Symbols font is missing. Before, they failed on Linux.
+- Eleven passages are for pronunciation only, because their words link too rarely for legato. Eight of them were in
+  the library before.
+- The four evals that waited for a bigger library now pass, so the suite no longer skips them. The `@pending` marker
+  and the `FDE_EVALS_STRICT` switch are gone.
 - Troubleshooting lists every `FDE_COACH_*` switch.
 - The READMEs, `AGENTS.md`, the skills, the references, this file, the specs, the test scenarios, the learning
   starters and the text in the assets, slides, pages, dialogs and prompts use plain sentences. Our own text has no em
@@ -44,7 +55,7 @@ was merged into another branch and never reached `main`.
 - `architecture.drawio` and `architecture.png` show the four steps of a practice, FDE Learn and the online services,
   in black ink on white as ground rule 11 asks.
 - **Regression baseline.** The question bank now has straight quotes, so the impromptu part was recorded again. The
-  questions are the same.
+  questions are the same. One pinned passage, *douglass-twelve*, has a third focus sound.
 
 **Removed**
 
@@ -61,6 +72,8 @@ was merged into another branch and never reached `main`.
   place to itself.
 - The growth report and the Sunday review printed code names such as `insufficient_human_data` and a target of 80.0
   beside a rate of 0.0%. They now say "not enough human scores" and 80.0%.
+- Legato marked a breath after "Mrs." and the other titles that end in a full stop, so the learner paused before the
+  name. The mark is gone.
 - One growth drill told the learner to name "the resistor". It now says "the skeptic".
 - The FDE Learn starters and `learning_path.json` point to the right projects and steps after the November reorder.
   The skill's budget rule matches the curriculum: one capped cloud budget per project from project 3. The generated
@@ -68,8 +81,7 @@ was merged into another branch and never reached `main`.
 - The docs match the code. The question bank has 253 questions, `install.sh` installs seven launchd agents and a Case
   Drill recording takes about 12 minutes. The privacy section says that the Case Drill scorecard sends your transcript
   and your positioning line to Claude. The docs also said that audio never leaves the Mac, but the recordings go to
-  YouTube as private videos. Two reads a day use the 56 built-in passages in 28 days, so repeats inside 30 days are
-  possible until you import more.
+  YouTube as private videos.
 
 ## 2026-12-14: QuickTime audio recording only
 
