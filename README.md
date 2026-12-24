@@ -36,6 +36,10 @@ git clone https://github.com/rajchampaneriya/fde-impromptu-coach ~/Code/fde-impr
 bash ~/Code/fde-impromptu-coach/fde-impromptu-coach/install.sh
 ```
 
+You can also install a tested version from the
+[releases page](https://github.com/raj-champaneriya-ibm/fde-impromptu-coach/releases). The
+[full guide](fde-impromptu-coach/README.md#install-from-a-release) has the commands.
+
 The installer links every skill into `~/.copilot/skills` and `~/.claude/skills`, so the slash commands below work in
 any GitHub Copilot or Claude Code session. The [full guide](fde-impromptu-coach/README.md) covers macOS permissions,
 the Google set-up, every setting and uninstalling.

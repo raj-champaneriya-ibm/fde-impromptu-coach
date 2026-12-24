@@ -142,6 +142,7 @@ root. `test_agent_navigation.py` fails when a file named here does not exist or 
 | BDD scenarios | `scripts/tests/features/`, with one test per scenario in the matching `test_*.py` |
 | The `FDE_COACH_*` switches | The table at the end of `references/troubleshooting.md`. `scripts/tools/sandbox.sh` sets the ones for testing |
 | Why something was built that way | `references/plan.md`, `references/pronunciation_plan.md`, `references/legato_design.md`, `references/stage_design.md`, `references/case_design.md`, `references/ennico_design.md` and `CHANGELOG.md` |
+| Releases and the package | `.github/workflows/release.yml` and `scripts/tools/release.py`. The steps are under *Releasing* in [Working on this repo](#working-on-this-repo) |
 | The learner's manual and fixes | `fde-impromptu-coach/README.md` and `references/troubleshooting.md` |
 | The learner's data, and the copy that launchd runs | `~/FDE-Impromptu/` has the state, logs and decks. `~/FDE-Impromptu/src/` has the code, which `install.sh` refreshes. Videos are in `~/Movies/FDE-Impromptu/` |
 
@@ -165,7 +166,8 @@ changed one. Claude never gets the other files in `references/`.
 
 ```
 AGENTS.md, CLAUDE.md            this file; CLAUDE.md imports it
-Makefile                        make test, test-one, py39 and sandbox
+Makefile                        make test, test-one, py39, sandbox and bundle
+.github/workflows/release.yml   publishes a release and a package when a version tag is pushed
 skills/                         one-practice skills that route to the CLI
   impromptu, pronunciation, legato, stage, case
 fde-impromptu-coach/            the umbrella skill and the runtime
@@ -175,7 +177,7 @@ fde-impromptu-coach/            the umbrella skill and the runtime
   scripts/fde_coach.py          the CLI (build_parser() lists every command)
   scripts/fdecoach/             modules (app, questions, deck, answers, pronounce*, legato*, stage*, case*, library, learn)
   scripts/tests/                unittest suite and features/*.feature (BDD scenarios)
-  scripts/tools/                build_curriculum.py, build_passage_library.py, sandbox.sh
+  scripts/tools/                build_curriculum.py, build_passage_library.py, release.py, sandbox.sh
   assets/                       question bank, passages, TED talk catalogue, case bank, learning path, learn starters
   references/                   rubrics and design notes that the skills load when they need them
 fde-learn/                      the learning-track skill (SKILL.md, references/curriculum.md, coaching.md)
@@ -245,3 +247,12 @@ spec/case/                      the plans Case Drill was built from
   again after changing runtime code. In Claude's cloud sandbox `gh pr create` fails, because GitHub's GraphQL API is
   blocked there. Open the pull request with `gh api repos/<owner>/<repo>/pulls` and its `title`, `head`, `base` and
   `body` fields.
+- **Releasing.** Release only when the user asks, because a pushed tag publishes to everyone.
+  1. In a pull request, set `__version__` in `scripts/fdecoach/__init__.py`. Add `## v<version>, <date>: <title>` to
+     `CHANGELOG.md`, above every dated change that the release holds. The release notes run from that heading down to
+     the next version heading. Raise the first number when learners must change something by hand, the second for a new
+     practice or feature, and the third for fixes.
+  2. After the merge, run `git tag v<version> <merge commit>` and `git push origin v<version>`.
+  3. `release.yml` runs the tests, refuses a wrong tag, and publishes the bundle to the releases page and to
+     `ghcr.io/raj-champaneriya-ibm/fde-impromptu-coach`. If a step fails, fix the cause and run the failed jobs again.
+     Never move a tag that has a release. Publish the next version.
