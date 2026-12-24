@@ -50,6 +50,9 @@ git clone https://github.com/rajchampaneriya/fde-impromptu-coach ~/Code/fde-impr
 bash ~/Code/fde-impromptu-coach/fde-impromptu-coach/install.sh
 ```
 
+You can also download the source zip from a [Release](https://github.com/rajchampaneriya/fde-impromptu-coach/releases),
+unzip it and run the installer from it. Upgrades still want a clone, or a fresh zip.
+
 Add `--time 06:00` to use another time for the impromptu practice.
 
 The installer does the following:

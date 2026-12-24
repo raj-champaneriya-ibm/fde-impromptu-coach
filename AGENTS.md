@@ -165,6 +165,7 @@ changed one. Claude never gets the other files in `references/`.
 
 ```
 AGENTS.md, CLAUDE.md            this file; CLAUDE.md imports it
+.github/workflows/release.yml   a pushed v* tag becomes a GitHub Release
 Makefile                        make test, test-one, py39 and sandbox
 skills/                         one-practice skills that route to the CLI
   impromptu, pronunciation, legato, stage, case
