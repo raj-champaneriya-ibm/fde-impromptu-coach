@@ -1,200 +1,252 @@
 # FDE Impromptu Coach
 
-An Agent Skill set for GitHub Copilot and Claude Code that trains you to speak clearly, on camera, without a script. Five minutes every morning. Forever.
+FDE Impromptu Coach is a set of Agent Skills for GitHub Copilot and Claude Code. It trains a Forward Deployed
+Engineer (FDE) to speak without a script. It runs on a Mac. At the scheduled time it builds a slide deck and asks if
+you want to start. It records you while the slides run, saves the recording and counts your streak.
 
-Plus two short voice drills that read **real passages by human writers from free, public-domain books** (never AI-written text): **pronunciation** with the pen method, and **legato**, smooth connected speech.
+![Architecture diagram. launchd or a slash command starts the fde-coach CLI, which builds a deck, records you with QuickTime, and then saves, uploads and scores the recording.](architecture.png)
 
-![Architecture](architecture.png)
+## The practices
 
-## The Problem
+| Practice | When | What you do |
+|---|---|---|
+| Impromptu | Every day at 05:30 | You answer five questions you have never seen, on camera, in about five minutes. Then you read model answers. |
+| Pronunciation | Every day at 05:45 | You read your hard words and a book passage aloud, once with a pen between your teeth. |
+| Legato | Every day at 06:00 | You read a book passage as connected speech, then answer its author for 45 seconds. |
+| Case Drill | Monday to Friday at 06:30 | You tell one analytics or applied-AI case on camera, answer three hidden follow-ups and score yourself. |
+| Weekend Stage | Saturday at 08:00 | You study one famous TED talk, then record three takes. |
+| FDE Learn | Monday to Saturday at 05:50 | You build one small AI topic, explain it on video and publish it to your own repo. |
 
-Customer meetings throw surprise questions at you. Interviews demand instant, structured answers. Bad news needs a calm voice.
+Pronunciation and legato read verbatim passages from public-domain books. The coach never writes or edits a passage.
 
-Most engineers never practice unscripted speaking. The skill rusts.
+## Why it exists
 
-## Why This Skill Exists
+Customers ask FDEs questions they have not prepared for, and interviewers do the same. Daily practice is hard to keep
+up when every session needs new questions, a timer and a camera. The coach supplies them. It writes the questions,
+builds the deck, runs the timer, records the video and counts the streak. If you miss a practice, it reminds you
+until you record.
 
-Great communicators practice daily. Daily practice needs discipline nobody has.
+## Install
 
-This skill removes the discipline tax. It builds the deck, runs the timer, records the video, tracks the streak, and nags you when you skip — all by itself.
+You need macOS 12 or later, Python 3.9 or later, Microsoft PowerPoint, and either GitHub Copilot or Claude Code. Clone
+the repo outside `~/.copilot/skills` and `~/.claude/skills`, then run the installer:
 
-## How to Use It
+```bash
+git clone https://github.com/rajchampaneriya/fde-impromptu-coach ~/Code/fde-impromptu-coach
+bash ~/Code/fde-impromptu-coach/fde-impromptu-coach/install.sh
+```
 
-1. **Install** — clone this repo outside `~/.copilot/skills` and `~/.claude/skills` (e.g. `~/Code/fde-impromptu-coach`),
-   then run `bash fde-impromptu-coach/install.sh`. It links every skill into `~/.copilot/skills` and `~/.claude/skills`, so
-   the slash commands below work in any GitHub Copilot or Claude Code session
-2. **Every morning at 05:30** — a deck with 5 surprise questions opens itself
-3. **Click Start** — QuickTime records you; each question gets 60 seconds; everything stops and saves automatically
-4. **Your video uploads privately** to YouTube, with chapter marks
-5. **Talk to GitHub Copilot or Claude Code any time** — "start my practice", "what's my streak?", "make today harder", or type a slash command:
+The installer links every skill into `~/.copilot/skills` and `~/.claude/skills`, so the slash commands below work in
+any GitHub Copilot or Claude Code session. The [full guide](fde-impromptu-coach/README.md) covers macOS permissions,
+the Google set-up, every setting and uninstalling.
 
-| Command | Practice |
+## Use it
+
+1. At 05:30 a deck with five new questions opens and asks if you want to start.
+2. Click **Start now**. QuickTime records you while the slides run. The recording stops and saves by itself.
+3. The video uploads to YouTube as a private video with chapter marks.
+4. Pronunciation and legato follow if you accept them. Then the exec answer key opens in your browser.
+
+At any other time, tell GitHub Copilot or Claude Code what you want ("start my practice", "what's my streak?", "make
+today harder"), or type a slash command:
+
+| Command | Arguments you can add |
 |---|---|
-| `/impromptu` (`status`, `answers`, `harder`, `brief <topic>` …) | 5 surprise on-camera questions, then the exec answer key |
-| `/pronunciation` (`status`, `words`, `add <word>` …) | the pen method |
-| `/legato` (`status`, `history`, `passage <id>` …) | smooth, connected speech |
-| `/stage` (`prep`, `status`, `segment <M:SS> <M:SS>`, `talks` …) | Weekend Stage: a famous TED talk, three takes on camera |
-| `/case` (`prep`, `score`, `scorecard`, `redo`, `review`, `classic <n>`, `export` …) | Case Drill: one case story a weekday on camera, an interview classic first, three hidden follow-ups, scored |
-| `/fde-learn` (`today`, `hint`, `ship <link>` …) | the daily learning track |
-| `/fde-impromptu-coach` | set-up, settings, Google, the passage library, troubleshooting |
+| `/impromptu` | `status`, `answers`, `harder`, `easier`, `brief <topic>`, `history` |
+| `/pronunciation` | `status`, `words`, `add <word>`, `passage <id>`, `history` |
+| `/legato` | `status`, `passage <id>`, `themes <theme>`, `history` |
+| `/stage` | `prep`, `status`, `segment <M:SS> <M:SS>`, `talks`, `history` |
+| `/case` | `prep`, `score`, `scorecard`, `redo`, `review`, `growth`, `classic <n>`, `export`, `status` |
+| `/fde-learn` | `today`, `hint`, `check`, `ship <link>`, `next`, `status` |
+| `/fde-impromptu-coach` | None. It handles set-up, settings, Google, the passage library and troubleshooting. |
 
-A command missing? `fde-coach doctor` checks the skills, and `bash fde-impromptu-coach/link_skills.sh` links them.
-[`AGENTS.md`](AGENTS.md) maps what you say to the skill and command, for GitHub Copilot, Claude Code and other coding agents.
+If a command is missing, `fde-coach doctor` checks the skills and `bash fde-impromptu-coach/link_skills.sh` links
+them. [`AGENTS.md`](AGENTS.md) maps what you say to the skill and the command for every coding agent.
 
-Then, if you want, keep going:
+If you miss an impromptu session, the Mac reminds you up to eight times that day. Apple Reminders shows the reminder
+on your iPhone, and Google Calendar alerts you even when the Mac is closed.
 
-6. **Pronunciation (05:45)**: your hard words plus a passage from Thoreau, Twain, Tagore, Franklin… read three times, once with a pen between your teeth
-7. **Legato (06:00)**: breath and hum, a linking drill from the passage (*turn it off → tur-ni-toff*), three reads with breath marks, then a 45-second impromptu response to the author
-8. **Add any free book**: `fde-coach library import-gutenberg <number>`
-9. **Weekend Stage (Saturday 08:00)**: one famous TED talk a weekend, studied, then three takes on camera
-10. **Case Drill (weekdays 06:30)**: one analytics or applied-AI case, told on camera, defended against three follow-ups,
-    opened Monday to Thursday by one of the ten classic interview questions
+## Impromptu
 
-Miss a day? Reminders escalate on your Mac, iPhone, and calendar until you record.
+### Exec slots and the answer key
 
-## New: Case Drill, one case story a weekday
+Technical peers value a deep, reasoned answer. Executives and account leaders want to hear what has to happen, or
+what has happened, and then an offer of the detail. Two of each morning's five questions train the second kind of
+answer.
 
-Interviews for Forward Deployed Engineer, architect and AI engineer roles judge the back-and-forth, not the
-monologue. Every weekday at 06:30 a case card opens: a fictional company, the domain and its metrics, the
-situation, the messy data, one hard constraint and the listener. Ten minutes to prepare, then about eleven on camera:
+- **The slide names the listener.** One example is `TO CFO · cares about return on the money spent`.
+- **You get a 25-second headline window.** The slide shows the four parts of the answer: Headline, So what, What I
+  need, Offer detail.
+- **The listener replies on the next slide.** After "Thanks, that's all I needed." you stop talking. After "What's
+  the biggest risk?" or "What do you need from me?" you answer that one question and stop.
 
-- The story, with the seven-beat spine on screen: Hook, Headline, then CARE (Clarity, Alignment, Reality,
-  Execution), then an Open loop that invites the listener in. Six minutes in phase 1, five with an interruption in
-  phase 2, a cold boardroom in phase 3.
-- Three follow-ups you see only on their slides, 75 seconds each: the listener's seat (money, risk), a technical
-  skeptic (evals, failure modes, cost), and people or the domain (adoption, regulation). Then one question back.
-- Friday is your own story, anonymized, from your local config. Weekends never break the weekday streak.
-- Saturday: the week's weakest case again, against three new follow-ups. Sunday: a review page with 8-week trends,
-  your weak spot and next week's one focus, no camera. Phases move up only when their gate is met.
-- Calibration and safety: log a mentor's scores (`fde-coach case human-score`) and the review shows how often you,
-  the coach and humans agree; names in `case.private_names` are flagged and never reach Claude.
-  `fde-coach case export --since <date> --out questions.csv` writes CSV for your job-hunt tracker's Questions and
-  Stories (`--stories`) tabs.
-- Then the scorecard: a transcript made on your Mac (mlx-whisper or whisper.cpp; audio never leaves it), words per
-  minute, fillers, time to headline, longest pause and seconds per follow-up, your six blind scores, then the
-  coach's with a quote from your transcript as evidence, the one fix for tomorrow's intro and a top-1% model answer.
-
-Claude writes each case from the rubric in `references/case_design.md` and checks it against your history; offline,
-46 fictional cases in ten domains take over.
+After you record, the exec answer key opens in your browser. For every question it shows a one-sentence headline, a
+25-second answer, the detail to offer if the listener asks, and the mistake a technical answer makes with this
+listener. **Say it back** blurs the answer and runs the timer while you repeat it in your own words. One index page
+collects the headline from every question you have answered.
 
 ```bash
-fde-coach case prep                                           # today's case card
-fde-coach case session --detach                               # on camera, about 11 minutes
-fde-coach case generate --replace --brief "Databricks FDE"    # target an interview before recording
-fde-coach case score --self 3,4,2,3,3,4 --fix "Headline first"  # blind, then the coach's scores
-fde-coach case scorecard --open                               # evidence, metrics, the model answer
+fde-coach answers --open                          # today's answer key, after you record
+fde-coach config --set exec_mode.focus_slots=3    # three exec questions a day
 ```
 
-## New: interview classics inside Case Drill
+### Ennico mode
 
-Every interview loop asks the same ten questions: tell us about yourself, strengths and weaknesses, why here, five
-years out, why you, a challenge, your best achievement, why you're leaving, stress, and "any questions for us?". A
-script per question breaks on a new wording or a follow-up. So Case Drill practises what every good answer reads
-from: your positioning line, stories with numbers, honest evidence of how you grow, and a reason for the company.
+Some listeners can say no but are not executives. A shift lead, a procurement manager and another team's tech lead
+are examples. Ennico mode turns one of the five questions into practice at persuading them, in the order Cliff Ennico
+uses: Ask, Fear or passion, Fix, After, Verdict. You open with a question about their work. You name the fear or
+passion you can do something about. You show the fix and what their day looks like afterwards. You end on one short
+line.
 
-- Monday to Thursday, one classic opens the case on its own slide, hidden until it appears: 90 seconds to a
-  recruiter in phase 1, 75 to a hiring manager in phase 2, 60 to a VP and a Chief Architect in phase 3. The first of
-  the week is always "Tell us about yourself"; the others come back on a spaced schedule, each time in new words.
-- Friday's story is told as the answer to "a challenge" or "your best achievement", whichever your stories cover
-  less, and its question back is the interviewer's "Do you have any questions for us?".
-- You score the opener blind (`--opener 3`), apart from the six case scores. The coach adds a quote as evidence,
-  four moves (answer first, proof with a number, fits the receiver, bridge), the classic's trap and a model answer
-  of at most 60 words built from your own facts. A strengths or stress answer is checked against your growth data
-  ("You named X. Your data shows Y."), and an answer recited from last time is flagged.
-- `fde-coach case growth` shows story coverage (which classics have a strong story and which have none) and when
-  each classic comes back. The export adds every opener to the tracker's Motivation & fit rows.
-
-```bash
-fde-coach config --set 'case.positioning=I turn messy legacy rules into working AI systems.'  # stays on your Mac
-fde-coach case generate --classic 5          # make today's opener "Why should we hire you?"
-fde-coach case score --self 3,4,2,3,3,4 --opener 3 --fix "Headline first"
-fde-coach case growth                        # story coverage and the rotation
-fde-coach config --set case.opener.enabled=false   # no openers
-```
-
-## New: Weekend Stage, one famous TED talk a weekend
-
-Reciting a talk trains memory. Stealing **one delivery move a week** and using it on your own material trains
-delivery. Ten talks on ten subjects, easiest to hardest: Matt Cutts, Rebecca Okamoto, Julian Treasure, Simon Sinek,
-Dan Pink, Hans Rosling, Sir Ken Robinson, Brené Brown, Chimamanda Ngozi Adichie and Bryan Stevenson.
-
-- **Study, off camera (about 25 minutes).** At 08:00 on Saturday a prep page opens with TED's own player, the
-  segment to learn and three passes over it: normal, muted (watch the body), eyes closed (hear the voice). Write a
-  beat sheet of 5–7 keywords, then shadow the segment twice with headphones.
-- **Three takes, on camera (about 10 minutes).** *Take A · Mirror*: the segment, as the speaker would do it.
-  *Take B · Make it yours*: the same move on your own FDE material, for the listener on the slide. *Take C ·
-  Pressure*: a twist you see only on its slide. QuickTime records, everything stops and saves by itself, and the
-  video uploads privately.
-- **A weekly streak.** Sunday 08:00 catches a missed Saturday; a calendar alert waits on Sunday evening.
-
-TED talks are licensed CC BY-NC-ND 4.0, so the coach keeps links, segment times and delivery notes in its own
-words: it never downloads TED video, never copies a transcript, and your upload is your camera recording with a
-credit line.
-
-```bash
-fde-coach stage prep                                  # this weekend's talk and its prep page
-fde-coach stage segment --start 2:05 --end 5:10       # save the segment you found on the first watch
-fde-coach stage session --detach                      # the three takes
-```
-
-## New: exec slots and the exec answer key
-
-Deep, careful answers win technical peers. Executives and account leaders want something else: **what has to
-happen (or has happened), and an offer to go into detail.** Two of each morning's five questions now train that:
-
-- **The listener is on the slide**: *TO CFO · cares about return on the money spent*.
-- **A 25-second headline window** with the shape on screen: *Headline → So what → What I need → Offer detail*.
-- **Then they reply**, on a slide of its own: *"Thanks, that's all I needed."* (stop, and hold the silence),
-  *"What's the biggest risk?"* or *"What do you need from me?"* (one level deeper, then stop).
-
-After you record, **the exec answer key** opens in your browser: for every question, the one-breath headline, the
-25-second answer with each sentence tagged by its move, the detail to hold back and offer if asked, and the trap (what
-the technical-peer answer gets wrong for this listener). **Say it back** blurs the answer and runs the timer while you
-say it in your own words. Every day's one-breath lines collect on one revision page.
-
-```bash
-fde-coach answers --open                          # today's answer key (after you record)
-fde-coach config --set exec_mode.focus_slots=3    # more exec practice
-```
-
-## New: Ennico mode, persuasion without pressure
-
-Some listeners can say no and are not executives: a shift lead, a procurement manager, a peer team's tech lead.
-Turn on Ennico mode and one of the five questions trains persuading them in Cliff Ennico's shape:
-*Ask → Fear or passion → Fix → After → Verdict*. Open with a question about their world, name the fear or passion
-you can fix, show the fix and the better day after, then land a one-line verdict. The slide carries the shape and a
-**Land the verdict** cue, and the answer key adds the Ennico answer and six checks to score your take
+The slide shows the five steps. The answer key adds an Ennico answer and six checks to score your take
 ([rubric](fde-impromptu-coach/references/ennico_design.md)).
 
 ```bash
 fde-coach config --set ennico_mode.enabled=true   # one Ennico slot a day
 ```
 
-## New: FDE Learn, a daily first-principles learning track
+## Case Drill
 
-A second skill in this repo, [`fde-learn`](fde-learn/README.md). At **05:50** a topic drops into your public
-learning repo, and at **06:00** Google Calendar shows the whole task. You learn it, build it (a notebook, code or
-an Excalidraw diagram) and explain it on a ≤5-minute YouTube video, then ship with
-`fde-coach learn done --video <link>`. Each topic gets the mornings its estimate needs (one to three), and each
-project ends with an article published on rajc.work. 53 topics in 6 projects take you from "measure your agent"
-through grounding (embeddings and an ontology), evals that run in CI, a production-shaped agent (MCP, a managed
-runtime, a React approval console, Cedar policy) and the model internals that change decisions, to a rehearsed
-customer engagement: about 114 hours, or 3 to 4 months at 8 hours a week. Maths arrives only when a project needs
-it. Ollama runs everything locally by default; from project 3, cloud runs get one hard, capped budget per project.
+Interviews for Forward Deployed Engineer, architect and AI engineer roles test how you handle follow-up questions.
+Case Drill trains that every weekday. A case card describes a fictional company, its domain and metrics, the
+situation, the state of the data, one hard constraint and the listener. You prepare for 10 minutes and record for
+about 12.
+
+1. **You tell the story in seven beats.** They are Hook, Headline, Clarity, Alignment, Reality, Execution and Open
+   loop. The middle four form the CARE framework. Phase 1 gives you six minutes with the beats on screen. Phase 2
+   gives you five minutes with one interruption. Phase 3 shows you the case for the first time on camera.
+2. **You answer three follow-ups.** You see each one only on its slide and have 75 seconds for it. The first comes
+   from the listener and is about money or risk. The second comes from a technical skeptic and is about evals, failure
+   modes or cost. The third is about people or the domain. Then you ask the listener one question back.
+3. **You score yourself before you see the coach's scores.** The coach transcribes the recording on your Mac with
+   mlx-whisper or whisper.cpp, and the audio never leaves the Mac. The scorecard shows your six scores, the coach's
+   six scores with a quote from your transcript for each, your words per minute, fillers and time to headline, one fix
+   for tomorrow and a model answer.
+
+On Friday you tell a real story of your own, anonymized, from your local config. Saturday offers the week's weakest
+case again with three new follow-ups. Sunday opens a review page with 8-week trends and one focus for next week.
+Weekends never break the weekday streak, and you move up a phase only when you meet its gate.
+
+Claude writes each case from the rubric in
+[`case_design.md`](fde-impromptu-coach/references/case_design.md) and checks it against your history. Without Claude,
+the coach uses a bank of 46 fictional cases in ten domains. Client and employer names that you list in
+`case.private_names` are flagged on the scorecard and removed before Claude sees a transcript. You can log a mentor's
+scores, and the Sunday review shows how often you, the coach and your mentor agree.
+
+```bash
+fde-coach case prep                                             # today's case card
+fde-coach case session --detach                                 # record, about 12 minutes
+fde-coach case generate --replace --brief "Databricks FDE"      # aim today's case at an interview
+fde-coach case score --self 3,4,2,3,3,4 --fix "Headline first"  # score yourself, then see the coach's scores
+fde-coach case scorecard --open                                 # the evidence, the metrics and the model answer
+fde-coach case human-score 2026-11-11 --scores 3,3,4,2,3,3 --by "Mentor"
+fde-coach case export --since 2026-11-01 --out questions.csv    # CSV for a job tracker
+```
+
+### Interview classics
+
+Ten questions come up in most interviews: tell us about yourself, strengths and weaknesses, why here, five years from
+now, why you, a challenge, your best achievement, why you are leaving, stress, and "any questions for us?". A script
+for each one fails when the wording changes. Case Drill practises the material that every answer draws on: a
+one-sentence positioning line, stories with numbers, evidence of how you improve, and a reason for the company.
+
+- **One classic opens the case from Monday to Thursday.** It stays hidden until its slide. You have 90 seconds with a
+  recruiter in phase 1, 75 with a hiring manager in phase 2, and 60 with a VP and a Chief Architect in phase 3. The
+  first one each week is "Tell us about yourself". The others return on a spaced schedule in new words.
+- **Friday's story answers a classic.** It is "a challenge" or "your best achievement", whichever your stories cover
+  less. Its last slide is the interviewer's "Do you have any questions for us?".
+- **The opener has its own score.** The coach quotes your answer, checks four moves (answer first, proof with a
+  number, fits the listener, bridge to the role) and writes a model answer of at most 60 words from your own facts. It
+  compares a strengths or stress answer with your practice data and tells you when you repeat last time's answer.
+
+```bash
+fde-coach config --set 'case.positioning=I turn messy legacy rules into working AI systems.'  # stays on your Mac
+fde-coach case generate --classic 5                    # today's opener becomes "Why should we hire you?"
+fde-coach case score --self 3,4,2,3,3,4 --opener 3 --fix "Headline first"
+fde-coach case growth                                  # story coverage and the rotation
+fde-coach config --set case.opener.enabled=false       # no openers
+```
+
+## Weekend Stage
+
+Each weekend you take one delivery move from a famous TED talk and use it on your own material. There are ten talks on
+ten subjects, ordered from easiest to hardest: Matt Cutts, Rebecca Okamoto, Julian Treasure, Simon Sinek, Dan Pink,
+Hans Rosling, Sir Ken Robinson, Brené Brown, Chimamanda Ngozi Adichie and Bryan Stevenson.
+
+1. **Study for about 25 minutes, off camera.** On Saturday at 08:00 a page opens with TED's own player and the segment
+   to learn. You watch the segment three times: once as it is, once muted to see the body, and once with your eyes
+   closed to hear the voice. You write a beat sheet of 5 to 7 keywords, then speak along with the segment twice,
+   wearing headphones.
+2. **Record three takes in about 10 minutes.** Take A repeats the segment the way the speaker does it. Take B uses the
+   same move on your own FDE material, for the listener on the slide. Take C adds a twist that you see only on its
+   slide. The recording stops and saves by itself, and the video uploads as private.
+
+The streak counts weekends. Sunday at 08:00 catches a missed Saturday, and a calendar alert follows on Sunday evening.
+
+TED talks are licensed CC BY-NC-ND 4.0. The coach stores links, segment times and its own notes about delivery. It
+never downloads TED video and never copies a transcript. Your upload is your own camera recording with a credit line.
+
+```bash
+fde-coach stage prep                                  # this weekend's talk and its study page
+fde-coach stage segment --start 2:05 --end 5:10       # save the segment you found on the first watch
+fde-coach stage session --detach                      # the three takes
+```
+
+## Pronunciation and legato
+
+Pronunciation reads your due hard words and a passage three times. In the second reading you hold a pen between your
+teeth. Words you find hard come back the next day, and easy words come back after longer gaps.
+
+Legato trains speech without gaps between words. It starts with breathing and humming, then a linking drill from the
+passage ("turn it off" becomes "tur-ni-toff"). You read the passage three times with breath marks, then answer the
+author for 45 seconds.
+
+The library has 56 passages from 34 public-domain works, including Thoreau, Twain, Tagore and Franklin. You can add
+any free book from Project Gutenberg:
+
+```bash
+fde-coach library import-gutenberg 2680               # the number in gutenberg.org/ebooks/2680
+```
+
+## FDE Learn
+
+[FDE Learn](fde-learn/README.md) is a learning track with its own skill. At 05:50 a topic appears in your public
+learning repo, and at 06:00 Google Calendar shows the whole task. You learn it, build it as a notebook, code or an
+Excalidraw diagram, and explain it in a YouTube video of five minutes or less. Then you ship it with
+`fde-coach learn done --video <link>`. A topic gets one to three mornings, depending on its size. Each project ends
+with an article on rajc.work.
+
+The track has 53 topics in six projects:
+
+1. Measure a support assistant built three ways.
+2. Ground it with embeddings and an ontology.
+3. Run its evals in CI.
+4. Ship it as a full-stack agent with MCP, a managed runtime, a React approval console and Cedar policy.
+5. Learn the model internals that change a customer's decision.
+6. Rehearse a six-week customer engagement.
+
+The whole track takes about 114 hours, or 3 to 4 months at 8 hours a week. The maths appears when a project needs it.
+Models run locally on Ollama. From project 3, each project may also use one cloud budget with a hard cap.
 
 ```bash
 fde-coach learn init --repo ~/Code/continuous-learning
 ```
 
-## Supported Tools
+## What it uses
 
-- Claude Code
-- Microsoft PowerPoint (full automation) or Apple Keynote (manual advance)
-- QuickTime Player for microphone and camera recording. Pronunciation and legato only need a microphone.
-- YouTube — private uploads only
-- FFmpeg for building videos from saved pronunciation and legato recordings (`brew install ffmpeg`)
-- Standard Ebooks and Project Gutenberg for the reading passages (public domain)
-- TED.com for Weekend Stage: TED's embedded player and links only (CC BY-NC-ND 4.0; nothing is downloaded)
-- Apple Reminders + Google Calendar for streak protection
-- For FDE Learn: git (a clone of your public learning repo), Ollama, uv, VS Code + Jupyter, Excalidraw
-- **macOS only**
+- macOS only.
+- GitHub Copilot or Claude Code for the skills. The Claude Code CLI also writes the questions, cases and model
+  answers. Without it the coach uses its built-in banks.
+- Microsoft PowerPoint, which the coach starts and stops by itself. With Apple Keynote you start the show yourself.
+- QuickTime Player for camera and microphone recording. Pronunciation and legato need only a microphone.
+- YouTube for private uploads.
+- FFmpeg to turn saved pronunciation and legato audio into videos (`brew install ffmpeg`).
+- mlx-whisper or whisper.cpp for Case Drill transcripts. Without one, you still score yourself.
+- Standard Ebooks and Project Gutenberg for the passages, which are in the public domain.
+- TED.com for Weekend Stage, through TED's embedded player and links only.
+- Apple Reminders and Google Calendar for missed-practice alerts.
+- For FDE Learn: git, Ollama, uv, VS Code with Jupyter, and Excalidraw.
+
+## License
+
+The code is under the [MIT License](LICENSE).
