@@ -471,7 +471,7 @@ probe cards, with wordings, the shape of a top answer, the trap and the assets e
   table. For each of those classics it has the strongest promoted story (date, the coach's `best_for` label and its
   average) or "no story yet". Briefs never appear.
 * **Self-evidence.** The growth report has three facts from scored sessions. A strength with proof is the top known or
-  hidden strength and a transcript quote. An honest weakness is the top growth area, its drill, its watch metric and its
+  hidden strength and a transcript quote. A weakness is the top growth area, its drill, its watch metric and its
   trend. Pressure evidence is thinking time, freezes and the pressure filler delta, with trends. On classics 2 and 9 the
   coach gets these as labels and numbers and checks `calibrated_self`. It is a hit when what the learner named matches the
   data, or comes with a practice and a measured trend. It is null with fewer than four paired sessions. A mismatch reads

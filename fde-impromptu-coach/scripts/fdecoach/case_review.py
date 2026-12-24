@@ -429,7 +429,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         f"<tr><td>{_e(case_growth.DIM_LABELS[key])}</td><td>{_e(row['quadrant'].replace('_', ' '))}</td>"
         f"<td class='num'>{_e(row['sessions'])}</td>"
         f"<td class='num'>{_e(signed_gap(row['mean_gap']))}</td>"
-        f"<td>{_e(row['human_confirmation'] or '-')}</td></tr>"
+        f"<td>{_e(case_growth.human_check(row))}</td></tr>"
         for key, row in growth["quadrants"].items()
     )
     growth_area_rows = []
@@ -437,7 +437,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         evidence = "".join(f"<li>{_e(line)}</li>" for line in area["evidence"])
         watch = area["watch_metric"]
         watch_value = case_growth._value(watch["value"], watch["unit"])
-        watch_target = watch["target"] if watch["target"] is not None else "-"
+        watch_target = case_growth._value(watch["target"], watch["unit"])
         growth_area_rows.append(
             f"<div class='fu'><p class='label'>#{index} · {_e(area['dimension_label'])}</p>"
             f"<ul>{evidence}</ul><p><b>Drill:</b> {_e(area['drill'])}</p>"
@@ -448,7 +448,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
         growth_area_rows.append("<p class='sub'>No active growth area yet. Keep recording and scoring blind.</p>")
     scoreboard_rows = "".join(
         f"<tr><td>{_e(row['label'])}</td><td class='num'>{_e(case_growth._value(row['value'], row['unit']))}</td>"
-        f"<td class='num'>{_e(row['target'] if row['target'] is not None else '-')}</td>"
+        f"<td class='num'>{_e(case_growth._value(row['target'], row['unit']))}</td>"
         f"<td>{_e(row['trend'])}</td></tr>"
         for row in growth["scoreboard"]
     )
@@ -474,7 +474,7 @@ def review(ctx, date: Optional[dt.date] = None, focus: str = "", move_phase: boo
 <body><main>
 <div class="kicker">Case Drill · Sunday review · phase {_e(g['phase'])} {_e(g['name'])}</div>
 <h1>Week of {_e(start.strftime('%d %B %Y'))}</h1>
-<p class="sub">{len(week_sessions)} case(s) recorded this week. There is no camera today. Read the review, choose one focus and rest.</p>
+<p class="sub">{len(week_sessions)} {'case' if len(week_sessions) == 1 else 'cases'} recorded this week. There is no camera today. Read the review, choose one focus and rest.</p>
 {moved_html}
 <div class="fixbox"><b>Next week's focus</b>{' (' + _e(top_growth_area['dimension_label']) + ', top growth area)' if top_growth_area and not focus.strip() else ' (' + _e(DIM_LABELS.get(weak, '')) + ', the recurring weak spot)' if weak and not focus.strip() else ''}: {_e(text or 'score a few cases first')}</div>
 <h2>Eight weeks, per dimension</h2><div class="charts">{charts}</div>

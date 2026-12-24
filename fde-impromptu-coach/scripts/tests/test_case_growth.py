@@ -162,6 +162,12 @@ class CaseGrowthFeature(unittest.TestCase):
         # Then strategy is confirmed and domain is marked coach only
         self.assertEqual(report["quadrants"]["strategy"]["human_confirmation"], "confirmed")
         self.assertEqual(report["quadrants"]["domain"]["human_confirmation"], "coach_only")
+        # And the page says so in words, not in code names
+        page = Path(self.h.run("case", "growth", "--open", now="2026-11-15T10:00:00").stdout.strip().split(": ")[-1])
+        text = page.read_text(encoding="utf-8")
+        self.assertIn("coach only", re.findall(r"<td>([^<]*)</td>", text))
+        self.assertTrue("Human scores confirm it." in text)
+        self.assertEqual(re.findall(r"coach_only|insufficient_human_data", text), [])
 
     def test_a_dimension_you_underrate_is_named_a_hidden_strength(self):
         # Given four paired sessions where I score storytelling below the coach

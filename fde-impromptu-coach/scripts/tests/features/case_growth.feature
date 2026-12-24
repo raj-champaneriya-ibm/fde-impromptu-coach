@@ -16,6 +16,7 @@ Feature: Case Drill growth reports
     Given two human-scored videos disagree with my strategy and domain self-scores differently
     When I open the growth report
     Then strategy is confirmed and domain is marked coach only
+    And the page says so in words, not in code names
 
   Scenario: A dimension you underrate is named a hidden strength
     Given four paired sessions where I score storytelling below the coach
