@@ -29,6 +29,10 @@ This change applies the Unslop rules to the repo's own text.
   `~/.claude/skills/fde-impromptu-coach/uninstall.sh`, which left 12 of the 14 skill links behind.
 - When the last recording attempt fails, the dialog no longer offers **Try again**. That button did nothing.
 - The Case Drill problem map no longer cuts off the box with today's fix and the week's focus.
+- The phrase-map slides of pronunciation and legato printed the timer label over the legend. The legend now has that place
+  to itself.
+- The growth report and the Sunday review printed code names such as `insufficient_human_data` and a target of 80.0
+  beside a rate of 0.0%. They now say "not enough human scores" and 80.0%.
 - One growth drill told the learner to name "the resistor". It now says "the skeptic".
 - The FDE Learn starters and `learning_path.json` point to the right projects and steps after the November reorder. The
   skill's budget rule matches the curriculum: one capped cloud budget per project from project 3. The generated track
