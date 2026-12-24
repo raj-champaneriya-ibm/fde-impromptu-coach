@@ -1,49 +1,75 @@
-# Daily Case Drill Plan
+# Daily Case Drill plan
 
-Dec 3, 2026 · @Raj Champaneriya
+This is the plan that Case Drill was built from, dated 3 December 2026. The practice shipped the same day.
+[`case_design.md`](../../fde-impromptu-coach/references/case_design.md) describes how it works now, and a few numbers in
+this plan changed during the build.
 
-Each weekday you tell one analytics or applied AI case story on video in 5 minutes, defend it against three skeptical follow-up questions, and score it on a fixed rubric. On Saturday you redo the weakest story of the week. The fde-impromptu-coach upgrade at the end automates the case pick, the follow-ups, the scoring and the trend.
+Each weekday the learner tells one analytics or applied-AI case story on video in 5 minutes. They defend it against three
+skeptical follow-up questions and score it on a fixed rubric. On Saturday they redo the weakest story of the week. The
+coach picks the case, asks the follow-ups, scores the answer and shows the trend.
 
 ## The daily loop
 
-&#91;embedded content: daily loop · 8 steps and a weekend redo\]
+```mermaid
+flowchart TB
+  card["Case card, off camera<br/>brief, listener, one hard constraint"]
+  subgraph camera["On camera, about 10 minutes"]
+    direction LR
+    story["Tell the story<br/>seven beats, 5 minutes"] --> follow["Hidden follow-ups<br/>money, risk, people"] --> back["Question back<br/>30 seconds"]
+  end
+  subgraph after["Scorecard, about 10 minutes"]
+    direction LR
+    transcript["Transcript<br/>made on the Mac"] --> score["Score blind<br/>you first, then the coach"] --> model["Model answer<br/>with better follow-ups"] --> fix["One fix<br/>for the next intro slide"]
+  end
+  next["Next case card"]
+  weekend["Saturday redo, Sunday review"]
+  card --> camera --> after
+  after -->|one fix| next
+  after -->|lowest score of the week| weekend
+  weekend -->|focus for next week| next
+```
 
-The loop closes on the one fix: tomorrow's intro slide shows it, and on Saturday you redo the week's weakest case against new follow-ups.
+The session ends with one fix. Tomorrow's intro slide shows it, and on Saturday the learner tells the week's weakest case
+again with new follow-ups.
 
 ## Story spine
 
-Every story runs seven beats in about five minutes. The middle four are your CARE framework, so the drill rehearses the language you already use on rajc.work and in the Stories tab of Job Hunt HQ.
+Every story has seven beats and lasts about five minutes. The middle four are the CARE framework from rajc.work.
 
-| Beat | Time | What you say | What it proves |
+| Beat | Time | What you say | What it shows |
 | --- | --- | --- | --- |
-| 1 · Hook | 15 s | A point of view or a surprising tension that makes the listener lean in, e.g. "Their churn model was accurate and still lost them customers." | Storytelling |
+| 1 · Hook | 15 s | A point of view or a surprising tension that makes the listener want to hear more, for example "Their churn model was accurate and still lost them customers." | Storytelling |
 | 2 · Headline | 20 s | Your recommendation and the outcome it buys, before any background | Strategy, executive presence |
-| 3 · Clarity | 45 s | The business decision behind the problem, 2–3 discovery questions you would ask, your assumptions, the one success metric | Strategy, domain |
+| 3 · Clarity | 45 s | The business decision behind the problem, 2 or 3 discovery questions you would ask, your assumptions, the one success metric | Strategy, domain |
 | 4 · Alignment | 40 s | Who wins and who loses: the sponsor, the skeptic, and the trade-off you would put to them | Leadership |
-| 5 · Reality | 60 s | The system: data and its quality, the architecture end to end, evals and failure modes, build vs buy, cost and latency | Technical, domain |
-| 6 · Execution | 60 s | The 6-week slice users touch, how they adopt it, value math out loud (baseline → target → value vs cost to serve), the go/no-go gate | Product, business |
-| 7 · Open loop | 20 s | End on a real choice that invites the listener in, e.g. "Do we let the agent issue refunds, or only draft them? That's your risk call." | Conversation |
+| 5 · Reality | 60 s | The system: data and its quality, the architecture from end to end, evals and failure modes, build or buy, cost and latency | Technical, domain |
+| 6 · Execution | 60 s | The 6-week slice that users touch, how they adopt it, value math out loud (baseline, target, value against cost to serve), the go/no-go gate | Product, business |
+| 7 · Open loop | 20 s | A real choice that invites the listener in, for example "Do we let the agent issue refunds, or only draft them? That's your risk call." | Conversation |
 
-The follow-up questions target the beats you rushed: expect one on money (Execution), one on risk (Reality) and one on people (Alignment).
+The follow-up questions aim at the beats you rushed. Expect one on money (Execution), one on risk (Reality) and one on
+people (Alignment).
 
 ## Rubric
 
-Each video gets six scores from 1 to 5: a 3 is a solid senior answer, a 5 is the answer that wins the room. You score blind first, then the coach scores with a quote from your transcript as evidence, and you track the gap.
+Each video gets six scores from 1 to 5. A 3 is a solid senior answer, and a 5 is a top-1% answer. You score
+blind first. Then the coach scores with a quote from your transcript as evidence, and you track the gap.
 
 | Score | What it checks | A 3 sounds like | A 5 sounds like |
 | --- | --- | --- | --- |
-| Storytelling | Hook, headline in the first 30 s, the spine, time, the open loop | Clear sections, the headline after a minute of context, ends with "any questions?" | Headline in 20 s, every beat earns its place, ends on a choice the listener wants to argue about |
-| Strategy | Framing, discovery, the success metric | Solves the problem as stated | Reframes it to the decision behind it and says what would change the recommendation |
-| Domain | The industry's metrics, rules and data realities | Generic words: "improve efficiency", "better insights" | Speaks in the domain's own metrics and constraints, and knows where its data is messy |
+| Storytelling | Hook, headline in the first 30 seconds, the spine, time, the open loop | Clear sections, the headline after a minute of context, an ending of "any questions?" | The headline within 20 seconds, a job for every beat, and an ending on a choice the listener wants to argue about |
+| Strategy | Framing, discovery, the success metric | Solves the problem as stated | Reframes it as the decision behind it and says what would change the recommendation |
+| Domain | The industry's metrics, rules and data realities | Generic words: "improve efficiency", "better insights" | Uses the domain's own metrics and constraints, and knows where its data is messy |
 | System design | Architecture, data, evals, failure modes, cost | A sensible pipeline with a model in the middle | A design shaped by the constraint, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction |
-| Product and business | The first slice, adoption, value math | Lists features and promises ROI | One user, one workflow, one metric; value math out loud; says what not to build |
-| Leadership under pushback | Follow-ups, stakeholders, ownership | Defends the plan and answers at length | First sentence answers the question; concedes what is true, holds what matters, ends on a next step in under 60 s |
+| Product and business | The first slice, adoption, value math | Lists features and promises ROI | One user, one workflow, one metric, value math out loud, and what not to build |
+| Leadership under pushback | Follow-ups, stakeholders, ownership | Defends the plan and answers at length | The first sentence answers the question. The learner concedes what is true, holds what matters and ends on a next step in under 60 seconds |
 
-Measured, not scored: words per minute, fillers per minute, time to headline, longest pause and seconds per follow-up answer. Watch the trend; don't chase the numbers.
+The coach also measures words per minute, fillers per minute, time to headline, longest pause and seconds per follow-up
+answer. These are not scored. Watch their trend and do not optimize a single number.
 
 ## Weekly rhythm
 
-Four new cases, one real story, one redo and one review a week: about 30 minutes on weekdays (10 to prepare, 10 on camera, 10 on the scorecard) and 15 on each weekend day.
+A week has four new cases, one real story, one redo and one review. It takes about 30 minutes on weekdays (10 to prepare,
+10 on camera, 10 on the scorecard) and 15 on each weekend day.
 
 | Day | Session | Time |
 | --- | --- | --- |
@@ -55,48 +81,68 @@ Four new cases, one real story, one redo and one review a week: about 30 minutes
 | Sat | Redo: the week's lowest-scoring case with three new follow-ups, after Weekend Stage | 15 min |
 | Sun | Review, no camera: the trend, the recurring weak spot, next week's one focus | 15 min |
 
-Month 2 swaps in insurance, manufacturing, energy and the public sector. Month 3 draws its cases from the roles you are interviewing for, so the week before an interview becomes rehearsal for that company.
+Month 2 changes to insurance, manufacturing, energy and the public sector. Month 3 takes its cases from target roles, so
+the week before an interview is practice for that company.
 
 ## 12-week progression
 
-&#91;embedded content: 12-week progression · 3 phases, 3 gates\]
+You move up a phase only when its gate is met. The weeks are a guide.
 
-The weeks are a guide, not a schedule: until a gate is met you stay in its phase, and once the coach is upgraded, `fde-coach case phase` shows what is still missing.
+| Phase | Weeks | Story | On screen | Follow-ups | Gate |
+| --- | --- | --- | --- | --- | --- |
+| Structure | 1 to 4 | 6 minutes | the beat names | friendly | The headline comes within 30 seconds on 4 of the last 5 days, and Storytelling and Strategy average at least 3 |
+| Pressure | 5 to 8 | 5 minutes, interrupted | four cue words | skeptical | Every score averages at least 3.5 for two weeks, and follow-up answers stay under 75 seconds |
+| Boardroom | 9 to 12 | 3 minutes for executives or a 10-minute deep dive, on cases first seen on camera | nothing | a panel, with a human mock every 2 weeks | Every score is at least 4 for two weeks, and a human says "would hire" |
+
+`fde-coach case phase` shows what is still missing.
 
 ## First two weeks
 
-Ten starter cases so you can begin on Monday, before the coach is upgraded. The companies are fictional. After you record the story, ask Claude for three follow-ups that this listener would ask, then answer them on camera without preparing.
+These ten starter cases let the practice begin before the coach is upgraded. The companies are fictional. After recording
+the story, ask Claude for three follow-ups that this listener would ask, then answer them on camera without preparing.
 
 | Day | Domain | Case | Listener | Hard constraint |
 | --- | --- | --- | --- | --- |
-| W1 Mon | Financial services | A mid-size bank's collections team calls every overdue borrower in the same order while bad loans rise. Design AI-driven prioritization and next-best action. | Chief Risk Officer | Fair-practice rules on how and when borrowers can be contacted; no new headcount |
+| W1 Mon | Financial services | A mid-size bank's collections team calls every overdue borrower in the same order while bad loans rise. Design AI-driven prioritization and next-best action. | Chief Risk Officer | Fair-practice rules limit how and when borrowers can be contacted, and there is no new headcount |
 | W1 Tue | Telecom | A fibre broadband provider's agents spend half their day on outage tickets and copy-paste updates. Design a grounded reply-drafting agent and a repeat-caller predictor. | VP Customer Operations | The outage feed runs late, and a wrong answer has gone viral before |
 | W1 Wed | Healthcare | A hospital chain loses revenue to insurer claim denials. Design a system that predicts a denial before submission and fixes the paperwork. | CFO | Clinical notes are free text in two languages, and patient data cannot leave the country |
 | W1 Thu | Retail | A grocery chain throws away fresh produce in some stores while others run out. Design forecasting and replenishment that store managers will trust. | COO | Today's forecasts are spreadsheets, and store managers override everything |
-| W1 Fri | Your story | Retell your zero-downtime healthcare cutover (99.95% uptime) with the spine, client anonymized. | Interviewer | Ends with "what would you do differently?" |
-| W2 Mon | Insurance | A motor insurer settles claims slowly and suspects some are fraudulent. Design photo-based damage assessment and fraud triage. | Head of Claims | The regulator wants every decision explainable; surveyors fear for their jobs |
+| W1 Fri | Your story | Retell one real project with the spine, with the client anonymized. | Interviewer | Ends with "what would you do differently?" |
+| W2 Mon | Insurance | A motor insurer settles claims slowly and suspects some are fraudulent. Design photo-based damage assessment and fraud triage. | Head of Claims | The regulator wants every decision explainable, and surveyors fear for their jobs |
 | W2 Tue | Modernization | A logistics firm's pricing rules live in hundreds of Excel/VBA workbooks and a COBOL batch job. Design an AI-assisted rule-extraction and modernization program. | CIO | The people who wrote the rules have left, and a pricing error costs real money |
 | W2 Wed | Manufacturing | A plant's predictive-maintenance pilot raises so many false alarms that technicians ignore it. Design the version they will trust. | VP Operations | Sensor data is patchy, and one hour of downtime costs more than the pilot did |
 | W2 Thu | Enterprise knowledge | A pharma company's sales reps cannot find approved answers across SharePoint, PDFs and the CRM. Design a governed answer agent. | Chief Commercial Officer | Every answer must trace to approved content, and compliance has a veto |
 | W2 Fri | Your story | A project where your first plan failed: what you saw, what you changed, what shipped. Anonymized. | Interviewer | Must include the number that proved the fix |
 
-## What you're missing
+## Gaps between a daily video and top-1% practice
 
-The daily video is the right core. These are the gaps between it and top-1% practice: the plan already closes the first four, and the last five need a decision from you.
+The plan closes the first four gaps. The last five need a decision from the learner.
 
-- **The conversation, not just the explanation.** Rubber-ducking trains the monologue, but clients and interviewers judge the back-and-forth. Hidden follow-ups, a mid-story interruption from week 5 and one question back to the listener train that part.
-- **Discovery before design.** Top consultants earn the right to recommend by asking sharp questions first; a rehearsed monologue jumps to the solution. The Clarity beat makes you name your questions and assumptions, and the cold cases in weeks 9–12 take the brief away.
-- **Repetition over novelty.** You improve by redoing a weak case with one fix, not by meeting a new case every day. That is why every scorecard ends in one fix and Saturday is a redo.
-- **Numbers said out loud.** A CFO trusts value math done live: baseline, target, value at stake, cost to serve. The Execution beat forces one value line; also keep a one-page sheet per domain of the metrics and rough costs you meet, and grow it weekly.
-- **Calibration.** An AI judge drifts generous, and self-scores drift with mood. Put a human, a mentor or a peer, on one video every two weeks and check how often the three scores agree: the judge-agreement idea from project 3 of FDE Learn.
-- **Capacity.** You already run impromptu, pronunciation, legato, Weekend Stage and FDE Learn, and 30 more minutes on weekdays can break all five streaks at once. Decide before Monday what moves; for example, the voice drills alternate days while the case drill is the weekday priority.
-- **Confidentiality.** Friday stories come from real work. Name no client, change any number that would identify one, and keep the videos private; the coach upgrade adds a name check.
-- **Signal for the job hunt.** Practice nobody sees never reaches a recruiter. Once a month, turn your best case into a public write-up on rajc.work (fictional company, no client data), and log each drill in the Questions and Stories tabs so your weekly targets count it.
-- **Hands-on building.** FDE loops usually include a hands-on technical round, and this drill only talks. Keep the FDE Learn build days, and before a specific interview, prototype that week's case for an hour.
+- **Conversation.** Explaining a case alone trains the monologue, and clients and interviewers judge the answers to their
+  questions. The hidden follow-ups, an interruption from week 5 and one question back train that part.
+- **Discovery before design.** Good consultants ask sharp questions before they recommend anything, and a rehearsed
+  monologue jumps to the solution. The Clarity beat makes the learner name their questions and assumptions. In weeks 9 to
+  12 they see the brief for the first time on camera.
+- **Repetition.** People improve when they redo a weak case with one fix. That is why every scorecard ends in one fix and
+  Saturday is a redo.
+- **Numbers said out loud.** A CFO trusts value math done live: baseline, target, value at stake, cost to serve. The
+  Execution beat asks for one line of it. Also keep a one-page sheet per domain of the metrics and rough costs you meet.
+- **Calibration.** An AI judge can score too high, and self-scores change with mood. Ask a mentor or a peer to score one
+  video every two weeks, and check how often the three scores agree.
+- **Capacity.** Impromptu, pronunciation, legato, Weekend Stage and FDE Learn already run. 30 more minutes on weekdays can
+  break all five streaks at once. Decide first what moves. One option is to run the voice drills on alternate days while
+  the case drill is the weekday priority.
+- **Confidentiality.** Friday stories come from real work. Name no client, change any number that would identify one, and
+  keep the videos private. The coach checks for names.
+- **Public proof.** Once a month, turn the best case into a write-up on rajc.work, with a fictional company and no client
+  data. Log each drill in the Questions and Stories tabs of the job tracker.
+- **Hands-on building.** FDE interviews usually include a hands-on technical round, and this drill only talks. Keep the FDE
+  Learn build days. Before a specific interview, prototype that week's case for an hour.
 
-## Claude Code prompt
+## The Claude Code prompt
 
-Paste this into Claude Code from the repo root on your Mac. It is written against the repo as it stands (the shared practice engine, the exec answer key, Weekend Stage, BDD-first tests), asks for a plan before any code, and ships in four slices, so you can record from slice 1 while the scoring is built.
+This prompt asked Claude Code to build the practice. It names the existing patterns to reuse, asks for a plan before any
+code, and splits the work into four slices, so recording could start after slice 1 while the scoring was being built.
 
 ```text
 You are working in my repo fde-impromptu-coach. Add a new practice, Case Drill: every weekday I explain one analytics or applied-AI use case on camera like a top-1% consultant, defend it under follow-up questions, and improve measurably every week.
@@ -108,7 +154,7 @@ Before writing any code:
 Follow AGENTS.md throughout: BDD first (scenarios in scripts/tests/features/case.feature, exactly one Given/When/Then test each), Python 3.9 and bash 3.2, the four places a new skill is registered, a CHANGELOG entry, and every ground rule (the surprise stays hidden, model answers only after the attempt, sessions run detached, the streak comes first, videos stay private, no employer or client data in any repo).
 
 WHY
-I'm preparing for Forward Deployed Engineer, Solution/Enterprise Architect and AI Engineer interviews. Each case must make me use system design, product design and business judgement, and show strategy, leadership, domain and technical aptitude, told as a story that starts a conversation instead of ending one.
+The practice prepares people for Forward Deployed Engineer, Solution/Enterprise Architect and AI Engineer interviews. Each case must make me use system design, product design and business judgement, and show strategy, leadership, domain and technical aptitude, told as a story that starts a conversation instead of ending one.
 
 NAMES AND PLACES
 Skill `case`, slash command /case, CLI group `fde-coach case`, config section `case`, launchd agent com.fdecoach.case, state ~/FDE-Impromptu/state/case.json, pages ~/FDE-Impromptu/case/, videos ~/Movies/FDE-Impromptu/case/, calendar event ids fdecaseYYYYMMDD, YouTube setting youtube.case_playlist_id. Build it on the shared engine in practice.py as a Practice spec with media "video".
@@ -143,8 +189,8 @@ THE STORY SPINE (references/case_design.md, and on every case card)
 7 Open loop, 20 s: end on a real choice or question that invites the listener in.
 Beats 3-6 are my CARE framework (Clarity, Alignment, Reality, Execution).
 
-THE RUBRIC (references/case_rubric.md; 1 = missing, 3 = solid senior, 5 = top-1%, wins the room)
-- Storytelling (hook, headline in the first 30 s, spine, time, open loop). 3: clear sections, headline after a minute of context. 5: headline in 20 s, every beat earns its place, ends on a choice the listener wants to argue about.
+THE RUBRIC (references/case_rubric.md; 1 = missing, 3 = solid senior, 5 = top-1%)
+- Storytelling (hook, headline in the first 30 s, spine, time, open loop). 3: clear sections, headline after a minute of context. 5: headline in 20 s, every beat is needed, ends on a choice the listener wants to argue about.
 - Strategy (framing, discovery, success metric). 3: solves the problem as stated. 5: reframes it to the decision behind it and says what would change the recommendation.
 - Domain (the industry's metrics, rules and data realities). 3: generic words. 5: speaks in the domain's own metrics and constraints and knows where its data is messy.
 - System design (architecture, data, evals, failure modes, cost). 3: a sensible pipeline with a model in the middle. 5: shaped by the constraint, with an eval plan, the top two failure modes and their guardrails, and a cost per transaction.
@@ -180,8 +226,8 @@ CALIBRATION AND SAFETY
 - `fde-coach case human-score <date> --scores 3,3,4,2,3,3 --by "<name>" [--hire yes|no]` logs a human's scores. The review page shows agreement between me, the coach and humans (exact and within 1). If the coach averages more than 0.75 above humans over 4 human-scored videos, say so, and feed those videos to the scoring prompt as calibration anchors.
 - case.private_names (local config only, never committed, empty by default): the scorecard flags any of these names, or any company name the brief did not contain, in the transcript, and reminds me to anonymize.
 
-EXPORT TO MY JOB HUNT TRACKER
-`fde-coach case export --since <date>` prints CSV with exactly these columns for my Questions tab: Question, Category, My rating (1-5), Next drill, Better answer (headline first), Company, Asked on, Times asked, Last drilled. Category is one of: Technical depth, System design, Customer & ambiguity, Leadership & influence, AI & agents, Motivation & fit. With --stories it prints Friday stories for my Stories tab: Story, Clarity: ambiguity you framed, Alignment: who backed which path, Reality: what you tested, Execution: what shipped, with the number, Best for.
+EXPORT TO A JOB TRACKER
+`fde-coach case export --since <date>` prints CSV with exactly these columns for the tracker's Questions tab: Question, Category, My rating (1-5), Next drill, Better answer (headline first), Company, Asked on, Times asked, Last drilled. Category is one of: Technical depth, System design, Customer & ambiguity, Leadership & influence, AI & agents, Motivation & fit. With --stories it prints Friday stories for the Stories tab: Story, Clarity: ambiguity you framed, Alignment: who backed which path, Reality: what you tested, Execution: what shipped, with the number, Best for.
 
 SKILL
 skills/case/SKILL.md, a thin router like skills/stage/SKILL.md: start, prep, score, scorecard, redo, review, phase, brief <topic>, status, history, export. Register it in all four places and update the README and AGENTS.md tables.
