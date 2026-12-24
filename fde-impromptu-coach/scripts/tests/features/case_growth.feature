@@ -1,6 +1,6 @@
 Feature: Case Drill growth reports
-  Recorded drills build a private growth report from blind-cleared scores, transcript-backed
-  moves, delivery metrics and local interview outcomes.
+  A private report uses the recorded drills. It reads blind-cleared scores, moves with a quote
+  from the transcript, delivery metrics and the interview outcomes that the learner logged.
 
   Scenario: A dimension you overrate in most sessions is named a blind spot
     Given four paired sessions where I score strategy above the coach

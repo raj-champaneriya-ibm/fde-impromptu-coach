@@ -1,6 +1,6 @@
-"""Legato practice, the public-domain passage library, and pronunciation's
-library mode. Dry-run like the rest of the suite (no recording, upload,
-calendar or network); one real-ffmpeg check is skipped without ffmpeg."""
+"""Tests for legato, the public-domain passage library and pronunciation's
+library mode. Every test is a dry run (no recording, upload, calendar or
+network). One check runs the real ffmpeg and is skipped without it."""
 from __future__ import annotations
 
 import datetime as dt
@@ -22,7 +22,7 @@ sys.path.insert(0, str(SCRIPTS))
 from fdecoach import audio, legato as L, library  # noqa: E402
 from fdecoach.config import Paths, load_config  # noqa: E402
 
-from test_coach import Home  # noqa: E402  (same dry-run harness)
+from test_coach import Home  # noqa: E402  (the dry-run home)
 
 SKILL = SCRIPTS.parent
 
@@ -266,8 +266,8 @@ class TestLegatoEndToEnd(unittest.TestCase):
         self.assertTrue(all(v["status"] == "cancelled" for v in store.values()))
 
     def test_fde_offers_pronunciation_then_legato(self):
-        """The follow-up prompt used to be checked while the session lock was still
-        held, so it never appeared. Now: FDE -> pronunciation -> legato."""
+        """The offer of the next practice was once checked while the session lock was
+        still held, so it never appeared. Impromptu offers pronunciation, which offers legato."""
         self.h.run("daily", now="2026-10-02T05:30:00", answers="Start now,About right,Start now,none,Start now,Smooth")
         st = json.loads(self.h.run("status", "--json", now="2026-10-02T07:00:00").stdout)
         self.assertEqual(st["streak"]["current"], 1)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Stand-in for the `claude` CLI used by the tests: reads the slot plan from the
-prompt and answers with a Claude-Code-style JSON envelope.
+"""A fake `claude` CLI for the tests. It reads the slot plan from the prompt and
+answers with a JSON envelope like the one Claude Code prints.
 
 FAKE_CLAUDE_MODE: ok (default) | error | garbage | dupes | partial | fenced | wrong_listener |
 wrong_format (an Ennico slot written as a roleplay)
@@ -152,7 +152,7 @@ def case_gen(prompt: str) -> int:
 
 
 def case_diagram(prompt: str) -> int:
-    """Bespoke `.drawio` problem map. FAKE_CLAUDE_DIAGRAM: ok (default) | unrefined_first (first
+    """A `.drawio` problem map. FAKE_CLAUDE_DIAGRAM: ok (default) | unrefined_first (first
     attempt leaves grid=1, a colored fill and no inspection summary; retry refines it)."""
     mode = os.environ.get("FAKE_CLAUDE_DIAGRAM", "ok")
     retry = "previous attempt failed visual/layout inspection" in prompt

@@ -1,15 +1,15 @@
 Feature: Exec answer key after the session
-  Not freezing is no longer the problem; the next step is practising the correct
-  response. After recording, every question gets a model answer in the exec
-  shape (one breath, the 25-second answer, the detail to offer, the trap) to
-  read and say back.
+  The learner can already speak without freezing, so the next step is to practise
+  a better answer. After recording, every question gets a model answer in the exec
+  shape: one breath, the 25-second answer, the detail to offer and the trap. The
+  learner reads it and says it back.
 
   Scenario: The answer key arrives after recording
     Given today's five questions are recorded
     When the practice session finishes
     Then an answer key page is saved with one card per question
     And every card has a one-breath headline, the exec answer, the detail to offer and the trap
-    And the page opens once the practice chain is over
+    And the page opens after the practices that follow the session
 
   Scenario: An exec reply gets its own model answer
     Given an exec question whose listener replied "What's the biggest risk?"

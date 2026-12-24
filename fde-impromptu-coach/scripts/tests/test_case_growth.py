@@ -1,4 +1,4 @@
-"""Behaviour tests for the Case Drill growth layer.
+"""Behaviour tests for the Case Drill growth report.
 
 Each scenario in features/case_growth.feature has exactly one test named after it.
 """

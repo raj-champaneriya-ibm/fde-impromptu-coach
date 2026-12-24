@@ -1,9 +1,10 @@
 """Behaviour tests for the closing question on Pronunciation and Legato decks,
 video frames and YouTube descriptions.
 
-The scenarios live in tests/features/closing_question.feature. Each scenario has
-exactly one test here, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart.
+The scenarios are in tests/features/closing_question.feature. Each scenario has
+exactly one test here, named after it and written Given / When / Then.
+test_every_scenario_has_one_test_and_back fails if a scenario has no test or a
+test has no scenario.
 """
 from __future__ import annotations
 
@@ -77,7 +78,7 @@ class ClosingQuestionFeature(unittest.TestCase):
         navy_pixels = sum(1 for r, g, b in box.getdata() if r < 40 and g < 60 and b < 95)
         self.assertGreater(navy_pixels, 200, f"{png_path.name}: expected rendered question text inside card")
 
-    def test_every_built_in_passage_and_bank_paragraph_has_a_tailored_unslop_clean_closing_question(self):
+    def test_every_built_in_passage_and_bank_paragraph_has_its_own_closing_question(self):
         # Given the passage library, passage_questions.json and pronunciation_bank.json
         questions = json.loads((ASSETS_DIR / "passage_questions.json").read_text(encoding="utf-8"))
         passages = library.builtin()
@@ -97,7 +98,7 @@ class ClosingQuestionFeature(unittest.TestCase):
             self._assert_question_clean(q, f"bank[{i}]")
             self.assertNotIn(q.lower(), seen, f"duplicate question on bank[{i}]")
             seen.add(q.lower())
-        # And action passages ask what to change while descriptive scenes focus on retention
+        # And advice passages ask what to change, and descriptive scenes ask what the listener remembers
         self.assertRegex(questions["aps-plunge"].lower(), r"\b(step into|will you)\b")
         for pid in DESCRIPTIVE_IDS:
             self.assertRegex(questions[pid].lower(), r"\b(detail|image|object|scene|memory|mind|see|next)\b", pid)
@@ -175,7 +176,7 @@ class ClosingQuestionFeature(unittest.TestCase):
             self.assertIn(needle, st["today"]["closing_question"])
             self.assertIn(needle, rows[0]["closing_question"])
 
-    def test_imported_passages_get_a_tailored_closing_question_offline(self):
+    def test_imported_passages_get_their_own_closing_question_offline(self):
         # Given a user-imported book with an advice passage and a descriptive story passage
         paths = Paths(self.h.dir / "home")
         paths.ensure()
@@ -207,12 +208,12 @@ class ClosingQuestionFeature(unittest.TestCase):
         q_advice = self.state("legato")["sessions"]["2026-10-01"]["closing_question"]
         q_story = self.state("legato")["sessions"]["2026-10-02"]["closing_question"]
         self.assertEqual(q_pron, q_advice)
-        # Then each session gets an Unslop-clean closing question naming the author and work
+        # Then each session gets a closing question that passes the Unslop checks and names the author and the work
         for q, work in ((q_advice, "Notes on Eloquence"), (q_story, "Harbour Sketches")):
             self._assert_question_clean(q, work)
             self.assertIn("Clara Stone", q)
             self.assertIn(work, q)
-        # And the advice passage asks what to do differently while the story passage asks which detail stayed clearest
+        # And the advice passage asks what to do differently, and the story passage asks which detail stayed clearest
         self.assertIn("do differently", q_advice)
         self.assertIn("detail", q_story)
 

@@ -1,11 +1,12 @@
 Feature: Case Drill turns one analytics or applied-AI case a weekday into practice on camera
-  Interviews for Forward Deployed Engineer, architect and AI engineer roles judge the
-  back-and-forth, not the monologue. Every weekday the learner prepares one case off camera
-  from a case card, tells it on camera with the seven-beat story spine, answers three
-  follow-ups they see only on their slides and asks the listener one question back. Phases
-  raise the pressure: a six-minute story with the beats on screen, then five minutes with an
-  interruption, then a cold boardroom. Weekends never break the weekday streak. Every
-  company is fictional; Friday is the learner's own story, from local config only.
+  Interviews for Forward Deployed Engineer, architect and AI engineer roles test how the
+  learner handles follow-up questions. Every weekday the learner prepares one case off camera
+  from a case card. On camera they tell it with the seven-beat story spine, answer three
+  follow-ups that they first see on their slides, and ask the listener one question back.
+  Each phase is harder. Phase 1 is a six-minute story with the beats on screen. Phase 2 is a
+  five-minute story with an interruption. In phase 3 the case is cold, and the learner has
+  two minutes on camera to prepare. Weekends never break the weekday streak. Every company is
+  fictional. Friday is the learner's own story, which stays in the local config.
 
   Scenario: Monday's case comes from the bank when Claude is offline
     Given Claude is unreachable
@@ -25,17 +26,17 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Then the story runs six minutes with the seven beats scaled to the story clock, a headline mark and a wrap-up cue
     And three 75-second follow-ups and a 30-second question back follow a reset
 
-  Scenario: The case card aligns timing, milestone scope and case-fit metrics
-    Given a timeline-constrained fashion retail case
+  Scenario: The case card fits its times, milestone and metrics to the case
+    Given a fashion retail case with a deadline
     When case prep runs
-    Then the spine beat budgets sum to the session story clock and align the headline target
-    And the card and problem map show only relevant primary and guardrail metrics without off-subsector noise
-    And execution scopes the first decision-ready milestone to the deadline and invites honest value math over invented numbers
+    Then the seven beat times add up to the story's length, and the card and the map give the same headline target
+    And the card and the problem map show only the primary and guardrail metrics that fit this case
+    And Execution sets the first decision-ready milestone inside the deadline and asks for honest value math
 
   Scenario: From phase 2 an interruption cuts into the story
     Given the learner is in phase 2
     When the deck is built
-    Then an interruption slide lands 90 to 150 seconds into a five-minute story
+    Then an interruption slide appears 90 to 150 seconds into a five-minute story
     And the story slides show only the four cue words
 
   Scenario: Phase 3 is cold and alternates the C-suite and the deep dive
@@ -51,13 +52,13 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     And the card shows the company, the data, the constraint, the listener and the spine
     And it never shows a follow-up or the interruption
 
-  Scenario: A draw.io problem map opens the problem space without giving away the answer
+  Scenario: A draw.io problem map shows the problem without giving away the answer
     Given today's case
     When case prep runs
     Then a draw.io problem map is written beside the case card and linked from it
-    And it uses a light white canvas with minimal black ink and no visible grid
-    And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
-    And a diagram that fails visual or layout inspection is refined before it is saved
+    And it has a white background, black ink and no visible grid
+    And its boxes show the messy data, the broken state, the hard constraint, the listener and an empty Your Call
+    And a map that fails the layout checks is drawn again before it is saved
     And it never shows a follow-up, the interruption or a model answer
     And in phase 3 no problem map is written until the cold case is recorded
 
@@ -75,7 +76,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
   Scenario: The schedule and the alerts follow case.days
     Given the launchd agent for Case Drill
     Then it runs at 06:30 on weekdays and at 10:00 on Saturday and Sunday
-    And a calendar alert waits on weekdays only
+    And a calendar alert is set on weekdays only
     And changing case.days reinstalls the schedule
 
   Scenario: Friday is your story from your local config
@@ -105,7 +106,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Then it holds at least 40 cases across ten domains, the eight seeds among them
     And a real company's name is refused
 
-  Scenario: Case Drill is a real skill
+  Scenario: Case Drill has its own skill
     Given the skills in this repo
     When link_skills.sh, CLAUDE_SKILLS and AGENTS.md are compared
     Then each of them names case
@@ -143,7 +144,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Given the coach invents a quote on its first attempt
     When the case is analyzed
     Then the invented quote is refused and the retry quotes the transcript with timestamps
-    And a reply that breaks the schema is retried, never stuck
+    And a reply that breaks the schema is queued for another try
     And the scorecard has the one fix, a seven-beat model answer and answers to the follow-ups
 
   Scenario: The scorecard puts my scores beside the coach's
@@ -158,7 +159,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     When the learner asks to score it or open the scorecard
     Then both refuse and the follow-ups stay hidden
 
-  Scenario: Tomorrow's intro carries the one fix
+  Scenario: Tomorrow's intro shows the one fix
     Given Monday's scorecard has a fix
     When Tuesday's deck is built
     Then its intro shows the learner's fix, or the coach's when they gave none
@@ -168,7 +169,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     When the Saturday run fires and the learner starts the redo
     Then Wednesday's case comes back with three follow-ups never asked before
     And its scorecard shows the change per dimension
-    And the weekday streak is untouched
+    And the weekday streak does not change
 
   Scenario: Sunday's review shows the trend and sets next week's focus
     Given a scored week where system design is the weak spot
@@ -190,7 +191,7 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
     Then the local story library keeps its scores and model answer, once
     And an unrecorded day can't be promoted
 
-  Scenario: Export feeds the job hunt tracker
+  Scenario: The export fits the job tracker
     Given a week of scored cases, a Friday story and a Saturday redo
     When the learner exports since Monday
     Then the CSV has exactly the Questions tab's columns
@@ -200,12 +201,12 @@ Feature: Case Drill turns one analytics or applied-AI case a weekday into practi
   Scenario: Private names are flagged and never reach Claude
     Given a private name in the local config
     When a transcript names it and a company the brief did not contain
-    Then the scorecard flags both and reminds the learner to anonymize
+    Then the scorecard flags both and reminds the learner to remove real names
     And the coach's and the case writer's prompts have the private name redacted
 
   Scenario: Human scores calibrate the coach
     Given four videos a human scored lower than the coach
     When the Sunday review runs
     Then it shows how often the learner, the coach and humans agree
-    And it warns that the coach drifts generous
+    And it warns that the coach scores higher than humans do
     And the next coach prompt gets those videos as calibration anchors

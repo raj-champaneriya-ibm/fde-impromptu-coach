@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stand-in for the local transcribers used by the tests: answers like whisper.cpp's whisper-cli
+"""A fake local transcriber for the tests. It answers like whisper.cpp's whisper-cli
 (-oj -of PREFIX writes PREFIX.json) or like the mlx_whisper CLI (--output-dir D --output-name N
 writes D/N.json), with word timestamps.
 

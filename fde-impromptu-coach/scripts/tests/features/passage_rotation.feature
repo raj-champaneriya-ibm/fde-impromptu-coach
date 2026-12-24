@@ -1,13 +1,13 @@
-Feature: Pronunciation and legato never feel like the same passage again
-  Both practices read verbatim passages from one public-domain library. Learners reported seeing the
-  same passage again and again, and asked for richer legato and pronunciation material. The logs showed
-  why: each practice remembered only its own reads, so a passage read in one was "fresh" in the other.
-  A passage read in either practice is seen by both, feedback about a passage changes what comes next,
-  and the bank is big enough for two reads a day. Everything here is text (state JSON, passage text,
-  config, source code): no audio is processed, analysed or used as evidence.
+Feature: Pronunciation and legato do not repeat a passage too soon
+  Both practices read verbatim passages from one public-domain library. The learner saw the same
+  passages again and again. The logs showed why: each practice remembered only its own reads, so a
+  passage read in one was new to the other. Now a read in either practice counts for both, and feedback
+  about a passage changes what comes next. The scenarios read only text (state JSON, passage text,
+  config and source code). None of them processes audio or uses it as evidence.
 
-  Scenarios marked pending in test_passage_rotation.py are red until the fix step they name lands.
-  Thresholds live in passage_evals.py.
+  Four scenarios need a library of about 168 passages, and it has 56. They are marked pending in
+  test_passage_rotation.py, and the suite reports each as a skip with its reason until the library
+  grows. The thresholds are in passage_evals.py.
 
   # E1 No near-term repeats
   Scenario: Nothing repeats within 60 sessions or across practices within 30 days
@@ -28,7 +28,7 @@ Feature: Pronunciation and legato never feel like the same passage again
     When both practices run every day for 420 days
     Then in each practice every eligible passage is served within 1 of the mean
 
-  Scenario: Fair rotation survives feedback and level changes
+  Scenario: Rotation stays fair after feedback and level changes
     Given a new learner who taps Choppy, Mostly smooth or Smooth at random
     And flags 3% of passages read recently, 3% not useful and 10% too easy
     When both practices run every day for 420 days
@@ -94,17 +94,17 @@ Feature: Pronunciation and legato never feel like the same passage again
   Scenario: The legato prompt bank is big enough and rotates
     When the legato prompt bank is loaded
     Then it has at least 42 different prompts, 6 of each type and 14 at each level
-    And its first 7 are today's prompts, word for word
+    And its first 7 are the original prompts, word for word
     And over 60 legato sessions no prompt comes back within 14 sessions
 
   # E6 Content quality (text only)
-  Scenario: Legato passages carry connected-speech features
+  Scenario: Legato passages have connected-speech features
     When every legato-eligible passage is analysed as text
     Then each has at least 6 links, 3 drill chains and 2 elision sites
     And its breath groups average 4 to 14 words
     And its phrase map has no breath mark after an abbreviation such as Mrs.
 
-  Scenario: Pronunciation passages carry contrasts and stress or intonation patterns
+  Scenario: Pronunciation passages have contrasts and stress or intonation patterns
     When every pronunciation-eligible passage is checked
     Then it has exactly 5 target words, each in the text
     And at least 2 focus labels that name a sound contrast or a stress pattern

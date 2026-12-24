@@ -1,8 +1,8 @@
-Feature: Practices fit the week the learner can actually keep
-  Five practices plus a weekday case drill can break every streak at once. Two
-  levers keep the week honest: the impromptu practice can run on demand instead
-  of every morning, and any daily practice can name the weekdays it runs on, so
-  its off days never break its streak, never nag and never raise an alert.
+Feature: Practices fit the learner's week
+  Six practices are too many for some weeks. Two settings cut the load. The
+  impromptu practice can run on demand instead of every morning, and a daily
+  practice can name the weekdays it runs on. Its other days break no streak, send
+  no reminder and create no alert.
 
   Scenario: Impromptu runs on demand when its daily run is off
     Given daily_enabled is false

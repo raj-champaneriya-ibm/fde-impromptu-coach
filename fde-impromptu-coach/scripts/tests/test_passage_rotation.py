@@ -1,23 +1,23 @@
-"""Evals for passage rotation, passage feedback and the legato / pronunciation banks.
+"""Evals for passage rotation, passage feedback and the legato and pronunciation banks.
 
-The scenarios live in tests/features/passage_rotation.feature. Each has exactly one test in
-PassageRotationFeature, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart. The checkers and the
-in-process driver live in passage_evals.py.
+The scenarios are in tests/features/passage_rotation.feature. Each has exactly one test in
+PassageRotationFeature, named after it and written Given / When / Then.
+test_every_scenario_has_one_test_and_back fails if a scenario has no test or a test has no
+scenario. The checkers and the in-process driver are in passage_evals.py.
 
-Two kinds of test, so the evals measure the intent rather than one implementation:
+There are two test classes:
 
-* **PassageRotationFeature** runs the real skill: practice.ensure_today (the CLI's path) in-process
-  for the long simulations, the CLI itself for replace, capture, cross-process state and migration.
-  Tests marked @pending(step) are red until that fix step lands: a failing assertion is reported
-  as a skip naming the step and the first failure, a pass fails the run until the marker is
-  removed, and any other exception is an error (a bug in the eval). FDE_EVALS_STRICT=1 runs them
-  as plain tests.
-* **TestEvalHarness** proves each checker before it is trusted: it must flag the learner's real
-  logs and known-bad selectors, and pass a reference selector built to the fix plan. That is how we
-  know a green eval means "fixed" and not "the eval can't see the bug".
+* **PassageRotationFeature** runs the real skill. The long simulations call practice.ensure_today
+  in-process, as the CLI does. The tests for replacing, feedback, saved state and migration run the
+  CLI itself. A test marked @pending(step) fails until that step is done, and the suite reports the
+  failure as a skip with the step and the first reason. If the test passes, the run fails until
+  somebody removes the marker. Any other exception is an error in the eval. FDE_EVALS_STRICT=1 runs
+  the pending tests as plain tests.
+* **TestEvalHarness** tests the checkers. Each one must flag the learner's real logs and selectors
+  that are known to be bad, and must pass a reference selector. A checker that misses the bug fails
+  here.
 
-No audio is read or produced: inputs are state JSON, passage text, config and source code.
+No test reads or writes audio. The inputs are state JSON, passage text, config and source code.
 Run from the skill folder:
 
     python3 -m unittest discover -s scripts/tests -p "test_passage_rotation.py" -v
@@ -77,7 +77,7 @@ def scenario_test_name(scenario: str) -> str:
 
 
 def pending(step: str):
-    """Red until fix step `step` lands (see the docstring at the top)."""
+    """The test fails until `step` is done (see the docstring at the top)."""
     def deco(fn):
         if STRICT:
             return fn
@@ -88,7 +88,7 @@ def pending(step: str):
                 fn(self)
             except AssertionError as exc:
                 first = (str(exc).strip().splitlines() or ["assertion failed"])[0][:240]
-                raise unittest.SkipTest(f"RED until fix step {step}: {first}")
+                raise unittest.SkipTest(f"fails until step {step} is done: {first}")
             self.fail(f"pending eval now passes: remove @pending({step!r}) from {fn.__name__}")
         wrapper.pending_step = step
         return wrapper
@@ -135,7 +135,7 @@ def home_state(h: Home, key: str) -> dict:
 # =========================================================================== the scenarios
 
 class PassageRotationFeature(CoachCase):
-    longMessage = False      # a red eval reports its own one-line reason, not a 100-line diff
+    longMessage = False      # a failing eval reports its one-line reason, not a 100-line diff
 
     # ----------------------------------------------------------------------- E1 near-term repeats
 
@@ -178,7 +178,7 @@ class PassageRotationFeature(CoachCase):
                 unfair.append(f"{key}: {spread_text(s)}")
         self.assertEqual(unfair, [], "; ".join(unfair))
 
-    def test_fair_rotation_survives_feedback_and_level_changes(self):
+    def test_rotation_stays_fair_after_feedback_and_level_changes(self):
         # Given a new learner who taps Choppy, Mostly smooth or Smooth at random
         # And flags 3% of passages read recently, 3% not useful and 10% too easy
         c = self.coach()
@@ -394,7 +394,7 @@ class PassageRotationFeature(CoachCase):
         levels = collections.Counter(p.get("level") for p in prompts)
         problems += [f"type {t}: {types[t]} prompts (need 6)" for t in E.PROMPT_TYPES if types[t] < 6]
         problems += [f"level {lvl}: {levels[lvl]} prompts (need 14)" for lvl in (1, 2, 3) if levels[lvl] < 14]
-        # And its first 7 are today's prompts, word for word
+        # And its first 7 are the original prompts, word for word
         if texts[:7] != list(legato.RESPONSE_PROMPTS):
             problems.append("the first 7 prompts differ from legato.RESPONSE_PROMPTS")
         self.assertEqual(problems, [], "; ".join(problems[:6]))
@@ -411,24 +411,24 @@ class PassageRotationFeature(CoachCase):
     # ----------------------------------------------------------------------- E6 content quality
 
     @pending("7-8 (practice tags, abbreviation fix, new passages)")
-    def test_legato_passages_carry_connected_speech_features(self):
+    def test_legato_passages_have_connected_speech_features(self):
         # When every legato-eligible passage is analysed as text
         pool = E.eligible(library.builtin(), "legato")
         # Then each has 6 links, 3 drill chains, 2 elision sites, 4-14 word breath groups, no abbreviation mark
         bad = {p["id"]: E.legato_quality_failures(p) for p in pool}
         bad = {k: v for k, v in bad.items() if v}
         example = next(iter(bad.items()), None)
-        self.assertEqual(bad, {}, f"{len(bad)} of {len(pool)} legato passages fall short, e.g. {example}")
+        self.assertEqual(bad, {}, f"{len(bad)} of {len(pool)} legato passages fall short, for example {example}")
 
     @pending("8 (pronunciation level and intonation on every passage)")
-    def test_pronunciation_passages_carry_contrasts_and_stress_or_intonation_patterns(self):
+    def test_pronunciation_passages_have_contrasts_and_stress_or_intonation_patterns(self):
         # When every pronunciation-eligible passage is checked
         pool = E.eligible(library.builtin(), "pronunciation")
         # Then it has 5 target words in the text, 2 contrast or stress labels, 1 intonation pattern, a level
         bad = {p["id"]: E.pron_quality_failures(p) for p in pool}
         bad = {k: v for k, v in bad.items() if v}
         example = next(iter(bad.items()), None)
-        self.assertEqual(bad, {}, f"{len(bad)} of {len(pool)} pronunciation passages fall short, e.g. {example}")
+        self.assertEqual(bad, {}, f"{len(bad)} of {len(pool)} pronunciation passages fall short, for example {example}")
         # And each pronunciation level holds at least 20% of the pool
         shares = E.level_shares(pool, E.pron_level)
         self.assertTrue(all(s >= E.MIN_LEVEL_SHARE for s in shares.values()), f"level shares {shares}")
@@ -603,7 +603,7 @@ def simulate(select, pool: list, n_days: int, start: dt.date = DAY, flag=None) -
 
 
 def per_practice_fresh_first(pool, reads, key, day):
-    """Today's bug: each practice remembers only its own reads."""
+    """The old bug: each practice remembers only its own reads."""
     mine = [r for r in reads if r.practice == key]
     last = {r.pid: i for i, r in enumerate(mine)}
     elig = [p["id"] for p in pool if key in p["practices"]]
@@ -623,7 +623,7 @@ def lowest_id_cooled(pool, reads, key, day):
 
 
 def reference_pick(pool, reads, key, day):
-    """The fix plan's selection in a dozen lines: one seen-log, tiers, exclusions, fairness, penalty."""
+    """The rules of library.choose in a few lines: one reading history, tiers, exclusions, fairness, penalty."""
     elig = [p["id"] for p in pool if key in p["practices"]]
     blocked = {r.pid for r in reads for lab, d in E.EXCLUDE_DAYS.items()
                if lab in r.feedback and (day - r.date).days < d}

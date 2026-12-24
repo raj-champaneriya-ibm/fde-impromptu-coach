@@ -1,8 +1,9 @@
 """Behaviour tests for routing the learner's words to the right skill and command.
 
-The scenarios live in tests/features/skill_routing.feature. Each scenario has
-exactly one test here, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart.
+The scenarios are in tests/features/skill_routing.feature. Each scenario has
+exactly one test here, named after it and written Given / When / Then.
+test_every_scenario_has_one_test_and_back fails if a scenario has no test or a
+test has no scenario.
 
 These tests read the repo around the skill (skills/, fde-learn/, AGENTS.md), so
 they run from a clone and skip in the copy install.sh deploys to
@@ -123,7 +124,7 @@ class SkillRoutingFeature(unittest.TestCase):
             self.assertIsInstance(fm.get("description"), str, f)
             self.assertGreater(len(fm["description"]), 100, f)
 
-    def test_descriptions_fit_the_skill_listing_and_lead_with_the_practice(self):
+    def test_descriptions_fit_the_skill_listing_and_name_the_practice_first(self):
         for n in FOLDERS:
             # Given each skill's description / When Claude Code builds the skill listing
             desc = frontmatter(skill_file(n))["description"]
@@ -173,7 +174,7 @@ class SkillRoutingFeature(unittest.TestCase):
                 if "session" in argv:
                     self.assertIn("--detach", argv, f"{p}: `{span}`")
 
-    def test_the_surprise_and_the_cold_read_survive_the_shortcuts(self):
+    def test_the_one_practice_skills_keep_the_surprise_and_the_cold_read(self):
         for p in PRACTICES:
             # Given the impromptu, pronunciation, legato, stage and case skills
             text = skill_file(p).read_text(encoding="utf-8")
@@ -217,7 +218,7 @@ class SkillRoutingFeature(unittest.TestCase):
         self.assertEqual(set(links(self.skills)), set(CLAUDE_SKILLS) - {"legato"})
         self.assertEqual(link(self.skills, "--check").returncode, 1)
 
-    def test_a_clone_inside_the_skills_folder_is_explained(self):
+    def test_the_installer_explains_a_clone_inside_the_skills_folder(self):
         # Given the repo was cloned inside the skills folder
         nested = self.skills / "fde-impromptu-coach"
         for n, folder in FOLDERS.items():

@@ -1,9 +1,9 @@
 """Behaviour tests for Case Drill (one analytics or applied-AI case a weekday, on camera).
 
-The scenarios live in tests/features/case.feature. Each scenario has exactly one test here,
-named after it and written Given / When / Then; test_every_scenario_has_one_test_and_back fails
-if the two drift apart. Dry-run like the rest of the suite: no camera, upload, calendar,
-network or transcriber. Run from the skill folder:
+The scenarios are in tests/features/case.feature. Each scenario has exactly one test here,
+named after it and written Given / When / Then. test_every_scenario_has_one_test_and_back fails
+if a scenario has no test or a test has no scenario. Every test is a dry run: no camera, upload,
+calendar, network or transcriber. Run from the skill folder:
 
     python3 -m unittest discover -s scripts/tests -p "test_case.py" -v
 """
@@ -96,8 +96,8 @@ class CaseHome(Home):
     def __init__(self, claude: bool = True, opener: bool = False):
         super().__init__(claude=claude)
         if not opener:
-            # These scenarios pin the timeline from before the interview classics layer: the opener slide
-            # (on by default, Monday to Thursday) has its own feature, case_classics.feature.
+            # These scenarios turn the opener slide off. It is on by default from Monday to Thursday, and
+            # case_classics.feature covers it.
             path = self.dir / "home" / "config.json"
             cfg = json.loads(path.read_text()) if path.exists() else {}
             cfg.setdefault("case", {}).setdefault("opener", {})["enabled"] = False
@@ -228,9 +228,9 @@ class CaseFeature(unittest.TestCase):
             self.assertIn("Next step, then stop", xml[3 + i])
         self.assertIn("YOUR QUESTION BACK", xml[6])
 
-    def test_the_case_card_aligns_timing_milestone_scope_and_case_fit_metrics(self):
+    def test_the_case_card_fits_its_times_milestone_and_metrics_to_the_case(self):
         from fdecoach import case_card
-        # Given a timeline-constrained fashion retail case
+        # Given a fashion retail case with a deadline
         self.h.gen(THU, "--source", "bank", "--brief", "fashion retailer markdown optimization")
         s = self.h.session(THU)
         self.assertEqual(s["case"]["id"], "ret-markdown-pricing")
@@ -238,7 +238,7 @@ class CaseFeature(unittest.TestCase):
         out = json.loads(self.h.run("case", "prep", "--no-open", "--json", now=f"{THU}T06:31:00").stdout)
         page = Path(out["page"]).read_text(encoding="utf-8")
         diag = Path(out["diagram"]).read_text(encoding="utf-8")
-        # Then the spine beat budgets sum to the session story clock and align the headline target
+        # Then the seven beat times add up to the story's length, and the card and the map give the same headline target
         beat_secs = [int(x) for x in re.findall(r"<td>(\d+) s</td>", page)]
         self.assertEqual(len(beat_secs), 7)
         self.assertEqual(sum(beat_secs), s["story_seconds"])
@@ -248,12 +248,12 @@ class CaseFeature(unittest.TestCase):
         self.assertIn("Budget (6:00)", page)
         self.assertIn("by <b>0:30</b> (<b>0:20</b> for the top 1%)", page)
         self.assertIn("(by 0:30)", diag)
-        # And the card and problem map show only relevant primary and guardrail metrics without off-subsector noise
+        # And the card and the problem map show only the primary and guardrail metrics that fit this case
         self.assertIn("32% of seasonal units", page)
         self.assertIn("primary outcome:</b> realized gross margin %", page)
         self.assertNotIn("fresh waste", page.lower())
         self.assertNotIn("fresh waste", diag.lower())
-        # And execution scopes the first decision-ready milestone to the deadline and invites honest value math over invented numbers
+        # And Execution sets the first decision-ready milestone inside the deadline and asks for honest value math
         self.assertIn("4-week decision-ready milestone", page)
         self.assertIn("4-week milestone", diag)
         self.assertNotIn("6-week slice", page)
@@ -269,7 +269,7 @@ class CaseFeature(unittest.TestCase):
         out = self.h.gen(MON)
         s = self.h.session(MON)
         at = s["interrupt_at"]
-        # Then an interruption slide lands 90 to 150 seconds into a five-minute story
+        # Then an interruption slide appears 90 to 150 seconds into a five-minute story
         self.assertTrue(90 <= at <= 150, at)
         self.assertEqual(advances(out["deck"]),
                          [15000, at * 1000, 30000, (300 - at) * 1000, 15000, 75000, 75000, 75000, 30000, None])
@@ -341,7 +341,7 @@ class CaseFeature(unittest.TestCase):
             # Then every box holds its text
             self.assertEqual(case_card.inspect_diagram_xml(xml, sample), [], focus)
 
-    def test_a_draw_io_problem_map_opens_the_problem_space_without_giving_away_the_answer(self):
+    def test_a_draw_io_problem_map_shows_the_problem_without_giving_away_the_answer(self):
         from fdecoach import case_card
         # Given today's case
         self.h.gen(MON)
@@ -358,7 +358,7 @@ class CaseFeature(unittest.TestCase):
         self.assertIn(card_file.name, proc.stderr)
         self.assertIn(diag_file.name, proc.stderr)
         self.assertIn(f'href="{diag_file.name}"', card_file.read_text(encoding="utf-8"))
-        # And it uses a light white canvas with minimal black ink and no visible grid
+        # And it has a white background, black ink and no visible grid
         raw_xml = diag_file.read_text(encoding="utf-8")
         self.assertEqual(case_card.inspect_diagram_xml(raw_xml, s), [])
         tree = ET.fromstring(raw_xml)
@@ -371,7 +371,7 @@ class CaseFeature(unittest.TestCase):
                       "domain_label": case.domain_label(bc["domain"]), "case": bc, "follow_ups": bc["follow_ups"][0],
                       "spare_follow_ups": bc["follow_ups"][1], "interruption": bc["interruption"]}
             self.assertEqual(case_card.inspect_diagram_xml(case_card.render_diagram(sample), sample), [], bc["id"])
-        # And its mxGraph nodes map the messy data, broken state, hard constraint, listener and an empty Your Call canvas
+        # And its boxes show the messy data, the broken state, the hard constraint, the listener and an empty Your Call
         cells = {el.attrib["id"]: el for el in tree.findall(".//mxCell") if "id" in el.attrib}
         for cid in ("company", "situation", "constraint", "listener", "ask", "metrics", "your_call",
                     "call_headline", "call_clarity", "call_reality", "call_execution", "call_open_loop"):
@@ -413,7 +413,7 @@ class CaseFeature(unittest.TestCase):
         after_out = json.loads(self.h.run("case", "prep", "--no-open", "--json", now=f"{TUE}T07:00:00").stdout)
         self.assertEqual(Path(after_out["diagram"]), cold_diag)
         self.assertTrue(cold_diag.is_file())
-        # And a diagram that fails visual or layout inspection is refined before it is saved
+        # And a map that fails the layout checks is drawn again before it is saved
         h = self.claude_home()
         log = h.dir / "diagram_prompts.log"
         h.gen(WED)
@@ -452,7 +452,7 @@ class CaseFeature(unittest.TestCase):
                          [{"Weekday": d, "Hour": 6, "Minute": 30} for d in (1, 2, 3, 4, 5)]
                          + [{"Weekday": 6, "Hour": 10, "Minute": 0}, {"Weekday": 0, "Hour": 10, "Minute": 0}])
         self.assertEqual(plist["ProgramArguments"][-2:], ["case", "daily"])
-        # And a calendar alert waits on weekdays only
+        # And a calendar alert is set on weekdays only
         self.h.run("calendar-sync", now=f"{FRI}T09:00:00")
         store = json.loads((self.h.dir / "home" / "state" / "dryrun_calendar.json").read_text())
         self.assertEqual(sorted(k for k in store if k.startswith("fdecase")), ["fdecase20261113"])
@@ -571,7 +571,7 @@ class CaseFeature(unittest.TestCase):
         self.assertTrue(any("real organisation" in p for p in case.validate_bank(leaky)))
 
     @unittest.skipUnless(IN_CLONE, "needs a clone of the repo (the deployed copy has no skills/ or AGENTS.md)")
-    def test_case_drill_is_a_real_skill(self):
+    def test_case_drill_has_its_own_skill(self):
         # Given the skills in this repo
         skill = REPO / "skills" / "case" / "SKILL.md"
         self.assertTrue(skill.is_file())
@@ -723,7 +723,7 @@ class CaseFeature(unittest.TestCase):
         self.assertEqual(list(coach["model_answer"]), [k for k, _, _, _ in case.BEATS])
         self.assertEqual(len(coach["follow_up_answers"]), 3)
         self.assertTrue(all(len(a.split()) <= 45 for a in coach["follow_up_answers"]))
-        # And a reply that breaks the schema is retried, never stuck
+        # And a reply that breaks the schema is queued for another try
         h.record(TUE, extra=dict(h.words(script()), FAKE_CLAUDE_COACH="malformed"))
         a = h.session(TUE)["analysis"]
         self.assertEqual((a["status"], a["coach"], a["attempts"]), ("retry", "partial", 1))
@@ -766,7 +766,7 @@ class CaseFeature(unittest.TestCase):
                 self.assertNotIn(q["text"], proc.stdout + proc.stderr)
         self.assertNotIn("self", self.h.session(MON))
 
-    def test_tomorrows_intro_carries_the_one_fix(self):
+    def test_tomorrows_intro_shows_the_one_fix(self):
         # Given Monday's scorecard has a fix
         h = self.claude_home()
         h.use_whisper()
@@ -807,7 +807,7 @@ class CaseFeature(unittest.TestCase):
         self.assertIn(f"change per dimension since {WED}", page)
         self.assertIn('<td>Storytelling</td><td class="num">2</td><td class="num">3</td><td class="num up">+1</td>', page)
         self.assertIn('<td>Domain</td><td class="num">3</td><td class="num">4</td><td class="num up">+1</td>', page)
-        # And the weekday streak is untouched
+        # And the weekday streak does not change
         st = json.loads(h.run("case", "status", "--json", now=f"{NEXT_MON}T06:00:00").stdout)
         self.assertEqual((st["streak"]["current"], st["streak"]["total"]), (5, 6))
         bad = h.run("case", "redo", now=f"{NEXT_TUE}T10:00:00", check=False)
@@ -891,7 +891,7 @@ class CaseFeature(unittest.TestCase):
 
     # ------------------------------------------------------------------ slice 4
 
-    def test_export_feeds_the_job_hunt_tracker(self):
+    def test_the_export_fits_the_job_tracker(self):
         # Given a week of scored cases, a Friday story and a Saturday redo
         h = self.claude_home()
         h.use_whisper()
@@ -939,7 +939,7 @@ class CaseFeature(unittest.TestCase):
             words[20 + i][2] = w
         h.record(MON, extra=dict(h.words(words), FAKE_CLAUDE_PROMPT_LOG=str(log)))
         h.score(MON, "--self", "3,3,3,3,3,3")
-        # Then the scorecard flags both and reminds the learner to anonymize
+        # Then the scorecard flags both and reminds the learner to remove real names
         page = Path(h.run("case", "scorecard", "--date", MON, now=f"{MON}T08:05:00").stdout.strip()).read_text()
         self.assertIn("Private name in the transcript: &quot;Globex&quot;", page)
         self.assertIn("&quot;Initech Bank&quot; is not in the brief", page)
@@ -969,7 +969,7 @@ class CaseFeature(unittest.TestCase):
         # Then it shows how often the learner, the coach and humans agree
         self.assertIn("<td>the coach and humans</td><td class='num'>24</td><td class='num'>0%</td><td class='num'>83%</td>", page)
         self.assertIn("<td>you and humans</td><td class='num'>24</td>", page)
-        # And it warns that the coach drifts generous
+        # And it warns that the coach scores higher than humans do
         self.assertTrue(out["calibration_warning"])
         self.assertAlmostEqual(out["coach_drift"], 1.17, places=2)
         self.assertIn("The coach averages +1.17 above humans", page)

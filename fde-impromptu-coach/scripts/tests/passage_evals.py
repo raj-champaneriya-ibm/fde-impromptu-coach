@@ -1,18 +1,18 @@
 """Eval kit for passage rotation in Legato and Pronunciation.
 
-Everything here is text: state JSON, passage text, config and source code. No audio file is
-read, written or analysed, so the evals hold to the "no audio treatment" constraint themselves.
+The evals use only text: state JSON, passage text, config and source code. They read, write and
+analyse no audio file.
 
-Two halves:
+The module has two parts:
 
 * **Checkers** are pure functions over reads, sessions and passages. Each returns the list of
-  violations (empty = pass) or the numbers a threshold is applied to. test_passage_rotation.py
-  proves every checker on known-bad and known-good inputs before trusting it on the skill.
+  violations (an empty list is a pass) or the numbers that a threshold applies to.
+  test_passage_rotation.py tests every checker on inputs that are known to be bad and good.
 * **Coach** drives the real skill in-process through ``practice.ensure_today`` (the path the CLI
   uses), with deck rendering stubbed out, so a year of sessions runs in seconds and every pick is
   made by the production selection code.
 
-The contract the fix must meet (from the fix plan, section c):
+The state files and settings that the evals read:
 
 * A session in legato.json / pronunciation.json keeps ``passage_id`` and may add
   ``replaced`` (ids replaced that day, which count as served), ``selection`` ({"tier": "T0".."T4"}),
@@ -44,19 +44,19 @@ from fdecoach.questions import is_duplicate
 from fdecoach.state import History
 
 PRACTICES = ("legato", "pronunciation")
-# Same-day order: the morning chain runs pronunciation (05:45) before legato (06:00).
+# The order on one day: pronunciation runs at 05:45, before legato at 06:00.
 PRACTICE_ORDER = {"pronunciation": 0, "legato": 1}
 STATE_FILES = {"legato": "legato.json", "pronunciation": "pronunciation.json"}
 
-# Thresholds, one place. The fix plan's section (e) explains each.
+# The thresholds of the evals.
 RECENT_SESSIONS = 60          # no repeat within this many sessions of one practice
 COOLDOWN_DAYS = 30            # no repeat across practices within this many days
 EXCLUDE_DAYS = {"repeated": 120, "unhelpful": 365}
 FEEDBACK_LABELS = ("too_easy", "too_hard", "repeated", "unhelpful")
-# The after-session dialog "Anything about today's passage? (optional)": button -> stored label.
+# The after-session dialog "Anything about today's passage? (optional)": button and its stored label.
 DIALOG_LABELS = {"Too easy": "too_easy", "Too hard": "too_hard", "Read it recently": "repeated",
                  "Not useful": "unhelpful"}
-# `fde-coach <legato|pronounce> passage --flag <value>` -> stored label.
+# `fde-coach <legato|pronounce> passage --flag <value>` and its stored label.
 FLAG_VALUES = {"too-easy": "too_easy", "too-hard": "too_hard", "repeated": "repeated", "unhelpful": "unhelpful"}
 MIN_ELIGIBLE = 120            # passages per practice
 MIN_UNIQUE = 150              # passages in the library
@@ -110,7 +110,7 @@ def reads_from_sessions(sessions_by_practice: Dict[str, Dict[str, Dict[str, Any]
 
 
 def order(r: "Read") -> Tuple[dt.date, int, bool]:
-    """Chronological: by day, then the morning chain, a replaced passage before its replacement."""
+    """By day, then in the order of the morning practices, with a replaced passage before its replacement."""
     return (r.date, PRACTICE_ORDER.get(r.practice, 9), not r.replaced)
 
 
@@ -450,7 +450,7 @@ class Coach:
         return self.state(key)["sessions"][date.isoformat()]
 
     def flag(self, key: str, date: dt.date, *labels: str) -> None:
-        """Passage feedback as the dialog and `passage --flag` store it (the contract)."""
+        """Passage feedback as the dialog and `passage --flag` store it."""
         def add(s):
             s["passage_feedback"] = sorted(set(s.get("passage_feedback") or []) | set(labels))
         self.update(key, date, add)

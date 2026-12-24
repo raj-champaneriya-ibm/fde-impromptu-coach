@@ -1,6 +1,6 @@
 """Behaviour tests for exec mode and the exec answer key.
 
-The scenarios live in tests/features/*.feature (Gherkin, the readable spec).
+The scenarios are in tests/features/*.feature (Gherkin).
 Each scenario has exactly one test here, named after it, written Given / When /
 Then; TestFeatureFilesStayInSync fails if a scenario has no test or a test no
 longer has a scenario. Run from the skill folder:
@@ -111,7 +111,7 @@ class ExecSlotsFeature(unittest.TestCase):
             self.assertIn(q["listener"], text)
             self.assertIn("cares about " + q["cares"], text)
 
-    def test_exec_focus_survives_the_offline_fallback(self):
+    def test_exec_focus_also_works_offline(self):
         # Given Claude is unreachable
         self.h = Home(claude=False)
         # When today's set is built from the question bank
@@ -229,7 +229,7 @@ class AnswerKeyFeature(unittest.TestCase):
             for part in ("One breath", "The exec answer", "Hold back", "The trap", "Say it back"):
                 self.assertIn(part, card)
             self.assertEqual(card.count('class="chip m-'), 4)
-        # And the page opens once the practice chain is over
+        # And the page opens after the practices that follow the session
         self.assertTrue(ak["opened"])
         log = (self.h.dir / "home" / "logs" / "fde_coach.log").read_text(encoding="utf-8")
         opened = log.index(f"open  {page}")

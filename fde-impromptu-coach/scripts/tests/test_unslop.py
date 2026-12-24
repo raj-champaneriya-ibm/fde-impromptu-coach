@@ -1,12 +1,12 @@
 """Behaviour tests for the Unslop pass: text written for the learner is reviewed and
 fixed before it is presented.
 
-The scenarios live in tests/features/unslop.feature. Each scenario has exactly one
-test here, named after it and written Given / When / Then;
-test_every_scenario_has_one_test_and_back fails if the two drift apart.
+The scenarios are in tests/features/unslop.feature. Each scenario has exactly one
+test here, named after it and written Given / When / Then.
+test_every_scenario_has_one_test_and_back fails if a scenario has no test or a
+test has no scenario.
 
-Dry-run like the rest of the suite: call_claude runs against tests/fake_claude.py,
-never the real CLI. The skill-file test reads the repo around the skill, so it runs
+Every test is a dry run: call_claude runs tests/fake_claude.py, never the real CLI. The skill-file test reads the repo around the skill, so it runs
 from a clone and skips in the copy install.sh deploys to ~/FDE-Impromptu/src.
 Run from the skill folder:
 
@@ -75,7 +75,7 @@ class UnslopFeature(unittest.TestCase):
                      "26. No abstract metaphor nouns", "32. No metaphor"):
             self.assertRegex(text, rf"(?m)^{re.escape(rule)}")
 
-    def test_every_prompt_that_writes_learner_facing_text_embeds_the_unslop_rules(self):
+    def test_every_prompt_that_writes_text_for_the_learner_includes_the_unslop_rules(self):
         # Given a prompt that asks Claude for questions, model answers, a case, a diagram,
         # scorecard feedback or word notes
         log = self.tmp / "prompt.log"
@@ -85,7 +85,7 @@ class UnslopFeature(unittest.TestCase):
         base = "You are generating today's impromptu speaking questions. Reply with the JSON object only."
         # When it is sent through call_claude
         Q.call_claude(base, cfg, Paths(root=self.tmp / "home"))
-        # Then the Unslop rules ride in the prompt, after the rubric that asked for the text
+        # Then the prompt has the Unslop rules after the rubric that asked for the text
         sent = log.read_text(encoding="utf-8")
         self.assertIn(base, sent)
         self.assertLess(sent.index(base), sent.index("# Unslop pass"))

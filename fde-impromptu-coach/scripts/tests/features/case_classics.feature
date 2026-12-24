@@ -1,9 +1,9 @@
-Feature: Case Drill opens with an interview classic and answers it from your own evidence
-  Interviewers ask the same ten questions in every loop, and each answer reads from four
-  assets: a positioning line, an index of stories, evidence of growth and a reason for the
-  target company. Case Drill asks one classic on camera before each case from Monday to
-  Thursday, tags Friday stories with the classics they answer, and checks how the learner
-  describes themselves against the growth data. No new practice, no new streak and no
+Feature: Case Drill opens with an interview classic
+  Case Drill practises ten common interview questions. The answers draw on four things: a
+  positioning line, an index of stories, evidence of growth and a reason for the target
+  company. From Monday to Thursday one classic is asked on camera before the case. Friday
+  stories are tagged with the classics they answer. The coach also compares how the learner
+  describes themselves with the growth data. The classics add no practice, no streak and no
   seventh dimension.
 
   Scenario: A weekday case opens with one hidden classic
@@ -22,7 +22,7 @@ Feature: Case Drill opens with an interview classic and answers it from your own
     When the second opener of the week is picked
     Then the classic with the earliest next-drill date comes first, from the export's spacing table
 
-  Scenario: The receiver and the clock tighten with the phase
+  Scenario: Each phase has a more senior receiver and less time
     Given the learner is in phase 1, 2 or 3
     When the opener slide is built
     Then the receiver is a recruiter, a hiring manager, or a VP with a Chief Architect
@@ -82,12 +82,12 @@ Feature: Case Drill opens with an interview classic and answers it from your own
     Then calibrated self is kept as not applicable and no self-check is stored
     And the scorecard says there are not enough blind-scored sessions yet
 
-  Scenario: An answer that strays from the positioning line is named
+  Scenario: The scorecard compares an answer with the positioning line
     Given case.positioning is set and a why should we hire you opener
     When the coach scores the opener
     Then the scorecard says whether the answer agrees with the line
 
-  Scenario: Openers feed the tracker's Motivation & fit rows
+  Scenario: The export lists openers in the tracker's Motivation & fit rows
     Given recorded openers since a date
     When fde-coach case export runs
     Then each classic is one Questions row in Motivation & fit, merged across wordings, with the better answer headline first

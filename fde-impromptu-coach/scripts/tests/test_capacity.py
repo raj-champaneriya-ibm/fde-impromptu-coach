@@ -1,9 +1,10 @@
 """Behaviour tests for fitting the practices into the learner's week: the impromptu run on
 demand, and a daily practice that names its weekdays (the days filter in practice.py).
 
-The scenarios live in tests/features/capacity.feature. Each scenario has exactly one test
-here, named after it and written Given / When / Then; test_every_scenario_has_one_test_and_back
-fails if the two drift apart. Dry-run like the rest of the suite. Run from the skill folder:
+The scenarios are in tests/features/capacity.feature. Each scenario has exactly one test
+here, named after it and written Given / When / Then. test_every_scenario_has_one_test_and_back
+fails if a scenario has no test or a test has no scenario. Every test is a dry run. Run from the
+skill folder:
 
     python3 -m unittest discover -s scripts/tests -p "test_capacity.py" -v
 """

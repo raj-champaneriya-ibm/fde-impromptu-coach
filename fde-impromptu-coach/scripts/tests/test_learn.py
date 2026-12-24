@@ -1,5 +1,5 @@
-"""Tests for the daily learning track (fde-coach learn). Dry-run: a temporary git repo with a
-local bare remote stands in for GitHub; Google Calendar calls go to the dry-run store."""
+"""Tests for the daily learning track (fde-coach learn). They are dry runs. A temporary git repo with
+a local bare remote replaces GitHub, and Google Calendar calls go to the dry-run store."""
 from __future__ import annotations
 
 import datetime as dt
@@ -63,7 +63,7 @@ class TestCurriculum(unittest.TestCase):
         spec.loader.exec_module(tool)
         self.assertEqual(tool.main(["--check"]), 0, "run scripts/tools/build_curriculum.py")
         s = tool.summary(json.loads((ASSETS / "learning_path.json").read_text()))
-        # the realistic range the plan promises: about 3-4 months at 8 hours a week
+        # the realistic range the plan promises: about 3 to 4 months at 8 hours a week
         self.assertTrue(3 <= s["months_fast"] <= s["months_schedule"] <= 6, s)
 
 
