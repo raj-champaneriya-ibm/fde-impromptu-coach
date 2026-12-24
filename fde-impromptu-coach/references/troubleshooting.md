@@ -1,75 +1,90 @@
 # Troubleshooting
 
-Start with `fde-coach doctor` (add `--warmup` to re-trigger macOS permission
-prompts). Logs: `~/FDE-Impromptu/logs/fde_coach.log` (all commands),
-`daily.err.log` / `reminder.err.log` (launchd output), `background.log`
-(detached sessions and uploads).
+Start with `fde-coach doctor`. Add `--warmup` to show the macOS permission prompts again. The logs are in
+`~/FDE-Impromptu/logs/`. `fde_coach.log` has every command, `daily.err.log` and `reminder.err.log` have the launchd
+output, and `background.log` has detached sessions and uploads.
 
-If today is at risk, protect the streak first: record any way you can
-(QuickTime → File → New Movie Recording, or your phone) and run
-`fde-coach complete --video PATH` (or `--no-video`). Fix the cause afterwards.
+If today's streak is at risk, protect it first. Record any way you can, with QuickTime (**File > New Movie Recording**)
+or your phone, and run `fde-coach complete --video PATH` or `fde-coach complete --no-video`. Fix the cause afterwards.
+
+## Install, schedule and permissions
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `/legato`, `/impromptu`, `/pronunciation`, `/stage`, `/case` or `/fde-learn` is "unknown", or Copilot / Claude doesn't recognise a practice | the skills are not linked in `~/.copilot/skills/<name>/SKILL.md` or `~/.claude/skills/<name>/SKILL.md` (installed from a clone without linking, a copied folder, or the repo cloned *inside* a skills folder, one level too deep) | `fde-coach doctor` shows the *GitHub Copilot skills* and *Claude Code skills* lines. From your clone: `bash fde-impromptu-coach/link_skills.sh` (`--check` to verify), then reload the VS Code window or start a new session. A clone inside a skills folder: move it (e.g. to `~/Code/fde-impromptu-coach`) and run `install.sh` again |
-| Nothing happened at 05:30 | Mac asleep or off | The 15-minute agent prepares everything when the Mac wakes. For on-time readiness: `sudo pmset repeat wakeorpoweron MTWRFSU 05:25:00` |
-| `doctor` shows an agent "not loaded" | agents removed or failed to load | `fde-coach install-agents` |
-| No dialogs or banners | Focus / Do Not Disturb, or notifications off for Script Editor | System Settings → Notifications → Script Editor → Allow; allow it in your Focus mode |
-| "Python" is not allowed to control QuickTime / PowerPoint / Reminders | Automation permission denied | System Settings → Privacy & Security → Automation → enable the switches under Python (and Terminal if you start from Terminal or Claude Code). Then `fde-coach doctor --warmup` |
-| Black video or no sound | QuickTime lacks camera or microphone access, or wrong input selected | Privacy & Security → Camera / Microphone → QuickTime Player. In QuickTime, the menu next to the record button picks the camera and mic; it remembers the choice |
-| Guided mode appeared (manual record button) | QuickTime automation failed | Follow the dialog; fix Automation permission afterwards |
-| "Automatic saving didn't work" | QuickTime refused the scripted save | Press ⌘S in QuickTime and save into `~/Movies/FDE-Impromptu`; the tool finishes by itself when the file appears |
-| Slides don't advance | "Use Timings" off, or you clicked during the show | The deck enables Use Timings; in PowerPoint check Slide Show → Use Timings. Don't click during the show |
-| Timer bar doesn't move | Opened in an app without animation support | Use Microsoft PowerPoint; Keynote and Google Slides ignore these timings |
-| Questions came from the "bank" | Claude Code unavailable (not logged in, offline, usage limit, slow) | Run `claude` once in Terminal and log in; `fde-coach doctor` shows the path. Set `claude_path` if Claude Code lives elsewhere. The bank keeps the streak safe meanwhile |
-| Answer key says "Model answer pending" | Claude Code unavailable when the session finished (offline, usage limit, not logged in) | Nothing to do: the 15-minute tick fills it in and notifies you (up to `answer_key.max_attempts`). Now: `fde-coach answers --open`. `answer_key.last_error` in `fde-coach status --json` says why |
-| Answer key didn't open after the session | it opens when the practice chain (FDE → pronunciation → legato) ends, or `answer_key.open_after_session=false` | `fde-coach answers --open` |
-| `fde-coach answers` refuses | today isn't recorded yet (model answers would spoil the surprise) | Record first, or `--reveal` if you really want them now |
-| Too many / too few exec slides | `exec_mode.focus_slots` (default 2); bank questions with an executive listener also become exec slides | `fde-coach config --set exec_mode.focus_slots=N`; `exec_mode.enabled=false` turns exec slides off |
-| Questions feel too easy / hard | calibration | Tap the after-session feedback, or `fde-coach level --up` / `--down`, then `fde-coach generate --replace` (before recording) |
-| YouTube: "authorization expired" every week | Google OAuth app still in **Testing** | Google Auth Platform → Audience → Publish app (In production), then `fde-coach youtube-auth` |
-| YouTube: "Connect YouTube once" | not authorized yet | README → YouTube setup, then `fde-coach youtube-auth` |
-| YouTube: quota or 403 errors | daily API quota used up, or channel missing | Failed uploads retry automatically (up to 12 times); check the account has a YouTube channel; `fde-coach upload` to retry now |
-| No Google Calendar alerts on a missed day | not connected, Calendar API not enabled, or notifications off on the device | `fde-coach doctor`; enable **Google Calendar API** in the Cloud project and run `fde-coach calendar-auth`; turn on notifications in the Google Calendar app or calendar.google.com → Settings → Notification settings |
-| Calendar alert fired although I recorded | recorded on another machine, or the Mac was offline when you recorded | `fde-coach calendar-sync` (it also runs every 15 minutes and deletes the event once online) |
-| Calendar: "authorization expired" | OAuth app in Testing, or access removed | publish the app (In production), then `fde-coach calendar-auth` |
-| Leftover "FDE practice not recorded yet" events | tool uninstalled without cleanup | `fde-coach calendar-sync --clear`, or delete them in Google Calendar |
-| Upload status "missing" | video file moved or deleted | Put it back at the recorded path, or upload it by hand |
-| Pronunciation or legato video skipped | FFmpeg not installed | QuickTime Player keeps the `.m4a`. Run `brew install ffmpeg`, then retry with `fde-coach pronounce upload` or `fde-coach legato upload`. The 15-minute tick also retries. |
-| Pronunciation or legato recording does not start | QuickTime Player cannot access the microphone, or macOS blocks automation | Run `fde-coach doctor --warmup`. In QuickTime Player, choose **File > New Audio Recording**, select your microphone next to the record button, and check the input meter before retrying. There is no FFmpeg fallback. |
-| Pronunciation or legato audio did not save automatically | QuickTime Player could not save the file | Check QuickTime Player for the recording and save it before retrying. Automatic recordings go into the practice's subfolder under `~/Movies/FDE-Impromptu/` by default. |
-| Pronunciation words never change | every word retired (4 easy answers in a row) | `fde-coach pronounce words --add WORD` — new words enter the schedule immediately |
-| Nothing happened at 05:45 | pronouncing agent not loaded | `fde-coach install-agents` (installs all four agents); check `pronounce.err.log` |
-| Nothing happened at 06:00 | legato agent not loaded, or legato turned off | `fde-coach install-agents`; `fde-coach legato status` says if it is off (`config --set legato.enabled=true`); check `legato.err.log` |
-| No "Pronunciation practice next?" after the FDE session (older versions) | the prompt checked the session lock while still holding it, so it never showed | Fixed: the next practice is offered after the lock is released (FDE → pronunciation → legato). Turn the prompts off with `pronunciation.prompt_after_fde=false` / `legato.prompt_after_pronunciation=false` |
-| Pronunciation warm-up shows words without respellings | a due word has no coach notes yet and Claude Code was unavailable | It still works; the notes are added the next time Claude Code answers. `fde-coach doctor` shows the Claude CLI |
-| Want the old AI-written work paragraphs back | — | `fde-coach config --set pronunciation.paragraph_source=claude` |
-| Same few passages keep coming | a narrow `themes` filter, or every passage has been read once | `fde-coach config --set 'legato.themes=[]'` (same under `pronunciation`); add books with `fde-coach library import-gutenberg N` |
-| `library import-gutenberg` fails | offline, wrong ebook number, or the book has no plain-text edition | Check gutenberg.org/ebooks/N; download the .txt yourself and use `library import-file PATH --author … --title …` |
-| Imported book added 0 passages | its paragraphs are mostly dialogue, verse or very long | Try `--max 40`, or another book; prose of 50–130-word paragraphs works best |
-| Worried a built-in passage was altered | — | `python3 scripts/tools/build_passage_library.py verify` re-downloads the editions and compares every passage |
-| YouTube playlist never filled (older versions) | `add_to_playlist` raised NameError | Fixed; set `youtube.pronunciation_playlist_id` / `youtube.legato_playlist_id` |
-| Old pronunciation agent kept firing after uninstall | `uninstall.sh` skipped `com.fdecoach.pronounce` | Fixed (removes all four agents). Clean up by hand: `launchctl bootout gui/$(id -u)/com.fdecoach.pronounce` |
-| Deck file deleted | — | Any command (`fde-coach open`) rebuilds it from the saved questions |
-| Broke after a Homebrew Python upgrade | the virtual environment points at a removed Python | Re-run `install.sh` (history is kept) |
-| Want to start fresh | — | `bash uninstall.sh --purge`, then `install.sh` |
+| `/legato`, `/impromptu`, `/pronunciation`, `/stage`, `/case` or `/fde-learn` is "unknown", or Copilot or Claude does not recognise a practice | The skills are not linked in `~/.copilot/skills/<name>/SKILL.md` or `~/.claude/skills/<name>/SKILL.md`. The folder was copied, or the repo was cloned *inside* a skills folder, which is one level too deep. | `fde-coach doctor` shows the *GitHub Copilot skills* and *Claude Code skills* lines. From your clone, run `bash fde-impromptu-coach/link_skills.sh`, check it with `--check`, then reload the VS Code window or start a new session. If the clone is inside a skills folder, move it (for example to `~/Code/fde-impromptu-coach`) and run `install.sh` again. |
+| Nothing happened at 05:30 | The Mac was asleep or off. | The 15-minute agent prepares everything when the Mac wakes. To have it ready on time, run `sudo pmset repeat wakeorpoweron MTWRFSU 05:25:00`. |
+| Nothing happened at 05:45 | The pronunciation agent is not loaded. | Run `fde-coach install-agents`, which installs all seven agents. Check `pronounce.err.log`. |
+| Nothing happened at 06:00 | The legato agent is not loaded, or legato is turned off. | Run `fde-coach install-agents`. `fde-coach legato status` says if it is off, and `fde-coach config --set legato.enabled=true` turns it on. Check `legato.err.log`. |
+| `doctor` shows an agent as "not loaded" | The agents were removed or failed to load. | `fde-coach install-agents` |
+| No dialogs or banners appear | Focus or Do Not Disturb is on, or notifications are off for Script Editor. | In **System Settings > Notifications > Script Editor**, turn notifications on. Allow Script Editor in your Focus mode too. |
+| "Python" is not allowed to control QuickTime, PowerPoint or Reminders | The Automation permission was denied. | In **System Settings > Privacy & Security > Automation**, turn on the switches under Python, and under Terminal if you start from Terminal or Claude Code. Then run `fde-coach doctor --warmup`. |
+| The coach broke after a Homebrew Python upgrade | The virtual environment points at a Python that is gone. | Run `install.sh` again. Your history is kept. |
+| A launchd agent keeps running after an uninstall | An old `uninstall.sh` did not know that agent. | Run `launchctl bootout gui/$(id -u)/com.fdecoach.pronounce`, with the agent's own label. The current script removes all seven. |
+| You want to start again from nothing | | Run `bash uninstall.sh --purge`, then `install.sh`. |
+
+## Recording and slides
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| The video is black or has no sound | QuickTime has no camera or microphone access, or the wrong input is selected. | In **Privacy & Security**, allow QuickTime Player under **Camera** and **Microphone**. In QuickTime, the menu next to the record button picks the camera and the microphone, and QuickTime remembers the choice. |
+| Guided mode appeared and asks you to press record | The QuickTime automation failed. | Follow the dialog, then fix the Automation permission. |
+| "Automatic saving didn't work" | QuickTime refused the scripted save. | Press ⌘S in QuickTime and save into `~/Movies/FDE-Impromptu`. The coach finishes by itself when the file appears. |
+| The slides do not advance | "Use Timings" is off, or you clicked during the show. | The deck turns on Use Timings. In PowerPoint, check **Slide Show > Use Timings**. Do not click during the show. |
+| The timer bar does not move | The deck is open in an app that ignores the animation. | Use Microsoft PowerPoint. Keynote and Google Slides ignore these timings. |
+| A deck file was deleted | | Any command that needs it, such as `fde-coach open`, rebuilds it from the saved questions. |
+| A pronunciation or legato recording does not start | QuickTime Player cannot use the microphone, or macOS blocks the automation. | Run `fde-coach doctor --warmup`. In QuickTime Player, choose **File > New Audio Recording**, select your microphone next to the record button and check the input meter. Then try again. The coach has no FFmpeg fallback. |
+| Pronunciation or legato audio did not save by itself | QuickTime Player could not save the file. | Look for the recording in QuickTime Player and save it before you try again. Automatic recordings go into the practice's subfolder under `~/Movies/FDE-Impromptu/`. |
+| A pronunciation or legato video was skipped | FFmpeg is not installed. | QuickTime Player keeps the `.m4a`. Run `brew install ffmpeg`, then `fde-coach pronounce upload` or `fde-coach legato upload`. The 15-minute tick also tries again. |
+
+## Questions, answers and passages
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Questions came from the "bank" | Claude Code was not available. It was not logged in, offline, over its usage limit or slow. | Run `claude` once in Terminal and log in. `fde-coach doctor` shows the path. Set `claude_path` if Claude Code is somewhere else. Until then the bank keeps the streak going. |
+| Questions feel too easy or too hard | The level does not match you yet. | Click **Too easy** or **Too hard** after a session, or run `fde-coach level --up` or `fde-coach level --down`. Then run `fde-coach generate --replace` before recording. |
+| There are too many or too few exec slides | `exec_mode.focus_slots` is 2 by default. Bank questions with an executive listener also become exec slides. | `fde-coach config --set exec_mode.focus_slots=N`. `exec_mode.enabled=false` turns exec slides off. |
+| The answer key says "Model answer pending" | Claude Code was not available when the session finished. | You do not need to do anything. The 15-minute tick fills it in and notifies you, up to `answer_key.max_attempts` times. To try now, run `fde-coach answers --open`. `answer_key.last_error` in `fde-coach status --json` gives the reason. |
+| The answer key did not open after the session | It opens after the last practice of the morning, or `answer_key.open_after_session` is `false`. | `fde-coach answers --open` |
+| You do not want the "Pronunciation practice next?" or "Legato practice next?" prompts | | `fde-coach config --set pronunciation.prompt_after_fde=false` and `fde-coach config --set legato.prompt_after_pronunciation=false` |
+| `fde-coach answers` refuses | Today is not recorded yet, and model answers would spoil the surprise. | Record first. To see them anyway, add `--reveal`. |
+| The pronunciation words never change | Every word retired after 4 easy answers in a row. | `fde-coach pronounce words --add WORD` puts a new word into the schedule at once. |
+| Pronunciation warm-up words have no respellings | A due word has no coach notes yet, and Claude Code was not available. | The practice still works. The coach adds the notes the next time Claude Code answers. `fde-coach doctor` shows the Claude CLI. |
+| You want the AI-written work paragraphs | | `fde-coach config --set pronunciation.paragraph_source=claude` |
+| The same few passages keep coming | A `themes` filter is narrow, or you have read every passage once. | `fde-coach config --set 'legato.themes=[]'`, and the same key under `pronunciation`. Add books with `fde-coach library import-gutenberg N`. |
+| `library import-gutenberg` fails | The Mac is offline, the ebook number is wrong, or the book has no plain-text edition. | Check gutenberg.org/ebooks/N. Or download the .txt yourself and run `fde-coach library import-file PATH --author A --title T`. |
+| An imported book added 0 passages | Its paragraphs are mostly dialogue, verse or very long. | Try `--max 40` or another book. Prose with paragraphs of 50 to 130 words works best. |
+| You want to check that a built-in passage is unchanged | | `python3 scripts/tools/build_passage_library.py verify` downloads the editions again and compares every passage. |
+
+## YouTube and Google Calendar
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| YouTube says "authorization expired" every week | The Google OAuth app is still in **Testing**. | In **Google Auth Platform > Audience**, choose **Publish app** so it is in production. Then run `fde-coach youtube-auth`. |
+| "Connect YouTube once" | YouTube is not authorized yet. | Follow *Google set-up* in the README, then run `fde-coach youtube-auth`. |
+| YouTube returns a quota error or a 403 | The daily API quota is used up, or the account has no channel. | Failed uploads try again by themselves up to 12 times. Check that the account has a YouTube channel. `fde-coach upload` tries now. |
+| The upload status is "missing" | The video file was moved or deleted. | Put it back at the recorded path, or upload it by hand. |
+| A YouTube playlist never fills | No playlist id is set. | Set `youtube.pronunciation_playlist_id`, `youtube.legato_playlist_id`, `youtube.stage_playlist_id` or `youtube.case_playlist_id`. |
+| No Google Calendar alert came on a missed day | The calendar is not connected, the Calendar API is off, or the device blocks notifications. | Run `fde-coach doctor`. Enable **Google Calendar API** in the Cloud project and run `fde-coach calendar-auth`. Turn on notifications in the Google Calendar app, or in calendar.google.com under **Settings > Notification settings**. |
+| A calendar alert came although you recorded | You recorded on another machine, or the Mac was offline when you recorded. | `fde-coach calendar-sync`. It also runs every 15 minutes and deletes the event once the Mac is online. |
+| Google Calendar says "authorization expired" | The OAuth app is in Testing, or its access was removed. | Publish the app so it is in production, then run `fde-coach calendar-auth`. |
+| "FDE practice not recorded yet" events are left over | The tool was removed without its uninstaller. | `fde-coach calendar-sync --clear`, or delete them in Google Calendar. |
 
 ## Running the tests
 
+From the `fde-impromptu-coach/` folder of your clone:
+
 ```bash
-cd ~/.claude/skills/fde-impromptu-coach
 ~/FDE-Impromptu/venv/bin/python -m unittest discover -s scripts/tests -v
 ```
 
-The suite simulates macOS (`FDE_COACH_DRYRUN=1`), uses a throw-away data
-folder and a fake Claude CLI, and never records, uploads or touches your
-schedule.
+The suite simulates macOS (`FDE_COACH_DRYRUN=1`), uses a temporary data folder and a fake Claude CLI, and never records,
+uploads or changes your schedule.
 
-## Useful environment variables (testing and debugging)
+## Environment variables for testing and debugging
 
 | Variable | Effect |
 |---|---|
-| `FDE_COACH_HOME` | use another data folder |
-| `FDE_COACH_DRYRUN=1` | simulate every macOS action (no dialogs, recording or upload) |
-| `FDE_COACH_NOW=2026-10-01T07:31:00` | pretend it is that time (reminder testing) |
-| `FDE_COACH_RECORDINGS` | use another recordings folder |
+| `FDE_COACH_HOME` | Uses another data folder |
+| `FDE_COACH_DRYRUN=1` | Simulates every macOS action, with no dialogs, recording or upload |
+| `FDE_COACH_NOW=2026-10-01T07:31:00` | Pretends it is that time, for testing reminders |
+| `FDE_COACH_RECORDINGS` | Uses another recordings folder |
