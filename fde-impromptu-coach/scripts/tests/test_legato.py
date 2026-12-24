@@ -223,6 +223,10 @@ class TestLegatoEndToEnd(unittest.TestCase):
                     fonts.update(part.split('"')[0] for part in xml.split('typeface="')[1:])
             self.assertEqual(fonts, {"Calibri"})
 
+    def test_no_text_covers_another(self):
+        self.h.run("legato", "generate", now="2026-10-01T05:59:00")
+        self.assertEqual(texts_on_the_same_spot(self.leg()["sessions"]["2026-10-01"]["deck_path"]), [])
+
     def test_cold_read_hidden_until_recorded(self):
         out = json.loads(self.h.run("legato", "generate", now="2026-10-01T05:59:00").stdout)
         self.assertIn("hidden", out["paragraph"])
@@ -297,6 +301,21 @@ class TestLegatoEndToEnd(unittest.TestCase):
             self.assertIn(label, text)
 
 
+def texts_on_the_same_spot(deck_path: str) -> list:
+    """(slide number, first text, second text) for texts that start at one point, so one covers the other."""
+    from pptx import Presentation
+    clashes = []
+    for n, slide in enumerate(Presentation(deck_path).slides, 1):
+        seen = {}
+        for shape in slide.shapes:
+            if shape.has_text_frame and shape.text_frame.text.strip():
+                place, text = (shape.left, shape.top), shape.text_frame.text
+                if place in seen:
+                    clashes.append((n, seen[place], text))
+                seen[place] = text
+    return clashes
+
+
 # --------------------------------------------------------------------------- pronunciation, library mode
 
 class TestPronunciationLibraryMode(unittest.TestCase):
@@ -317,6 +336,10 @@ class TestPronunciationLibraryMode(unittest.TestCase):
         p = library.get(Paths(self.h.dir / "home"), s["passage_id"])
         self.assertEqual(s["paragraph"], p["text"], "verbatim passage, never rewritten")
         self.assertEqual(s["words"], [t["word"] for t in p["pronunciation"]["target_words"]])
+
+    def test_no_text_covers_another(self):
+        self.h.run("pronounce", "generate", now="2026-10-01T05:40:00")
+        self.assertEqual(texts_on_the_same_spot(self.pron()["sessions"]["2026-10-01"]["deck_path"]), [])
 
     def test_due_words_first_and_marked_up_by_claude_only(self):
         self.h.run("config", "--set", 'pronunciation.words=["entrepreneur","hierarchy","diaphragm","rhythm"]',

@@ -188,7 +188,8 @@ def _round_slide(prs, session: Dict[str, Any], seconds: int, label: str, cue: st
         _text(s, MARGIN, BAR_Y - 0.42, 7.0, 0.3, [(LEGEND, {"size": 12, "color": GRAY_LIGHT})], name="Legend")
     _text(s, SLIDE_W - MARGIN - 6.4, BAR_Y - 0.42, 6.4, 0.3, [("From " + credit(session), {"size": 13, "color": GRAY})],
           align=PP_ALIGN.RIGHT, name="Credit")
-    effects = _timer(s, seconds, label=label, ticks=False)
+    # The legend takes the place of the timer label. The slide title already names the read.
+    effects = _timer(s, seconds, label="" if intonation else label, ticks=False)
     set_transition(s, seconds * 1000)
     set_auto_animations(s, effects)
     _notes(s, f"{cue} Phrase map: {phrase_map(text)}")
