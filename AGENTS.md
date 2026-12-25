@@ -252,7 +252,8 @@ spec/case/                      the plans Case Drill was built from
      `CHANGELOG.md`, above every dated change that the release holds. The release notes run from that heading down to
      the next version heading. Raise the first number when learners must change something by hand, the second for a new
      practice or feature, and the third for fixes.
-  2. After the merge, run `git tag v<version> <merge commit>` and `git push origin v<version>`.
+  2. On a Mac, run `make test` on the merge commit. The workflow tests on Linux, where the tests that draw video frames
+     skip. Then run `git tag v<version> <merge commit>` and `git push origin v<version>`.
   3. `release.yml` runs the tests, refuses a wrong tag, and publishes the bundle to the releases page and to
      `ghcr.io/raj-champaneriya-ibm/fde-impromptu-coach`. If a step fails, fix the cause and run the failed jobs again.
      Never move a tag that has a release. Publish the next version.
