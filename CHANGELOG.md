@@ -16,7 +16,7 @@ This is the first release on GitHub. It holds every change since v9.
 - **Releases.** Pushing a tag such as `v10.0.0` runs `.github/workflows/release.yml`. It runs the tests on Linux with
   Python 3.9, then publishes `fde-impromptu-coach-10.0.0.tar.gz`, `SHA256SUMS` and the notes from this file on the
   releases page. The bundle holds the whole repo, so `install.sh` works from the unpacked folder.
-- **A package.** The same two files go to GitHub Packages as `ghcr.io/raj-champaneriya-ibm/fde-impromptu-coach`, tagged
+- **A package.** The same two files go to GitHub Packages as `ghcr.io/rajchampaneriya/fde-impromptu-coach`, tagged
   with the version and `latest`. It is not a container image. `oras pull` downloads it.
 - **A check before anything is published.** `scripts/tools/release.py check` refuses a tag that differs from the version
   in the code, or a change in this file above the version heading. The workflow also refuses a tag that is not on

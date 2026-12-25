@@ -255,5 +255,5 @@ spec/case/                      the plans Case Drill was built from
   2. On a Mac, run `make test` on the merge commit. The workflow tests on Linux, where the tests that draw video frames
      skip. Then run `git tag v<version> <merge commit>` and `git push origin v<version>`.
   3. `release.yml` runs the tests, refuses a wrong tag, and publishes the bundle to the releases page and to
-     `ghcr.io/raj-champaneriya-ibm/fde-impromptu-coach`. If a step fails, fix the cause and run the failed jobs again.
+     `ghcr.io/rajchampaneriya/fde-impromptu-coach`. If a step fails, fix the cause and run the failed jobs again.
      Never move a tag that has a release. Publish the next version.
