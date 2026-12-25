@@ -60,7 +60,8 @@ jobs:
 
   test:
     name: Run the tests
-    runs-on: ubuntu-latest # macOS runners can be out of capacity for hours, so run `make test` on a Mac before you tag
+    # macOS runners can be out of capacity for hours, so run `make test` on a Mac before you tag.
+    runs-on: ubuntu-24.04 # Ubuntu 26.04 has no Python 3.9 build
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -70,9 +71,10 @@ jobs:
         with:
           python-version: "3.9" # the oldest version that install.sh accepts
       - run: python3 -m pip install --quiet -r fde-impromptu-coach/requirements.txt
-      - run: make test PYTHON=python3
+      - id: tests
+        run: make test PYTHON=python3
       - name: Show the full test output
-        if: failure()
+        if: failure() && steps.tests.outcome == 'failure'
         run: cat .test-output.log
 
   publish:
