@@ -60,7 +60,7 @@ jobs:
 
   test:
     name: Run the tests
-    runs-on: macos-latest # the coach runs only on macOS
+    runs-on: ubuntu-latest # macOS runners can be out of capacity for hours, so run `make test` on a Mac before you tag
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
