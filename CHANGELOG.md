@@ -4,15 +4,28 @@ description: "Release history for FDE Impromptu Coach"
 
 # Changelog
 
-Each heading has the date of the change. Version numbers stopped at v9, so later changes have a date only.
+Each heading has the date of the change. A heading with a version number starts a release, and the release holds every
+change from there down to the next version heading. GitHub has releases from v10.0.0 on.
 
-## 2026-12-24: releases from a tag
+## v10.0.0, 2026-12-24: releases and packages
+
+This is the first release on GitHub. It holds every change since v9.
 
 **Added**
 
-- **Releases.** Push a `v*` tag and a GitHub workflow turns it into a Release. The notes come from the CHANGELOG
-  section that names the tag, or from the commit log when no section does. The source at that tag is the release's
-  zip, so you can install from it without a clone.
+- **Releases.** Pushing a tag such as `v10.0.0` runs `.github/workflows/release.yml`. It runs the tests on Linux with
+  Python 3.9, then publishes `fde-impromptu-coach-10.0.0.tar.gz`, `SHA256SUMS` and the notes from this file on the
+  releases page. The bundle holds the whole repo, so `install.sh` works from the unpacked folder.
+- **A package.** The same two files go to GitHub Packages as `ghcr.io/rajchampaneriya/fde-impromptu-coach`, tagged
+  with the version and `latest`. It is not a container image. `oras pull` downloads it.
+- **A check before anything is published.** `scripts/tools/release.py check` refuses a tag that differs from the version
+  in the code, or a change in this file above the version heading. The workflow also refuses a tag that is not on
+  `main`. `releases.feature` has the scenarios.
+- `make bundle` builds the same files in `dist/` from the last commit.
+
+**Changed**
+
+- `fde-coach --help` and the installer print version 10.0.0. They printed 1.0.0 in every version until now.
 
 ## 2026-12-24: plain text, 168 more passages and safer state files
 

@@ -50,8 +50,7 @@ git clone https://github.com/rajchampaneriya/fde-impromptu-coach ~/Code/fde-impr
 bash ~/Code/fde-impromptu-coach/fde-impromptu-coach/install.sh
 ```
 
-You can also download the source zip from a [Release](https://github.com/rajchampaneriya/fde-impromptu-coach/releases),
-unzip it and run the installer from it. Upgrades still want a clone, or a fresh zip.
+You can also [install from a release](#install-from-a-release), without a clone.
 
 Add `--time 06:00` to use another time for the impromptu practice.
 
@@ -79,6 +78,32 @@ include the one-practice skills or `fde-learn`.
 
 **Run `install.sh` again after every update.** Until you do, the schedule runs the old copy in `~/FDE-Impromptu/src`.
 Your history, settings and sign-ins are kept.
+
+### Install from a release
+
+A clone of `main` has the newest changes. A release is a version that passed every test. Choose one on the
+[releases page](https://github.com/rajchampaneriya/fde-impromptu-coach/releases) and put its number in the first
+line:
+
+```bash
+VERSION=10.0.0
+mkdir -p ~/Code && cd ~/Code
+curl -fLO "https://github.com/rajchampaneriya/fde-impromptu-coach/releases/download/v$VERSION/fde-impromptu-coach-$VERSION.tar.gz"
+curl -fLO "https://github.com/rajchampaneriya/fde-impromptu-coach/releases/download/v$VERSION/SHA256SUMS"
+shasum -a 256 -c SHA256SUMS &&
+  tar -xzf "fde-impromptu-coach-$VERSION.tar.gz" &&
+  bash "fde-impromptu-coach-$VERSION/fde-impromptu-coach/install.sh"
+```
+
+Keep the unpacked folder, because the skill links point into it. To update, run the same commands with the new number.
+The installer moves the links to the new folder, and then you can delete the old one.
+
+GitHub Packages has the same two files. [ORAS](https://oras.land/docs/installation) downloads them in place of the two
+`curl` commands:
+
+```bash
+oras pull "ghcr.io/rajchampaneriya/fde-impromptu-coach:$VERSION"
+```
 
 ### Approve the permission prompts
 
