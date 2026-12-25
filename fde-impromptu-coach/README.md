@@ -50,6 +50,8 @@ git clone https://github.com/rajchampaneriya/fde-impromptu-coach ~/Code/fde-impr
 bash ~/Code/fde-impromptu-coach/fde-impromptu-coach/install.sh
 ```
 
+You can also [install from a release](#install-from-a-release), without a clone.
+
 Add `--time 06:00` to use another time for the impromptu practice.
 
 The installer does the following:
@@ -80,14 +82,14 @@ Your history, settings and sign-ins are kept.
 ### Install from a release
 
 A clone of `main` has the newest changes. A release is a version that passed every test. Choose one on the
-[releases page](https://github.com/raj-champaneriya-ibm/fde-impromptu-coach/releases) and put its number in the first
+[releases page](https://github.com/rajchampaneriya/fde-impromptu-coach/releases) and put its number in the first
 line:
 
 ```bash
 VERSION=10.0.0
 mkdir -p ~/Code && cd ~/Code
-curl -fLO "https://github.com/raj-champaneriya-ibm/fde-impromptu-coach/releases/download/v$VERSION/fde-impromptu-coach-$VERSION.tar.gz"
-curl -fLO "https://github.com/raj-champaneriya-ibm/fde-impromptu-coach/releases/download/v$VERSION/SHA256SUMS"
+curl -fLO "https://github.com/rajchampaneriya/fde-impromptu-coach/releases/download/v$VERSION/fde-impromptu-coach-$VERSION.tar.gz"
+curl -fLO "https://github.com/rajchampaneriya/fde-impromptu-coach/releases/download/v$VERSION/SHA256SUMS"
 shasum -a 256 -c SHA256SUMS &&
   tar -xzf "fde-impromptu-coach-$VERSION.tar.gz" &&
   bash "fde-impromptu-coach-$VERSION/fde-impromptu-coach/install.sh"
@@ -100,7 +102,7 @@ GitHub Packages has the same two files. [ORAS](https://oras.land/docs/installati
 `curl` commands:
 
 ```bash
-oras pull "ghcr.io/raj-champaneriya-ibm/fde-impromptu-coach:$VERSION"
+oras pull "ghcr.io/rajchampaneriya/fde-impromptu-coach:$VERSION"
 ```
 
 ### Approve the permission prompts
